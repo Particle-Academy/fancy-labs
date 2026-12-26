@@ -17,7 +17,7 @@ final class CollectorBrief
 - privacy: made-up secrets in path, host route pattern and a real next-page referrer are absent from every request body and stored row.
 - exclusions: excluded pages send nothing, including after navigation; the next allowed page sends only the previous origin as referrer.
 - policy: a throwing redactor sends nothing, while redactPaths:false is a positive control that sends the raw made-up value.
-TEXT,
-            'semantic' => ''];
+TEXT."\n".CollectorConformance::REQUIREMENT,
+            'semantic' => 'Deterministic shared browser expectations and raw-body controls decide; no model reviewer applies.'];
     }
 }

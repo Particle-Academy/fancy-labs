@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Tests\Support;
 
+use App\Lab\Heuristics\CollectorConformance;
 use App\Lab\Heuristics\CollectorFixture;
 
 /** Hand-written protocol expectations; no package output is used to choose answers. */
@@ -32,6 +33,23 @@ final class CollectorEvidence
             $exclusions += ['denied_requests' => [], 'denied_events' => [], 'observed_referrer' => 'http://localhost:4001/reset-password/opaque'];
             $disabled = self::batch(['ui.view'], ['/reset-password/MadeUpToken123456789']);
             $result['variants'][$variant] = compact('consent', 'navigation', 'privacy', 'exclusions', 'disabled') + ['throwing' => ['requests' => [], 'events' => [], 'sessions' => []]];
+        }
+
+        $result['conformance'] = array_diff_key(CollectorConformance::job(), ['cases' => true]) + ['variants' => ['npm' => [], 'script' => []]];
+        foreach (['npm', 'script'] as $variant) {
+            foreach (CollectorConformance::rows() as $row) {
+                $wire = [];
+                foreach ($row['expected']['events'] as $index => $expected) {
+                    $event = array_diff_key($expected, ['targetName' => true]) + ['eventId' => 'fixture-event-'.$index];
+                    if (array_key_exists('targetName', $expected)) {
+                        $event['target'] = ['name' => $expected['targetName']];
+                    }
+                    $wire[] = $event;
+                }
+                $requests = $wire === [] ? [] : [['body' => json_encode(['batchId' => 'fixture-batch', 'events' => $wire], JSON_THROW_ON_ERROR),
+                    'status' => 202, 'response' => ['accepted' => count($wire), 'rejected' => 0]]];
+                $result['conformance']['variants'][$variant][] = ['id' => $row['id'], 'requests' => $requests, 'errors' => [], 'measurement' => $result['measurements'][$variant]];
+            }
         }
 
         return [$result, $fixture];

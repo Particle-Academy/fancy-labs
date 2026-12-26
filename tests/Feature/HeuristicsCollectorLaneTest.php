@@ -10,13 +10,16 @@ use App\Lab\Certify\CoverageApplicability;
 use App\Lab\Certify\FixtureCandidateHistory;
 use App\Lab\Certify\LabCertification;
 use App\Lab\Certify\LaneNpmPackages;
+use App\Lab\Heuristics\CollectorBrief;
 use App\Lab\Heuristics\CollectorChecks;
+use App\Lab\Heuristics\CollectorConformance;
 use App\Lab\Heuristics\CollectorFixture;
 use App\Lab\Heuristics\CollectorPackages;
 use App\Lab\Heuristics\CollectorRunner;
 use App\Lab\Lanes\LaneCatalog;
 use App\Lab\Lanes\TestLanes;
 use App\Lab\Tests\LabTests;
+use App\Lab\Tests\TestSpec;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\File;
@@ -67,7 +70,7 @@ final class HeuristicsCollectorLaneTest extends TestCase
         [$result, $fixture] = CollectorEvidence::control();
         $judged = CollectorChecks::evaluate($result, $fixture);
         $this->assertSame([], $judged['failures']);
-        $this->assertCount(11, $judged['steps']);
+        $this->assertCount(22, $judged['steps']);
     }
 
     public function test_certification_requires_the_collector_reference_before_its_first_run(): void
@@ -78,6 +81,33 @@ final class HeuristicsCollectorLaneTest extends TestCase
         $plan = (new LabCertification)->plan(CollectorPackages::REPO);
         $this->assertSame([$test['id']], array_column(array_column($plan['tests'], 'test'), 'id'));
         $this->assertTrue($plan['tests'][0]['applicability']['can_load']);
+    }
+
+    public function test_the_browser_row_amendment_keeps_the_approved_history_and_requests_a_new_approval(): void
+    {
+        $tests = new LabTests;
+        $current = $tests->findBySlug(CollectorRunner::REFERENCE);
+        $spec = LabTests::specOf($current);
+        $tests->delete($current['id']);
+        $legacy = new TestSpec(lab: $spec->lab, title: $spec->title, brief: $spec->brief,
+            structural: str_replace("\n".CollectorConformance::REQUIREMENT, '', $spec->structural),
+            semantic: '', kind: $spec->kind);
+        $previous = $tests->draft($legacy, 'test');
+        DB::table('lab_tests')->where('id', $previous['id'])->update(['slug' => CollectorRunner::REFERENCE]);
+        $tests->requestApproval($previous['id']);
+        $previous = $tests->approveAsAgent($previous['id'], 'test', 'Previous zero-paid consumer');
+        $migration = require database_path('migrations/2026_12_26_000900_amend_collector_browser_conformance.php');
+        $migration->up();
+        $revised = $tests->findBySlug(CollectorRunner::REFERENCE);
+        $this->assertNotSame($previous['id'], $revised['id']);
+        $this->assertSame('superseded', $tests->find($previous['id'])['status']);
+        $this->assertSame($previous['digest'], $tests->find($previous['id'])['digest']);
+        $this->assertSame('', $tests->find($previous['id'])['semantic']);
+        $this->assertSame('awaiting_approval', $revised['status']);
+        $this->assertSame(CollectorBrief::get()['structural'], $revised['structural']);
+        $this->assertSame(CollectorBrief::get()['semantic'], $revised['semantic']);
+        $migration->up();
+        $this->assertSame($revised['id'], $tests->findBySlug(CollectorRunner::REFERENCE)['id']);
     }
 
     public function test_the_exact_candidate_artifact_is_verified_and_never_repaired(): void

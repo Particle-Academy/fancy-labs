@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-/** Private finite controls: source capture, source host record, fresh output. No credit or registry writes. */
+/** Private finite controls: source capture, host record, fresh output, optional --shared-only. No credit or registry writes. */
 use App\Lab\Heuristics\CollectorChecks;
 use App\Lab\Heuristics\CollectorPackages;
 use App\Lab\Heuristics\CollectorRunner;
@@ -50,7 +50,27 @@ $mutants = [
     'throwing-policy-bypassed' => ['const policy = typeof opts.redactPaths === "function" ? opts.redactPaths : opts.redactPaths === false ? (p) => p : redactPath;', 'const policy = (p) => p;', 'npm.policy'],
     'opt-out-ignored' => ['opts.redactPaths === false ? (p) => p : redactPath', 'redactPath', 'npm.policy'],
     'browser-import-restored' => ['script-import', '', 'instrument'],
+    // Scope each planted package fault to its row's isolated site key. Every
+    // other row and legacy scenario still runs and must remain green.
+    'row-default-consent' => ['const track = resolveTrack(opts.track, opts.collect ?? "analytics");',
+        'if (opts.siteKey.includes("0013-")) opts = {...opts, consent: true}; const track = resolveTrack(opts.track, opts.collect ?? "analytics");',
+        'npm.0013-consent-denied-by-default', true],
+    'row-view-missing' => ['const track = resolveTrack(opts.track, opts.collect ?? "analytics");',
+        'const track = resolveTrack(opts.track, opts.collect ?? "analytics"); if (opts.siteKey.includes("0014-")) track.pageview = false;',
+        'npm.0014-consent-enables-one-view', true],
+    'row-withdrawal-ignored' => ["setConsent(granted) {\n      consented = granted;",
+        "setConsent(granted) {\n      if (opts.siteKey.includes(\"0015-\") && !granted) return;\n      consented = granted;",
+        'npm.0015-withdrawal-drops-unsent-events', true],
+    'row-title-unbounded' => ['buffer.add(safe);',
+        'if (opts.siteKey.includes("0016-") && safe.name === "ui.view") safe.title = document.title; buffer.add(safe);',
+        'npm.0016-bounded-title-and-control-name', true],
+    'row-input-value-leaks' => ['buffer.add(safe);',
+        'if (opts.siteKey.includes("0017-") && safe.name === "ui.activate") safe.target = {...safe.target, name: document.querySelector("input").value}; buffer.add(safe);',
+        'npm.0017-form-values-never-label-controls', true],
 ];
+if (($argv[4] ?? '') === '--shared-only') {
+    $mutants = array_filter($mutants, static fn (string $name): bool => $name === 'unchanged' || str_starts_with($name, 'row-'), ARRAY_FILTER_USE_KEY);
+}
 $summary = [];
 foreach ($mutants as $name => $mutation) {
     $dir = $out.'/'.$name;
@@ -89,7 +109,7 @@ foreach ($mutants as $name => $mutation) {
     $judged = CollectorChecks::evaluate($capture['result'], $capture['fixture'], $capture['exit']);
     $failures = array_column($judged['failures'], 'check');
     $complete = $capture['exit'] === 0 && ($capture['result']['errors'] ?? null) === [];
-    $pass = $name === 'unchanged' ? $failures === [] : $complete && in_array($expected, $failures, true);
+    $pass = $name === 'unchanged' ? $failures === [] : $complete && (($mutation[3] ?? false) ? $failures === [$expected] : in_array($expected, $failures, true));
     $summary[$name] = ['proved' => $pass, 'driver_exit' => $capture['exit'], 'complete_transport' => $complete, 'failed_checks' => $failures];
     File::put($out.'/CONTROLS.json', json_encode(['candidate_commit' => $fixture['candidate']['commit'], 'controls_only' => true,
         'no_registry_or_credit_writes' => true, 'results' => $summary], JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR));

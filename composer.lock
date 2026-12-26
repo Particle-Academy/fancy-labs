@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "f3b2016fab48e1b7ba440e40146226db",
+    "content-hash": "2b913c15bc9a5bb3ca40ac709754245e",
     "packages": [
         {
             "name": "bacon/bacon-qr-code",
@@ -9780,6 +9780,62 @@
                 }
             ],
             "time": "2026-07-15T19:09:14+00:00"
+        },
+        {
+            "name": "particle-academy/fancy-conformance",
+            "version": "v0.71.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/Particle-Academy/fancy-conformance.git",
+                "reference": "60c03913fc0e23b07c9ecb0c17d563ad5fa7563b"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/Particle-Academy/fancy-conformance/zipball/60c03913fc0e23b07c9ecb0c17d563ad5fa7563b",
+                "reference": "60c03913fc0e23b07c9ecb0c17d563ad5fa7563b",
+                "shasum": ""
+            },
+            "require": {
+                "php": "^8.4"
+            },
+            "require-dev": {
+                "laravel/pint": "^1.26",
+                "pestphp/pest": "^3.0|^4.0"
+            },
+            "type": "library",
+            "autoload": {
+                "psr-4": {
+                    "ParticleAcademy\\Conformance\\": "php/src/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Particle Academy",
+                    "homepage": "https://github.com/Particle-Academy"
+                }
+            ],
+            "description": "Shared cross-language conformance fixtures for the Fancy suite. One contract, N implementations, and a single table that every implementation asserts in its own CI — so 'parity' is a test result rather than a claim. Ships the fixture data itself alongside a small PHP loader.",
+            "homepage": "https://github.com/Particle-Academy/fancy-conformance",
+            "keywords": [
+                "conformance",
+                "contract-testing",
+                "cross-language",
+                "fixtures",
+                "golden-files",
+                "parity",
+                "particle-academy",
+                "polyglot"
+            ],
+            "support": {
+                "issues": "https://github.com/Particle-Academy/fancy-conformance/issues",
+                "source": "https://github.com/Particle-Academy/fancy-conformance"
+            },
+            "time": "2026-12-26T12:45:47+00:00",
+            "published-time": "2026-12-26T12:48:42+00:00"
         },
         {
             "name": "pestphp/pest",

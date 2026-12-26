@@ -27,6 +27,15 @@ leaked body cannot make the browser pass. Positive opt-out controls contain
 only made-up values. A real referrer is deliberately observed by the test;
 browser Referer headers are not part of the collector's payload guarantee.
 
+The same browser also runs all five `heuristics/collector` browser rows from
+the published `fancy-conformance` 0.71.0 development dependency. The shipped
+loader supplies the inputs and expected values; expectations never enter the
+browser job. Each row has its own context and measured package execution, for
+both built entries. Raw requests are projected to the shared wire expectations.
+IDs, the five-row count and the suite version are recorded; a missing,
+duplicated or unmeasured row fails. These are the default-denial, initial-view,
+withdrawal, bounded-title/control-name and form-value privacy cases 0013-0017.
+
 HeuristicsRunner shares the finite child-process environment, exit handling
 and retained driver output with the Python browser reference. Driver, browser,
 frontend and PHP host must finish cleanly. Bounds live in
@@ -40,6 +49,16 @@ package copies, changes one guard, and requires the named control to fail with
 complete transport. The unchanged copy must pass. These copies never enter the
 registry and can never earn credit. The published 0.4.0 release is also a useful
 negative control for address policy and browser-only import checks.
+
+Pass `--shared-only` as the fourth argument to exercise the unchanged package
+and five row-specific planted faults. Each package copy is independent. Only
+the targeted row's site key triggers its fault; every other shared row and
+legacy scenario must still pass. The checker requires exactly that one row to
+fail, with complete transport and teardown. No fixture expectation changes.
+
+The additive migration creates a new authored revision for an already-approved
+collector definition and requests approval; it preserves historical words and
+runs. The lab's test engine requires its development dependencies installed.
 
 Only a complete passing receipt, verified again at lane persistence against the
 selected tarball, earns `fancy-heuristics-js` credit at the exact commit. A

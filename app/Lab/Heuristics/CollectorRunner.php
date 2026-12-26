@@ -41,9 +41,10 @@ class CollectorRunner
             $judged = CollectorChecks::evaluate($capture['result'], $fixture, $capture['exit']);
             $summary = ['collector_fixture' => $fixture, 'run_dir' => $directory, 'driver_exit' => $capture['exit'], 'structural' => ['outcome' => $judged['failures'] === [] ? 'pass' : 'fail']];
             $used = CollectorUsage::collect($summary);
-            $verdict = $judged['failures'] === [] ? Verdict::pass('Both consumer builds passed the collector browser, raw-body and stored-state controls.')
+            $verdict = $judged['failures'] === [] ? Verdict::pass('Both consumer builds passed all five shared browser rows (ten executions), plus the collector raw-body and stored-state controls.')
                 : Verdict::fail('Collector browser controls failed.', array_column($judged['failures'], 'detail'));
-            $detail = array_replace($detail, $summary, ['steps' => $judged['steps'], 'failures' => $judged['failures'], 'used_packages' => $used]);
+            $detail = array_replace($detail, $summary, ['steps' => $judged['steps'], 'failures' => $judged['failures'], 'used_packages' => $used,
+                'conformance' => array_intersect_key($capture['result']['conformance'] ?? [], array_flip(['suite', 'version', 'row_ids', 'row_count']))]);
             unset($detail['structural']);
         } catch (Throwable $error) {
             $verdict = Verdict::fail('The collector instrument did not finish.', [$error->getMessage()]);
@@ -65,7 +66,7 @@ class CollectorRunner
         $fixture['script_has_import'] = preg_match('/\bimport\s*(?:\(|[\{\*\x22\x27])/', File::get($fixture['dir'].'/node_modules/'.CollectorPackages::NAME.'/'.CollectorFixture::BUNDLES['script'])) === 1;
         File::put($directory.'/collector-fixture.json', json_encode($fixture, JSON_THROW_ON_ERROR | JSON_UNESCAPED_SLASHES));
         $job = ['fixture' => $fixture, 'host' => $host['dir'], 'php' => (string) config('lab.kit_site.php'), 'host_script' => base_path('lanes/heuristics/collector-host.php'),
-            'out' => $directory, 'playwright' => (string) config('lab.kit_site.playwright')];
+            'out' => $directory, 'playwright' => (string) config('lab.kit_site.playwright'), 'conformance' => CollectorConformance::job()];
         foreach (['ready_timeout', 'poll_timeout', 'quiet_ms', 'shutdown_timeout', 'max_body_bytes'] as $key) {
             $job[$key] = (int) config('lab.heuristics_collector.'.$key);
             if ($job[$key] < 1) {

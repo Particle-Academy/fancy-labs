@@ -64,12 +64,14 @@ async function quiet(key) {await sleep(job.quiet_ms);return snapshot(key);}
 async function measure(page, variant, session) {
   const coverage = await session.send('Profiler.takePreciseCoverage');
   let observed = result.measurements[variant] ?? {modules:{}};
+  const current = {modules:{}};
   for (const entry of coverage.result) {
     if (!entry.url.startsWith(result.origin+'/sdk/')) continue;
     const file = 'dist/'+entry.url.slice((result.origin+'/sdk/').length);
     if (!job.fixture.modules[file]) throw new Error('Executed a collector module outside its installed manifest.');
     const {scriptSource} = await session.send('Debugger.getScriptSource', {scriptId:entry.scriptId});
     const found = {file,sha256:createHash('sha256').update(scriptSource).digest('hex'),bytes:Buffer.byteLength(scriptSource),functions:entry.functions};
+    current.modules[file] = found;
     const previous = observed.modules[file];
     if (previous && (previous.sha256!==found.sha256 || previous.bytes!==found.bytes)) throw new Error('Two collector copies have different bytes.');
     observed.modules[file] = previous ? {...found,functions:[...previous.functions,...found.functions]} : found;
@@ -77,6 +79,7 @@ async function measure(page, variant, session) {
   const entry = variant==='npm' ? 'dist/index.js' : 'dist/fancy-heuristics.global.min.js';
   result.measurements[variant] = {...observed,...observed.modules[entry]};
   await session.send('Profiler.stopPreciseCoverage');
+  return {...current,...current.modules[entry]};
 }
 
 async function scenario(variant, name, action) {
@@ -92,16 +95,56 @@ async function scenario(variant, name, action) {
   const page = await context.newPage();
   page.setDefaultTimeout(job.poll_timeout*1000);
   page.on('pageerror', error => result.errors.push(String(error)));
-  page.on('console', message => {if (['warning','error'].includes(message.type())) result.errors.push(message.text());});
+  page.on('console', message => {
+    if (message.type()==='warning' && name==='shared-0013-consent-denied-by-default'
+      && /^\[fancy-heuristics\] No `consent` option/.test(message.text())) return;
+    if (['warning','error'].includes(message.type())) result.errors.push(message.text());
+  });
   const cdp = await context.newCDPSession(page);
   await cdp.send('Profiler.enable');
   await cdp.send('Debugger.enable');
   await cdp.send('Profiler.startPreciseCoverage', {callCount:true,detailed:true});
   try {
     const observations = await action(page,key);
-    result.variants[variant][name] = {...await quiet(key), ...observations};
-    await measure(page,variant,cdp);
+    const captured = {...await quiet(key), ...observations};
+    result.variants[variant][name] = captured;
+    return {...captured,measurement:await measure(page,variant,cdp)};
   } finally {await context.close();}
+}
+
+/** The row supplies only actions and inputs. Expectations never enter this process. */
+async function sharedRow(variant, row) {
+  const capture = await scenario(variant,'shared-'+row.id,async (page,key) => {
+    await page.goto(result.origin+'/fixture');
+    await page.setContent('<!doctype html><meta charset="utf-8"><title>Fixture</title><button>Button</button><div>container-sentinel<input type="password" value="input-sentinel"></div>');
+    await page.evaluate(input => {
+      document.title=input.title??'Fixture';
+      if (input.buttonName) document.querySelector('button').setAttribute('aria-label',input.buttonName);
+    },row.input);
+    if (variant==='script') await page.addScriptTag({url:result.origin+'/sdk/fancy-heuristics.global.min.js'});
+    await page.evaluate(async ({variant,key,endpoint,input}) => {
+      const sdk=variant==='npm'?await import('/sdk/index.js'):window.FancyHeuristics;
+      const options={siteKey:key,endpoint,spa:false,flushMs:60000,
+        track:{pageview:true,click:input.actions.some(action=>action.startsWith('click')),dwell:false,scroll:false,pointer:false,agent:false},
+        ...(input.consent==='absent'?{}:{consent:input.consent})};
+      window.collector=sdk.createCollector(options);
+    },{variant,key,endpoint:result.server_origin+'/heuristics',input:row.input});
+    try {
+      for (const action of row.input.actions) {
+        if (action==='click') await page.getByRole('button').click();
+        else if (action==='clickInput') await page.locator('input').click();
+        else await page.evaluate(action=>{
+          if (action==='start') window.collector.start();
+          else if (action==='deny') window.collector.setConsent(false);
+          else if (action==='flush') window.collector.flush();
+          else if (action==='stop') window.collector.stop();
+          else throw new Error('Unknown shared collector action: '+action);
+        },action);
+      }
+    } finally {await stop(page);}
+    return {id:row.id,errors:[]};
+  });
+  return {id:row.id,requests:capture.requests,errors:capture.errors,measurement:capture.measurement};
 }
 
 async function run() {
@@ -143,6 +186,10 @@ async function run() {
   browser = await chromium.launch({headless:true,timeout:job.ready_timeout*1000,
     args:['--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE localhost, EXCLUDE 127.0.0.1'],...(job.executablePath?{executablePath:job.executablePath}:{})});
   result.browser_count++;
+  const shared=job.conformance;
+  if (!shared || shared.row_count!==5 || shared.cases?.length!==5
+    || JSON.stringify(shared.cases.map(row=>row.id))!==JSON.stringify(shared.row_ids)) throw new Error('Incomplete shared browser row job.');
+  result.conformance={suite:shared.suite,version:shared.version,row_ids:shared.row_ids,row_count:shared.row_count,variants:{npm:[],script:[]}};
   for (const variant of ['npm','script']) {
     result.variants[variant]={};
     await scenario(variant,'consent',async (page,key) => {
@@ -203,6 +250,7 @@ async function run() {
       await page.goto(result.origin+'/reset-password/MadeUpToken123456789');
       await initialize(page,variant,key,{redactPaths:false});await grant(page);await flush(page);await until(key,1);await stop(page);return {};
     });
+    for (const row of shared.cases) result.conformance.variants[variant].push(await sharedRow(variant,row));
   }
 }
 

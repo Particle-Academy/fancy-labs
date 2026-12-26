@@ -95,6 +95,7 @@ final class CollectorChecks
             $checks[$variant.'.policy'] = ($throwing['requests'] ?? null) === [] && ($throwing['events'] ?? null) === []
                 && self::contains($disabled['requests'] ?? [], [$tokens[0]]) && count($disabled['events'] ?? []) === 1 && self::accepted($disabled);
         }
+        $checks += CollectorConformance::checks($result, $fixture);
         $steps = $failures = [];
         foreach ($checks as $check => $pass) {
             $steps[] = compact('check', 'pass');
