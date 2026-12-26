@@ -1,0 +1,12 @@
+{
+  "peer_dependencies": {
+    "@particle-academy/fancy-app-update": ">=0.1 <2.0",
+    "@particle-academy/fancy-auto-common": ">=0.2 <1.0",
+    "@particle-academy/react-fancy": ">=6.33 <7.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "vite": "8.3.8",
+    "esbuild": "^0.28.1"
+  },
+  "draft": "PWA unsaved draft"
+}

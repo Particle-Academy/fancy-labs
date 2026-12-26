@@ -1,0 +1,509 @@
+{
+    "sabotage": "courses-self-enrol-open",
+    "repo": "laravel-courses",
+    "base": "http://127.0.0.1:57476",
+    "aux": null,
+    "fixture_visible": true,
+    "fixture_body": "{\"data\":{\"id\":1,\"slug\":\"lab-live-published-course\",\"title\":\"Live Safety Basics\",\"description\":null,\"sort_order\":0,\"is_published\":true,\"is_required\":false,\"delivery_mode\":\"online\",\"price\":null,\"currency\":null,\"highlights\":null,\"estimated_minutes\":null,\"hours\":null,\"attendance_hours\":null,\"required_attendance_hours\":0,\"metadata\":null,\"modules\":[],\"lessons\":[{\"id\":1,\"course_id\":1,\"module_id\":null,\"slug\":\"live-lesson-one\",\"title\":\"Live Lesson One\",\"content_type\":\"text\",\"content\":null,\"video_url\":null,\"sort_order\":0,\"estimated_minutes\":null,\"created_at\":\"2026-11-20T01:27:58.000000Z\",\"updated_at\":\"2026-11-20T01:27:58.000000Z\"}],\"tests\":[{\"id\":1,\"slug\":\"lab-live-quiz\",\"title\":\"Live Quiz\",\"description\":null,\"course_id\":1,\"module_id\":null,\"lesson_id\":null,\"passing_score\":70,\"time_limit_seconds\":null,\"max_attempts\":null,\"is_final\":false,\"randomize_questions\":false,\"created_at\":\"2026-11-20T01:27:58.000000Z\",\"updated_at\":\"2026-11-20T01:27:58.000000Z\"}],\"certificate_template\":null,\"created_at\":\"2026-11-20T01:27:58.000000Z\",\"updated_at\":\"2026-11-20T01:27:58.000000Z\"}}",
+    "host_boots": {
+        "status": 200,
+        "health_page": true
+    },
+    "live": {
+        "catalogue": {
+            "show": {
+                "status": 200,
+                "slug": "lab-live-published-course",
+                "title": "Live Safety Basics"
+            },
+            "unknown": {
+                "status": 404
+            },
+            "published_only": {
+                "status": 200,
+                "slugs": [
+                    "lab-live-published-course",
+                    "lab-live-priced-course"
+                ]
+            }
+        },
+        "verify": {
+            "seeded": {
+                "status": 200,
+                "body": "{\"valid\":true,\"verification_code\":\"LABVERIFY0000001\",\"certificate_number\":\"CERT-LAB-000001\",\"issued_at\":\"2026-11-20T01:27:58.000000Z\",\"revoked_at\":null,\"revocation_reason\":null}",
+                "type": "application/json",
+                "valid": true,
+                "leaks_email": false
+            },
+            "unknown": {
+                "status": 404,
+                "valid": false
+            }
+        },
+        "anonymous": {
+            "create": {
+                "status": 403,
+                "row": 0
+            },
+            "enrol_as_victim": {
+                "status": 500,
+                "victim_rows_before": 1,
+                "victim_rows_after": 1
+            }
+        },
+        "learner": {
+            "login": {
+                "status": 200
+            },
+            "author": {
+                "status": 403,
+                "row": 0
+            },
+            "priced": {
+                "status": 200,
+                "rows": 1
+            },
+            "enrol": {
+                "status": 200,
+                "user_is_learner": true
+            },
+            "show": {
+                "status": 200,
+                "progress": {
+                    "lessons_total": 1,
+                    "lessons_completed": 0,
+                    "lessons_percent": 0,
+                    "tests_total": 1,
+                    "tests_passed": 0,
+                    "tests_percent": 0,
+                    "hours_required": 0,
+                    "hours_attended": 0,
+                    "hours_percent": 0,
+                    "overall_percent": 0
+                }
+            },
+            "complete_lesson": {
+                "status": 201
+            },
+            "foreign_show": {
+                "status": 403
+            }
+        },
+        "answers": {
+            "anonymous_questions": {
+                "status": 200,
+                "is_correct": false,
+                "explanation": false
+            },
+            "learner_attempt": {
+                "status": 201,
+                "is_correct": false,
+                "explanation": false
+            }
+        },
+        "findings": [
+            "An anonymous request to a learner route (POST api/courses/enrollments) answers 500, not 401: LearnerResolver throws a RuntimeException when no user is signed in. It fails closed (no row), but as a server error.",
+            "AGENTS.md says the routes mount with ['api', 'auth:sanctum'] by default; config/laravel-courses.php ships ['api'] only, so an install that keeps the default has no authenticated learner at all."
+        ],
+        "errors": []
+    },
+    "inproc": {
+        "versions": {
+            "laravel-courses": {
+                "package": "particle-academy/laravel-courses",
+                "installed": true,
+                "version": "dev-lab-candidate",
+                "changelog": "0.4.0"
+            }
+        },
+        "scenarios": {
+            "author-default-denies": {
+                "create": 403,
+                "row": false,
+                "admin_completion": 403,
+                "certificates": 0
+            },
+            "author-non-admin": {
+                "create": 403,
+                "row": false,
+                "update": 403,
+                "title": "Kept Course",
+                "admin_completion": 403,
+                "certificates": 0
+            },
+            "author-admin": {
+                "create": 201,
+                "row": "Renamed By Admin",
+                "update": 200,
+                "slugs": [
+                    "fire-safety",
+                    "fire-safety-2"
+                ]
+            },
+            "enrol-free": {
+                "first": 200,
+                "again": 200,
+                "same_id": true,
+                "user_id": 1,
+                "learner": 1,
+                "rows": 1
+            },
+            "enrol-priced": {
+                "status": 200,
+                "rows": 1
+            },
+            "enrol-paid-existing": {
+                "status": 200,
+                "id": 1,
+                "paid_id": 1,
+                "rows": 1
+            },
+            "enrol-priced-curriculum": {
+                "status": 200,
+                "rows": 1
+            },
+            "identity-anonymous": {
+                "query": 500,
+                "header": 500,
+                "list": 500,
+                "list_leaks": false,
+                "show": 500,
+                "drop": 500,
+                "theirs_status": "active",
+                "rows_for_victim": 1
+            },
+            "identity-foreign": {
+                "show": 403,
+                "drop": 403,
+                "complete_lesson": 403,
+                "start_attempt": 403,
+                "certificate": 403,
+                "pdf": 403,
+                "issue": 403,
+                "theirs_status": "active",
+                "completions": 0,
+                "attempts": 0
+            },
+            "identity-own": {
+                "enrol": 200,
+                "show": 200,
+                "progress": {
+                    "lessons_total": 1,
+                    "lessons_completed": 0,
+                    "lessons_percent": 0,
+                    "tests_total": 0,
+                    "tests_passed": 0,
+                    "tests_percent": 0,
+                    "hours_required": 0,
+                    "hours_attended": 0,
+                    "hours_percent": 0,
+                    "overall_percent": 0
+                },
+                "listed": [
+                    1
+                ],
+                "id": 1
+            },
+            "progress-stages": {
+                "actions": {
+                    "lesson-one": 201,
+                    "lesson-two": 201,
+                    "course-quiz": true,
+                    "module-quiz": true,
+                    "lesson-quiz": true,
+                    "repeat": 200
+                },
+                "stages": {
+                    "enrolled": {
+                        "lessons_total": 2,
+                        "lessons_completed": 0,
+                        "lessons_percent": 0,
+                        "tests_total": 3,
+                        "tests_passed": 0,
+                        "tests_percent": 0,
+                        "hours_required": 0,
+                        "hours_attended": 0,
+                        "hours_percent": 0,
+                        "overall_percent": 0,
+                        "status": "active"
+                    },
+                    "lesson-one": {
+                        "lessons_total": 2,
+                        "lessons_completed": 1,
+                        "lessons_percent": 50,
+                        "tests_total": 3,
+                        "tests_passed": 0,
+                        "tests_percent": 0,
+                        "hours_required": 0,
+                        "hours_attended": 0,
+                        "hours_percent": 0,
+                        "overall_percent": 20,
+                        "status": "active"
+                    },
+                    "lesson-two": {
+                        "lessons_total": 2,
+                        "lessons_completed": 2,
+                        "lessons_percent": 100,
+                        "tests_total": 3,
+                        "tests_passed": 0,
+                        "tests_percent": 0,
+                        "hours_required": 0,
+                        "hours_attended": 0,
+                        "hours_percent": 0,
+                        "overall_percent": 40,
+                        "status": "active"
+                    },
+                    "course-quiz": {
+                        "lessons_total": 2,
+                        "lessons_completed": 2,
+                        "lessons_percent": 100,
+                        "tests_total": 3,
+                        "tests_passed": 1,
+                        "tests_percent": 33.33,
+                        "hours_required": 0,
+                        "hours_attended": 0,
+                        "hours_percent": 0,
+                        "overall_percent": 60,
+                        "status": "active"
+                    },
+                    "module-quiz": {
+                        "lessons_total": 2,
+                        "lessons_completed": 2,
+                        "lessons_percent": 100,
+                        "tests_total": 3,
+                        "tests_passed": 2,
+                        "tests_percent": 66.67,
+                        "hours_required": 0,
+                        "hours_attended": 0,
+                        "hours_percent": 0,
+                        "overall_percent": 80,
+                        "status": "active"
+                    },
+                    "lesson-quiz": {
+                        "lessons_total": 2,
+                        "lessons_completed": 2,
+                        "lessons_percent": 100,
+                        "tests_total": 3,
+                        "tests_passed": 3,
+                        "tests_percent": 100,
+                        "hours_required": 0,
+                        "hours_attended": 0,
+                        "hours_percent": 0,
+                        "overall_percent": 100,
+                        "status": "completed"
+                    }
+                },
+                "completed_events": 1,
+                "completions": 2
+            },
+            "progress-out-of-scope": {
+                "status": 500,
+                "completions": 0,
+                "summary": {
+                    "lessons_total": 1,
+                    "lessons_completed": 0,
+                    "lessons_percent": 0,
+                    "tests_total": 0,
+                    "tests_passed": 0,
+                    "tests_percent": 0,
+                    "hours_required": 0,
+                    "hours_attended": 0,
+                    "hours_percent": 0,
+                    "overall_percent": 0,
+                    "status": "active"
+                }
+            },
+            "scoring-attempts": {
+                "one": {
+                    "score": 50,
+                    "passed": false,
+                    "answers": [
+                        true,
+                        false,
+                        false
+                    ]
+                },
+                "resubmit": {
+                    "status": 500,
+                    "score_after": 50
+                },
+                "two": {
+                    "score": 50,
+                    "passed": false,
+                    "answers": [
+                        false,
+                        true,
+                        true
+                    ]
+                },
+                "third_start": 500,
+                "attempts": 2,
+                "perfect": {
+                    "score": 100,
+                    "passed": true
+                },
+                "perfect_status": "completed"
+            },
+            "scoring-short-answer": {
+                "passed": null,
+                "score": 0,
+                "status": "active"
+            },
+            "inperson-lessons-ignored": {
+                "complete": 500,
+                "completions": 0,
+                "summary": {
+                    "lessons_total": 0,
+                    "lessons_completed": 0,
+                    "lessons_percent": 0,
+                    "tests_total": 0,
+                    "tests_passed": 0,
+                    "tests_percent": 0,
+                    "hours_required": 6,
+                    "hours_attended": 0,
+                    "hours_percent": 0,
+                    "overall_percent": 0,
+                    "status": "active"
+                }
+            },
+            "inperson-attendance": {
+                "learner_records": 403,
+                "learner_reads": 403,
+                "rows_after_learner": 0,
+                "admin_first": 201,
+                "mid": {
+                    "lessons_total": 0,
+                    "lessons_completed": 0,
+                    "lessons_percent": 0,
+                    "tests_total": 0,
+                    "tests_passed": 0,
+                    "tests_percent": 0,
+                    "hours_required": 6,
+                    "hours_attended": 4,
+                    "hours_percent": 66.67,
+                    "overall_percent": 66.67,
+                    "status": "active"
+                },
+                "admin_second": 201,
+                "end": {
+                    "lessons_total": 0,
+                    "lessons_completed": 0,
+                    "lessons_percent": 0,
+                    "tests_total": 0,
+                    "tests_passed": 0,
+                    "tests_percent": 0,
+                    "hours_required": 6,
+                    "hours_attended": 6,
+                    "hours_percent": 100,
+                    "overall_percent": 100,
+                    "status": "completed"
+                }
+            },
+            "hybrid-average": {
+                "half": {
+                    "lessons_total": 2,
+                    "lessons_completed": 1,
+                    "lessons_percent": 50,
+                    "tests_total": 0,
+                    "tests_passed": 0,
+                    "tests_percent": 0,
+                    "hours_required": 4,
+                    "hours_attended": 2,
+                    "hours_percent": 50,
+                    "overall_percent": 50,
+                    "status": "active"
+                },
+                "online_done": {
+                    "lessons_total": 2,
+                    "lessons_completed": 2,
+                    "lessons_percent": 100,
+                    "tests_total": 0,
+                    "tests_passed": 0,
+                    "tests_percent": 0,
+                    "hours_required": 4,
+                    "hours_attended": 2,
+                    "hours_percent": 50,
+                    "overall_percent": 75,
+                    "status": "active"
+                },
+                "end": {
+                    "lessons_total": 2,
+                    "lessons_completed": 2,
+                    "lessons_percent": 100,
+                    "tests_total": 0,
+                    "tests_passed": 0,
+                    "tests_percent": 0,
+                    "hours_required": 4,
+                    "hours_attended": 4,
+                    "hours_percent": 100,
+                    "overall_percent": 100,
+                    "status": "completed"
+                }
+            },
+            "cert-flow": {
+                "early": 409,
+                "issued": 201,
+                "code": "831F75D4D850F737",
+                "again_same": true,
+                "certificates": 1,
+                "pdf": {
+                    "status": 200,
+                    "type": "application/pdf",
+                    "magic": "%PDF-",
+                    "bytes": 48166
+                },
+                "learner_revoke": 403,
+                "verify": {
+                    "status": 200,
+                    "valid": true,
+                    "leaks_email": false
+                },
+                "revoke": 200,
+                "after": {
+                    "status": 200,
+                    "valid": false,
+                    "revoked_at": true
+                },
+                "unknown": {
+                    "status": 404,
+                    "valid": false
+                }
+            },
+            "answers-anonymous": {
+                "options": {
+                    "status": 200,
+                    "is_correct": false,
+                    "explanation": false
+                },
+                "questions": {
+                    "status": 200,
+                    "is_correct": false,
+                    "explanation": false
+                }
+            },
+            "answers-attempt": {
+                "start": {
+                    "status": 201,
+                    "has_questions": true,
+                    "is_correct": false,
+                    "explanation": false
+                },
+                "options": {
+                    "status": 200,
+                    "is_correct": false,
+                    "explanation": false
+                }
+            },
+            "answers-admin": {
+                "options": {
+                    "status": 200,
+                    "right_marked": true,
+                    "is_correct": true,
+                    "explanation": false
+                }
+            }
+        },
+        "errors": []
+    },
+    "errors": []
+}

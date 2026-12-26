@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="vendor/phpunit/phpunit/phpunit.xsd"
+         bootstrap="vendor/autoload.php"
+         colors="true"
+>
+    <testsuites>
+        <testsuite name="Unit">
+            <directory>tests/Unit</directory>
+        </testsuite>
+        <testsuite name="Feature">
+            <directory>tests/Feature</directory>
+        </testsuite>
+    </testsuites>
+    <source>
+        <include>
+            <directory>app</directory>
+        </include>
+    </source>
+    <php>
+        <env name="APP_ENV" value="testing"/>
+        <env name="INERTIA_SSR_ENABLED" value="false" force="true"/>
+        <server name="INERTIA_SSR_ENABLED" value="false" force="true"/>
+        <env name="APP_MAINTENANCE_DRIVER" value="file"/>
+        <env name="BCRYPT_ROUNDS" value="4"/>
+        <env name="BROADCAST_CONNECTION" value="null"/>
+        <env name="FLABS_SITE_LIVE_ENABLED" value="false" force="true"/>
+        <!-- Charlotte's design critic: off unless a test turns it on (SiteCharlotteCritiqueTest). -->
+        <env name="FLABS_SITE_CRITIQUE" value="false" force="true"/>
+        <server name="FLABS_SITE_CRITIQUE" value="false" force="true"/>
+        <!-- Notifier integration tests opt into a fake HTTP client explicitly. -->
+        <env name="COUNCIL_NOTIFY_GENIE" value="false" force="true"/>
+        <!-- Every lab request acts as the first COUNCIL_OWNERS email. A fixture
+             owner, forced, so no test acts as whoever the real .env names. -->
+        <env name="COUNCIL_OWNERS" value="owner@example.test" force="true"/>
+        <server name="COUNCIL_OWNERS" value="owner@example.test" force="true"/>
+        <env name="CACHE_STORE" value="array"/>
+        <env name="DB_CONNECTION" value="sqlite" force="true"/>
+        <env name="DB_DATABASE" value=":memory:" force="true"/>
+        <env name="DB_URL" value="" force="true"/>
+        <!-- Genie hands every process DB_CONNECTION=pgsql, and Laravel reads $_SERVER
+             before $_ENV, which <env force> does not reach. Without these, a test run
+             with Genie's env lets RefreshDatabase rebuild the LIVE lab database. -->
+        <server name="DB_CONNECTION" value="sqlite" force="true"/>
+        <server name="DB_DATABASE" value=":memory:" force="true"/>
+        <server name="FLABS_DB_DATABASE" value=":memory:" force="true"/>
+        <env name="MAIL_MAILER" value="array"/>
+        <env name="QUEUE_CONNECTION" value="sync"/>
+        <env name="SESSION_DRIVER" value="array"/>
+        <env name="PULSE_ENABLED" value="false"/>
+        <env name="TELESCOPE_ENABLED" value="false"/>
+        <env name="NIGHTWATCH_ENABLED" value="false"/>
+        <env name="FLABS_REPORT_LAB_ERRORS" value="false"/>
+        <!-- A dummy, forced, so no test reads or depends on the real .env secret (CI has no .env). -->
+        <env name="PRISM_BROWSER_TOKEN" value="test-only-prism-browser-token-not-a-secret" force="true"/>
+        <!-- No test may reach a PAID provider. LabRuns::adhoc() dispatches a lane,
+             the test queue is sync, and the real .env key made a test without
+             Queue::fake() call api.anthropic.com for real (2026-11-13). A test
+             that drives the provider fakes HTTP and sets its own fixture key. -->
+        <env name="ANTHROPIC_API_KEY" value="" force="true"/>
+        <server name="ANTHROPIC_API_KEY" value="" force="true"/>
+        <!-- Every other provider key config/prism.php reads, the same way. These
+             apply once, at process start: TestCase re-blanks them (never unsets:
+             an unset name lets Dotenv refill it from .env) before every app boot,
+             and fails any test that ends holding a real-looking key. The list
+             mirrors Tests\Support\ProviderKeys::ENV. -->
+        <env name="OPENAI_API_KEY" value="" force="true"/>
+        <server name="OPENAI_API_KEY" value="" force="true"/>
+        <env name="MISTRAL_API_KEY" value="" force="true"/>
+        <server name="MISTRAL_API_KEY" value="" force="true"/>
+        <env name="GROQ_API_KEY" value="" force="true"/>
+        <server name="GROQ_API_KEY" value="" force="true"/>
+        <env name="XAI_API_KEY" value="" force="true"/>
+        <server name="XAI_API_KEY" value="" force="true"/>
+        <env name="GEMINI_API_KEY" value="" force="true"/>
+        <server name="GEMINI_API_KEY" value="" force="true"/>
+        <env name="DEEPSEEK_API_KEY" value="" force="true"/>
+        <server name="DEEPSEEK_API_KEY" value="" force="true"/>
+        <env name="ELEVENLABS_API_KEY" value="" force="true"/>
+        <server name="ELEVENLABS_API_KEY" value="" force="true"/>
+        <env name="VOYAGEAI_API_KEY" value="" force="true"/>
+        <server name="VOYAGEAI_API_KEY" value="" force="true"/>
+        <env name="OPENROUTER_API_KEY" value="" force="true"/>
+        <server name="OPENROUTER_API_KEY" value="" force="true"/>
+        <env name="REPLICATE_API_KEY" value="" force="true"/>
+        <server name="REPLICATE_API_KEY" value="" force="true"/>
+        <env name="QWEN_API_KEY" value="" force="true"/>
+        <server name="QWEN_API_KEY" value="" force="true"/>
+        <env name="AZURE_AI_API_KEY" value="" force="true"/>
+        <server name="AZURE_AI_API_KEY" value="" force="true"/>
+        <env name="REQUESTY_API_KEY" value="" force="true"/>
+        <server name="REQUESTY_API_KEY" value="" force="true"/>
+        <env name="PERPLEXITY_API_KEY" value="" force="true"/>
+        <server name="PERPLEXITY_API_KEY" value="" force="true"/>
+        <env name="Z_API_KEY" value="" force="true"/>
+        <server name="Z_API_KEY" value="" force="true"/>
+        <!-- No test signs with the lab's real certificate key; each makes its own. -->
+        <env name="LAB_CERT_SECRET_KEY" value="" force="true"/>
+        <server name="LAB_CERT_SECRET_KEY" value="" force="true"/>
+        <!-- And none publishes to the real lab-certificates repo: a test that
+             issues a certificate configures its own local bare remote. -->
+        <env name="LAB_CERT_REMOTE" value="test-must-configure-a-local-remote" force="true"/>
+        <server name="LAB_CERT_REMOTE" value="test-must-configure-a-local-remote" force="true"/>    </php>
+</phpunit>

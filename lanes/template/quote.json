@@ -1,0 +1,148 @@
+{
+  "template": {
+    "fancyTemplate": 1,
+    "writer": "fine-print",
+    "description": "A quote with a page per pricing model: the document builder's repeating section.",
+    "variables": {
+      "customer": { "type": "string", "required": true },
+      "total": { "type": "integer", "required": true },
+      "models": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "name": { "type": "string", "required": true },
+            "subtotal": { "type": "integer", "required": true },
+            "lines": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "desc": { "type": "string", "required": true },
+                  "qty": { "type": "integer", "required": true },
+                  "amount": { "type": "integer", "required": true }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "editor": {
+      "kind": "fancy-template-ui",
+      "version": 1,
+      "tree": {
+        "blocks": [
+          { "id": "title", "kind": "heading", "text": "Quote for {{ customer }}" },
+          { "id": "per-model", "kind": "group", "$each": "models", "note": "{{ not_a_variable | nofilter }}" }
+        ]
+      },
+      "page": { "size": "letter", "footer": "Page {page} of {pages}" }
+    },
+    "document": {
+      "page": { "footer": { "right": "Page {page} of {pages}" } },
+      "blocks": [
+        { "type": "heading", "level": 1, "runs": [{ "text": "Quote for {{ customer }}" }] },
+        {
+          "$each": "models",
+          "$as": "model",
+          "$spread": true,
+          "$value": [
+            { "$if": "!$first", "type": "pageBreak" },
+            { "type": "heading", "level": 2, "runs": [{ "text": "{{ model.name }}" }] },
+            {
+              "type": "table",
+              "widths": [60, 15, 25],
+              "rows": [
+                {
+                  "header": true,
+                  "cells": [
+                    { "blocks": [{ "type": "paragraph", "runs": [{ "text": "Item" }] }] },
+                    { "blocks": [{ "type": "paragraph", "runs": [{ "text": "Qty" }] }] },
+                    { "blocks": [{ "type": "paragraph", "runs": [{ "text": "Amount" }] }] }
+                  ]
+                },
+                {
+                  "$each": "model.lines",
+                  "$as": "line",
+                  "cells": [
+                    { "blocks": [{ "type": "paragraph", "runs": [{ "text": "{{ line.desc }}" }] }] },
+                    { "blocks": [{ "type": "paragraph", "runs": [{ "text": "{{ line.qty }}" }] }] },
+                    { "blocks": [{ "type": "paragraph", "runs": [{ "text": "{{ line.amount | money:USD }}" }] }] }
+                  ]
+                }
+              ]
+            },
+            { "type": "paragraph", "runs": [{ "text": "Subtotal: {{ model.subtotal | money:USD }}" }] }
+          ]
+        },
+        { "type": "paragraph", "runs": [{ "text": "Total: {{ total | money:USD }}" }] }
+      ]
+    }
+  },
+  "control": {
+    "fancyTemplate": 1,
+    "writer": "fine-print",
+    "description": "The same lines with a plain $each and no $spread or editor: every release since 0.1.0 renders it.",
+    "variables": {
+      "lines": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "desc": { "type": "string", "required": true },
+            "qty": { "type": "integer", "required": true },
+            "amount": { "type": "integer", "required": true }
+          }
+        }
+      }
+    },
+    "document": {
+      "blocks": [
+        {
+          "type": "table",
+          "rows": [
+            {
+              "$each": "lines",
+              "$as": "line",
+              "cells": [
+                { "blocks": [{ "type": "paragraph", "runs": [{ "text": "{{ line.desc }}" }] }] },
+                { "blocks": [{ "type": "paragraph", "runs": [{ "text": "{{ line.qty }}" }] }] },
+                { "blocks": [{ "type": "paragraph", "runs": [{ "text": "{{ line.amount | money:USD }}" }] }] }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "data": {
+    "customer": "Acme Corp",
+    "total": 1579567,
+    "models": [
+      {
+        "name": "Starter",
+        "subtotal": 170000,
+        "lines": [
+          { "desc": "Seats", "qty": 5, "amount": 50000 },
+          { "desc": "Onboarding", "qty": 1, "amount": 120000 }
+        ]
+      },
+      {
+        "name": "Growth",
+        "subtotal": 175000,
+        "lines": [
+          { "desc": "Seats", "qty": 20, "amount": 180000 },
+          { "desc": "Annual discount", "qty": 1, "amount": -5000 }
+        ]
+      },
+      {
+        "name": "Scale",
+        "subtotal": 1234567,
+        "lines": [
+          { "desc": "Seats", "qty": 100, "amount": 1234567 }
+        ]
+      }
+    ]
+  }
+}

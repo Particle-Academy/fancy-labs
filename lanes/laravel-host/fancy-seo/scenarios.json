@@ -1,0 +1,47 @@
+{
+    "about": "The fancy-seo benchmark's script: which in-process scenario belongs to which step, and the fixture's constants. Read by App\\Lab\\LaravelHost (the runner and FancySeoChecks), lanes/laravel-host/fancy-seo/drive.php (in-process), live.php (over HTTP) and the host's LiveServeSeeder. Committed, never written by a run. Expectations are written in FancySeoChecks by hand, from fancy-seo's README, AGENTS.md and CHANGELOG, the sitemaps.org protocol, RFC 9116 and the llmstxt.org format.",
+    "source": {
+        "repo": "fancy-seo",
+        "note": "Hand-written from what fancy-seo promises a consumer: the per-route head on the first byte with the documented layer precedence, JSON-LD that accumulates and cannot break out of its script, noindex routes, a sitemap that never lists a robots-disallowed path, a provider that returns its URLs failing loudly (0.6.0), robots.txt that welcomes the AI crawlers, llms.txt, security.txt and humans.txt, per-page Markdown that does not shadow the host's routes, and the fancy-seo:validate linter."
+    },
+    "steps": {
+        "head": [],
+        "json-ld": [],
+        "noindex": [],
+        "sitemap": [],
+        "sitemap-contract": ["contract-returns-list", "contract-returns-builder", "contract-adds-nothing", "contract-adds-and-returns", "contract-served"],
+        "robots": ["robots-kernel"],
+        "llms": ["llms-unregistered"],
+        "well-known": ["security-no-contact"],
+        "markdown": ["markdown-unregistered"],
+        "validate": ["validate-json"]
+    },
+    "env": {
+        "FANCY_SEO_SECURITY_CONTACT": "mailto:security@example.test",
+        "SESSION_DRIVER": "array"
+    },
+    "inproc_env": {
+        "APP_ENV": "testing"
+    },
+    "visible": {
+        "path": "/sitemap.xml",
+        "contains": "lab-seo-guide-alpha"
+    },
+    "live": {
+        "site_name": "Lab SEO Site",
+        "nonce": "lab-nonce-7f3a91",
+        "security_contact": "mailto:security@example.test",
+        "disallow": ["/admin", "/login", "/logout"],
+        "ai_bots": ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-Web", "anthropic-ai", "PerplexityBot", "Google-Extended", "Applebot-Extended", "CCBot", "Amazonbot", "Meta-ExternalAgent", "cohere-ai"],
+        "hostile": {
+            "title": "Hostile </title><script>alert(1)</script>",
+            "description": "\"><script>alert(2)</script>",
+            "json_ld_name": "</script><script>alert(3)</script>"
+        },
+        "pages": [
+            {"slug": "lab-seo-guide-alpha", "title": "Guide Alpha: Field Notes", "summary": "How the alpha guide works, written for the lab's fancy-seo host and its crawlers.", "body": "Alpha body: the first guide in the host's own table.", "published": true, "updated_on": "2026-11-01"},
+            {"slug": "lab-seo-guide-beta", "title": "Guide Beta: Second Notes", "summary": "The beta guide, a second published page so order and completeness are both checked.", "body": "Beta body: the second guide.", "published": true, "updated_on": null},
+            {"slug": "lab-seo-draft-never-public", "title": "Draft Never Public", "summary": "A draft that must appear in no sitemap, llms.txt or Markdown answer anywhere.", "body": "Draft body: never public.", "published": false, "updated_on": null}
+        ]
+    }
+}

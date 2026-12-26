@@ -1,0 +1,34 @@
+{
+  "schema": "hash-chain-inputs-v1",
+  "oracle": "Python stdlib json/hashlib; values authored from the published byte contract",
+  "rows": [
+    {
+      "seq": 1,
+      "raw": "{ \"purpose\": \"hash-chain-lab/1\", \"data\": {\"object\":{},\"list\":[]}, \"seq\": 1 }",
+      "canonical": "{\"data\":{\"list\":[],\"object\":{}},\"purpose\":\"hash-chain-lab/1\",\"seq\":1}",
+      "previous": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "43c6877411756c7ec830b98288ad83bf6f2bc78388f2c5153a3fbf44bf0c6acc"
+    },
+    {
+      "seq": 2,
+      "raw": "{\"seq\":2, \"data\":{\"1\":\"one\",\"0\":\"zero\",\"10\":\"ten\",\"2\":\"two\",\"010\":\"leading\"}, \"purpose\":\"hash-chain-lab/1\"}",
+      "canonical": "{\"data\":{\"0\":\"zero\",\"010\":\"leading\",\"1\":\"one\",\"10\":\"ten\",\"2\":\"two\"},\"purpose\":\"hash-chain-lab/1\",\"seq\":2}",
+      "previous": "43c6877411756c7ec830b98288ad83bf6f2bc78388f2c5153a3fbf44bf0c6acc",
+      "hash": "1ef8fb65d07c022ff106f8e5b3bd24a96911fce7b88648bb8337d1e46562148c"
+    },
+    {
+      "seq": 3,
+      "raw": "{\"purpose\":\"hash-chain-lab/1\",\"seq\":3,\"data\":{\"label\":\"Zo\\u00eb / \\ud83d\\ude42\\u2028next\", \"count\":9007199254740993}}",
+      "canonical": "{\"data\":{\"count\":9007199254740993,\"label\":\"Zo\u00eb / \ud83d\ude42\u2028next\"},\"purpose\":\"hash-chain-lab/1\",\"seq\":3}",
+      "previous": "1ef8fb65d07c022ff106f8e5b3bd24a96911fce7b88648bb8337d1e46562148c",
+      "hash": "78617a943303d4d027dcafe850c9737f6c6e64f9541177c0708797d81f31b9e3"
+    },
+    {
+      "seq": 4,
+      "raw": "{\"seq\":4,\"purpose\":\"hash-chain-lab/1\",\"data\":{\"z\":{\"b\":2,\"a\":1},\"null\":null,\"flag\":true}}",
+      "canonical": "{\"data\":{\"flag\":true,\"null\":null,\"z\":{\"a\":1,\"b\":2}},\"purpose\":\"hash-chain-lab/1\",\"seq\":4}",
+      "previous": "78617a943303d4d027dcafe850c9737f6c6e64f9541177c0708797d81f31b9e3",
+      "hash": "09affef216555d1bd17596ed1996f083ec5e5a6dcf7d8cad574050b90869226b"
+    }
+  ]
+}

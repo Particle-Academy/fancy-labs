@@ -1,0 +1,28 @@
+{
+ "source": "Particle-Academy/pa-ux-sandbox 893acc890ebeef6928e1e8f8776775e474fdba91 resources/registry/registry.json; node from https://ui.particle.academy/r/nodes/particle-academy__ui_effect.json on 2026-11-15",
+ "requested": [
+  "skip-link",
+  "select",
+  "button",
+  "channel-guide"
+ ],
+ "items": [
+  "badge",
+  "button",
+  "channel-guide",
+  "channel-player",
+  "field",
+  "icon",
+  "live-badge",
+  "media-embed",
+  "now-playing",
+  "portal",
+  "select",
+  "skip-link",
+  "slider",
+  "streaming-audio"
+ ],
+ "nodes": [
+  "@particle-academy/ui_effect"
+ ]
+}

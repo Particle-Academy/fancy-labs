@@ -1,0 +1,480 @@
+{
+  "family": "git",
+  "cases": [
+    {
+      "id": "read",
+      "op": "repo",
+      "args": {
+        "where": "repo",
+        "steps": [
+          {
+            "do": "info"
+          },
+          {
+            "do": "status"
+          }
+        ]
+      }
+    },
+    {
+      "id": "log",
+      "op": "repo",
+      "args": {
+        "where": "repo",
+        "steps": [
+          {
+            "do": "log"
+          },
+          {
+            "do": "log",
+            "limit": 1,
+            "skip": 1
+          },
+          {
+            "do": "log",
+            "ref": "feature",
+            "limit": 5
+          }
+        ]
+      }
+    },
+    {
+      "id": "diff",
+      "op": "repo",
+      "args": {
+        "where": "repo",
+        "steps": [
+          {
+            "do": "diff",
+            "from": "df2e15353b1a9ddf8af26c99c52b45f81134b13e",
+            "to": "f776db3d4a1b35b073f0cfae43cc9811d6e00af0"
+          },
+          {
+            "do": "diff",
+            "from": "df2e15353b1a9ddf8af26c99c52b45f81134b13e",
+            "to": "f776db3d4a1b35b073f0cfae43cc9811d6e00af0",
+            "paths": [
+              "notes.txt"
+            ]
+          },
+          {
+            "do": "diff"
+          },
+          {
+            "do": "diff",
+            "staged": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "branches",
+      "op": "repo",
+      "args": {
+        "where": "repo",
+        "steps": [
+          {
+            "do": "branches"
+          }
+        ]
+      }
+    },
+    {
+      "id": "proposed",
+      "op": "repo",
+      "args": {
+        "where": "repo",
+        "steps": [
+          {
+            "do": "stage",
+            "paths": [
+              "notes.txt",
+              "new file.txt"
+            ],
+            "propose": true
+          },
+          {
+            "do": "unstage",
+            "paths": [
+              "READ ME.md"
+            ],
+            "propose": true
+          },
+          {
+            "do": "checkout",
+            "target": "feature",
+            "propose": true
+          },
+          {
+            "do": "fetch",
+            "remote": "origin",
+            "propose": true
+          },
+          {
+            "do": "pull",
+            "remote": "origin",
+            "branch": "main",
+            "propose": true
+          },
+          {
+            "do": "push",
+            "remote": "origin",
+            "branch": "main",
+            "propose": true
+          },
+          {
+            "do": "status"
+          },
+          {
+            "do": "remote-head",
+            "branch": "main"
+          }
+        ]
+      }
+    },
+    {
+      "id": "refused",
+      "op": "repo",
+      "args": {
+        "where": "repo",
+        "steps": [
+          {
+            "do": "log",
+            "ref": "--output=stolen.txt"
+          },
+          {
+            "do": "diff",
+            "from": "--output=stolen.txt"
+          },
+          {
+            "do": "checkout",
+            "target": "--force"
+          },
+          {
+            "do": "fetch",
+            "remote": "--upload-pack=touch stolen.txt"
+          },
+          {
+            "do": "fetch",
+            "remote": "ext::sh -c \"touch stolen.txt\""
+          },
+          {
+            "do": "pull",
+            "remote": "EXT::sh -c \"touch stolen.txt\""
+          },
+          {
+            "do": "push",
+            "remote": "fd::7"
+          },
+          {
+            "do": "push",
+            "remote": "origin",
+            "branch": "--delete"
+          },
+          {
+            "do": "exists",
+            "path": "stolen.txt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "outside",
+      "op": "repo",
+      "args": {
+        "where": "repo",
+        "steps": [
+          {
+            "do": "diff-outside"
+          }
+        ]
+      }
+    },
+    {
+      "id": "credentialed-remote",
+      "op": "repo",
+      "args": {
+        "where": "repo",
+        "steps": [
+          {
+            "do": "fetch",
+            "remote": "https://ada:hunter2@git.example.com/x.git",
+            "propose": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "failures",
+      "op": "repo",
+      "args": {
+        "where": "repo",
+        "steps": [
+          {
+            "do": "log",
+            "ref": "no-such-branch"
+          },
+          {
+            "do": "checkout",
+            "target": "feature"
+          },
+          {
+            "do": "fetch",
+            "remote": "origin"
+          },
+          {
+            "do": "status"
+          },
+          {
+            "do": "push",
+            "remote": "origin",
+            "branch": "main"
+          }
+        ]
+      }
+    },
+    {
+      "id": "staging",
+      "op": "repo",
+      "args": {
+        "where": "repo",
+        "steps": [
+          {
+            "do": "stage",
+            "paths": [
+              "notes.txt",
+              "new file.txt"
+            ]
+          },
+          {
+            "do": "unstage",
+            "paths": [
+              "new file.txt"
+            ]
+          },
+          {
+            "do": "status"
+          },
+          {
+            "do": "diff",
+            "staged": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "diff-file-names",
+      "op": "repo",
+      "args": {
+        "where": "repo",
+        "steps": [
+          {
+            "do": "stage",
+            "paths": [
+              "lib b/x.txt"
+            ]
+          },
+          {
+            "do": "diff-files",
+            "staged": true,
+            "paths": [
+              "lib b/x.txt"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "push",
+      "op": "repo",
+      "args": {
+        "where": "repo",
+        "steps": [
+          {
+            "do": "push",
+            "remote": "origin",
+            "branch": "feature"
+          },
+          {
+            "do": "remote-head",
+            "branch": "feature"
+          },
+          {
+            "do": "exists",
+            "path": "hook-ran.txt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pull",
+      "op": "repo",
+      "args": {
+        "where": "clone",
+        "steps": [
+          {
+            "do": "status"
+          },
+          {
+            "do": "pull",
+            "remote": "origin",
+            "branch": "main"
+          },
+          {
+            "do": "info"
+          },
+          {
+            "do": "exists",
+            "path": "remote.txt"
+          },
+          {
+            "do": "checkout",
+            "target": "df2e15353b1a9ddf8af26c99c52b45f81134b13e"
+          },
+          {
+            "do": "info"
+          },
+          {
+            "do": "exists",
+            "path": "remote.txt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "commit",
+      "op": "repo",
+      "args": {
+        "where": "repo",
+        "steps": [
+          {
+            "do": "commit",
+            "message": "Ship it",
+            "propose": true
+          },
+          {
+            "do": "commit",
+            "message": "Ship it"
+          },
+          {
+            "do": "status"
+          },
+          {
+            "do": "exists",
+            "path": "hook-ran.txt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "redaction",
+      "op": "redact",
+      "args": {
+        "texts": [
+          [
+            "fatal: could not read from https://ada:",
+            "hunter2",
+            "@git.example.com/x.git"
+          ],
+          [
+            "Authorization: Basic ",
+            "YWRhOmh1bnRlcjI="
+          ],
+          [
+            "PRIVATE-TOKEN: ",
+            "abc123"
+          ],
+          [
+            "GET /x?private_token=",
+            "abc123",
+            "&page=2"
+          ],
+          [
+            "bad token ",
+            "gh",
+            "p_",
+            "a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+            "."
+          ],
+          [
+            "bad token ",
+            "gl",
+            "pat-",
+            "a1a1a1a1a1a1a1a1a1a1"
+          ],
+          [
+            "Token scope insufficient"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "redaction-extra",
+      "op": "leaks",
+      "args": {
+        "secret": "hunter2",
+        "texts": [
+          "password=\"hunter2\"",
+          "{\"token\": \"hunter2\"}",
+          "HTTPS://ada:hunter2@git.example.com/x.git"
+        ]
+      }
+    },
+    {
+      "id": "provider",
+      "op": "provider",
+      "args": {
+        "remotes": [
+          "https://git.example.com/acme/shop.git",
+          "https://hub.example.com/acme/shop.git",
+          "https://elsewhere.example.com/acme/shop.git"
+        ],
+        "responses": {
+          "/repos/acme/shop/pulls?state=open": {
+            "status": 200,
+            "body": [
+              {
+                "id": 91,
+                "number": 7,
+                "title": "Add a cart",
+                "state": "open",
+                "html_url": "https://git.example.com/acme/shop/pulls/7",
+                "head": {
+                  "ref": "cart"
+                },
+                "base": {
+                  "ref": "main"
+                },
+                "user": {
+                  "login": "ada"
+                }
+              }
+            ]
+          },
+          "/repos/acme/shop/commits/bad/checks": {
+            "status": 401,
+            "body": {
+              "message": "authentication failed for https://ada:hunter2@git.example.com"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "python-http",
+      "op": "http",
+      "args": {
+        "bases": [
+          "http://git.example.com",
+          "https://ada:hunter2@git.example.com",
+          "https://git.example.com/"
+        ],
+        "tokens": [
+          "",
+          "abc\n123",
+          "abc123"
+        ]
+      }
+    }
+  ]
+}

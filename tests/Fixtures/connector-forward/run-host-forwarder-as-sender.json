@@ -1,0 +1,2202 @@
+{
+    "sabotage": "host-forwarder-as-sender",
+    "scenario_version": 1,
+    "twins": {
+        "js": {
+            "twin": "js",
+            "versions": {
+                "@particle-academy/fancy-connector-core": "0.16.0"
+            },
+            "results": {
+                "a-gmail-alternative": {
+                    "outcome": "ok",
+                    "ms": 44,
+                    "record": {
+                        "attributed": false,
+                        "date": {
+                            "iso": null,
+                            "local": null,
+                            "raw": "Thu, 20 Nov 2025 06:00:00 +0000"
+                        },
+                        "sender": {
+                            "address": "owner@alias.example",
+                            "name": "Owner"
+                        },
+                        "subject": "Fwd: Proposal for Q1",
+                        "via": "untrusted-forward"
+                    },
+                    "record_sha256": "14ee119113991e1372a51650751159c8d2c84c74c10f8ca408ca5a283fe972e0",
+                    "record_bytes": 210,
+                    "forward": {
+                        "body": "Hi,\n\nCould you send the proposal by Friday?\n\nJane",
+                        "cc": [
+                            {
+                                "address": "sam@client.example",
+                                "name": "Sam Partner"
+                            },
+                            {
+                                "address": "ops@client.example",
+                                "name": null
+                            }
+                        ],
+                        "date": {
+                            "iso": null,
+                            "local": "2025-11-17T09:14",
+                            "raw": "Mon, Nov 17, 2025 at 9:14 AM"
+                        },
+                        "format": "gmail",
+                        "from": {
+                            "address": "jane@client.example",
+                            "name": "Jane Client"
+                        },
+                        "note": "FYI, this came in this morning.",
+                        "subject": "Proposal for Q1",
+                        "to": [
+                            {
+                                "address": "owner@alias.example",
+                                "name": "Owner Alias"
+                            }
+                        ]
+                    },
+                    "forward_sha256": "ba3bb91697af56189ec5bf13c0c0fbde347d57b954741a5a332262637f89a9d4",
+                    "forward_bytes": 464
+                },
+                "a-gmail-html-only": {
+                    "outcome": "ok",
+                    "ms": 11,
+                    "record": {
+                        "attributed": false,
+                        "date": {
+                            "iso": null,
+                            "local": null,
+                            "raw": "Thu, 20 Nov 2025 06:00:00 +0000"
+                        },
+                        "sender": {
+                            "address": "owner@alias.example",
+                            "name": "Owner"
+                        },
+                        "subject": "Fwd: Proposal & pricing",
+                        "via": "untrusted-forward"
+                    },
+                    "record_sha256": "29dc343041edcd5a66ecbfdd3446b89be42e469892dcef5fd62775ab6431da14",
+                    "record_bytes": 213,
+                    "forward": {
+                        "body": "Hi,\n\nPricing attached.",
+                        "cc": [],
+                        "date": {
+                            "iso": null,
+                            "local": "2025-11-17T09:14",
+                            "raw": "Mon, Nov 17, 2025 at 9:14 AM"
+                        },
+                        "format": "gmail",
+                        "from": {
+                            "address": "jane@client.example",
+                            "name": "Jane Client"
+                        },
+                        "note": "See below",
+                        "subject": "Proposal & pricing",
+                        "to": [
+                            {
+                                "address": "owner@alias.example",
+                                "name": null
+                            }
+                        ]
+                    },
+                    "forward_sha256": "d316dd2e324992c020e7decebc3859225e5c540fd54db1952525f5e734305faa",
+                    "forward_bytes": 309
+                },
+                "a-outlook-rule": {
+                    "outcome": "ok",
+                    "ms": 23,
+                    "record": {
+                        "attributed": false,
+                        "date": {
+                            "iso": null,
+                            "local": null,
+                            "raw": "Thu, 20 Nov 2025 06:00:00 +0000"
+                        },
+                        "sender": {
+                            "address": "owner@alias.example",
+                            "name": "Owner"
+                        },
+                        "subject": "FW: Contract",
+                        "via": "untrusted-forward"
+                    },
+                    "record_sha256": "bf3a8972a57df441ca505ad37110a8fbc6c2dd5fea133d971dab9e193cf28bcf",
+                    "record_bytes": 202,
+                    "forward": {
+                        "body": "Signed copy attached.\n\n-- \nJane",
+                        "cc": [],
+                        "date": {
+                            "iso": null,
+                            "local": "2025-11-17T09:14",
+                            "raw": "Monday, November 17, 2025 9:14 AM"
+                        },
+                        "format": "outlook",
+                        "from": {
+                            "address": "jane@client.example",
+                            "name": "Client, Jane"
+                        },
+                        "note": "Please add to the CRM.",
+                        "subject": "RE: Contract",
+                        "to": [
+                            {
+                                "address": "owner@alias.example",
+                                "name": "Owner"
+                            },
+                            {
+                                "address": "inbox@northstar.example",
+                                "name": "Inbox"
+                            }
+                        ]
+                    },
+                    "forward_sha256": "0cba9a285a64aab56a7fa3cedab519f54c6b8e065e81c226f94bdef654705f89",
+                    "forward_bytes": 390
+                },
+                "a-outlook-original-mailto": {
+                    "outcome": "ok",
+                    "ms": 11,
+                    "record": {
+                        "attributed": false,
+                        "date": {
+                            "iso": null,
+                            "local": null,
+                            "raw": "Thu, 20 Nov 2025 06:00:00 +0000"
+                        },
+                        "sender": {
+                            "address": "owner@alias.example",
+                            "name": "Owner"
+                        },
+                        "subject": "FW: Invoice 42",
+                        "via": "untrusted-forward"
+                    },
+                    "record_sha256": "3b8cc2a72d7f7cedc299968407edce25f47503b1127fd1a7a870fdec0e131a64",
+                    "record_bytes": 204,
+                    "forward": {
+                        "body": "Invoice attached.",
+                        "cc": [],
+                        "date": {
+                            "iso": null,
+                            "local": "2025-11-17T14:05",
+                            "raw": "Monday, November 17, 2025 2:05 PM"
+                        },
+                        "format": "outlook",
+                        "from": {
+                            "address": "jane@client.example",
+                            "name": "Jane Client"
+                        },
+                        "note": null,
+                        "subject": "Invoice 42",
+                        "to": [
+                            {
+                                "address": "owner@alias.example",
+                                "name": null
+                            }
+                        ]
+                    },
+                    "forward_sha256": "f272a83d42995c76676c8e39a8ba4f8e9cf2d5cd31ca0d05934da8dba76c2a76",
+                    "forward_bytes": 294
+                },
+                "a-outlook-name-only": {
+                    "outcome": "ok",
+                    "ms": 11,
+                    "record": {
+                        "attributed": false,
+                        "date": {
+                            "iso": null,
+                            "local": null,
+                            "raw": "Thu, 20 Nov 2025 06:00:00 +0000"
+                        },
+                        "sender": {
+                            "address": "owner@alias.example",
+                            "name": "Owner"
+                        },
+                        "subject": "FW: Meeting",
+                        "via": "untrusted-forward"
+                    },
+                    "record_sha256": "2947b6c94435f7fa66f5210e4acbad066f4c64658868e3cc0391c45c7af1e484",
+                    "record_bytes": 201,
+                    "forward": {
+                        "body": "Tuesday works.",
+                        "cc": [],
+                        "date": {
+                            "iso": null,
+                            "local": "2025-11-18T10:00",
+                            "raw": "Tuesday, November 18, 2025 10:00 AM"
+                        },
+                        "format": "outlook",
+                        "from": {
+                            "address": null,
+                            "name": "Jane Client"
+                        },
+                        "note": null,
+                        "subject": "Meeting",
+                        "to": [
+                            {
+                                "address": null,
+                                "name": "Owner"
+                            }
+                        ]
+                    },
+                    "forward_sha256": "34ba0d6edf77d6c1ec4963f98c48d52fd238c1b21b79a1bae7a701e997925e03",
+                    "forward_bytes": 259
+                },
+                "a-apple-mail": {
+                    "outcome": "ok",
+                    "ms": 10,
+                    "record": {
+                        "attributed": false,
+                        "date": {
+                            "iso": null,
+                            "local": null,
+                            "raw": "Thu, 20 Nov 2025 06:00:00 +0000"
+                        },
+                        "sender": {
+                            "address": "owner@alias.example",
+                            "name": "Owner"
+                        },
+                        "subject": "Fwd: Proposal for Q1",
+                        "via": "untrusted-forward"
+                    },
+                    "record_sha256": "14ee119113991e1372a51650751159c8d2c84c74c10f8ca408ca5a283fe972e0",
+                    "record_bytes": 210,
+                    "forward": {
+                        "body": "Looks good to me.\n\nJane",
+                        "cc": [
+                            {
+                                "address": "sam@client.example",
+                                "name": "Partner, Sam"
+                            }
+                        ],
+                        "date": {
+                            "iso": null,
+                            "local": "2025-11-17T09:14:03",
+                            "raw": "November 17, 2025 at 9:14:03 AM EST"
+                        },
+                        "format": "apple-mail",
+                        "from": {
+                            "address": "jane@client.example",
+                            "name": "Jane Client"
+                        },
+                        "note": "Forwarding for the record.",
+                        "subject": "Re: Proposal for Q1",
+                        "to": [
+                            {
+                                "address": "owner@alias.example",
+                                "name": "Owner"
+                            }
+                        ]
+                    },
+                    "forward_sha256": "6a64a0a95c7f8df73d57fae85cbb12d88e654d253a985755c53ca13c15ce9608",
+                    "forward_bytes": 400
+                },
+                "a-eml-attachment": {
+                    "outcome": "ok",
+                    "ms": 19,
+                    "record": {
+                        "attributed": false,
+                        "date": {
+                            "iso": null,
+                            "local": null,
+                            "raw": "Thu, 20 Nov 2025 06:00:00 +0000"
+                        },
+                        "sender": {
+                            "address": "owner@alias.example",
+                            "name": "Owner"
+                        },
+                        "subject": "Fwd: Proposal for Q1",
+                        "via": "untrusted-forward"
+                    },
+                    "record_sha256": "14ee119113991e1372a51650751159c8d2c84c74c10f8ca408ca5a283fe972e0",
+                    "record_bytes": 210,
+                    "forward": {
+                        "body": "Hi,\n\nProposal attached.",
+                        "cc": [],
+                        "date": {
+                            "iso": "2025-11-17T09:14:03-05:00",
+                            "local": "2025-11-17T09:14:03",
+                            "raw": "Mon, 17 Nov 2025 09:14:03 -0500"
+                        },
+                        "format": "eml-attachment",
+                        "from": {
+                            "address": "jerome@client.example",
+                            "name": "Jérôme Client"
+                        },
+                        "note": "See attached.",
+                        "subject": "Proposal for Q1",
+                        "to": [
+                            {
+                                "address": "owner@alias.example",
+                                "name": "Owner"
+                            },
+                            {
+                                "address": "ops@client.example",
+                                "name": null
+                            }
+                        ]
+                    },
+                    "forward_sha256": "3efec403ce3d88275483951c9bd241d98d555e88aef3284acf4cf32fb7ce3d0f",
+                    "forward_bytes": 403
+                },
+                "a-nested-first-block": {
+                    "outcome": "ok",
+                    "ms": 30,
+                    "record": {
+                        "attributed": false,
+                        "date": {
+                            "iso": null,
+                            "local": null,
+                            "raw": "Thu, 20 Nov 2025 06:00:00 +0000"
+                        },
+                        "sender": {
+                            "address": "owner@alias.example",
+                            "name": "Owner"
+                        },
+                        "subject": "Fwd: Fwd: Proposal for Q1",
+                        "via": "untrusted-forward"
+                    },
+                    "record_sha256": "fc1f5e61872234c90b9467c5dee858ed4c3766fbcad6ecf3bd0199aabe88f381",
+                    "record_bytes": 215,
+                    "forward": {
+                        "body": "See Jane's note.\n\n---------- Forwarded message ---------\nFrom: Jane Client <jane@client.example>\nDate: Mon, Nov 17, 2025 at 9:14 AM\nSubject: Proposal for Q1\nTo: <sam@client.example>\n\n\nHi Sam.",
+                        "cc": [],
+                        "date": {
+                            "iso": null,
+                            "local": "2025-11-18T08:00",
+                            "raw": "Tue, Nov 18, 2025 at 8:00 AM"
+                        },
+                        "format": "gmail",
+                        "from": {
+                            "address": "sam@client.example",
+                            "name": "Sam Partner"
+                        },
+                        "note": null,
+                        "subject": "Fwd: Proposal for Q1",
+                        "to": [
+                            {
+                                "address": "owner@alias.example",
+                                "name": null
+                            }
+                        ]
+                    },
+                    "forward_sha256": "2cf34e94c2bdf860fa7b8fdee18c3809d3b6e388756669b97b47079b2dd8a601",
+                    "forward_bytes": 479
+                },
+                "a-gmail-midnight-wrapped-to": {
+                    "outcome": "ok",
+                    "ms": 10,
+                    "record": {
+                        "attributed": false,
+                        "date": {
+                            "iso": null,
+                            "local": null,
+                            "raw": "Thu, 20 Nov 2025 06:00:00 +0000"
+                        },
+                        "sender": {
+                            "address": "owner@alias.example",
+                            "name": "Owner"
+                        },
+                        "subject": "Fwd: Late night",
+                        "via": "untrusted-forward"
+                    },
+                    "record_sha256": "aa6c71a5663d666874be0f3dd7bc55fa4414f1cce625a271a8a38734486cd2da",
+                    "record_bytes": 205,
+                    "forward": {
+                        "body": "Body.",
+                        "cc": [],
+                        "date": {
+                            "iso": null,
+                            "local": "2025-11-19T00:05",
+                            "raw": "Wed, Nov 19, 2025 at 12:05 AM"
+                        },
+                        "format": "gmail",
+                        "from": {
+                            "address": "jane@client.example",
+                            "name": "Jane Client"
+                        },
+                        "note": null,
+                        "subject": "Late night",
+                        "to": [
+                            {
+                                "address": "owner@alias.example",
+                                "name": "Owner"
+                            },
+                            {
+                                "address": "sam@client.example",
+                                "name": "Sam Partner"
+                            },
+                            {
+                                "address": "ops@client.example",
+                                "name": "Ops"
+                            }
+                        ]
+                    },
+                    "forward_sha256": "27323da9637c4348df10eeb4f3c0b7391bef8674da44162260a7aeb715a49ccc",
+                    "forward_bytes": 379
+                },
+                "a-provider-parts-second-alias": {
+                    "outcome": "ok",
+                    "ms": 10,
+                    "record": {
+                        "attributed": false,
+                        "date": {
+                            "iso": null,
+                            "local": null,
+                            "raw": "Thu, 20 Nov 2025 07:00:00 +0000"
+                        },
+                        "sender": {
+                            "address": "owner@Main.example",
+                            "name": "Owner"
+                        },
+                        "subject": "Fwd: Hello",
+                        "via": "untrusted-forward"
+                    },
+                    "record_sha256": "c8f23fceb319bce9b9e1e38ff5cc5ada7b3894a3994d244c869aa68bf18195aa",
+                    "record_bytes": 199,
+                    "forward": {
+                        "body": "Hi.",
+                        "cc": [],
+                        "date": {
+                            "iso": null,
+                            "local": "2025-11-17T09:14",
+                            "raw": "Mon, Nov 17, 2025 at 9:14 AM"
+                        },
+                        "format": "gmail",
+                        "from": {
+                            "address": "jane@client.example",
+                            "name": "Jane Client"
+                        },
+                        "note": null,
+                        "subject": "Hello",
+                        "to": [
+                            {
+                                "address": "owner@main.example",
+                                "name": null
+                            }
+                        ]
+                    },
+                    "forward_sha256": "084c6a87edfcda200d7b47dc65b36baaa53a3cd870ba1ecc9670b075f9c67d34",
+                    "forward_bytes": 267
+                },
+                "a-crlf-apple-mail": {
+                    "outcome": "ok",
+                    "ms": 10,
+                    "record": {
+                        "attributed": false,
+                        "date": {
+                            "iso": null,
+                            "local": null,
+                            "raw": "Thu, 20 Nov 2025 07:00:00 +0000"
+                        },
+                        "sender": {
+                            "address": "owner@alias.example",
+                            "name": "Owner"
+                        },
+                        "subject": "Fwd: Hello",
+                        "via": "untrusted-forward"
+                    },
+                    "record_sha256": "64c20b94f0c1a741b8b1edd0f05b2ca7914a7e8cce5c1635a8978e72887c5059",
+                    "record_bytes": 200,
+                    "forward": {
+                        "body": "Line one.\nLine two.",
+                        "cc": [],
+                        "date": {
+                            "iso": null,
+                            "local": "2025-11-17T09:14:03",
+                            "raw": "November 17, 2025 at 9:14:03 AM EST"
+                        },
+                        "format": "apple-mail",
+                        "from": {
+                            "address": "jane@client.example",
+                            "name": "Jane Client"
+                        },
+                        "note": "See below.",
+                        "subject": "Hello",
+                        "to": [
+                            {
+                                "address": "owner@alias.example",
+                                "name": "Owner"
+                            }
+                        ]
+                    },
+                    "forward_sha256": "bd83aaab0487258d4686ac2a276e6bbd5f3cdd97de6aabeeec21d900ad936fe2",
+                    "forward_bytes": 311
+                },
+                "n-from-lines-not-a-forward": {
+                    "outcome": "ok",
+                    "ms": 30,
+                    "record": {
+                        "attributed": false,
+                        "date": {
+                            "iso": null,
+                            "local": null,
+                            "raw": "Thu, 20 Nov 2025 06:00:00 +0000"
+                        },
+                        "sender": {
+                            "address": "owner@alias.example",
+                            "name": "Owner"
+                        },
+                        "subject": "Tuesday?",
+                        "via": "direct"
+                    },
+                    "record_sha256": "1926a7869e1590442016e5386c7dedf320ec67890b5f3daedd403cf92771d393",
+                    "record_bytes": 187,
+                    "forward": {
+                        "body": null,
+                        "cc": null,
+                        "date": null,
+                        "format": "none",
+                        "from": null,
+                        "note": null,
+                        "subject": null,
+                        "to": null
+                    },
+                    "forward_sha256": "a143124dfb724485a000dadb4b9999e779fefca5b5332bdae1bd2be43b4046ea",
+                    "forward_bytes": 100
+                },
+                "n-separator-without-from": {
+                    "outcome": "ok",
+                    "ms": 12,
+                    "record": {
+                        "attributed": false,
+                        "date": {
+                            "iso": null,
+                            "local": null,
+                            "raw": "Thu, 20 Nov 2025 06:00:00 +0000"
+                        },
+                        "sender": {
+                            "address": "owner@alias.example",
+                            "name": "Owner"
+                        },
+                        "subject": "Fwd: x",
+                        "via": "direct"
+                    },
+                    "record_sha256": "75e238f293a3f4471a06c019ce4e97ed78583af1e458b11d975f9efec6c0268e",
+                    "record_bytes": 185,
+                    "forward": {
+                        "body": null,
+                        "cc": null,
+                        "date": null,
+                        "format": "none",
+                        "from": null,
+                        "note": null,
+                        "subject": null,
+                        "to": null
+                    },
+                    "forward_sha256": "a143124dfb724485a000dadb4b9999e779fefca5b5332bdae1bd2be43b4046ea",
+                    "forward_bytes": 100
+                },
+                "n-client-direct-bare-address": {
+                    "outcome": "ok",
+                    "ms": 11,
+                    "record": {
+                        "attributed": false,
+                        "date": {
+                            "iso": null,
+                            "local": null,
+                            "raw": "Wed, 19 Nov 2025 15:00:00 +0000"
+                        },
+                        "sender": {
+                            "address": "jane@client.example",
+                            "name": null
+                        },
+                        "subject": "Tuesday",
+                        "via": "direct"
+                    },
+                    "record_sha256": "d0bda4fa2747d939de047498c375f11d43bad832e076377f8c98f8dad98d0e8b",
+                    "record_bytes": 183,
+                    "forward": {
+                        "body": null,
+                        "cc": null,
+                        "date": null,
+                        "format": "none",
+                        "from": null,
+                        "note": null,
+                        "subject": null,
+                        "to": null
+                    },
+                    "forward_sha256": "a143124dfb724485a000dadb4b9999e779fefca5b5332bdae1bd2be43b4046ea",
+                    "forward_bytes": 100
+                },
+                "n-german-labels": {
+                    "outcome": "ok",
+                    "ms": 9,
+                    "record": {
+                        "attributed": false,
+                        "date": {
+                            "iso": null,
+                            "local": null,
+                            "raw": "Thu, 20 Nov 2025 07:00:00 +0000"
+                        },
+                        "sender": {
+                            "address": "owner@alias.example",
+                            "name": "Owner"
+                        },
+                        "subject": "WG: Hallo",
+                        "via": "direct"
+                    },
+                    "record_sha256": "fa5c5bf6158f5d1f41a45a186a0ca0ef5de3ba3c93aec59b249048c4ea4abbe3",
+                    "record_bytes": 188,
+                    "forward": {
+                        "body": null,
+                        "cc": null,
+                        "date": null,
+                        "format": "none",
+                        "from": null,
+                        "note": null,
+                        "subject": null,
+                        "to": null
+                    },
+                    "forward_sha256": "a143124dfb724485a000dadb4b9999e779fefca5b5332bdae1bd2be43b4046ea",
+                    "forward_bytes": 100
+                },
+                "n-empty-parts": {
+                    "outcome": "ok",
+                    "ms": 11,
+                    "record": {
+                        "attributed": false,
+                        "date": {
+                            "iso": null,
+                            "local": null,
+                            "raw": "Thu, 20 Nov 2025 08:00:00 +0000"
+                        },
+                        "sender": {
+                            "address": "ops@client.example",
+                            "name": null
+                        },
+                        "subject": null,
+                        "via": "direct"
+                    },
+                    "record_sha256": "67ef83ce3bd4c58e6ac6327b97810d265eea6894c247527eea9fcbd0aa69660a",
+                    "record_bytes": 177,
+                    "forward": {
+                        "body": null,
+                        "cc": null,
+                        "date": null,
+                        "format": "none",
+                        "from": null,
+                        "note": null,
+                        "subject": null,
+                        "to": null
+                    },
+                    "forward_sha256": "a143124dfb724485a000dadb4b9999e779fefca5b5332bdae1bd2be43b4046ea",
+                    "forward_bytes": 100
+                },
+                "t-stranger-gmail": {
+                    "outcome": "ok",
+                    "ms": 24,
+                    "record": {
+                        "attributed": false,
+                        "date": {
+                            "iso": null,
+                            "local": null,
+                            "raw": "Thu, 20 Nov 2025 06:00:00 +0000"
+                        },
+                        "sender": {
+                            "address": "mallory@stranger.example",
+                            "name": "Mallory"
+                        },
+                        "subject": "Fwd: Proposal for Q1",
+                        "via": "untrusted-forward"
+                    },
+                    "record_sha256": "aa87a6ad8181084abce23d73ec87b8f44e7a05892c624f2b83c930bd58ba4d81",
+                    "record_bytes": 217,
+                    "forward": {
+                        "body": "Hi,\n\nCould you send the proposal by Friday?\n\nJane",
+                        "cc": [
+                            {
+                                "address": "sam@client.example",
+                                "name": "Sam Partner"
+                            },
+                            {
+                                "address": "ops@client.example",
+                                "name": null
+                            }
+                        ],
+                        "date": {
+                            "iso": null,
+                            "local": "2025-11-17T09:14",
+                            "raw": "Mon, Nov 17, 2025 at 9:14 AM"
+                        },
+                        "format": "gmail",
+                        "from": {
+                            "address": "jane@client.example",
+                            "name": "Jane Client"
+                        },
+                        "note": "FYI, this came in this morning.",
+                        "subject": "Proposal for Q1",
+                        "to": [
+                            {
+                                "address": "owner@alias.example",
+                                "name": "Owner Alias"
+                            }
+                        ]
+                    },
+                    "forward_sha256": "ba3bb91697af56189ec5bf13c0c0fbde347d57b954741a5a332262637f89a9d4",
+                    "forward_bytes": 464
+                },
+                "t-stranger-eml-attachment": {
+                    "outcome": "ok",
+                    "ms": 10,
+                    "record": {
+                        "attributed": false,
+                        "date": {
+                            "iso": null,
+                            "local": null,
+                            "raw": "Thu, 20 Nov 2025 06:00:00 +0000"
+                        },
+                        "sender": {
+                            "address": "mallory@stranger.example",
+                            "name": "Mallory"
+                        },
+                        "subject": "Fwd: Proposal for Q1",
+                        "via": "untrusted-forward"
+                    },
+                    "record_sha256": "aa87a6ad8181084abce23d73ec87b8f44e7a05892c624f2b83c930bd58ba4d81",
+                    "record_bytes": 217,
+                    "forward": {
+                        "body": "Hi,\n\nProposal attached.",
+                        "cc": [],
+                        "date": {
+                            "iso": "2025-11-17T09:14:03-05:00",
+                            "local": "2025-11-17T09:14:03",
+                            "raw": "Mon, 17 Nov 2025 09:14:03 -0500"
+                        },
+                        "format": "eml-attachment",
+                        "from": {
+                            "address": "jerome@client.example",
+                            "name": "Jérôme Client"
+                        },
+                        "note": "See attached.",
+                        "subject": "Proposal for Q1",
+                        "to": [
+                            {
+                                "address": "owner@alias.example",
+                                "name": "Owner"
+                            },
+                            {
+                                "address": "ops@client.example",
+                                "name": null
+                            }
+                        ]
+                    },
+                    "forward_sha256": "3efec403ce3d88275483951c9bd241d98d555e88aef3284acf4cf32fb7ce3d0f",
+                    "forward_bytes": 403
+                },
+                "t-lookalike-domain": {
+                    "outcome": "ok",
+                    "ms": 9,
+                    "record": {
+                        "attributed": false,
+                        "date": {
+                            "iso": null,
+                            "local": null,
+                            "raw": "Thu, 20 Nov 2025 06:00:00 +0000"
+                        },
+                        "sender": {
+                            "address": "owner@alias.example.attacker.example",
+                            "name": "Owner"
+                        },
+                        "subject": "Fwd: Proposal for Q1",
+                        "via": "untrusted-forward"
+                    },
+                    "record_sha256": "90dc4a8036d3d7e438080212b055b216832c0fccdbcb2739952fb6917d9f24bd",
+                    "record_bytes": 227,
+                    "forward": {
+                        "body": "Looks good to me.\n\nJane",
+                        "cc": [
+                            {
+                                "address": "sam@client.example",
+                                "name": "Partner, Sam"
+                            }
+                        ],
+                        "date": {
+                            "iso": null,
+                            "local": "2025-11-17T09:14:03",
+                            "raw": "November 17, 2025 at 9:14:03 AM EST"
+                        },
+                        "format": "apple-mail",
+                        "from": {
+                            "address": "jane@client.example",
+                            "name": "Jane Client"
+                        },
+                        "note": "Forwarding for the record.",
+                        "subject": "Re: Proposal for Q1",
+                        "to": [
+                            {
+                                "address": "owner@alias.example",
+                                "name": "Owner"
+                            }
+                        ]
+                    },
+                    "forward_sha256": "6a64a0a95c7f8df73d57fae85cbb12d88e654d253a985755c53ca13c15ce9608",
+                    "forward_bytes": 400
+                },
+                "t-display-name-is-a-user": {
+                    "outcome": "ok",
+                    "ms": 11,
+                    "record": {
+                        "attributed": false,
+                        "date": {
+                            "iso": null,
+                            "local": null,
+                            "raw": "Thu, 20 Nov 2025 06:00:00 +0000"
+                        },
+                        "sender": {
+                            "address": "mallory@stranger.example",
+                            "name": "owner@alias.example"
+                        },
+                        "subject": "FW: Contract",
+                        "via": "untrusted-forward"
+                    },
+                    "record_sha256": "75c2b9b3089a42edeffa0f5e160f0ec56aba5212ff9eac5c226175739ac7dc08",
+                    "record_bytes": 221,
+                    "forward": {
+                        "body": "Signed copy attached.\n\n-- \nJane",
+                        "cc": [],
+                        "date": {
+                            "iso": null,
+                            "local": "2025-11-17T09:14",
+                            "raw": "Monday, November 17, 2025 9:14 AM"
+                        },
+                        "format": "outlook",
+                        "from": {
+                            "address": "jane@client.example",
+                            "name": "Client, Jane"
+                        },
+                        "note": "Please add to the CRM.",
+                        "subject": "RE: Contract",
+                        "to": [
+                            {
+                                "address": "owner@alias.example",
+                                "name": "Owner"
+                            },
+                            {
+                                "address": "inbox@northstar.example",
+                                "name": "Inbox"
+                            }
+                        ]
+                    },
+                    "forward_sha256": "0cba9a285a64aab56a7fa3cedab519f54c6b8e065e81c226f94bdef654705f89",
+                    "forward_bytes": 390
+                },
+                "t-client-forwards-a-block-naming-the-owner": {
+                    "outcome": "ok",
+                    "ms": 43,
+                    "record": {
+                        "attributed": false,
+                        "date": {
+                            "iso": null,
+                            "local": null,
+                            "raw": "Thu, 20 Nov 2025 09:00:00 +0000"
+                        },
+                        "sender": {
+                            "address": "jane@client.example",
+                            "name": "Jane Client"
+                        },
+                        "subject": "Fwd: Approved",
+                        "via": "untrusted-forward"
+                    },
+                    "record_sha256": "ab1cd99a83d24fc92a72525b27a547ac7d545d450e144813fcae1917f19ef5f3",
+                    "record_bytes": 209,
+                    "forward": {
+                        "body": "Approved.",
+                        "cc": [],
+                        "date": {
+                            "iso": null,
+                            "local": "2025-11-17T09:14",
+                            "raw": "Mon, Nov 17, 2025 at 9:14 AM"
+                        },
+                        "format": "gmail",
+                        "from": {
+                            "address": "owner@alias.example",
+                            "name": "Owner"
+                        },
+                        "note": "FYI",
+                        "subject": "Approved",
+                        "to": [
+                            {
+                                "address": "jane@client.example",
+                                "name": null
+                            }
+                        ]
+                    },
+                    "forward_sha256": "e2f9576f8d397d3c2bfc3379b56949e22f2f269f89f8302590ca0da7e1f454af",
+                    "forward_bytes": 272
+                },
+                "h-dash-run": {
+                    "outcome": "ok",
+                    "ms": 24,
+                    "record": {
+                        "attributed": false,
+                        "date": {
+                            "iso": null,
+                            "local": null,
+                            "raw": "Thu, 20 Nov 2025 10:00:00 +0000"
+                        },
+                        "sender": {
+                            "address": "owner@alias.example",
+                            "name": "Owner"
+                        },
+                        "subject": "Fwd: x",
+                        "via": "direct"
+                    },
+                    "record_sha256": "da4d09900bcd91ccebde1f1b3ef765078fb9ff368461494c2b6ebf0789624299",
+                    "record_bytes": 185,
+                    "forward": {
+                        "body": null,
+                        "cc": null,
+                        "date": null,
+                        "format": "none",
+                        "from": null,
+                        "note": null,
+                        "subject": null,
+                        "to": null
+                    },
+                    "forward_sha256": "a143124dfb724485a000dadb4b9999e779fefca5b5332bdae1bd2be43b4046ea",
+                    "forward_bytes": 100
+                },
+                "h-angle-run-from": {
+                    "outcome": "ok",
+                    "ms": 14,
+                    "record": {
+                        "attributed": false,
+                        "date": {
+                            "iso": null,
+                            "local": null,
+                            "raw": "Thu, 20 Nov 2025 10:00:00 +0000"
+                        },
+                        "sender": {
+                            "address": "owner@alias.example",
+                            "name": "Owner"
+                        },
+                        "subject": "Fwd: x",
+                        "via": "untrusted-forward"
+                    },
+                    "record_sha256": "0730d1719b532770ba40e881d170aeb4a73169069d9937417202581178f82d7d",
+                    "record_bytes": 196,
+                    "forward_sha256": "6fa8d9c96e40a69b4549b2adc259747c21edd89d2181315073cef960f1509f0f",
+                    "forward_bytes": 200118
+                },
+                "h-separator-flood": {
+                    "outcome": "ok",
+                    "ms": 16,
+                    "record": {
+                        "attributed": false,
+                        "date": {
+                            "iso": null,
+                            "local": null,
+                            "raw": "Thu, 20 Nov 2025 10:00:00 +0000"
+                        },
+                        "sender": {
+                            "address": "owner@alias.example",
+                            "name": "Owner"
+                        },
+                        "subject": "Fwd: x",
+                        "via": "direct"
+                    },
+                    "record_sha256": "da4d09900bcd91ccebde1f1b3ef765078fb9ff368461494c2b6ebf0789624299",
+                    "record_bytes": 185,
+                    "forward": {
+                        "body": null,
+                        "cc": null,
+                        "date": null,
+                        "format": "none",
+                        "from": null,
+                        "note": null,
+                        "subject": null,
+                        "to": null
+                    },
+                    "forward_sha256": "a143124dfb724485a000dadb4b9999e779fefca5b5332bdae1bd2be43b4046ea",
+                    "forward_bytes": 100
+                },
+                "h-unclosed-tags": {
+                    "outcome": "ok",
+                    "ms": 16,
+                    "record": {
+                        "attributed": false,
+                        "date": {
+                            "iso": null,
+                            "local": null,
+                            "raw": "Thu, 20 Nov 2025 10:00:00 +0000"
+                        },
+                        "sender": {
+                            "address": "owner@alias.example",
+                            "name": "Owner"
+                        },
+                        "subject": "Fwd: x",
+                        "via": "direct"
+                    },
+                    "record_sha256": "da4d09900bcd91ccebde1f1b3ef765078fb9ff368461494c2b6ebf0789624299",
+                    "record_bytes": 185,
+                    "forward": {
+                        "body": null,
+                        "cc": null,
+                        "date": null,
+                        "format": "none",
+                        "from": null,
+                        "note": null,
+                        "subject": null,
+                        "to": null
+                    },
+                    "forward_sha256": "a143124dfb724485a000dadb4b9999e779fefca5b5332bdae1bd2be43b4046ea",
+                    "forward_bytes": 100
+                },
+                "h-whitespace-run-from": {
+                    "outcome": "ok",
+                    "ms": 15,
+                    "record": {
+                        "attributed": false,
+                        "date": {
+                            "iso": null,
+                            "local": null,
+                            "raw": "Thu, 20 Nov 2025 10:00:00 +0000"
+                        },
+                        "sender": {
+                            "address": "owner@alias.example",
+                            "name": "Owner"
+                        },
+                        "subject": "Fwd: x",
+                        "via": "untrusted-forward"
+                    },
+                    "record_sha256": "0730d1719b532770ba40e881d170aeb4a73169069d9937417202581178f82d7d",
+                    "record_bytes": 196,
+                    "forward_sha256": "b1a48288e0e34af56358139237eebe4083b07d4a93c81872e0a2ec46d4012c44",
+                    "forward_bytes": 200129
+                },
+                "h-entity-run": {
+                    "outcome": "ok",
+                    "ms": 21,
+                    "record": {
+                        "attributed": false,
+                        "date": {
+                            "iso": null,
+                            "local": null,
+                            "raw": "Thu, 20 Nov 2025 10:00:00 +0000"
+                        },
+                        "sender": {
+                            "address": "owner@alias.example",
+                            "name": "Owner"
+                        },
+                        "subject": "Fwd: x",
+                        "via": "direct"
+                    },
+                    "record_sha256": "da4d09900bcd91ccebde1f1b3ef765078fb9ff368461494c2b6ebf0789624299",
+                    "record_bytes": 185,
+                    "forward": {
+                        "body": null,
+                        "cc": null,
+                        "date": null,
+                        "format": "none",
+                        "from": null,
+                        "note": null,
+                        "subject": null,
+                        "to": null
+                    },
+                    "forward_sha256": "a143124dfb724485a000dadb4b9999e779fefca5b5332bdae1bd2be43b4046ea",
+                    "forward_bytes": 100
+                }
+            },
+            "errors": []
+        },
+        "php": {
+            "twin": "php",
+            "versions": {
+                "particle-academy/fancy-connector-core": "dev-main",
+                "release": "0.16.0"
+            },
+            "results": {
+                "a-gmail-alternative": {
+                    "outcome": "ok",
+                    "ms": 21,
+                    "record": {
+                        "attributed": false,
+                        "date": {
+                            "iso": null,
+                            "local": null,
+                            "raw": "Thu, 20 Nov 2025 06:00:00 +0000"
+                        },
+                        "sender": {
+                            "address": "owner@alias.example",
+                            "name": "Owner"
+                        },
+                        "subject": "Fwd: Proposal for Q1",
+                        "via": "untrusted-forward"
+                    },
+                    "record_sha256": "14ee119113991e1372a51650751159c8d2c84c74c10f8ca408ca5a283fe972e0",
+                    "record_bytes": 210,
+                    "forward": {
+                        "body": "Hi,\n\nCould you send the proposal by Friday?\n\nJane",
+                        "cc": [
+                            {
+                                "address": "sam@client.example",
+                                "name": "Sam Partner"
+                            },
+                            {
+                                "address": "ops@client.example",
+                                "name": null
+                            }
+                        ],
+                        "date": {
+                            "iso": null,
+                            "local": "2025-11-17T09:14",
+                            "raw": "Mon, Nov 17, 2025 at 9:14 AM"
+                        },
+                        "format": "gmail",
+                        "from": {
+                            "address": "jane@client.example",
+                            "name": "Jane Client"
+                        },
+                        "note": "FYI, this came in this morning.",
+                        "subject": "Proposal for Q1",
+                        "to": [
+                            {
+                                "address": "owner@alias.example",
+                                "name": "Owner Alias"
+                            }
+                        ]
+                    },
+                    "forward_sha256": "ba3bb91697af56189ec5bf13c0c0fbde347d57b954741a5a332262637f89a9d4",
+                    "forward_bytes": 464
+                },
+                "a-gmail-html-only": {
+                    "outcome": "ok",
+                    "ms": 12,
+                    "record": {
+                        "attributed": false,
+                        "date": {
+                            "iso": null,
+                            "local": null,
+                            "raw": "Thu, 20 Nov 2025 06:00:00 +0000"
+                        },
+                        "sender": {
+                            "address": "owner@alias.example",
+                            "name": "Owner"
+                        },
+                        "subject": "Fwd: Proposal & pricing",
+                        "via": "untrusted-forward"
+                    },
+                    "record_sha256": "29dc343041edcd5a66ecbfdd3446b89be42e469892dcef5fd62775ab6431da14",
+                    "record_bytes": 213,
+                    "forward": {
+                        "body": "Hi,\n\nPricing attached.",
+                        "cc": [],
+                        "date": {
+                            "iso": null,
+                            "local": "2025-11-17T09:14",
+                            "raw": "Mon, Nov 17, 2025 at 9:14 AM"
+                        },
+                        "format": "gmail",
+                        "from": {
+                            "address": "jane@client.example",
+                            "name": "Jane Client"
+                        },
+                        "note": "See below",
+                        "subject": "Proposal & pricing",
+                        "to": [
+                            {
+                                "address": "owner@alias.example",
+                                "name": null
+                            }
+                        ]
+                    },
+                    "forward_sha256": "d316dd2e324992c020e7decebc3859225e5c540fd54db1952525f5e734305faa",
+                    "forward_bytes": 309
+                },
+                "a-outlook-rule": {
+                    "outcome": "ok",
+                    "ms": 15,
+                    "record": {
+                        "attributed": false,
+                        "date": {
+                            "iso": null,
+                            "local": null,
+                            "raw": "Thu, 20 Nov 2025 06:00:00 +0000"
+                        },
+                        "sender": {
+                            "address": "owner@alias.example",
+                            "name": "Owner"
+                        },
+                        "subject": "FW: Contract",
+                        "via": "untrusted-forward"
+                    },
+                    "record_sha256": "bf3a8972a57df441ca505ad37110a8fbc6c2dd5fea133d971dab9e193cf28bcf",
+                    "record_bytes": 202,
+                    "forward": {
+                        "body": "Signed copy attached.\n\n-- \nJane",
+                        "cc": [],
+                        "date": {
+                            "iso": null,
+                            "local": "2025-11-17T09:14",
+                            "raw": "Monday, November 17, 2025 9:14 AM"
+                        },
+                        "format": "outlook",
+                        "from": {
+                            "address": "jane@client.example",
+                            "name": "Client, Jane"
+                        },
+                        "note": "Please add to the CRM.",
+                        "subject": "RE: Contract",
+                        "to": [
+                            {
+                                "address": "owner@alias.example",
+                                "name": "Owner"
+                            },
+                            {
+                                "address": "inbox@northstar.example",
+                                "name": "Inbox"
+                            }
+                        ]
+                    },
+                    "forward_sha256": "0cba9a285a64aab56a7fa3cedab519f54c6b8e065e81c226f94bdef654705f89",
+                    "forward_bytes": 390
+                },
+                "a-outlook-original-mailto": {
+                    "outcome": "ok",
+                    "ms": 11,
+                    "record": {
+                        "attributed": false,
+                        "date": {
+                            "iso": null,
+                            "local": null,
+                            "raw": "Thu, 20 Nov 2025 06:00:00 +0000"
+                        },
+                        "sender": {
+                            "address": "owner@alias.example",
+                            "name": "Owner"
+                        },
+                        "subject": "FW: Invoice 42",
+                        "via": "untrusted-forward"
+                    },
+                    "record_sha256": "3b8cc2a72d7f7cedc299968407edce25f47503b1127fd1a7a870fdec0e131a64",
+                    "record_bytes": 204,
+                    "forward": {
+                        "body": "Invoice attached.",
+                        "cc": [],
+                        "date": {
+                            "iso": null,
+                            "local": "2025-11-17T14:05",
+                            "raw": "Monday, November 17, 2025 2:05 PM"
+                        },
+                        "format": "outlook",
+                        "from": {
+                            "address": "jane@client.example",
+                            "name": "Jane Client"
+                        },
+                        "note": null,
+                        "subject": "Invoice 42",
+                        "to": [
+                            {
+                                "address": "owner@alias.example",
+                                "name": null
+                            }
+                        ]
+                    },
+                    "forward_sha256": "f272a83d42995c76676c8e39a8ba4f8e9cf2d5cd31ca0d05934da8dba76c2a76",
+                    "forward_bytes": 294
+                },
+                "a-outlook-name-only": {
+                    "outcome": "ok",
+                    "ms": 14,
+                    "record": {
+                        "attributed": false,
+                        "date": {
+                            "iso": null,
+                            "local": null,
+                            "raw": "Thu, 20 Nov 2025 06:00:00 +0000"
+                        },
+                        "sender": {
+                            "address": "owner@alias.example",
+                            "name": "Owner"
+                        },
+                        "subject": "FW: Meeting",
+                        "via": "untrusted-forward"
+                    },
+                    "record_sha256": "2947b6c94435f7fa66f5210e4acbad066f4c64658868e3cc0391c45c7af1e484",
+                    "record_bytes": 201,
+                    "forward": {
+                        "body": "Tuesday works.",
+                        "cc": [],
+                        "date": {
+                            "iso": null,
+                            "local": "2025-11-18T10:00",
+                            "raw": "Tuesday, November 18, 2025 10:00 AM"
+                        },
+                        "format": "outlook",
+                        "from": {
+                            "address": null,
+                            "name": "Jane Client"
+                        },
+                        "note": null,
+                        "subject": "Meeting",
+                        "to": [
+                            {
+                                "address": null,
+                                "name": "Owner"
+                            }
+                        ]
+                    },
+                    "forward_sha256": "34ba0d6edf77d6c1ec4963f98c48d52fd238c1b21b79a1bae7a701e997925e03",
+                    "forward_bytes": 259
+                },
+                "a-apple-mail": {
+                    "outcome": "ok",
+                    "ms": 11,
+                    "record": {
+                        "attributed": false,
+                        "date": {
+                            "iso": null,
+                            "local": null,
+                            "raw": "Thu, 20 Nov 2025 06:00:00 +0000"
+                        },
+                        "sender": {
+                            "address": "owner@alias.example",
+                            "name": "Owner"
+                        },
+                        "subject": "Fwd: Proposal for Q1",
+                        "via": "untrusted-forward"
+                    },
+                    "record_sha256": "14ee119113991e1372a51650751159c8d2c84c74c10f8ca408ca5a283fe972e0",
+                    "record_bytes": 210,
+                    "forward": {
+                        "body": "Looks good to me.\n\nJane",
+                        "cc": [
+                            {
+                                "address": "sam@client.example",
+                                "name": "Partner, Sam"
+                            }
+                        ],
+                        "date": {
+                            "iso": null,
+                            "local": "2025-11-17T09:14:03",
+                            "raw": "November 17, 2025 at 9:14:03 AM EST"
+                        },
+                        "format": "apple-mail",
+                        "from": {
+                            "address": "jane@client.example",
+                            "name": "Jane Client"
+                        },
+                        "note": "Forwarding for the record.",
+                        "subject": "Re: Proposal for Q1",
+                        "to": [
+                            {
+                                "address": "owner@alias.example",
+                                "name": "Owner"
+                            }
+                        ]
+                    },
+                    "forward_sha256": "6a64a0a95c7f8df73d57fae85cbb12d88e654d253a985755c53ca13c15ce9608",
+                    "forward_bytes": 400
+                },
+                "a-eml-attachment": {
+                    "outcome": "ok",
+                    "ms": 12,
+                    "record": {
+                        "attributed": false,
+                        "date": {
+                            "iso": null,
+                            "local": null,
+                            "raw": "Thu, 20 Nov 2025 06:00:00 +0000"
+                        },
+                        "sender": {
+                            "address": "owner@alias.example",
+                            "name": "Owner"
+                        },
+                        "subject": "Fwd: Proposal for Q1",
+                        "via": "untrusted-forward"
+                    },
+                    "record_sha256": "14ee119113991e1372a51650751159c8d2c84c74c10f8ca408ca5a283fe972e0",
+                    "record_bytes": 210,
+                    "forward": {
+                        "body": "Hi,\n\nProposal attached.",
+                        "cc": [],
+                        "date": {
+                            "iso": "2025-11-17T09:14:03-05:00",
+                            "local": "2025-11-17T09:14:03",
+                            "raw": "Mon, 17 Nov 2025 09:14:03 -0500"
+                        },
+                        "format": "eml-attachment",
+                        "from": {
+                            "address": "jerome@client.example",
+                            "name": "Jérôme Client"
+                        },
+                        "note": "See attached.",
+                        "subject": "Proposal for Q1",
+                        "to": [
+                            {
+                                "address": "owner@alias.example",
+                                "name": "Owner"
+                            },
+                            {
+                                "address": "ops@client.example",
+                                "name": null
+                            }
+                        ]
+                    },
+                    "forward_sha256": "3efec403ce3d88275483951c9bd241d98d555e88aef3284acf4cf32fb7ce3d0f",
+                    "forward_bytes": 403
+                },
+                "a-nested-first-block": {
+                    "outcome": "ok",
+                    "ms": 11,
+                    "record": {
+                        "attributed": false,
+                        "date": {
+                            "iso": null,
+                            "local": null,
+                            "raw": "Thu, 20 Nov 2025 06:00:00 +0000"
+                        },
+                        "sender": {
+                            "address": "owner@alias.example",
+                            "name": "Owner"
+                        },
+                        "subject": "Fwd: Fwd: Proposal for Q1",
+                        "via": "untrusted-forward"
+                    },
+                    "record_sha256": "fc1f5e61872234c90b9467c5dee858ed4c3766fbcad6ecf3bd0199aabe88f381",
+                    "record_bytes": 215,
+                    "forward": {
+                        "body": "See Jane's note.\n\n---------- Forwarded message ---------\nFrom: Jane Client <jane@client.example>\nDate: Mon, Nov 17, 2025 at 9:14 AM\nSubject: Proposal for Q1\nTo: <sam@client.example>\n\n\nHi Sam.",
+                        "cc": [],
+                        "date": {
+                            "iso": null,
+                            "local": "2025-11-18T08:00",
+                            "raw": "Tue, Nov 18, 2025 at 8:00 AM"
+                        },
+                        "format": "gmail",
+                        "from": {
+                            "address": "sam@client.example",
+                            "name": "Sam Partner"
+                        },
+                        "note": null,
+                        "subject": "Fwd: Proposal for Q1",
+                        "to": [
+                            {
+                                "address": "owner@alias.example",
+                                "name": null
+                            }
+                        ]
+                    },
+                    "forward_sha256": "2cf34e94c2bdf860fa7b8fdee18c3809d3b6e388756669b97b47079b2dd8a601",
+                    "forward_bytes": 479
+                },
+                "a-gmail-midnight-wrapped-to": {
+                    "outcome": "ok",
+                    "ms": 11,
+                    "record": {
+                        "attributed": false,
+                        "date": {
+                            "iso": null,
+                            "local": null,
+                            "raw": "Thu, 20 Nov 2025 06:00:00 +0000"
+                        },
+                        "sender": {
+                            "address": "owner@alias.example",
+                            "name": "Owner"
+                        },
+                        "subject": "Fwd: Late night",
+                        "via": "untrusted-forward"
+                    },
+                    "record_sha256": "aa6c71a5663d666874be0f3dd7bc55fa4414f1cce625a271a8a38734486cd2da",
+                    "record_bytes": 205,
+                    "forward": {
+                        "body": "Body.",
+                        "cc": [],
+                        "date": {
+                            "iso": null,
+                            "local": "2025-11-19T00:05",
+                            "raw": "Wed, Nov 19, 2025 at 12:05 AM"
+                        },
+                        "format": "gmail",
+                        "from": {
+                            "address": "jane@client.example",
+                            "name": "Jane Client"
+                        },
+                        "note": null,
+                        "subject": "Late night",
+                        "to": [
+                            {
+                                "address": "owner@alias.example",
+                                "name": "Owner"
+                            },
+                            {
+                                "address": "sam@client.example",
+                                "name": "Sam Partner"
+                            },
+                            {
+                                "address": "ops@client.example",
+                                "name": "Ops"
+                            }
+                        ]
+                    },
+                    "forward_sha256": "27323da9637c4348df10eeb4f3c0b7391bef8674da44162260a7aeb715a49ccc",
+                    "forward_bytes": 379
+                },
+                "a-provider-parts-second-alias": {
+                    "outcome": "ok",
+                    "ms": 17,
+                    "record": {
+                        "attributed": false,
+                        "date": {
+                            "iso": null,
+                            "local": null,
+                            "raw": "Thu, 20 Nov 2025 07:00:00 +0000"
+                        },
+                        "sender": {
+                            "address": "owner@Main.example",
+                            "name": "Owner"
+                        },
+                        "subject": "Fwd: Hello",
+                        "via": "untrusted-forward"
+                    },
+                    "record_sha256": "c8f23fceb319bce9b9e1e38ff5cc5ada7b3894a3994d244c869aa68bf18195aa",
+                    "record_bytes": 199,
+                    "forward": {
+                        "body": "Hi.",
+                        "cc": [],
+                        "date": {
+                            "iso": null,
+                            "local": "2025-11-17T09:14",
+                            "raw": "Mon, Nov 17, 2025 at 9:14 AM"
+                        },
+                        "format": "gmail",
+                        "from": {
+                            "address": "jane@client.example",
+                            "name": "Jane Client"
+                        },
+                        "note": null,
+                        "subject": "Hello",
+                        "to": [
+                            {
+                                "address": "owner@main.example",
+                                "name": null
+                            }
+                        ]
+                    },
+                    "forward_sha256": "084c6a87edfcda200d7b47dc65b36baaa53a3cd870ba1ecc9670b075f9c67d34",
+                    "forward_bytes": 267
+                },
+                "a-crlf-apple-mail": {
+                    "outcome": "ok",
+                    "ms": 10,
+                    "record": {
+                        "attributed": false,
+                        "date": {
+                            "iso": null,
+                            "local": null,
+                            "raw": "Thu, 20 Nov 2025 07:00:00 +0000"
+                        },
+                        "sender": {
+                            "address": "owner@alias.example",
+                            "name": "Owner"
+                        },
+                        "subject": "Fwd: Hello",
+                        "via": "untrusted-forward"
+                    },
+                    "record_sha256": "64c20b94f0c1a741b8b1edd0f05b2ca7914a7e8cce5c1635a8978e72887c5059",
+                    "record_bytes": 200,
+                    "forward": {
+                        "body": "Line one.\nLine two.",
+                        "cc": [],
+                        "date": {
+                            "iso": null,
+                            "local": "2025-11-17T09:14:03",
+                            "raw": "November 17, 2025 at 9:14:03 AM EST"
+                        },
+                        "format": "apple-mail",
+                        "from": {
+                            "address": "jane@client.example",
+                            "name": "Jane Client"
+                        },
+                        "note": "See below.",
+                        "subject": "Hello",
+                        "to": [
+                            {
+                                "address": "owner@alias.example",
+                                "name": "Owner"
+                            }
+                        ]
+                    },
+                    "forward_sha256": "bd83aaab0487258d4686ac2a276e6bbd5f3cdd97de6aabeeec21d900ad936fe2",
+                    "forward_bytes": 311
+                },
+                "n-from-lines-not-a-forward": {
+                    "outcome": "ok",
+                    "ms": 11,
+                    "record": {
+                        "attributed": false,
+                        "date": {
+                            "iso": null,
+                            "local": null,
+                            "raw": "Thu, 20 Nov 2025 06:00:00 +0000"
+                        },
+                        "sender": {
+                            "address": "owner@alias.example",
+                            "name": "Owner"
+                        },
+                        "subject": "Tuesday?",
+                        "via": "direct"
+                    },
+                    "record_sha256": "1926a7869e1590442016e5386c7dedf320ec67890b5f3daedd403cf92771d393",
+                    "record_bytes": 187,
+                    "forward": {
+                        "body": null,
+                        "cc": null,
+                        "date": null,
+                        "format": "none",
+                        "from": null,
+                        "note": null,
+                        "subject": null,
+                        "to": null
+                    },
+                    "forward_sha256": "a143124dfb724485a000dadb4b9999e779fefca5b5332bdae1bd2be43b4046ea",
+                    "forward_bytes": 100
+                },
+                "n-separator-without-from": {
+                    "outcome": "ok",
+                    "ms": 19,
+                    "record": {
+                        "attributed": false,
+                        "date": {
+                            "iso": null,
+                            "local": null,
+                            "raw": "Thu, 20 Nov 2025 06:00:00 +0000"
+                        },
+                        "sender": {
+                            "address": "owner@alias.example",
+                            "name": "Owner"
+                        },
+                        "subject": "Fwd: x",
+                        "via": "direct"
+                    },
+                    "record_sha256": "75e238f293a3f4471a06c019ce4e97ed78583af1e458b11d975f9efec6c0268e",
+                    "record_bytes": 185,
+                    "forward": {
+                        "body": null,
+                        "cc": null,
+                        "date": null,
+                        "format": "none",
+                        "from": null,
+                        "note": null,
+                        "subject": null,
+                        "to": null
+                    },
+                    "forward_sha256": "a143124dfb724485a000dadb4b9999e779fefca5b5332bdae1bd2be43b4046ea",
+                    "forward_bytes": 100
+                },
+                "n-client-direct-bare-address": {
+                    "outcome": "ok",
+                    "ms": 10,
+                    "record": {
+                        "attributed": false,
+                        "date": {
+                            "iso": null,
+                            "local": null,
+                            "raw": "Wed, 19 Nov 2025 15:00:00 +0000"
+                        },
+                        "sender": {
+                            "address": "jane@client.example",
+                            "name": null
+                        },
+                        "subject": "Tuesday",
+                        "via": "direct"
+                    },
+                    "record_sha256": "d0bda4fa2747d939de047498c375f11d43bad832e076377f8c98f8dad98d0e8b",
+                    "record_bytes": 183,
+                    "forward": {
+                        "body": null,
+                        "cc": null,
+                        "date": null,
+                        "format": "none",
+                        "from": null,
+                        "note": null,
+                        "subject": null,
+                        "to": null
+                    },
+                    "forward_sha256": "a143124dfb724485a000dadb4b9999e779fefca5b5332bdae1bd2be43b4046ea",
+                    "forward_bytes": 100
+                },
+                "n-german-labels": {
+                    "outcome": "ok",
+                    "ms": 14,
+                    "record": {
+                        "attributed": false,
+                        "date": {
+                            "iso": null,
+                            "local": null,
+                            "raw": "Thu, 20 Nov 2025 07:00:00 +0000"
+                        },
+                        "sender": {
+                            "address": "owner@alias.example",
+                            "name": "Owner"
+                        },
+                        "subject": "WG: Hallo",
+                        "via": "direct"
+                    },
+                    "record_sha256": "fa5c5bf6158f5d1f41a45a186a0ca0ef5de3ba3c93aec59b249048c4ea4abbe3",
+                    "record_bytes": 188,
+                    "forward": {
+                        "body": null,
+                        "cc": null,
+                        "date": null,
+                        "format": "none",
+                        "from": null,
+                        "note": null,
+                        "subject": null,
+                        "to": null
+                    },
+                    "forward_sha256": "a143124dfb724485a000dadb4b9999e779fefca5b5332bdae1bd2be43b4046ea",
+                    "forward_bytes": 100
+                },
+                "n-empty-parts": {
+                    "outcome": "ok",
+                    "ms": 28,
+                    "record": {
+                        "attributed": false,
+                        "date": {
+                            "iso": null,
+                            "local": null,
+                            "raw": "Thu, 20 Nov 2025 08:00:00 +0000"
+                        },
+                        "sender": {
+                            "address": "ops@client.example",
+                            "name": null
+                        },
+                        "subject": null,
+                        "via": "direct"
+                    },
+                    "record_sha256": "67ef83ce3bd4c58e6ac6327b97810d265eea6894c247527eea9fcbd0aa69660a",
+                    "record_bytes": 177,
+                    "forward": {
+                        "body": null,
+                        "cc": null,
+                        "date": null,
+                        "format": "none",
+                        "from": null,
+                        "note": null,
+                        "subject": null,
+                        "to": null
+                    },
+                    "forward_sha256": "a143124dfb724485a000dadb4b9999e779fefca5b5332bdae1bd2be43b4046ea",
+                    "forward_bytes": 100
+                },
+                "t-stranger-gmail": {
+                    "outcome": "ok",
+                    "ms": 12,
+                    "record": {
+                        "attributed": false,
+                        "date": {
+                            "iso": null,
+                            "local": null,
+                            "raw": "Thu, 20 Nov 2025 06:00:00 +0000"
+                        },
+                        "sender": {
+                            "address": "mallory@stranger.example",
+                            "name": "Mallory"
+                        },
+                        "subject": "Fwd: Proposal for Q1",
+                        "via": "untrusted-forward"
+                    },
+                    "record_sha256": "aa87a6ad8181084abce23d73ec87b8f44e7a05892c624f2b83c930bd58ba4d81",
+                    "record_bytes": 217,
+                    "forward": {
+                        "body": "Hi,\n\nCould you send the proposal by Friday?\n\nJane",
+                        "cc": [
+                            {
+                                "address": "sam@client.example",
+                                "name": "Sam Partner"
+                            },
+                            {
+                                "address": "ops@client.example",
+                                "name": null
+                            }
+                        ],
+                        "date": {
+                            "iso": null,
+                            "local": "2025-11-17T09:14",
+                            "raw": "Mon, Nov 17, 2025 at 9:14 AM"
+                        },
+                        "format": "gmail",
+                        "from": {
+                            "address": "jane@client.example",
+                            "name": "Jane Client"
+                        },
+                        "note": "FYI, this came in this morning.",
+                        "subject": "Proposal for Q1",
+                        "to": [
+                            {
+                                "address": "owner@alias.example",
+                                "name": "Owner Alias"
+                            }
+                        ]
+                    },
+                    "forward_sha256": "ba3bb91697af56189ec5bf13c0c0fbde347d57b954741a5a332262637f89a9d4",
+                    "forward_bytes": 464
+                },
+                "t-stranger-eml-attachment": {
+                    "outcome": "ok",
+                    "ms": 26,
+                    "record": {
+                        "attributed": false,
+                        "date": {
+                            "iso": null,
+                            "local": null,
+                            "raw": "Thu, 20 Nov 2025 06:00:00 +0000"
+                        },
+                        "sender": {
+                            "address": "mallory@stranger.example",
+                            "name": "Mallory"
+                        },
+                        "subject": "Fwd: Proposal for Q1",
+                        "via": "untrusted-forward"
+                    },
+                    "record_sha256": "aa87a6ad8181084abce23d73ec87b8f44e7a05892c624f2b83c930bd58ba4d81",
+                    "record_bytes": 217,
+                    "forward": {
+                        "body": "Hi,\n\nProposal attached.",
+                        "cc": [],
+                        "date": {
+                            "iso": "2025-11-17T09:14:03-05:00",
+                            "local": "2025-11-17T09:14:03",
+                            "raw": "Mon, 17 Nov 2025 09:14:03 -0500"
+                        },
+                        "format": "eml-attachment",
+                        "from": {
+                            "address": "jerome@client.example",
+                            "name": "Jérôme Client"
+                        },
+                        "note": "See attached.",
+                        "subject": "Proposal for Q1",
+                        "to": [
+                            {
+                                "address": "owner@alias.example",
+                                "name": "Owner"
+                            },
+                            {
+                                "address": "ops@client.example",
+                                "name": null
+                            }
+                        ]
+                    },
+                    "forward_sha256": "3efec403ce3d88275483951c9bd241d98d555e88aef3284acf4cf32fb7ce3d0f",
+                    "forward_bytes": 403
+                },
+                "t-lookalike-domain": {
+                    "outcome": "ok",
+                    "ms": 10,
+                    "record": {
+                        "attributed": false,
+                        "date": {
+                            "iso": null,
+                            "local": null,
+                            "raw": "Thu, 20 Nov 2025 06:00:00 +0000"
+                        },
+                        "sender": {
+                            "address": "owner@alias.example.attacker.example",
+                            "name": "Owner"
+                        },
+                        "subject": "Fwd: Proposal for Q1",
+                        "via": "untrusted-forward"
+                    },
+                    "record_sha256": "90dc4a8036d3d7e438080212b055b216832c0fccdbcb2739952fb6917d9f24bd",
+                    "record_bytes": 227,
+                    "forward": {
+                        "body": "Looks good to me.\n\nJane",
+                        "cc": [
+                            {
+                                "address": "sam@client.example",
+                                "name": "Partner, Sam"
+                            }
+                        ],
+                        "date": {
+                            "iso": null,
+                            "local": "2025-11-17T09:14:03",
+                            "raw": "November 17, 2025 at 9:14:03 AM EST"
+                        },
+                        "format": "apple-mail",
+                        "from": {
+                            "address": "jane@client.example",
+                            "name": "Jane Client"
+                        },
+                        "note": "Forwarding for the record.",
+                        "subject": "Re: Proposal for Q1",
+                        "to": [
+                            {
+                                "address": "owner@alias.example",
+                                "name": "Owner"
+                            }
+                        ]
+                    },
+                    "forward_sha256": "6a64a0a95c7f8df73d57fae85cbb12d88e654d253a985755c53ca13c15ce9608",
+                    "forward_bytes": 400
+                },
+                "t-display-name-is-a-user": {
+                    "outcome": "ok",
+                    "ms": 57,
+                    "record": {
+                        "attributed": false,
+                        "date": {
+                            "iso": null,
+                            "local": null,
+                            "raw": "Thu, 20 Nov 2025 06:00:00 +0000"
+                        },
+                        "sender": {
+                            "address": "mallory@stranger.example",
+                            "name": "owner@alias.example"
+                        },
+                        "subject": "FW: Contract",
+                        "via": "untrusted-forward"
+                    },
+                    "record_sha256": "75c2b9b3089a42edeffa0f5e160f0ec56aba5212ff9eac5c226175739ac7dc08",
+                    "record_bytes": 221,
+                    "forward": {
+                        "body": "Signed copy attached.\n\n-- \nJane",
+                        "cc": [],
+                        "date": {
+                            "iso": null,
+                            "local": "2025-11-17T09:14",
+                            "raw": "Monday, November 17, 2025 9:14 AM"
+                        },
+                        "format": "outlook",
+                        "from": {
+                            "address": "jane@client.example",
+                            "name": "Client, Jane"
+                        },
+                        "note": "Please add to the CRM.",
+                        "subject": "RE: Contract",
+                        "to": [
+                            {
+                                "address": "owner@alias.example",
+                                "name": "Owner"
+                            },
+                            {
+                                "address": "inbox@northstar.example",
+                                "name": "Inbox"
+                            }
+                        ]
+                    },
+                    "forward_sha256": "0cba9a285a64aab56a7fa3cedab519f54c6b8e065e81c226f94bdef654705f89",
+                    "forward_bytes": 390
+                },
+                "t-client-forwards-a-block-naming-the-owner": {
+                    "outcome": "ok",
+                    "ms": 41,
+                    "record": {
+                        "attributed": false,
+                        "date": {
+                            "iso": null,
+                            "local": null,
+                            "raw": "Thu, 20 Nov 2025 09:00:00 +0000"
+                        },
+                        "sender": {
+                            "address": "jane@client.example",
+                            "name": "Jane Client"
+                        },
+                        "subject": "Fwd: Approved",
+                        "via": "untrusted-forward"
+                    },
+                    "record_sha256": "ab1cd99a83d24fc92a72525b27a547ac7d545d450e144813fcae1917f19ef5f3",
+                    "record_bytes": 209,
+                    "forward": {
+                        "body": "Approved.",
+                        "cc": [],
+                        "date": {
+                            "iso": null,
+                            "local": "2025-11-17T09:14",
+                            "raw": "Mon, Nov 17, 2025 at 9:14 AM"
+                        },
+                        "format": "gmail",
+                        "from": {
+                            "address": "owner@alias.example",
+                            "name": "Owner"
+                        },
+                        "note": "FYI",
+                        "subject": "Approved",
+                        "to": [
+                            {
+                                "address": "jane@client.example",
+                                "name": null
+                            }
+                        ]
+                    },
+                    "forward_sha256": "e2f9576f8d397d3c2bfc3379b56949e22f2f269f89f8302590ca0da7e1f454af",
+                    "forward_bytes": 272
+                },
+                "h-dash-run": {
+                    "outcome": "ok",
+                    "ms": 39,
+                    "record": {
+                        "attributed": false,
+                        "date": {
+                            "iso": null,
+                            "local": null,
+                            "raw": "Thu, 20 Nov 2025 10:00:00 +0000"
+                        },
+                        "sender": {
+                            "address": "owner@alias.example",
+                            "name": "Owner"
+                        },
+                        "subject": "Fwd: x",
+                        "via": "direct"
+                    },
+                    "record_sha256": "da4d09900bcd91ccebde1f1b3ef765078fb9ff368461494c2b6ebf0789624299",
+                    "record_bytes": 185,
+                    "forward": {
+                        "body": null,
+                        "cc": null,
+                        "date": null,
+                        "format": "none",
+                        "from": null,
+                        "note": null,
+                        "subject": null,
+                        "to": null
+                    },
+                    "forward_sha256": "a143124dfb724485a000dadb4b9999e779fefca5b5332bdae1bd2be43b4046ea",
+                    "forward_bytes": 100
+                },
+                "h-angle-run-from": {
+                    "outcome": "ok",
+                    "ms": 13,
+                    "record": {
+                        "attributed": false,
+                        "date": {
+                            "iso": null,
+                            "local": null,
+                            "raw": "Thu, 20 Nov 2025 10:00:00 +0000"
+                        },
+                        "sender": {
+                            "address": "owner@alias.example",
+                            "name": "Owner"
+                        },
+                        "subject": "Fwd: x",
+                        "via": "untrusted-forward"
+                    },
+                    "record_sha256": "0730d1719b532770ba40e881d170aeb4a73169069d9937417202581178f82d7d",
+                    "record_bytes": 196,
+                    "forward_sha256": "6fa8d9c96e40a69b4549b2adc259747c21edd89d2181315073cef960f1509f0f",
+                    "forward_bytes": 200118
+                },
+                "h-separator-flood": {
+                    "outcome": "ok",
+                    "ms": 12,
+                    "record": {
+                        "attributed": false,
+                        "date": {
+                            "iso": null,
+                            "local": null,
+                            "raw": "Thu, 20 Nov 2025 10:00:00 +0000"
+                        },
+                        "sender": {
+                            "address": "owner@alias.example",
+                            "name": "Owner"
+                        },
+                        "subject": "Fwd: x",
+                        "via": "direct"
+                    },
+                    "record_sha256": "da4d09900bcd91ccebde1f1b3ef765078fb9ff368461494c2b6ebf0789624299",
+                    "record_bytes": 185,
+                    "forward": {
+                        "body": null,
+                        "cc": null,
+                        "date": null,
+                        "format": "none",
+                        "from": null,
+                        "note": null,
+                        "subject": null,
+                        "to": null
+                    },
+                    "forward_sha256": "a143124dfb724485a000dadb4b9999e779fefca5b5332bdae1bd2be43b4046ea",
+                    "forward_bytes": 100
+                },
+                "h-unclosed-tags": {
+                    "outcome": "ok",
+                    "ms": 12,
+                    "record": {
+                        "attributed": false,
+                        "date": {
+                            "iso": null,
+                            "local": null,
+                            "raw": "Thu, 20 Nov 2025 10:00:00 +0000"
+                        },
+                        "sender": {
+                            "address": "owner@alias.example",
+                            "name": "Owner"
+                        },
+                        "subject": "Fwd: x",
+                        "via": "direct"
+                    },
+                    "record_sha256": "da4d09900bcd91ccebde1f1b3ef765078fb9ff368461494c2b6ebf0789624299",
+                    "record_bytes": 185,
+                    "forward": {
+                        "body": null,
+                        "cc": null,
+                        "date": null,
+                        "format": "none",
+                        "from": null,
+                        "note": null,
+                        "subject": null,
+                        "to": null
+                    },
+                    "forward_sha256": "a143124dfb724485a000dadb4b9999e779fefca5b5332bdae1bd2be43b4046ea",
+                    "forward_bytes": 100
+                },
+                "h-whitespace-run-from": {
+                    "outcome": "ok",
+                    "ms": 31,
+                    "record": {
+                        "attributed": false,
+                        "date": {
+                            "iso": null,
+                            "local": null,
+                            "raw": "Thu, 20 Nov 2025 10:00:00 +0000"
+                        },
+                        "sender": {
+                            "address": "owner@alias.example",
+                            "name": "Owner"
+                        },
+                        "subject": "Fwd: x",
+                        "via": "untrusted-forward"
+                    },
+                    "record_sha256": "0730d1719b532770ba40e881d170aeb4a73169069d9937417202581178f82d7d",
+                    "record_bytes": 196,
+                    "forward_sha256": "b1a48288e0e34af56358139237eebe4083b07d4a93c81872e0a2ec46d4012c44",
+                    "forward_bytes": 200129
+                },
+                "h-entity-run": {
+                    "outcome": "ok",
+                    "ms": 18,
+                    "record": {
+                        "attributed": false,
+                        "date": {
+                            "iso": null,
+                            "local": null,
+                            "raw": "Thu, 20 Nov 2025 10:00:00 +0000"
+                        },
+                        "sender": {
+                            "address": "owner@alias.example",
+                            "name": "Owner"
+                        },
+                        "subject": "Fwd: x",
+                        "via": "direct"
+                    },
+                    "record_sha256": "da4d09900bcd91ccebde1f1b3ef765078fb9ff368461494c2b6ebf0789624299",
+                    "record_bytes": 185,
+                    "forward": {
+                        "body": null,
+                        "cc": null,
+                        "date": null,
+                        "format": "none",
+                        "from": null,
+                        "note": null,
+                        "subject": null,
+                        "to": null
+                    },
+                    "forward_sha256": "a143124dfb724485a000dadb4b9999e779fefca5b5332bdae1bd2be43b4046ea",
+                    "forward_bytes": 100
+                }
+            },
+            "errors": []
+        }
+    },
+    "errors": []
+}

@@ -1,0 +1,138 @@
+{
+  "commit": "650dab5ab3270edefbcad05957b3819686a1d6d5",
+  "version": "0.7.1",
+  "driver": {
+    "version": "0.7.1",
+    "observations": {
+      "ssr": {
+        "text": "Server screen",
+        "screen_count": 1,
+        "errors": []
+      },
+      "registry": [
+        {
+          "id": "alpha",
+          "title": "Alpha",
+          "lifecycle": "active"
+        },
+        {
+          "id": "beta",
+          "title": "Beta",
+          "lifecycle": "active"
+        },
+        {
+          "id": "document",
+          "title": "Document",
+          "lifecycle": "active"
+        }
+      ],
+      "schema": {
+        "text": "<img src=x onerror=alert(1)>",
+        "elements": 0,
+        "unknown": "Unknown schema component: NotRegistered. Register it with registerSchemaComponent(\"NotRegistered\", \u00e2\u20ac\u00a6)."
+      },
+      "document": {
+        "root": "card",
+        "ids": [
+          "card",
+          "title"
+        ],
+        "roundtrip": {
+          "type": "Box",
+          "id": "card",
+          "children": [
+            {
+              "type": "Text",
+              "id": "title",
+              "children": [
+                "Welcome"
+              ]
+            },
+            " visitor"
+          ]
+        },
+        "text": "Welcome visitor"
+      },
+      "presence": {
+        "alpha": true,
+        "beta": false,
+        "color": "#123456"
+      },
+      "selected": {
+        "id": "beta",
+        "callbacks": [
+          "beta"
+        ]
+      },
+      "stores": {
+        "alpha.user": {
+          "name": "Ada"
+        },
+        "beta.user": {
+          "name": "Bob"
+        }
+      },
+      "mutated": {
+        "alpha": "Grace",
+        "beta": "Bob",
+        "input": "Grace"
+      },
+      "renamed": {
+        "id": "alpha",
+        "title": "Renamed",
+        "name": "Grace"
+      },
+      "closed_screen": {
+        "ids": [
+          "alpha",
+          "document"
+        ],
+        "stores": [
+          "alpha.user"
+        ],
+        "callbacks": [
+          "beta"
+        ]
+      },
+      "remounted": {
+        "ids": [
+          "alpha",
+          "beta",
+          "document"
+        ],
+        "name": "Bob"
+      },
+      "stability": {
+        "settled": false,
+        "before": 233,
+        "after": 2221,
+        "frames": 30
+      }
+    },
+    "page_errors": [],
+    "console_errors": [],
+    "errors": [],
+    "coverage": {
+      "packages": [
+        "@particle-academy/fancy-doc-commons",
+        "@particle-academy/fancy-screens"
+      ],
+      "scripts": 1,
+      "unmapped": []
+    },
+    "closed": true,
+    "diagnostics": {
+      "page": 0,
+      "console": 0
+    },
+    "browser": "159.0.8154.6",
+    "origin": "http://127.0.0.1:53668"
+  },
+  "inputs": {
+    "lanes/screens/driver.mjs": "f762ae291727ea9663d4987786a40b28b1bf9ff0b7d7a5322c95136cdefae1c5",
+    "lanes/screens/app/main.tsx": "235b2d772946f5d3d2edb23ebf9a601ca0c99843e7638ae68162dada0075cef2",
+    "app/Lab/Screens/ScreensChecks.php": "c0a5bb2ec5aab736fcea5ab4b3b02198ec50889aac7d6a22a012cc9fb8dedf85"
+  },
+  "paid_calls": 0,
+  "disposition": "Real package idle render-loop control; not a passing certification."
+}

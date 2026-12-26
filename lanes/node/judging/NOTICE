@@ -1,0 +1,23 @@
+html-validate 11.21.0
+Copyright (c) David Sveningsson and contributors.
+Licensed under the MIT licence.
+
+Installed UNMODIFIED from the npm registry, pinned exactly in package.json and
+package-lock.json in this directory, for the judging gates' sidecar only
+(lanes/node/judging/gates.mjs, gate G9 "HTML validity"). It never ships to any
+consumer and is not a dependency of the lab application.
+
+  published 2026-11-09T01:45:09Z (npm view html-validate time, read 2026-11-12)
+
+Approved by the owner on 2026-11-12 (ForceTheQuestion q_8f0358c6), relayed to
+the implementing agent by the coordinator; the agent did not see the question
+itself. Scope: the lab sidecar only, pinned at 11.21.0.
+
+Transitive packages the lockfile installs (12, read from package-lock.json):
+  @html-validate/stylish 6.1.0 MIT, @sidvind/better-ajv-errors 7.0.0 Apache-2.0,
+  ajv 8.20.0 MIT, fast-deep-equal 3.1.3 MIT, fast-uri 3.1.9 BSD-3-Clause,
+  json-schema-traverse 1.0.0 MIT, kleur 4.1.5 MIT, kleur 3.0.3 MIT (under
+  prompts), prompts 2.4.2 MIT, require-from-string 2.0.2 MIT, semver 7.8.6 ISC,
+  sisteransi 1.0.5 MIT.
+
+Install: npm ci --ignore-scripts --prefix lanes/node/judging

@@ -1,0 +1,180 @@
+# Restoring fixture candidates
+
+`php artisan lab:install-candidate <repo> <commit>` preserves the previously
+recorded fixture candidate before installing its replacement. The new entry
+contains its exact predecessor and SHA-256 fingerprints of that entry and its
+artifact. PHP source trees, npm tarballs packed for fixture projects, and isolated
+npm/Python fixture environments are supported. Every replacement gets its own directory, so reinstalling a commit
+or packing two commits with the same npm version cannot overwrite the baseline.
+
+`php artisan lab:install-candidate <repo> --restore` verifies the saved artifact
+before replacing the current entry with that exact predecessor. Repeated swaps
+unwind one at a time. No network request, package rebuild or artifact deletion
+is needed to restore a retained fixture. If the first installation explicitly
+recorded that no candidate existed, restore removes only that entry and reports
+that artifact files remain. Referenced predecessors remain protected from normal
+`lab:gc` collection; unreferenced files are collected under the normal policy.
+
+Legacy entries have no trustworthy record of their predecessor. Restore refuses
+them instead of assuming there was no release and deleting the candidate. A
+missing, changed, unreadable or misplaced artifact also causes refusal. Preserve
+the candidate entry and files, then recover from an independently verified
+snapshot in a coordinated release window. Installing a new supported fixture
+over a valid legacy candidate records that candidate as the new restore target.
+
+Sidecar and HTTP guard npm candidates install into their own runtime directories;
+the fixture's ESM imports resolve there, and coverage refuses a first-party module
+from another directory. Python candidates use fresh virtual environments seeded
+with verified copies of the lanes environment's existing site-packages, retaining
+the fixture's approved framework versions. pip replaces the candidate only inside
+that copy, and PEP 610 is read back before publishing its state. No shared npm or
+Python environment is changed. Python runs disable bytecode writes (including
+under isolated `-I` execution), so execution does not alter retained bytes.
+
+A replacement over a legacy shared npm/Python candidate first verifies its actual
+installed version and integrity/PEP 610 commit and fingerprints the preserved
+installation. Restore returns its exact entry only while those bytes still match.
+The isolated predecessor's full environment is verified before selection and
+restore. A changed shared baseline refuses; it is never silently reinstalled or
+overwritten. Legacy entries still cannot restore an unknown earlier predecessor.
+An unreadable, linked or otherwise unverifiable dependency tree also refuses.
+Shared Composer candidates use the exact dependency snapshots described below.
+Other non-fixture npm/Cargo release restores retain their existing
+behavior. `--into=site-project` is a separate path and is unchanged.
+
+Candidate operations lock the shared state file's adjacent `.lock` file for
+the whole transaction, then atomically publish and read back state. Do not
+remove the lock file. A competing command waits up to 30 seconds, then refuses
+with a retry message. Failed installations retain the preceding state and
+artifact; staged files can remain for later garbage collection. No restore
+command can reconstruct a predecessor that was already lost by an older version.
+
+Candidate cleanup follows the installer's complete fixture-root registry, plus
+the kit-host candidate store. A path referenced by a live entry or any nested
+restore record keeps its whole containing candidate environment, including its
+dependencies, regardless of age. Only old unreferenced candidates enter the
+normal GC plan; fresh installations stay. Unreadable candidate records keep all
+candidates, and the existing containment and link refusals still apply. Shared
+lanes virtualenvs and working fixture projects are outside that candidate sweep.
+
+The lane job persists the npm provenance already measured by the fixture runner
+from its selected environment. It does not replace that evidence with a lookup
+in the shared node_modules or a later candidate state. Nonempty npm coverage
+without the runner's measured provenance records an explicit error and cannot
+certify the missing package. The job skips npm state when a run reports no npm
+coverage.
+
+`holy-sheet-py` document candidates also use retained Python environments,
+stored beside the configured lanes venv under `<python_venv>-candidates`.
+Workbook schema, validation, writing, reading and package provenance use the
+selected interpreter. Restore changes only the verified candidate selection;
+it does not reinstall the previous PyPI version. Both private and shared
+document Python runs use `-I -B`, so ambient Python paths and bytecode writes
+cannot replace or modify the measured environment. A writer imported from
+outside that venv refuses. The new candidate store follows the normal GC policy,
+including complete nested-predecessor retention. Other document writers keep
+their existing installation path. Old shared entries without recorded exact
+history refuse unchanged and need an independently verified recovery snapshot.
+
+When no earlier candidate entry exists, the installation also fingerprints the
+whole shared Python fallback, including bytecode. It checks those bytes again
+before publishing the candidate and before returning to that fallback. If
+another operation changes them, restore refuses and preserves the current
+candidate selection and changed shared files. An intact private predecessor can
+still be restored without selecting the shared fallback.
+
+Document lanes retain their existing review policy: `--review-policy=checks`
+is refused for documents. Selecting a reference builder does not enable a
+checks-only document run. Use the normal document review policy; this restore
+change does not add a new judging mode.
+
+## Shared Composer candidates
+
+For a package installed into the lab's own Composer tree, installation first
+preserves `composer.json`, `composer.lock`, the complete `vendor` tree,
+`bootstrap/cache` and `public/vendor`. This includes original absence, empty
+directories, mode bits and generated autoload/discovery bytes. Internal file
+links retain their literal targets; directory links, junctions, links outside
+their component and other unverifiable objects refuse before installation.
+
+The same candidate-state lock covers the snapshot, Composer operation,
+readback of the exact requested SHA and publication of the new entry. A failed
+install or wrong SHA restores the verified pre-install dependency and selection
+bytes, or reports a recovery refusal and retains its journal. It never reports
+success for an unverified rollback.
+
+`--restore` verifies the saved record and full baseline, then checks that the
+current dependency tree still matches that installation. It stages the baseline,
+retains the outgoing components and swaps the verified files into place. No
+Composer command, version-range resolution, download or autoload regeneration
+runs during restore. The previous candidate entry and original raw selection
+bytes are restored when other entries have not changed; unrelated candidate
+entries are preserved. A failure during the swap recovers the outgoing state
+only while its bytes and selection still match this transaction. Unexpected
+foreign changes cause a loud refusal, with every recovery tree retained.
+
+Because Composer candidates share the whole dependency tree, restore different
+Composer packages in reverse installation order. A newer installation's bytes
+must never be overwritten by restoring an older package first. Existing legacy
+entries without an exact snapshot cannot reconstruct a prior baseline and
+refuse restore unchanged. Installing a new candidate over one preserves the
+exact current files and legacy entry as its predecessor; that does not create
+the legacy entry's missing earlier history.
+
+Recovery records live under `storage/app/composer-candidate-history`. They are
+private recovery evidence, outside normal fixture-candidate GC. Do not delete
+them, their outgoing trees or a `pending.json` marker. An interrupted transaction
+blocks subsequent Composer candidate operations until its evidence is reviewed
+in a coordinated window. Snapshots consume disk space; installation and restore
+require room for verified copies and refuse when space is insufficient. No
+automatic cleanup or recovery override is provided. Coordinate all other
+Composer writes with candidate operations; the lock serializes the public lab
+installer, not external package-manager invocations.
+
+## Python source verification and exact shared recovery
+
+Shared Python candidate installation preserves the entire configured venv and
+the raw candidate registry before invoking pip. Restore swaps back that verified
+snapshot without pip, PyPI, a version-range resolution or bytecode regeneration.
+The venv must be an independent physical directory inside the application.
+Preserved files include source timestamps, modes, bytecode and literal link
+targets. `lib64 -> lib` is admitted only at the venv root. Interpreter links in
+`bin/python`, `python3`, versioned aliases and CPython 3.14's exact `𝜋thon`
+(U+1D70B) alias must resolve to the configured trusted Python interpreter; its
+file hash is pinned in the recovery record. Similar-looking names are refused.
+The 3.14 alias is defined in [CPython's venv source](https://github.com/python/cpython/blob/v3.14.0/Lib/venv/__init__.py#L295-L296).
+Other directory aliases, junctions and external targets refuse.
+
+If installation fails and its rollback also fails, recovering the outgoing
+candidate tree does not count as restoring the baseline. The pending journal
+remains blocking. Every ecosystem's candidate operation refuses while either a
+Python or Composer recovery is unfinished. Keep the journal and every recovery
+tree for an operator to inspect; there is no recovery override. New installations
+can preserve a legacy entry and its exact current files, but cannot invent that
+entry's missing earlier history. Shared Python packages unwind in reverse order.
+
+Both shared and retained Python installs freeze a fresh raw Git source plan
+before pip changes the environment. An isolated `-I -S -B` process reads the
+selected commit's blobs and static `pyproject.toml` entry points. The existing
+approved pip generates independent expected launcher bytes in a private
+directory before installation, including the Windows executable wrapper. Each
+pip operation alone gets `SOURCE_DATE_EPOCH=315532800` (the first ZIP date), so
+the wrapper's ZIP timestamp is deterministic. This does not change the owner's
+environment or any run budget. The expected plan's SHA-256 is held across pip.
+
+pip uses `--force-reinstall --no-deps --no-cache-dir` with Git line-ending
+conversion disabled. The fixture's seeded dependencies retain their original
+source timestamps and bytes. A second isolated process reads metadata without
+initialising site-packages, checks the exact repository and commit, compares
+installed source with root/src Git blobs, verifies launcher content against the
+pre-install template, and checks any Python bytecode against its verified
+source. Duplicate ownership, unrecorded package files, changed expectations,
+dynamic launcher declarations and unverifiable packaging transformations
+refuse. Compact source plans and readback receipts remain with the candidate or
+transaction. A retained environment's existing artifact fingerprint protects
+those receipts and its complete installed tree.
+
+This establishes correspondence with a selected source commit and preserves the
+captured installation. It is not a sandbox for hostile package build code: pip
+and the installer run under the same operating-system account. Coordinate other
+package-manager writes; the lab state lock cannot serialize external commands.

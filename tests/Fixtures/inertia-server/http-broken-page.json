@@ -1,0 +1,443 @@
+{
+    "schema": "flabs.inertia-server.v1",
+    "origin": "http:\/\/127.0.0.1:54497",
+    "browser": [],
+    "http": {
+        "first": {
+            "status": 200,
+            "headers": {
+                "content-type": "text\/html; charset=utf-8",
+                "vary": "X-Inertia"
+            },
+            "body": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>Protocol &lt;&amp;&gt; fixture<\/title><script type=\"module\" src=\"\/assets\/app.js\"><\/script><\/head><body><script data-page=\"app\" type=\"application\/json\">{\"component\": \"Home\", \"props\": {\"title\": \"Start\", \"unsafe\": \"<\/script><script data-lab-page>globalThis.__page_injected=1<\/script>&'\\\"\"}, \"url\": \"\/\", \"version\": \"build-one\"}<\/script><div id=\"app\" data-page='{\"component\": \"Home\", \"props\": {\"title\": \"Start\", \"unsafe\": \"<\/script><script data-lab-page>globalThis.__page_injected=1<\/script>&'\\\"\"}, \"url\": \"\/\", \"version\": \"build-one\"}'><\/div><\/body><\/html>",
+            "data": null,
+            "page": null,
+            "page_source": "{\"component\": \"Home\", \"props\": {\"title\": \"Start\", \"unsafe\": \""
+        },
+        "visit": {
+            "status": 200,
+            "headers": {
+                "content-type": "application\/json; charset=utf-8",
+                "x-inertia": "true",
+                "vary": "X-Inertia"
+            },
+            "body": "{\"component\": \"Users\", \"props\": {\"title\": \"Users\", \"counter\": 1, \"omitted\": \"not requested\"}, \"url\": \"\/users\", \"version\": \"build-one\"}",
+            "data": {
+                "component": "Users",
+                "props": {
+                    "title": "Users",
+                    "counter": 1,
+                    "omitted": "not requested"
+                },
+                "url": "\/users",
+                "version": "build-one"
+            },
+            "page": null,
+            "page_source": null
+        },
+        "partial": {
+            "status": 200,
+            "headers": {
+                "content-type": "application\/json; charset=utf-8",
+                "x-inertia": "true",
+                "vary": "X-Inertia"
+            },
+            "body": "{\"component\": \"Users\", \"props\": {\"counter\": 2}, \"url\": \"\/users\", \"version\": \"build-one\"}",
+            "data": {
+                "component": "Users",
+                "props": {
+                    "counter": 2
+                },
+                "url": "\/users",
+                "version": "build-one"
+            },
+            "page": null,
+            "page_source": null
+        },
+        "plain_partial": {
+            "status": 200,
+            "headers": {
+                "content-type": "text\/html; charset=utf-8",
+                "vary": "X-Inertia"
+            },
+            "body": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>Protocol &lt;&amp;&gt; fixture<\/title><script type=\"module\" src=\"\/assets\/app.js\"><\/script><\/head><body><script data-page=\"app\" type=\"application\/json\">{\"component\": \"Users\", \"props\": {\"title\": \"Users\", \"counter\": 3, \"omitted\": \"not requested\"}, \"url\": \"\/users\", \"version\": \"build-one\"}<\/script><div id=\"app\" data-page='{\"component\": \"Users\", \"props\": {\"title\": \"Users\", \"counter\": 3, \"omitted\": \"not requested\"}, \"url\": \"\/users\", \"version\": \"build-one\"}'><\/div><\/body><\/html>",
+            "data": null,
+            "page": {
+                "component": "Users",
+                "props": {
+                    "title": "Users",
+                    "counter": 3,
+                    "omitted": "not requested"
+                },
+                "url": "\/users",
+                "version": "build-one"
+            },
+            "page_source": "{\"component\": \"Users\", \"props\": {\"title\": \"Users\", \"counter\": 3, \"omitted\": \"not requested\"}, \"url\": \"\/users\", \"version\": \"build-one\"}"
+        },
+        "form": {
+            "status": 200,
+            "headers": {
+                "content-type": "application\/json; charset=utf-8",
+                "x-inertia": "true",
+                "vary": "X-Inertia"
+            },
+            "body": "{\"component\": \"Form\", \"props\": {\"title\": \"Form\", \"errors\": {\"name\": \"Name required\", \"address.city\": \"City required\"}}, \"url\": \"\/\", \"version\": \"build-one\"}",
+            "data": {
+                "component": "Form",
+                "props": {
+                    "title": "Form",
+                    "errors": {
+                        "name": "Name required",
+                        "address.city": "City required"
+                    }
+                },
+                "url": "\/",
+                "version": "build-one"
+            },
+            "page": null,
+            "page_source": null
+        },
+        "redirects": {
+            "PUT": {
+                "status": 303,
+                "location": "\/users"
+            },
+            "DELETE": {
+                "status": 303,
+                "location": "\/users"
+            }
+        },
+        "stale": {
+            "status": 409,
+            "headers": {
+                "x-inertia-location": "\/users",
+                "x-inertia-version": "build-one",
+                "vary": "X-Inertia"
+            },
+            "body": "",
+            "data": null,
+            "page": null,
+            "page_source": null,
+            "handler_delta": 0
+        },
+        "back": {
+            "same": {
+                "status": 303,
+                "location": "\/form?x=1",
+                "referer": "http:\/\/127.0.0.1:54497\/form?x=1"
+            },
+            "foreign": {
+                "status": 303,
+                "location": "\/fallback",
+                "referer": "https:\/\/elsewhere.invalid\/form"
+            },
+            "port": {
+                "status": 303,
+                "location": "\/fallback",
+                "referer": "http:\/\/127.0.0.1:54498\/form?x=1"
+            }
+        },
+        "location": [
+            {
+                "id": "external",
+                "status": 409,
+                "location": "https:\/\/example.invalid\/guide"
+            },
+            {
+                "id": "relative",
+                "status": 409,
+                "location": "\/users"
+            },
+            {
+                "id": "script",
+                "status": 422,
+                "location": null
+            },
+            {
+                "id": "data",
+                "status": 422,
+                "location": null
+            },
+            {
+                "id": "vbs",
+                "status": 422,
+                "location": null
+            },
+            {
+                "id": "cr",
+                "status": 422,
+                "location": null
+            },
+            {
+                "id": "lf",
+                "status": 422,
+                "location": null
+            },
+            {
+                "id": "tab",
+                "status": 422,
+                "location": null
+            },
+            {
+                "id": "nul",
+                "status": 422,
+                "location": null
+            }
+        ],
+        "plain_location": [
+            {
+                "id": "external",
+                "status": 302,
+                "location": "https:\/\/example.invalid\/guide"
+            },
+            {
+                "id": "relative",
+                "status": 302,
+                "location": "\/users"
+            },
+            {
+                "id": "script",
+                "status": 422,
+                "location": null
+            },
+            {
+                "id": "data",
+                "status": 422,
+                "location": null
+            },
+            {
+                "id": "vbs",
+                "status": 422,
+                "location": null
+            },
+            {
+                "id": "cr",
+                "status": 422,
+                "location": null
+            },
+            {
+                "id": "lf",
+                "status": 422,
+                "location": null
+            },
+            {
+                "id": "tab",
+                "status": 422,
+                "location": null
+            },
+            {
+                "id": "nul",
+                "status": 422,
+                "location": null
+            }
+        ]
+    },
+    "http_complete": true,
+    "http_errors": [],
+    "console_errors": [],
+    "console_events": [],
+    "page_errors": [],
+    "errors": [],
+    "state": {
+        "version": "build-one",
+        "counter": 3,
+        "requests": [
+            {
+                "method": "GET",
+                "path": "\/",
+                "inertia": null,
+                "version": null
+            },
+            {
+                "method": "GET",
+                "path": "\/users",
+                "inertia": "true",
+                "version": "build-one"
+            },
+            {
+                "method": "GET",
+                "path": "\/users",
+                "inertia": "true",
+                "version": "build-one"
+            },
+            {
+                "method": "GET",
+                "path": "\/users",
+                "inertia": null,
+                "version": null
+            },
+            {
+                "method": "POST",
+                "path": "\/form",
+                "inertia": "true",
+                "version": "build-one"
+            },
+            {
+                "method": "PUT",
+                "path": "\/mutate\/put",
+                "inertia": "true",
+                "version": "build-one"
+            },
+            {
+                "method": "DELETE",
+                "path": "\/mutate\/delete",
+                "inertia": "true",
+                "version": "build-one"
+            },
+            {
+                "method": "GET",
+                "path": "\/__lab\/state",
+                "inertia": null,
+                "version": null
+            },
+            {
+                "method": "GET",
+                "path": "\/users",
+                "inertia": "true",
+                "version": "old-build"
+            },
+            {
+                "method": "GET",
+                "path": "\/__lab\/state",
+                "inertia": null,
+                "version": null
+            },
+            {
+                "method": "GET",
+                "path": "\/back",
+                "inertia": "true",
+                "version": null
+            },
+            {
+                "method": "GET",
+                "path": "\/back",
+                "inertia": "true",
+                "version": null
+            },
+            {
+                "method": "GET",
+                "path": "\/back",
+                "inertia": "true",
+                "version": null
+            },
+            {
+                "method": "GET",
+                "path": "\/location",
+                "inertia": "true",
+                "version": null
+            },
+            {
+                "method": "GET",
+                "path": "\/location",
+                "inertia": null,
+                "version": null
+            },
+            {
+                "method": "GET",
+                "path": "\/location",
+                "inertia": "true",
+                "version": null
+            },
+            {
+                "method": "GET",
+                "path": "\/location",
+                "inertia": null,
+                "version": null
+            },
+            {
+                "method": "GET",
+                "path": "\/location",
+                "inertia": "true",
+                "version": null
+            },
+            {
+                "method": "GET",
+                "path": "\/location",
+                "inertia": null,
+                "version": null
+            },
+            {
+                "method": "GET",
+                "path": "\/location",
+                "inertia": "true",
+                "version": null
+            },
+            {
+                "method": "GET",
+                "path": "\/location",
+                "inertia": null,
+                "version": null
+            },
+            {
+                "method": "GET",
+                "path": "\/location",
+                "inertia": "true",
+                "version": null
+            },
+            {
+                "method": "GET",
+                "path": "\/location",
+                "inertia": null,
+                "version": null
+            },
+            {
+                "method": "GET",
+                "path": "\/location",
+                "inertia": "true",
+                "version": null
+            },
+            {
+                "method": "GET",
+                "path": "\/location",
+                "inertia": null,
+                "version": null
+            },
+            {
+                "method": "GET",
+                "path": "\/location",
+                "inertia": "true",
+                "version": null
+            },
+            {
+                "method": "GET",
+                "path": "\/location",
+                "inertia": null,
+                "version": null
+            },
+            {
+                "method": "GET",
+                "path": "\/location",
+                "inertia": "true",
+                "version": null
+            },
+            {
+                "method": "GET",
+                "path": "\/location",
+                "inertia": null,
+                "version": null
+            },
+            {
+                "method": "GET",
+                "path": "\/location",
+                "inertia": "true",
+                "version": null
+            },
+            {
+                "method": "GET",
+                "path": "\/location",
+                "inertia": null,
+                "version": null
+            },
+            {
+                "method": "GET",
+                "path": "\/__lab\/state",
+                "inertia": null,
+                "version": null
+            }
+        ]
+    },
+    "driver_exit": 0,
+    "host_exit": 0,
+    "port_closed": true,
+    "host_errors": []
+}

@@ -1,0 +1,554 @@
+{
+  "family": "x-files",
+  "cases": [
+    {
+      "id": "robots-written",
+      "op": "robots",
+      "args": {
+        "steps": [
+          [
+            "userAgent",
+            "*"
+          ],
+          [
+            "disallow",
+            "/drafts"
+          ],
+          [
+            "userAgent",
+            "GPTBot"
+          ],
+          [
+            "allow",
+            "/"
+          ],
+          [
+            "protect",
+            "/admin",
+            "/internal"
+          ],
+          [
+            "sitemap",
+            "https://example.com/sitemap.xml"
+          ]
+        ],
+        "asks": [
+          [
+            "/admin/users",
+            "GPTBot"
+          ],
+          [
+            "/drafts/1",
+            "GPTBot"
+          ],
+          [
+            "/drafts/1",
+            "OtherBot"
+          ],
+          [
+            "/",
+            "OtherBot"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "robots-reopened",
+      "op": "robots",
+      "args": {
+        "steps": [
+          [
+            "userAgent",
+            "*"
+          ],
+          [
+            "protect",
+            "/admin"
+          ],
+          [
+            "allow",
+            "/admin",
+            "/admin*",
+            "/admin/",
+            "/admin$",
+            "/*admin",
+            "/admin/public"
+          ]
+        ],
+        "asks": [
+          [
+            "/admin",
+            "AnyBot"
+          ],
+          [
+            "/admin/",
+            "AnyBot"
+          ],
+          [
+            "/admin/public/logo.png",
+            "AnyBot"
+          ],
+          [
+            "/admin/secret",
+            "AnyBot"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "robots-edited",
+      "op": "robots",
+      "args": {
+        "steps": [
+          [
+            "userAgent",
+            "GPTBot"
+          ],
+          [
+            "allow",
+            "/admin/",
+            "/"
+          ],
+          [
+            "protect",
+            "/admin"
+          ],
+          [
+            "userAgent",
+            "CCBot"
+          ],
+          [
+            "allow",
+            "/"
+          ]
+        ],
+        "asks": [
+          [
+            "/admin/x",
+            "CCBot"
+          ],
+          [
+            "/admin/x",
+            "NobodyNamedMe"
+          ],
+          [
+            "/blog",
+            "NobodyNamedMe"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "robots-config",
+      "op": "file",
+      "args": {
+        "kind": "robots",
+        "config": {
+          "groups": [
+            {
+              "userAgent": [
+                "GPTBot",
+                "CCBot"
+              ],
+              "disallow": [
+                "/drafts"
+              ],
+              "allow": [
+                "/"
+              ],
+              "crawlDelay": 5
+            }
+          ],
+          "sitemaps": [
+            "https://example.com/a.xml",
+            "https://example.com/b.xml"
+          ],
+          "host": "example.com",
+          "protect": [
+            "/admin"
+          ]
+        }
+      }
+    },
+    {
+      "id": "robots-injected",
+      "op": "file",
+      "args": {
+        "kind": "robots",
+        "config": {
+          "groups": [
+            {
+              "userAgent": [
+                "GoodBot\nAllow: /admin"
+              ],
+              "disallow": [
+                "/x\nAllow: /"
+              ]
+            }
+          ],
+          "sitemaps": [
+            "https://example.com/s.xml\nUser-agent: EvilBot"
+          ]
+        }
+      }
+    },
+    {
+      "id": "policy-precedence",
+      "op": "allowed",
+      "args": {
+        "robots": "# their file\nUser-agent: *\nDisallow: /private\nAllow: /private/press\nDisallow: /tie\nAllow: /tie\nDisallow: /*.pdf$\nDisallow: /*?session=\n\nUser-agent: FriendBot\nDisallow: /only-this\n",
+        "asks": [
+          [
+            "/private/plans",
+            "MyCrawler"
+          ],
+          [
+            "/private/press/2026",
+            "MyCrawler"
+          ],
+          [
+            "/tie",
+            "MyCrawler"
+          ],
+          [
+            "/files/a.pdf",
+            "MyCrawler"
+          ],
+          [
+            "/files/a.pdf.html",
+            "MyCrawler"
+          ],
+          [
+            "/shop?session=1",
+            "MyCrawler"
+          ],
+          [
+            "/nothing-matches",
+            "MyCrawler"
+          ],
+          [
+            "/private/plans",
+            "FriendBot"
+          ],
+          [
+            "/only-this",
+            "FriendBot"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "policy-groups",
+      "op": "allowed",
+      "args": {
+        "robots": "User-agent: ABot\r\nuser-agent: BBot\r\nDISALLOW: /shared # not for bots\r\n\r\nUser-agent: OpenBot\r\nDisallow:\r\n\r\nUser-agent: *\r\nDisallow: /\r\n",
+        "asks": [
+          [
+            "/shared/x",
+            "abot"
+          ],
+          [
+            "/shared/x",
+            "BBot"
+          ],
+          [
+            "/other",
+            "BBot"
+          ],
+          [
+            "/anything",
+            "OpenBot"
+          ],
+          [
+            "/anything",
+            "Stranger"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "policy-utf8",
+      "op": "allowed",
+      "args": {
+        "robots": "User-agent: *\nDisallow: /éé\nAllow: /*é\n",
+        "asks": [
+          [
+            "/éé",
+            "MyCrawler"
+          ],
+          [
+            "/é",
+            "MyCrawler"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "policy-empty",
+      "op": "allowed",
+      "args": {
+        "robots": "<html><body>404</body></html>",
+        "asks": [
+          [
+            "/admin",
+            "MyCrawler"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "policy-hostile",
+      "op": "allowed-long",
+      "args": {
+        "stars": 40,
+        "length": 20000
+      }
+    },
+    {
+      "id": "security",
+      "op": "file",
+      "args": {
+        "kind": "security",
+        "config": {
+          "contact": [
+            "mailto:security@example.com",
+            "https://example.com/report"
+          ],
+          "expires": "2099-06-30T12:00:00+02:00",
+          "encryption": [
+            "https://example.com/pgp.txt"
+          ],
+          "acknowledgments": [
+            "https://example.com/thanks"
+          ],
+          "preferredLanguages": [
+            "en",
+            "es"
+          ],
+          "canonical": "https://example.com/.well-known/security.txt",
+          "policy": "https://example.com/policy",
+          "hiring": "https://example.com/jobs"
+        }
+      }
+    },
+    {
+      "id": "security-stale",
+      "op": "issues",
+      "args": {
+        "kind": "security",
+        "config": {
+          "expires": "2020-01-01T00:00:00Z"
+        }
+      }
+    },
+    {
+      "id": "security-empty",
+      "op": "issues",
+      "args": {
+        "kind": "security",
+        "config": {}
+      }
+    },
+    {
+      "id": "security-bad-date",
+      "op": "file",
+      "args": {
+        "kind": "security",
+        "config": {
+          "contact": [
+            "mailto:a@example.com"
+          ],
+          "expires": "not a date"
+        }
+      }
+    },
+    {
+      "id": "security-injected",
+      "op": "file",
+      "args": {
+        "kind": "security",
+        "config": {
+          "contact": [
+            "mailto:a@example.com\r\nExpires: 2100-01-01T00:00:00Z"
+          ],
+          "expires": "2099-01-01T00:00:00Z"
+        }
+      }
+    },
+    {
+      "id": "llms",
+      "op": "file",
+      "args": {
+        "kind": "llms",
+        "config": {
+          "title": "Example",
+          "summary": "Machine-readable index of this site.",
+          "details": "First line.\nSecond line.",
+          "sections": [
+            {
+              "name": "Docs",
+              "links": [
+                {
+                  "title": "Guide",
+                  "url": "https://example.com/guide",
+                  "notes": "start here"
+                },
+                {
+                  "title": "API",
+                  "url": "https://example.com/api"
+                }
+              ]
+            },
+            {
+              "name": "Optional",
+              "links": [
+                {
+                  "title": "Blog",
+                  "url": "https://example.com/blog"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "llms-injected",
+      "op": "file",
+      "args": {
+        "kind": "llms",
+        "config": {
+          "title": "A\n# B",
+          "sections": [
+            {
+              "name": "Docs",
+              "links": [
+                {
+                  "title": "x\n## Evil",
+                  "url": ""
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "humans",
+      "op": "file",
+      "args": {
+        "kind": "humans",
+        "config": {
+          "sections": [
+            {
+              "name": "TEAM",
+              "entries": {
+                "Developer": "Ada",
+                "Site": "@ada"
+              }
+            },
+            {
+              "name": "THANKS",
+              "entries": {
+                "Name": "Grace\nHopper"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "sitemap",
+      "op": "file",
+      "args": {
+        "kind": "sitemap",
+        "config": {
+          "urls": [
+            {
+              "loc": "https://example.com/?a=1&b=<2>\"'",
+              "lastmod": "2026-01-01",
+              "changefreq": "daily",
+              "priority": 0.8
+            },
+            {
+              "loc": "https://example.com/ünï",
+              "priority": 1,
+              "lastmod": "2026</lastmod>"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "agents",
+      "op": "file",
+      "args": {
+        "kind": "agents",
+        "config": {
+          "title": "Example",
+          "path": "/.well-known/agents.md",
+          "intro": "Hello.\nAgents welcome.",
+          "capabilities": [
+            "read docs",
+            "search\n- Policy: none"
+          ],
+          "contact": [
+            "agents@example.com"
+          ],
+          "policy": "https://example.com/agents"
+        }
+      }
+    },
+    {
+      "id": "registry",
+      "op": "registry",
+      "args": {
+        "files": [
+          [
+            "robots",
+            {
+              "protect": [
+                "/admin"
+              ]
+            }
+          ],
+          [
+            "humans",
+            {}
+          ],
+          [
+            "agents",
+            {
+              "title": " "
+            }
+          ],
+          [
+            "sitemap",
+            {
+              "urls": [
+                {
+                  "loc": ""
+                }
+              ]
+            }
+          ]
+        ],
+        "serve": [
+          "/robots.txt",
+          "robots.txt",
+          "/nope.txt"
+        ]
+      }
+    },
+    {
+      "id": "registry-empty",
+      "op": "registry",
+      "args": {
+        "files": [],
+        "serve": [
+          "/robots.txt"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,318 @@
+{
+  "version": 1,
+  "brief": {
+    "slug": "nonprofit-donation-site-images-v1",
+    "digest": "f23f58a61e0ebc2b21da1ccfa31aaf8e9ac4f032b7f35c0423f64f582f3005de"
+  },
+  "assetSetVersion": 1,
+  "assets": [
+    {
+      "handle": "hero",
+      "role": "hero",
+      "alt": "Open blank-paged books and a book bag on a table.",
+      "synthetic": true,
+      "master": {
+        "file": "69282d52b5bdf9c79234f06e50a5e857d872eb2f312242f142fba371ad0161f6.png",
+        "sha256": "69282d52b5bdf9c79234f06e50a5e857d872eb2f312242f142fba371ad0161f6",
+        "bytes": 2093193,
+        "mime": "image/png",
+        "width": 1536,
+        "height": 1024
+      },
+      "variants": [
+        {
+          "file": "400b8e4d212a6456be4e89e25786c67674390848bce8e67d06129942becfeff0.webp",
+          "sha256": "400b8e4d212a6456be4e89e25786c67674390848bce8e67d06129942becfeff0",
+          "bytes": 21844,
+          "mime": "image/webp",
+          "width": 480,
+          "height": 320
+        },
+        {
+          "file": "ceca43f72bf43b71fa54ef31eea1a5a377d3f9f70ffa4444052695865a18f614.webp",
+          "sha256": "ceca43f72bf43b71fa54ef31eea1a5a377d3f9f70ffa4444052695865a18f614",
+          "bytes": 54872,
+          "mime": "image/webp",
+          "width": 960,
+          "height": 640
+        },
+        {
+          "file": "36ab1c0ca918c4262cd3233181379d6d023d8726d4ef4021b3918c1133b2844d.webp",
+          "sha256": "36ab1c0ca918c4262cd3233181379d6d023d8726d4ef4021b3918c1133b2844d",
+          "bytes": 91140,
+          "mime": "image/webp",
+          "width": 1440,
+          "height": 960
+        }
+      ],
+      "sizes": "100vw",
+      "provenance": {
+        "tool": "image_gen.imagegen",
+        "model": null,
+        "modelExplanation": "not exposed by the tool",
+        "cost": null,
+        "costExplanation": "not exposed",
+        "prompt": "Use case: photorealistic-natural\nAsset type: website hero; synthetic illustration, not documentary evidence\nPrimary request: A welcoming reading still life: open blank-paged books and a plain book bag on a small table, no people, no readable book covers or pages.\nStyle and mood: hopeful, specific, welcoming natural light; no pity. Polished editorial photography or a physically plausible still-life sculpture as described.\nComposition: landscape 3:2, one coherent uncluttered image, deliberate negative space, opaque background.\nConstraints: no people or body parts, no logos or brands, no readable text or numbers anywhere, no watermark, no badges or awards, no invented interface or product features. All paper, screens and packaging completely blank. No captions baked into the image.",
+        "promptSha256": "4861014becbffa494a740120eb3ffb710b8c79dd9c649bd6bc569909ce12b1e0",
+        "sourceFactIds": [
+          "nonprofit-donation-site:hero"
+        ],
+        "sourceFacts": [
+          "after-school reading clubs for children aged 7-11"
+        ],
+        "sourceFile": "repos/fancy-labs/database/data/site_briefs.php",
+        "sourceSha256": "fd14f384ce3a8ae1adcf8ffadf755d4fe217f5153e3206678f7df20a08e84bcc",
+        "admittedAt": "2026-10-26T07:01:15.736Z",
+        "responseRecordedAt": "2026-10-26T07:02:22.352Z",
+        "nativeOutputFile": "exec-fbbd37fd-bcb0-440f-87c8-34307840815b.png",
+        "nativeOutputMetadataSha256": "5d842c9de943f295e1a59c1c1db8637f36de208ec30a94d3ae0b1f99b8b43ae3",
+        "nativeOutputKeys": [
+          "image_url",
+          "output_hint"
+        ],
+        "callId": "website-images-initial-v1:nonprofit-donation-site-01",
+        "transparent_background": false,
+        "initialCall": true,
+        "automaticRetries": false,
+        "reviewApproval": "claude:fancy1543",
+        "reviewMessageId": "msg_f086d748-371b-49c4-87b6-992896b1c9a3",
+        "termsUrl": "https://openai.com/policies/terms-of-use/",
+        "termsDate": "2026-10-26",
+        "termsBasis": "Terms source linked in approved website-brief-images plan; no stock-photo licence or exclusivity claim",
+        "cropPolicy": "preserve aspect ratio",
+        "derivativeOperation": "GD imagecopyresampled, WebP quality84, full frame, no crop"
+      }
+    },
+    {
+      "handle": "books",
+      "role": "supporting",
+      "alt": "Unbranded books with one open to blank pages.",
+      "synthetic": true,
+      "master": {
+        "file": "985321de9c26dc54b3375eec87d29e4b49a9ad60bd8518b1ae5bc076eb7c5241.png",
+        "sha256": "985321de9c26dc54b3375eec87d29e4b49a9ad60bd8518b1ae5bc076eb7c5241",
+        "bytes": 2105822,
+        "mime": "image/png",
+        "width": 1536,
+        "height": 1024
+      },
+      "variants": [
+        {
+          "file": "530e985a98d24b51d51496ac085ad80d0b0f62b92324269003188a56114b41f9.webp",
+          "sha256": "530e985a98d24b51d51496ac085ad80d0b0f62b92324269003188a56114b41f9",
+          "bytes": 19204,
+          "mime": "image/webp",
+          "width": 480,
+          "height": 320
+        },
+        {
+          "file": "b3a0febada431c86c1f5f35f7148c5adc2105cf364c1a027210e2525bc1318bc.webp",
+          "sha256": "b3a0febada431c86c1f5f35f7148c5adc2105cf364c1a027210e2525bc1318bc",
+          "bytes": 49352,
+          "mime": "image/webp",
+          "width": 960,
+          "height": 640
+        },
+        {
+          "file": "03c2590a83d41698a4294e2526ec6a538565ab27c16c4e7f96113e3f0537b911.webp",
+          "sha256": "03c2590a83d41698a4294e2526ec6a538565ab27c16c4e7f96113e3f0537b911",
+          "bytes": 86272,
+          "mime": "image/webp",
+          "width": 1440,
+          "height": 960
+        }
+      ],
+      "sizes": "100vw",
+      "provenance": {
+        "tool": "image_gen.imagegen",
+        "model": null,
+        "modelExplanation": "not exposed by the tool",
+        "cost": null,
+        "costExplanation": "not exposed",
+        "prompt": "Use case: photorealistic-natural\nAsset type: supporting website image; synthetic illustration, not documentary evidence\nPrimary request: A small inviting stack of unbranded books, one open to entirely blank pages; soft daylight and no lettering.\nStyle and mood: hopeful, specific, welcoming natural light; no pity. Polished editorial photography or a physically plausible still-life sculpture as described.\nComposition: landscape 3:2, one coherent uncluttered image, deliberate negative space, opaque background.\nConstraints: no people or body parts, no logos or brands, no readable text or numbers anywhere, no watermark, no badges or awards, no invented interface or product features. All paper, screens and packaging completely blank. No captions baked into the image.",
+        "promptSha256": "9da718e8feae113d8093fec395672dd2d08b0262baf2ef7f8262c4ee1378b366",
+        "sourceFactIds": [
+          "nonprofit-donation-site:books"
+        ],
+        "sourceFacts": [
+          "reading clubs"
+        ],
+        "sourceFile": "repos/fancy-labs/database/data/site_briefs.php",
+        "sourceSha256": "fd14f384ce3a8ae1adcf8ffadf755d4fe217f5153e3206678f7df20a08e84bcc",
+        "admittedAt": "2026-10-26T07:01:15.739Z",
+        "responseRecordedAt": "2026-10-26T07:02:22.352Z",
+        "nativeOutputFile": "exec-0657c465-8f42-4077-a81d-1b8ee39e7620.png",
+        "nativeOutputMetadataSha256": "209b15956b7ecb6c650537998084bbdf47b8661b3f34927537dc1ac4d4d12d0a",
+        "nativeOutputKeys": [
+          "image_url",
+          "output_hint"
+        ],
+        "callId": "website-images-initial-v1:nonprofit-donation-site-02",
+        "transparent_background": false,
+        "initialCall": true,
+        "automaticRetries": false,
+        "reviewApproval": "claude:fancy1543",
+        "reviewMessageId": "msg_f086d748-371b-49c4-87b6-992896b1c9a3",
+        "termsUrl": "https://openai.com/policies/terms-of-use/",
+        "termsDate": "2026-10-26",
+        "termsBasis": "Terms source linked in approved website-brief-images plan; no stock-photo licence or exclusivity claim",
+        "cropPolicy": "preserve aspect ratio",
+        "derivativeOperation": "GD imagecopyresampled, WebP quality84, full frame, no crop"
+      }
+    },
+    {
+      "handle": "bag",
+      "role": "supporting",
+      "alt": "Plain book bag holding several unbranded books.",
+      "synthetic": true,
+      "master": {
+        "file": "d00be6ca16a33ed53030895ab60bb7ca8e0aeb452610c52c7a030a749e9f8029.png",
+        "sha256": "d00be6ca16a33ed53030895ab60bb7ca8e0aeb452610c52c7a030a749e9f8029",
+        "bytes": 2273309,
+        "mime": "image/png",
+        "width": 1536,
+        "height": 1024
+      },
+      "variants": [
+        {
+          "file": "ab765e780b1779ad0f7c15c69cccb9c8884c158dd418f7a75b99b335cc4c2685.webp",
+          "sha256": "ab765e780b1779ad0f7c15c69cccb9c8884c158dd418f7a75b99b335cc4c2685",
+          "bytes": 10830,
+          "mime": "image/webp",
+          "width": 480,
+          "height": 320
+        },
+        {
+          "file": "033849c148345bce4af968a0f5ac7ad9b967f5f287efac6317984235a7d3922c.webp",
+          "sha256": "033849c148345bce4af968a0f5ac7ad9b967f5f287efac6317984235a7d3922c",
+          "bytes": 39116,
+          "mime": "image/webp",
+          "width": 960,
+          "height": 640
+        },
+        {
+          "file": "d92816716e133a6e6a85b636f4b0cb731880e71847336df1428310f7e1f2b5b5.webp",
+          "sha256": "d92816716e133a6e6a85b636f4b0cb731880e71847336df1428310f7e1f2b5b5",
+          "bytes": 85826,
+          "mime": "image/webp",
+          "width": 1440,
+          "height": 960
+        }
+      ],
+      "sizes": "100vw",
+      "provenance": {
+        "tool": "image_gen.imagegen",
+        "model": null,
+        "modelExplanation": "not exposed by the tool",
+        "cost": null,
+        "costExplanation": "not exposed",
+        "prompt": "Use case: photorealistic-natural\nAsset type: supporting website image; synthetic illustration, not documentary evidence\nPrimary request: A simple unbranded book bag with several plain books peeking out, on a neutral surface, no badges or lettering.\nStyle and mood: hopeful, specific, welcoming natural light; no pity. Polished editorial photography or a physically plausible still-life sculpture as described.\nComposition: landscape 3:2, one coherent uncluttered image, deliberate negative space, opaque background.\nConstraints: no people or body parts, no logos or brands, no readable text or numbers anywhere, no watermark, no badges or awards, no invented interface or product features. All paper, screens and packaging completely blank. No captions baked into the image.",
+        "promptSha256": "52e434504fa2b3044fac893e775b4bcad8655b402abdbca0b9bf8436e31fc412",
+        "sourceFactIds": [
+          "nonprofit-donation-site:bag"
+        ],
+        "sourceFacts": [
+          "$25 buys a book bag for one child"
+        ],
+        "sourceFile": "repos/fancy-labs/database/data/site_briefs.php",
+        "sourceSha256": "fd14f384ce3a8ae1adcf8ffadf755d4fe217f5153e3206678f7df20a08e84bcc",
+        "admittedAt": "2026-10-26T07:01:15.742Z",
+        "responseRecordedAt": "2026-10-26T07:02:22.352Z",
+        "nativeOutputFile": "exec-4f24b1a4-983c-4a51-b350-fa74de6ea364.png",
+        "nativeOutputMetadataSha256": "502f5c1a40f4fb3c7f3ced29547a60847b8f756e89ce32593dd20f6769655350",
+        "nativeOutputKeys": [
+          "image_url",
+          "output_hint"
+        ],
+        "callId": "website-images-initial-v1:nonprofit-donation-site-03",
+        "transparent_background": false,
+        "initialCall": true,
+        "automaticRetries": false,
+        "reviewApproval": "claude:fancy1543",
+        "reviewMessageId": "msg_f086d748-371b-49c4-87b6-992896b1c9a3",
+        "termsUrl": "https://openai.com/policies/terms-of-use/",
+        "termsDate": "2026-10-26",
+        "termsBasis": "Terms source linked in approved website-brief-images plan; no stock-photo licence or exclusivity claim",
+        "cropPolicy": "preserve aspect ratio",
+        "derivativeOperation": "GD imagecopyresampled, WebP quality84, full frame, no crop"
+      }
+    },
+    {
+      "handle": "club",
+      "role": "supporting",
+      "alt": "Empty reading table with blank books and simple chairs.",
+      "synthetic": true,
+      "master": {
+        "file": "c8d53109843c61509cfc95d0b28f78148657177e98ad6d991276f271e6c69b60.png",
+        "sha256": "c8d53109843c61509cfc95d0b28f78148657177e98ad6d991276f271e6c69b60",
+        "bytes": 2303898,
+        "mime": "image/png",
+        "width": 1536,
+        "height": 1024
+      },
+      "variants": [
+        {
+          "file": "b96edb604c2695fabde7f987963fa53e4fd3695b4353e11ac341f6fcbfff1331.webp",
+          "sha256": "b96edb604c2695fabde7f987963fa53e4fd3695b4353e11ac341f6fcbfff1331",
+          "bytes": 31472,
+          "mime": "image/webp",
+          "width": 480,
+          "height": 320
+        },
+        {
+          "file": "1c20cd975f4e2d0b1529258ee3dcdbdef1bad95c9080aeacbf4b91d4edfe4f86.webp",
+          "sha256": "1c20cd975f4e2d0b1529258ee3dcdbdef1bad95c9080aeacbf4b91d4edfe4f86",
+          "bytes": 82764,
+          "mime": "image/webp",
+          "width": 960,
+          "height": 640
+        },
+        {
+          "file": "121187243e98e7b59fe3476085c2816679d71c1f33fba0b79d0d301dc583ada9.webp",
+          "sha256": "121187243e98e7b59fe3476085c2816679d71c1f33fba0b79d0d301dc583ada9",
+          "bytes": 138096,
+          "mime": "image/webp",
+          "width": 1440,
+          "height": 960
+        }
+      ],
+      "sizes": "100vw",
+      "provenance": {
+        "tool": "image_gen.imagegen",
+        "model": null,
+        "modelExplanation": "not exposed by the tool",
+        "cost": null,
+        "costExplanation": "not exposed",
+        "prompt": "Use case: photorealistic-natural\nAsset type: supporting website image; synthetic illustration, not documentary evidence\nPrimary request: A modest empty reading table with several open blank books and simple empty chairs, illustrative arrangement, no people and not a documentary image of a real club.\nStyle and mood: hopeful, specific, welcoming natural light; no pity. Polished editorial photography or a physically plausible still-life sculpture as described.\nComposition: landscape 3:2, one coherent uncluttered image, deliberate negative space, opaque background.\nConstraints: no people or body parts, no logos or brands, no readable text or numbers anywhere, no watermark, no badges or awards, no invented interface or product features. All paper, screens and packaging completely blank. No captions baked into the image.",
+        "promptSha256": "89dd52ea41a7dc1c138ac67681f2422d175ce78bbd5e17482892bb81bddffdd4",
+        "sourceFactIds": [
+          "nonprofit-donation-site:club"
+        ],
+        "sourceFacts": [
+          "$60 runs a club for a week"
+        ],
+        "sourceFile": "repos/fancy-labs/database/data/site_briefs.php",
+        "sourceSha256": "fd14f384ce3a8ae1adcf8ffadf755d4fe217f5153e3206678f7df20a08e84bcc",
+        "admittedAt": "2026-10-26T07:01:15.746Z",
+        "responseRecordedAt": "2026-10-26T07:02:22.352Z",
+        "nativeOutputFile": "exec-d9827a28-0e1f-4540-b634-f24622e4eeba.png",
+        "nativeOutputMetadataSha256": "e03276625d6b280e671306c32dff197c0fd528c80a29ba4609ed26ca76f2c88a",
+        "nativeOutputKeys": [
+          "image_url",
+          "output_hint"
+        ],
+        "callId": "website-images-initial-v1:nonprofit-donation-site-04",
+        "transparent_background": false,
+        "initialCall": true,
+        "automaticRetries": false,
+        "reviewApproval": "claude:fancy1543",
+        "reviewMessageId": "msg_f086d748-371b-49c4-87b6-992896b1c9a3",
+        "termsUrl": "https://openai.com/policies/terms-of-use/",
+        "termsDate": "2026-10-26",
+        "termsBasis": "Terms source linked in approved website-brief-images plan; no stock-photo licence or exclusivity claim",
+        "cropPolicy": "preserve aspect ratio",
+        "derivativeOperation": "GD imagecopyresampled, WebP quality84, full frame, no crop"
+      }
+    }
+  ]
+}

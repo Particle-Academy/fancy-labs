@@ -1,0 +1,16 @@
+axe-core 4.14.0
+Copyright (c) 2015 - 2026 Deque Systems, Inc.
+Licensed under the Mozilla Public License, version 2.0 (see LICENSE).
+Code axe-core itself bundles is listed with its licences in LICENSE-3RD-PARTY.txt.
+
+Vendored UNMODIFIED from the npm registry tarball:
+  https://registry.npmjs.org/axe-core/-/axe-core-4.14.0.tgz
+  integrity sha512-9WTZxEjsZ7b13TH8JPmbV2z8CHbl80/2hm3XPEG4JgNdQLK81IBRXmSxHfMAOkSqQeRxT/0dwNDz2GOm3zzpcQ==
+  published 2026-10-05 (npm view axe-core time, read 2026-11-10)
+
+axe.min.js sha256 20c09fe157a8a34a30e241aaa1fcdade657734f08ab379ecfbeb7d45cc46e878
+
+Approved by the owner on 2026-11-10 (ForceTheQuestion q_1cb18840, decision 3),
+for the lab's kit site benchmark only. It is injected into pages under test by
+lanes/node/kit-site/inspect.mjs and never shipped to any consumer.
+The source form of every file here is the published package above.

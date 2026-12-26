@@ -1,0 +1,10 @@
+{
+  "about": "The panel is intentionally dark in either host theme. Root dark-role tokens, explicit panel overrides and the published fallback are independent expected palettes.",
+  "palettes": {
+    "light": {"background":"rgb(20, 30, 40)","text":"rgb(220, 230, 240)","border":"rgb(70, 80, 90)","muted":"rgb(160, 170, 180)","error":"rgb(255, 110, 130)"},
+    "dark": {"background":"rgb(30, 40, 50)","text":"rgb(230, 240, 250)","border":"rgb(80, 90, 100)","muted":"rgb(170, 180, 190)","error":"rgb(255, 120, 140)"}
+  },
+  "override_background":"rgb(50, 60, 70)",
+  "fallback_background":"rgb(9, 13, 18)",
+  "peer_dependencies": {"@particle-academy/react-fancy": ">=5 <7", "react": "^19.0.0", "react-dom": "^19.0.0"}
+}

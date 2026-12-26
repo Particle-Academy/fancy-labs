@@ -1,0 +1,318 @@
+{
+  "version": 1,
+  "brief": {
+    "slug": "conference-event-site-images-v1",
+    "digest": "90501f24fb33b38b8eca0883fbe97923cc8578ee92b29613a6ba49f132b0af7c"
+  },
+  "assetSetVersion": 1,
+  "assets": [
+    {
+      "handle": "hero",
+      "role": "hero",
+      "alt": "Blank laptop and cable on a neutral work surface.",
+      "synthetic": true,
+      "master": {
+        "file": "77319fd7bf91b24110c8c7bd86becb7074f3b59b42d266331aa33c15b633998e.png",
+        "sha256": "77319fd7bf91b24110c8c7bd86becb7074f3b59b42d266331aa33c15b633998e",
+        "bytes": 1764902,
+        "mime": "image/png",
+        "width": 1536,
+        "height": 1024
+      },
+      "variants": [
+        {
+          "file": "274942d5cb07e5165265e86c69ca220d0497a857ef1a5fdfc5488996360a43c5.webp",
+          "sha256": "274942d5cb07e5165265e86c69ca220d0497a857ef1a5fdfc5488996360a43c5",
+          "bytes": 11464,
+          "mime": "image/webp",
+          "width": 480,
+          "height": 320
+        },
+        {
+          "file": "7a9db44859aa8fcf97cd4610224cbb9a36531095d02e86daccb257a3e67cd803.webp",
+          "sha256": "7a9db44859aa8fcf97cd4610224cbb9a36531095d02e86daccb257a3e67cd803",
+          "bytes": 30000,
+          "mime": "image/webp",
+          "width": 960,
+          "height": 640
+        },
+        {
+          "file": "30db7813cc85a238c8dd9e169f9dc3e66344e56939a4e930192e4373d4b0f815.webp",
+          "sha256": "30db7813cc85a238c8dd9e169f9dc3e66344e56939a4e930192e4373d4b0f815",
+          "bytes": 50758,
+          "mime": "image/webp",
+          "width": 1440,
+          "height": 960
+        }
+      ],
+      "sizes": "100vw",
+      "provenance": {
+        "tool": "image_gen.imagegen",
+        "model": null,
+        "modelExplanation": "not exposed by the tool",
+        "cost": null,
+        "costExplanation": "not exposed",
+        "prompt": "Use case: photorealistic-natural\nAsset type: website hero; synthetic illustration, not documentary evidence\nPrimary request: An unoccupied developer-workspace still life: one unbranded laptop with a completely blank screen and a simple connected cable, neutral background; not an actual venue.\nStyle and mood: clear contemporary developer-event illustration. Polished editorial photography or a physically plausible still-life sculpture as described.\nComposition: landscape 3:2, one coherent uncluttered image, deliberate negative space, opaque background.\nConstraints: no people or body parts, no logos or brands, no readable text or numbers anywhere, no watermark, no badges or awards, no invented interface or product features. All paper, screens and packaging completely blank. No captions baked into the image.",
+        "promptSha256": "511c3d0e6a7a19dea1cea92dfe6170404b3c7250f3ce89dcff701177e0ed48e5",
+        "sourceFactIds": [
+          "conference-event-site:hero"
+        ],
+        "sourceFacts": [
+          "one-day developer conference"
+        ],
+        "sourceFile": "repos/fancy-labs/database/data/site_briefs.php",
+        "sourceSha256": "fd14f384ce3a8ae1adcf8ffadf755d4fe217f5153e3206678f7df20a08e84bcc",
+        "admittedAt": "2026-10-26T06:59:54.270Z",
+        "responseRecordedAt": "2026-10-26T07:01:04.257Z",
+        "nativeOutputFile": "exec-44166da0-6b3d-41ca-afdb-f1070989e5a1.png",
+        "nativeOutputMetadataSha256": "29bbae9fdeb702a55dd6b5335fdff9b17970cdf3ef3bf55c82b45a83c309af80",
+        "nativeOutputKeys": [
+          "image_url",
+          "output_hint"
+        ],
+        "callId": "website-images-initial-v1:conference-event-site-01",
+        "transparent_background": false,
+        "initialCall": true,
+        "automaticRetries": false,
+        "reviewApproval": "claude:fancy1543",
+        "reviewMessageId": "msg_f086d748-371b-49c4-87b6-992896b1c9a3",
+        "termsUrl": "https://openai.com/policies/terms-of-use/",
+        "termsDate": "2026-10-26",
+        "termsBasis": "Terms source linked in approved website-brief-images plan; no stock-photo licence or exclusivity claim",
+        "cropPolicy": "preserve aspect ratio",
+        "derivativeOperation": "GD imagecopyresampled, WebP quality84, full frame, no crop"
+      }
+    },
+    {
+      "handle": "web",
+      "role": "supporting",
+      "alt": "Overlapping blank rectangular panels in a minimal composition.",
+      "synthetic": true,
+      "master": {
+        "file": "813974e9f6a8276479cc6556ee584753cf5ee24d2e667c93a080c5b9ef4dfabf.png",
+        "sha256": "813974e9f6a8276479cc6556ee584753cf5ee24d2e667c93a080c5b9ef4dfabf",
+        "bytes": 1608097,
+        "mime": "image/png",
+        "width": 1536,
+        "height": 1024
+      },
+      "variants": [
+        {
+          "file": "3d384bdb3c6835000f423602e84051057162e75f58334a45860c7adc3f836184.webp",
+          "sha256": "3d384bdb3c6835000f423602e84051057162e75f58334a45860c7adc3f836184",
+          "bytes": 3092,
+          "mime": "image/webp",
+          "width": 480,
+          "height": 320
+        },
+        {
+          "file": "1d42ce939acff9d9168128e10763d31becf0d0387b51e2164a490b44090240c3.webp",
+          "sha256": "1d42ce939acff9d9168128e10763d31becf0d0387b51e2164a490b44090240c3",
+          "bytes": 7398,
+          "mime": "image/webp",
+          "width": 960,
+          "height": 640
+        },
+        {
+          "file": "9c7c8c72dfc2dc61dd38908bad7391a77a71d136d39941bf6fd59d7f60cdac27.webp",
+          "sha256": "9c7c8c72dfc2dc61dd38908bad7391a77a71d136d39941bf6fd59d7f60cdac27",
+          "bytes": 13140,
+          "mime": "image/webp",
+          "width": 1440,
+          "height": 960
+        }
+      ],
+      "sizes": "100vw",
+      "provenance": {
+        "tool": "image_gen.imagegen",
+        "model": null,
+        "modelExplanation": "not exposed by the tool",
+        "cost": null,
+        "costExplanation": "not exposed",
+        "prompt": "Use case: photorealistic-natural\nAsset type: supporting website image; synthetic illustration, not documentary evidence\nPrimary request: A minimal sculptural illustration of several overlapping plain rectangular browser-like panels, completely blank, no controls, icons or interface content.\nStyle and mood: clear contemporary developer-event illustration. Polished editorial photography or a physically plausible still-life sculpture as described.\nComposition: landscape 3:2, one coherent uncluttered image, deliberate negative space, opaque background.\nConstraints: no people or body parts, no logos or brands, no readable text or numbers anywhere, no watermark, no badges or awards, no invented interface or product features. All paper, screens and packaging completely blank. No captions baked into the image.",
+        "promptSha256": "fbb4dd70b77a4856828cb6e1316790093be17bf1f7169436d77f50445720072c",
+        "sourceFactIds": [
+          "conference-event-site:web"
+        ],
+        "sourceFacts": [
+          "Web Platform"
+        ],
+        "sourceFile": "repos/fancy-labs/database/data/site_briefs.php",
+        "sourceSha256": "fd14f384ce3a8ae1adcf8ffadf755d4fe217f5153e3206678f7df20a08e84bcc",
+        "admittedAt": "2026-10-26T06:59:54.273Z",
+        "responseRecordedAt": "2026-10-26T07:01:04.257Z",
+        "nativeOutputFile": "exec-cb53b523-6b61-4ae5-b609-04ac12fa5f88.png",
+        "nativeOutputMetadataSha256": "c1c6e109e6fe61c040860c05a4b5324b23e0ef3f5ef6b3a2ed71cbaf293ac9f7",
+        "nativeOutputKeys": [
+          "image_url",
+          "output_hint"
+        ],
+        "callId": "website-images-initial-v1:conference-event-site-02",
+        "transparent_background": false,
+        "initialCall": true,
+        "automaticRetries": false,
+        "reviewApproval": "claude:fancy1543",
+        "reviewMessageId": "msg_f086d748-371b-49c4-87b6-992896b1c9a3",
+        "termsUrl": "https://openai.com/policies/terms-of-use/",
+        "termsDate": "2026-10-26",
+        "termsBasis": "Terms source linked in approved website-brief-images plan; no stock-photo licence or exclusivity claim",
+        "cropPolicy": "preserve aspect ratio",
+        "derivativeOperation": "GD imagecopyresampled, WebP quality84, full frame, no crop"
+      }
+    },
+    {
+      "handle": "data",
+      "role": "supporting",
+      "alt": "Unlabelled blocks connected in an ordered abstract network.",
+      "synthetic": true,
+      "master": {
+        "file": "8f9e0a91d91fef98d70d7c10e9aa9075bac446637db3644e88a548f01a7e2ab8.png",
+        "sha256": "8f9e0a91d91fef98d70d7c10e9aa9075bac446637db3644e88a548f01a7e2ab8",
+        "bytes": 1918824,
+        "mime": "image/png",
+        "width": 1536,
+        "height": 1024
+      },
+      "variants": [
+        {
+          "file": "63381c4dd62c171f54588bd3b7c214c894976cdc49b5d4f0d88b8c997ce54257.webp",
+          "sha256": "63381c4dd62c171f54588bd3b7c214c894976cdc49b5d4f0d88b8c997ce54257",
+          "bytes": 7528,
+          "mime": "image/webp",
+          "width": 480,
+          "height": 320
+        },
+        {
+          "file": "0a413f293d9e30d25094290f4fa8afe5eaa27a77a0e80bfc894bb5952b13435a.webp",
+          "sha256": "0a413f293d9e30d25094290f4fa8afe5eaa27a77a0e80bfc894bb5952b13435a",
+          "bytes": 18752,
+          "mime": "image/webp",
+          "width": 960,
+          "height": 640
+        },
+        {
+          "file": "bd0c4db4c718e19fb6281f18dae51cfcf1b75864a92d8ff3fa72c3260b92369b.webp",
+          "sha256": "bd0c4db4c718e19fb6281f18dae51cfcf1b75864a92d8ff3fa72c3260b92369b",
+          "bytes": 32998,
+          "mime": "image/webp",
+          "width": 1440,
+          "height": 960
+        }
+      ],
+      "sizes": "100vw",
+      "provenance": {
+        "tool": "image_gen.imagegen",
+        "model": null,
+        "modelExplanation": "not exposed by the tool",
+        "cost": null,
+        "costExplanation": "not exposed",
+        "prompt": "Use case: photorealistic-natural\nAsset type: supporting website image; synthetic illustration, not documentary evidence\nPrimary request: A restrained abstract three-dimensional composition of small unlabelled blocks connected into an ordered data-like network, no logos, letters or numbers.\nStyle and mood: clear contemporary developer-event illustration. Polished editorial photography or a physically plausible still-life sculpture as described.\nComposition: landscape 3:2, one coherent uncluttered image, deliberate negative space, opaque background.\nConstraints: no people or body parts, no logos or brands, no readable text or numbers anywhere, no watermark, no badges or awards, no invented interface or product features. All paper, screens and packaging completely blank. No captions baked into the image.",
+        "promptSha256": "752843610b3587724d3683f49f8ef9ecf32cb008d70c940348f0e74ea779d63d",
+        "sourceFactIds": [
+          "conference-event-site:data"
+        ],
+        "sourceFacts": [
+          "Data & AI"
+        ],
+        "sourceFile": "repos/fancy-labs/database/data/site_briefs.php",
+        "sourceSha256": "fd14f384ce3a8ae1adcf8ffadf755d4fe217f5153e3206678f7df20a08e84bcc",
+        "admittedAt": "2026-10-26T06:59:54.277Z",
+        "responseRecordedAt": "2026-10-26T07:01:04.257Z",
+        "nativeOutputFile": "exec-0dd42e9a-20ac-44f0-b149-0a803d7c748b.png",
+        "nativeOutputMetadataSha256": "9b85c5071325d369787effe531d5ea29edf747683fe70d3a2d5306784a6adc41",
+        "nativeOutputKeys": [
+          "image_url",
+          "output_hint"
+        ],
+        "callId": "website-images-initial-v1:conference-event-site-03",
+        "transparent_background": false,
+        "initialCall": true,
+        "automaticRetries": false,
+        "reviewApproval": "claude:fancy1543",
+        "reviewMessageId": "msg_f086d748-371b-49c4-87b6-992896b1c9a3",
+        "termsUrl": "https://openai.com/policies/terms-of-use/",
+        "termsDate": "2026-10-26",
+        "termsBasis": "Terms source linked in approved website-brief-images plan; no stock-photo licence or exclusivity claim",
+        "cropPolicy": "preserve aspect ratio",
+        "derivativeOperation": "GD imagecopyresampled, WebP quality84, full frame, no crop"
+      }
+    },
+    {
+      "handle": "devops",
+      "role": "supporting",
+      "alt": "Plain connected modules following a continuous path.",
+      "synthetic": true,
+      "master": {
+        "file": "49ac9e12d279d77bc4e724bccec2aca172b9c82ee4697071c5c5e40132005afb.png",
+        "sha256": "49ac9e12d279d77bc4e724bccec2aca172b9c82ee4697071c5c5e40132005afb",
+        "bytes": 1863246,
+        "mime": "image/png",
+        "width": 1536,
+        "height": 1024
+      },
+      "variants": [
+        {
+          "file": "f115e61388f71dde2f4f75828386c82ff900095f2b3228810dd2622c66c4c5c4.webp",
+          "sha256": "f115e61388f71dde2f4f75828386c82ff900095f2b3228810dd2622c66c4c5c4",
+          "bytes": 8658,
+          "mime": "image/webp",
+          "width": 480,
+          "height": 320
+        },
+        {
+          "file": "7759e3ee665a32cdcd39001860b57dce9627de18b8cfaa92dcb2c786e2d8081c.webp",
+          "sha256": "7759e3ee665a32cdcd39001860b57dce9627de18b8cfaa92dcb2c786e2d8081c",
+          "bytes": 23860,
+          "mime": "image/webp",
+          "width": 960,
+          "height": 640
+        },
+        {
+          "file": "9981ea2c453a492a460f870eff133c6658ffdda9d91b8e2d3008c9b78a827eb9.webp",
+          "sha256": "9981ea2c453a492a460f870eff133c6658ffdda9d91b8e2d3008c9b78a827eb9",
+          "bytes": 44334,
+          "mime": "image/webp",
+          "width": 1440,
+          "height": 960
+        }
+      ],
+      "sizes": "100vw",
+      "provenance": {
+        "tool": "image_gen.imagegen",
+        "model": null,
+        "modelExplanation": "not exposed by the tool",
+        "cost": null,
+        "costExplanation": "not exposed",
+        "prompt": "Use case: photorealistic-natural\nAsset type: supporting website image; synthetic illustration, not documentary evidence\nPrimary request: A clear abstract sculpture of plain connected modules arranged along a continuous path, software delivery metaphor without a literal software interface or labels.\nStyle and mood: clear contemporary developer-event illustration. Polished editorial photography or a physically plausible still-life sculpture as described.\nComposition: landscape 3:2, one coherent uncluttered image, deliberate negative space, opaque background.\nConstraints: no people or body parts, no logos or brands, no readable text or numbers anywhere, no watermark, no badges or awards, no invented interface or product features. All paper, screens and packaging completely blank. No captions baked into the image.",
+        "promptSha256": "7c408bb9293151c296c41ad775e5774fcf62ebd5de71f8598fc0482cb1ca5571",
+        "sourceFactIds": [
+          "conference-event-site:devops"
+        ],
+        "sourceFacts": [
+          "DevOps"
+        ],
+        "sourceFile": "repos/fancy-labs/database/data/site_briefs.php",
+        "sourceSha256": "fd14f384ce3a8ae1adcf8ffadf755d4fe217f5153e3206678f7df20a08e84bcc",
+        "admittedAt": "2026-10-26T06:59:54.281Z",
+        "responseRecordedAt": "2026-10-26T07:01:04.257Z",
+        "nativeOutputFile": "exec-1f4f2c8d-4a70-4519-8d30-388d392ce4e0.png",
+        "nativeOutputMetadataSha256": "15fc614fcdf7f8c442e633f8be3a0c1afa3e7290f673fc05c50a0d7b202cd1ba",
+        "nativeOutputKeys": [
+          "image_url",
+          "output_hint"
+        ],
+        "callId": "website-images-initial-v1:conference-event-site-04",
+        "transparent_background": false,
+        "initialCall": true,
+        "automaticRetries": false,
+        "reviewApproval": "claude:fancy1543",
+        "reviewMessageId": "msg_f086d748-371b-49c4-87b6-992896b1c9a3",
+        "termsUrl": "https://openai.com/policies/terms-of-use/",
+        "termsDate": "2026-10-26",
+        "termsBasis": "Terms source linked in approved website-brief-images plan; no stock-photo licence or exclusivity claim",
+        "cropPolicy": "preserve aspect ratio",
+        "derivativeOperation": "GD imagecopyresampled, WebP quality84, full frame, no crop"
+      }
+    }
+  ]
+}

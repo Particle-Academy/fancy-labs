@@ -1,0 +1,114 @@
+{
+    "version": "dev-main",
+    "reference": "0d8f7e5bc27682297472352291b3ed49021bf153",
+    "observations": {
+        "catalog-setup": {
+            "metrics": 3,
+            "achievements": 2
+        },
+        "veteran-history": {
+            "total_xp": 9000
+        },
+        "levels-crossed-in-order": {
+            "current_level": 3,
+            "levels_reached": [
+                {
+                    "metric": "combat",
+                    "level": 2,
+                    "achievements": []
+                },
+                {
+                    "metric": "combat",
+                    "level": 3,
+                    "achievements": [
+                        "adept"
+                    ]
+                }
+            ]
+        },
+        "level-achievement-once": {
+            "levels_reached": [],
+            "achievements": [
+                "adept"
+            ]
+        },
+        "group-xp-truncated": {
+            "total_xp": 254,
+            "current_level": 2,
+            "achievements": [
+                "adept",
+                "heroic"
+            ]
+        },
+        "play-week": {
+            "ok": true
+        },
+        "prize-inventory": {
+            "first": true,
+            "second": false,
+            "second_message": "Prize 'golden-ticket' is out of inventory"
+        },
+        "weekly-board-on-earned-xp": {
+            "players": [
+                "ada",
+                "bo",
+                "cy"
+            ],
+            "period_xp": [
+                9001,
+                258,
+                110
+            ]
+        },
+        "weekly-metric-board-on-earned-xp": {
+            "players": [
+                "ada",
+                "bo",
+                "cy"
+            ],
+            "period_xp": [
+                9001,
+                251,
+                100
+            ]
+        },
+        "all-time-board": {
+            "players": [
+                "ada",
+                "bo",
+                "cy"
+            ],
+            "total_xp": [
+                9001,
+                258,
+                110
+            ]
+        },
+        "progress-from-the-level-floor": {
+            "current_level": 3,
+            "next_level_threshold": 400,
+            "progress_percentage": 25.5
+        },
+        "progress-never-negative": {
+            "progress_percentage": -133.33333333333331
+        },
+        "analytics-for-one-player": {
+            "bo_points_events": 7,
+            "all_points_events": 7
+        },
+        "opted-out-off-the-board": {
+            "players": [
+                "ada",
+                "bo"
+            ]
+        },
+        "period-board-refused-without-the-log": {
+            "refused": false,
+            "players": [
+                "ada",
+                "bo"
+            ]
+        }
+    },
+    "errors": []
+}

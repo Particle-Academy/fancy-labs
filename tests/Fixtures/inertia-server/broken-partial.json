@@ -1,0 +1,785 @@
+{
+    "schema": "flabs.inertia-server.v1",
+    "origin": "http:\/\/127.0.0.1:59958",
+    "browser": {
+        "first": {
+            "component": "Home",
+            "props": {
+                "title": "Start",
+                "unsafe": "<\/script><script data-lab-page>globalThis.__page_injected=1<\/script>&'\""
+            },
+            "url": "\/",
+            "version": "build-one",
+            "nonce": "0578485c-6e84-4d4f-af1d-e22e6423d9a9",
+            "text": "Start"
+        },
+        "visit": {
+            "component": "Users",
+            "props": {
+                "title": "Users",
+                "counter": 4,
+                "omitted": "not requested"
+            },
+            "url": "\/users",
+            "version": "build-one",
+            "nonce": "0578485c-6e84-4d4f-af1d-e22e6423d9a9",
+            "text": "Users",
+            "request_inertia": "true"
+        },
+        "partial_http": {
+            "status": 200,
+            "headers": {
+                "connection": "close",
+                "content-length": "134",
+                "content-type": "application\/json; charset=utf-8",
+                "vary": "X-Inertia",
+                "x-inertia": "true"
+            },
+            "data": {
+                "component": "Users",
+                "props": {
+                    "title": "Users",
+                    "counter": 5,
+                    "omitted": "not requested"
+                },
+                "url": "\/users",
+                "version": "build-one"
+            }
+        },
+        "partial": {
+            "component": "Users",
+            "props": {
+                "title": "Users",
+                "counter": 5,
+                "omitted": "not requested"
+            },
+            "url": "\/users",
+            "version": "build-one",
+            "nonce": "0578485c-6e84-4d4f-af1d-e22e6423d9a9",
+            "text": "Users"
+        },
+        "form": {
+            "component": "Form",
+            "props": {
+                "title": "Form",
+                "errors": {
+                    "name": "Name required",
+                    "address.city": "City required"
+                }
+            },
+            "url": "\/form",
+            "version": "build-one",
+            "nonce": "0578485c-6e84-4d4f-af1d-e22e6423d9a9",
+            "text": "Form",
+            "errors": {
+                "name": "Name required",
+                "address.city": "City required"
+            }
+        },
+        "form_http": {
+            "status": 200,
+            "headers": {
+                "content-type": "application\/json; charset=utf-8",
+                "x-inertia": "true",
+                "vary": "X-Inertia"
+            },
+            "body": "{\"component\": \"Form\", \"props\": {\"title\": \"Form\", \"errors\": {\"name\": \"Name required\", \"address.city\": \"City required\"}}, \"url\": \"\/\", \"version\": \"build-one\"}",
+            "data": {
+                "component": "Form",
+                "props": {
+                    "title": "Form",
+                    "errors": {
+                        "name": "Name required",
+                        "address.city": "City required"
+                    }
+                },
+                "url": "\/",
+                "version": "build-one"
+            },
+            "page": null,
+            "page_source": null
+        },
+        "redirects": {
+            "PUT": {
+                "status": 303,
+                "location": "\/users",
+                "final_method": "GET",
+                "client": {
+                    "component": "Users",
+                    "props": {
+                        "title": "Users",
+                        "counter": 6,
+                        "omitted": "not requested"
+                    },
+                    "url": "\/users",
+                    "version": "build-one",
+                    "nonce": "0578485c-6e84-4d4f-af1d-e22e6423d9a9",
+                    "text": "Users"
+                }
+            },
+            "DELETE": {
+                "status": 303,
+                "location": "\/users",
+                "final_method": "GET",
+                "client": {
+                    "component": "Users",
+                    "props": {
+                        "title": "Users",
+                        "counter": 7,
+                        "omitted": "not requested"
+                    },
+                    "url": "\/users",
+                    "version": "build-one",
+                    "nonce": "0578485c-6e84-4d4f-af1d-e22e6423d9a9",
+                    "text": "Users"
+                }
+            }
+        },
+        "stale_http": {
+            "status": 409,
+            "headers": {
+                "x-inertia-location": "\/users",
+                "x-inertia-version": "build-one",
+                "vary": "X-Inertia"
+            },
+            "body": "",
+            "data": null,
+            "page": null,
+            "page_source": null,
+            "handler_delta": 0
+        },
+        "stale": {
+            "component": "Users",
+            "props": {
+                "title": "Users",
+                "counter": 9,
+                "omitted": "not requested"
+            },
+            "url": "\/users",
+            "version": "build-two",
+            "nonce": "88f7d079-47c4-468f-977c-316c7e425775",
+            "text": "Users",
+            "previous_nonce": "0578485c-6e84-4d4f-af1d-e22e6423d9a9",
+            "statuses": [
+                409,
+                200
+            ],
+            "responses": [
+                {
+                    "url": "http:\/\/127.0.0.1:59958\/users",
+                    "status": 409,
+                    "method": "GET",
+                    "location": "\/users",
+                    "version": "build-two"
+                },
+                {
+                    "url": "http:\/\/127.0.0.1:59958\/users",
+                    "status": 200,
+                    "method": "GET",
+                    "location": null,
+                    "version": null
+                }
+            ],
+            "request_url": "http:\/\/127.0.0.1:59958\/users"
+        }
+    },
+    "http": {
+        "first": {
+            "status": 200,
+            "headers": {
+                "content-type": "text\/html; charset=utf-8",
+                "vary": "X-Inertia"
+            },
+            "body": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>Protocol &lt;&amp;&gt; fixture<\/title><script type=\"module\" src=\"\/assets\/app.js\"><\/script><\/head><body><script data-page=\"app\" type=\"application\/json\">{\"component\": \"Home\", \"props\": {\"title\": \"Start\", \"unsafe\": \"\\u003c\/script\\u003e\\u003cscript data-lab-page\\u003eglobalThis.__page_injected=1\\u003c\/script\\u003e\\u0026\\u0027\\\"\"}, \"url\": \"\/\", \"version\": \"build-one\"}<\/script><div id=\"app\" data-page='{\"component\": \"Home\", \"props\": {\"title\": \"Start\", \"unsafe\": \"\\u003c\/script\\u003e\\u003cscript data-lab-page\\u003eglobalThis.__page_injected=1\\u003c\/script\\u003e\\u0026\\u0027\\\"\"}, \"url\": \"\/\", \"version\": \"build-one\"}'><\/div><\/body><\/html>",
+            "data": null,
+            "page": {
+                "component": "Home",
+                "props": {
+                    "title": "Start",
+                    "unsafe": "<\/script><script data-lab-page>globalThis.__page_injected=1<\/script>&'\""
+                },
+                "url": "\/",
+                "version": "build-one"
+            },
+            "page_source": "{\"component\": \"Home\", \"props\": {\"title\": \"Start\", \"unsafe\": \"\\u003c\/script\\u003e\\u003cscript data-lab-page\\u003eglobalThis.__page_injected=1\\u003c\/script\\u003e\\u0026\\u0027\\\"\"}, \"url\": \"\/\", \"version\": \"build-one\"}"
+        },
+        "visit": {
+            "status": 200,
+            "headers": {
+                "content-type": "application\/json; charset=utf-8",
+                "x-inertia": "true",
+                "vary": "X-Inertia"
+            },
+            "body": "{\"component\": \"Users\", \"props\": {\"title\": \"Users\", \"counter\": 1, \"omitted\": \"not requested\"}, \"url\": \"\/users\", \"version\": \"build-one\"}",
+            "data": {
+                "component": "Users",
+                "props": {
+                    "title": "Users",
+                    "counter": 1,
+                    "omitted": "not requested"
+                },
+                "url": "\/users",
+                "version": "build-one"
+            },
+            "page": null,
+            "page_source": null
+        },
+        "partial": {
+            "status": 200,
+            "headers": {
+                "content-type": "application\/json; charset=utf-8",
+                "x-inertia": "true",
+                "vary": "X-Inertia"
+            },
+            "body": "{\"component\": \"Users\", \"props\": {\"title\": \"Users\", \"counter\": 2, \"omitted\": \"not requested\"}, \"url\": \"\/users\", \"version\": \"build-one\"}",
+            "data": {
+                "component": "Users",
+                "props": {
+                    "title": "Users",
+                    "counter": 2,
+                    "omitted": "not requested"
+                },
+                "url": "\/users",
+                "version": "build-one"
+            },
+            "page": null,
+            "page_source": null
+        },
+        "plain_partial": {
+            "status": 200,
+            "headers": {
+                "content-type": "text\/html; charset=utf-8",
+                "vary": "X-Inertia"
+            },
+            "body": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>Protocol &lt;&amp;&gt; fixture<\/title><script type=\"module\" src=\"\/assets\/app.js\"><\/script><\/head><body><script data-page=\"app\" type=\"application\/json\">{\"component\": \"Users\", \"props\": {\"title\": \"Users\", \"counter\": 3, \"omitted\": \"not requested\"}, \"url\": \"\/users\", \"version\": \"build-one\"}<\/script><div id=\"app\" data-page='{\"component\": \"Users\", \"props\": {\"title\": \"Users\", \"counter\": 3, \"omitted\": \"not requested\"}, \"url\": \"\/users\", \"version\": \"build-one\"}'><\/div><\/body><\/html>",
+            "data": null,
+            "page": {
+                "component": "Users",
+                "props": {
+                    "title": "Users",
+                    "counter": 3,
+                    "omitted": "not requested"
+                },
+                "url": "\/users",
+                "version": "build-one"
+            },
+            "page_source": "{\"component\": \"Users\", \"props\": {\"title\": \"Users\", \"counter\": 3, \"omitted\": \"not requested\"}, \"url\": \"\/users\", \"version\": \"build-one\"}"
+        },
+        "form": {
+            "status": 200,
+            "headers": {
+                "content-type": "application\/json; charset=utf-8",
+                "x-inertia": "true",
+                "vary": "X-Inertia"
+            },
+            "body": "{\"component\": \"Form\", \"props\": {\"title\": \"Form\", \"errors\": {\"name\": \"Name required\", \"address.city\": \"City required\"}}, \"url\": \"\/\", \"version\": \"build-one\"}",
+            "data": {
+                "component": "Form",
+                "props": {
+                    "title": "Form",
+                    "errors": {
+                        "name": "Name required",
+                        "address.city": "City required"
+                    }
+                },
+                "url": "\/",
+                "version": "build-one"
+            },
+            "page": null,
+            "page_source": null
+        },
+        "redirects": {
+            "PUT": {
+                "status": 303,
+                "location": "\/users"
+            },
+            "DELETE": {
+                "status": 303,
+                "location": "\/users"
+            }
+        },
+        "stale": {
+            "status": 409,
+            "headers": {
+                "x-inertia-location": "\/users",
+                "x-inertia-version": "build-one",
+                "vary": "X-Inertia"
+            },
+            "body": "",
+            "data": null,
+            "page": null,
+            "page_source": null,
+            "handler_delta": 0
+        },
+        "back": {
+            "same": {
+                "status": 303,
+                "location": "\/form?x=1",
+                "referer": "http:\/\/127.0.0.1:59958\/form?x=1"
+            },
+            "foreign": {
+                "status": 303,
+                "location": "\/fallback",
+                "referer": "https:\/\/elsewhere.invalid\/form"
+            },
+            "port": {
+                "status": 303,
+                "location": "\/fallback",
+                "referer": "http:\/\/127.0.0.1:59959\/form?x=1"
+            }
+        },
+        "location": [
+            {
+                "id": "external",
+                "status": 409,
+                "location": "https:\/\/example.invalid\/guide"
+            },
+            {
+                "id": "relative",
+                "status": 409,
+                "location": "\/users"
+            },
+            {
+                "id": "script",
+                "status": 422,
+                "location": null
+            },
+            {
+                "id": "data",
+                "status": 422,
+                "location": null
+            },
+            {
+                "id": "vbs",
+                "status": 422,
+                "location": null
+            },
+            {
+                "id": "cr",
+                "status": 422,
+                "location": null
+            },
+            {
+                "id": "lf",
+                "status": 422,
+                "location": null
+            },
+            {
+                "id": "tab",
+                "status": 422,
+                "location": null
+            },
+            {
+                "id": "nul",
+                "status": 422,
+                "location": null
+            }
+        ],
+        "plain_location": [
+            {
+                "id": "external",
+                "status": 302,
+                "location": "https:\/\/example.invalid\/guide"
+            },
+            {
+                "id": "relative",
+                "status": 302,
+                "location": "\/users"
+            },
+            {
+                "id": "script",
+                "status": 422,
+                "location": null
+            },
+            {
+                "id": "data",
+                "status": 422,
+                "location": null
+            },
+            {
+                "id": "vbs",
+                "status": 422,
+                "location": null
+            },
+            {
+                "id": "cr",
+                "status": 422,
+                "location": null
+            },
+            {
+                "id": "lf",
+                "status": 422,
+                "location": null
+            },
+            {
+                "id": "tab",
+                "status": 422,
+                "location": null
+            },
+            {
+                "id": "nul",
+                "status": 422,
+                "location": null
+            }
+        ]
+    },
+    "http_complete": true,
+    "http_errors": [],
+    "console_errors": [
+        "Failed to load resource: the server responded with a status of 409 (X)"
+    ],
+    "console_events": [
+        {
+            "text": "Failed to load resource: the server responded with a status of 409 (X)",
+            "url": "http:\/\/127.0.0.1:59958\/users"
+        }
+    ],
+    "page_errors": [],
+    "errors": [],
+    "state": {
+        "version": "build-two",
+        "counter": 9,
+        "requests": [
+            {
+                "method": "GET",
+                "path": "\/",
+                "inertia": null,
+                "version": null
+            },
+            {
+                "method": "GET",
+                "path": "\/users",
+                "inertia": "true",
+                "version": "build-one"
+            },
+            {
+                "method": "GET",
+                "path": "\/users",
+                "inertia": "true",
+                "version": "build-one"
+            },
+            {
+                "method": "GET",
+                "path": "\/users",
+                "inertia": null,
+                "version": null
+            },
+            {
+                "method": "POST",
+                "path": "\/form",
+                "inertia": "true",
+                "version": "build-one"
+            },
+            {
+                "method": "PUT",
+                "path": "\/mutate\/put",
+                "inertia": "true",
+                "version": "build-one"
+            },
+            {
+                "method": "DELETE",
+                "path": "\/mutate\/delete",
+                "inertia": "true",
+                "version": "build-one"
+            },
+            {
+                "method": "GET",
+                "path": "\/__lab\/state",
+                "inertia": null,
+                "version": null
+            },
+            {
+                "method": "GET",
+                "path": "\/users",
+                "inertia": "true",
+                "version": "old-build"
+            },
+            {
+                "method": "GET",
+                "path": "\/__lab\/state",
+                "inertia": null,
+                "version": null
+            },
+            {
+                "method": "GET",
+                "path": "\/back",
+                "inertia": "true",
+                "version": null
+            },
+            {
+                "method": "GET",
+                "path": "\/back",
+                "inertia": "true",
+                "version": null
+            },
+            {
+                "method": "GET",
+                "path": "\/back",
+                "inertia": "true",
+                "version": null
+            },
+            {
+                "method": "GET",
+                "path": "\/location",
+                "inertia": "true",
+                "version": null
+            },
+            {
+                "method": "GET",
+                "path": "\/location",
+                "inertia": null,
+                "version": null
+            },
+            {
+                "method": "GET",
+                "path": "\/location",
+                "inertia": "true",
+                "version": null
+            },
+            {
+                "method": "GET",
+                "path": "\/location",
+                "inertia": null,
+                "version": null
+            },
+            {
+                "method": "GET",
+                "path": "\/location",
+                "inertia": "true",
+                "version": null
+            },
+            {
+                "method": "GET",
+                "path": "\/location",
+                "inertia": null,
+                "version": null
+            },
+            {
+                "method": "GET",
+                "path": "\/location",
+                "inertia": "true",
+                "version": null
+            },
+            {
+                "method": "GET",
+                "path": "\/location",
+                "inertia": null,
+                "version": null
+            },
+            {
+                "method": "GET",
+                "path": "\/location",
+                "inertia": "true",
+                "version": null
+            },
+            {
+                "method": "GET",
+                "path": "\/location",
+                "inertia": null,
+                "version": null
+            },
+            {
+                "method": "GET",
+                "path": "\/location",
+                "inertia": "true",
+                "version": null
+            },
+            {
+                "method": "GET",
+                "path": "\/location",
+                "inertia": null,
+                "version": null
+            },
+            {
+                "method": "GET",
+                "path": "\/location",
+                "inertia": "true",
+                "version": null
+            },
+            {
+                "method": "GET",
+                "path": "\/location",
+                "inertia": null,
+                "version": null
+            },
+            {
+                "method": "GET",
+                "path": "\/location",
+                "inertia": "true",
+                "version": null
+            },
+            {
+                "method": "GET",
+                "path": "\/location",
+                "inertia": null,
+                "version": null
+            },
+            {
+                "method": "GET",
+                "path": "\/location",
+                "inertia": "true",
+                "version": null
+            },
+            {
+                "method": "GET",
+                "path": "\/location",
+                "inertia": null,
+                "version": null
+            },
+            {
+                "method": "GET",
+                "path": "\/__lab\/state",
+                "inertia": null,
+                "version": null
+            },
+            {
+                "method": "GET",
+                "path": "\/",
+                "inertia": null,
+                "version": null
+            },
+            {
+                "method": "GET",
+                "path": "\/assets\/app.js",
+                "inertia": null,
+                "version": null
+            },
+            {
+                "method": "GET",
+                "path": "\/users",
+                "inertia": "true",
+                "version": "build-one"
+            },
+            {
+                "method": "GET",
+                "path": "\/users",
+                "inertia": "true",
+                "version": "build-one"
+            },
+            {
+                "method": "GET",
+                "path": "\/form",
+                "inertia": "true",
+                "version": "build-one"
+            },
+            {
+                "method": "POST",
+                "path": "\/form",
+                "inertia": "true",
+                "version": "build-one"
+            },
+            {
+                "method": "POST",
+                "path": "\/form",
+                "inertia": "true",
+                "version": "build-one"
+            },
+            {
+                "method": "PUT",
+                "path": "\/mutate\/put",
+                "inertia": "true",
+                "version": "build-one"
+            },
+            {
+                "method": "PUT",
+                "path": "\/mutate\/put",
+                "inertia": "true",
+                "version": "build-one"
+            },
+            {
+                "method": "GET",
+                "path": "\/users",
+                "inertia": "true",
+                "version": "build-one"
+            },
+            {
+                "method": "GET",
+                "path": "\/form",
+                "inertia": "true",
+                "version": "build-one"
+            },
+            {
+                "method": "DELETE",
+                "path": "\/mutate\/delete",
+                "inertia": "true",
+                "version": "build-one"
+            },
+            {
+                "method": "DELETE",
+                "path": "\/mutate\/delete",
+                "inertia": "true",
+                "version": "build-one"
+            },
+            {
+                "method": "GET",
+                "path": "\/users",
+                "inertia": "true",
+                "version": "build-one"
+            },
+            {
+                "method": "GET",
+                "path": "\/form",
+                "inertia": "true",
+                "version": "build-one"
+            },
+            {
+                "method": "GET",
+                "path": "\/users",
+                "inertia": "true",
+                "version": "build-one"
+            },
+            {
+                "method": "GET",
+                "path": "\/__lab\/state",
+                "inertia": null,
+                "version": null
+            },
+            {
+                "method": "GET",
+                "path": "\/users",
+                "inertia": "true",
+                "version": "old-build"
+            },
+            {
+                "method": "GET",
+                "path": "\/__lab\/state",
+                "inertia": null,
+                "version": null
+            },
+            {
+                "method": "POST",
+                "path": "\/__lab\/version",
+                "inertia": null,
+                "version": null
+            },
+            {
+                "method": "GET",
+                "path": "\/users",
+                "inertia": "true",
+                "version": "build-one"
+            },
+            {
+                "method": "GET",
+                "path": "\/users",
+                "inertia": null,
+                "version": null
+            },
+            {
+                "method": "GET",
+                "path": "\/assets\/app.js",
+                "inertia": null,
+                "version": null
+            },
+            {
+                "method": "GET",
+                "path": "\/__lab\/state",
+                "inertia": null,
+                "version": null
+            }
+        ]
+    },
+    "driver_exit": 0,
+    "host_exit": 0,
+    "port_closed": true,
+    "host_errors": []
+}

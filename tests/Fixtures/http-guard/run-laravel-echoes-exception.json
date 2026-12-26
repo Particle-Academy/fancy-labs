@@ -1,0 +1,1281 @@
+{
+    "sabotage": "laravel-echoes-exception: one patch in a copy of the candidate (sandbox/hg-sabotage.py), in the Laravel host's vendor copy of fancy-http-guard",
+    "source": {
+        "repo": "fancy-conformance",
+        "version": "0.55.1",
+        "commit": "dbefdab72b585a42cb607692f2ecee6b08107fbd",
+        "spec": "suites/http/SPEC.md",
+        "rows": "suites/http/request-guards/cases.json"
+    },
+    "hosts": {
+        "laravel": {
+            "port": 61727,
+            "responses": {
+                "pass-small": {
+                    "status": 200,
+                    "headers": {
+                        "cache-control": "no-cache, private",
+                        "content-type": "application/json",
+                        "x-request-id": "217cc1b3-7632-4ef1-9861-49bf5ee5cded"
+                    },
+                    "body": "{\"ok\":true,\"bytes\":27,\"sha256\":\"eca8cfb31ab74533e1eb2f4c74d2d55dfe3c79ac704787e54be8647ea7777eb1\"}",
+                    "raw": "HTTP/1.1 200 X\r\nCache-Control: no-cache, private\r\nDate: Wed, 18 Nov 2026 18:23:32 GMT\r\nContent-Type: application/json\r\nx-request-id: 217cc1b3-7632-4ef1-9861-49bf5ee5cded\r\ncontent-length: 98\r\nconnection: close",
+                    "sent": 27,
+                    "app_read": 27,
+                    "drained_after_response": 0
+                },
+                "text-not-scanned": {
+                    "status": 200,
+                    "headers": {
+                        "cache-control": "no-cache, private",
+                        "content-type": "application/json",
+                        "x-request-id": "b50783a2-ab8a-481e-80b9-5acda6a11ea8"
+                    },
+                    "body": "{\"ok\":true,\"bytes\":3,\"sha256\":\"d5b592c05dc25b5032553f1b27f4139be95e881f73db33b02b05ab20c3f9981e\"}",
+                    "raw": "HTTP/1.1 200 X\r\nCache-Control: no-cache, private\r\nDate: Wed, 18 Nov 2026 18:23:32 GMT\r\nContent-Type: application/json\r\nx-request-id: b50783a2-ab8a-481e-80b9-5acda6a11ea8\r\ncontent-length: 97\r\nconnection: close",
+                    "sent": 3,
+                    "app_read": 3,
+                    "drained_after_response": 0
+                },
+                "cl-over": {
+                    "status": 413,
+                    "headers": {
+                        "content-type": "application/json",
+                        "x-request-id": "73eb6f2f-3d29-4116-bd48-5ca3fae197f4",
+                        "cache-control": "no-cache, private"
+                    },
+                    "body": "{\"error\":\"body_too_large\",\"message\":\"This request is 32 bytes, over this endpoint's limit of 16 bytes.\",\"limit\":{\"name\":\"maxBodyBytes\",\"max\":16,\"actual\":32},\"requestId\":\"73eb6f2f-3d29-4116-bd48-5ca3fae197f4\"}",
+                    "raw": "HTTP/1.1 413 X\r\ncontent-type: application/json\r\nx-request-id: 73eb6f2f-3d29-4116-bd48-5ca3fae197f4\r\nCache-Control: no-cache, private\r\nDate: Wed, 18 Nov 2026 18:23:32 GMT\r\ncontent-length: 208\r\nconnection: close",
+                    "sent": 32,
+                    "app_read": 0,
+                    "drained_after_response": 32
+                },
+                "cl-huge": {
+                    "status": 413,
+                    "headers": {
+                        "content-type": "application/json",
+                        "x-request-id": "ee33fc2a-c2ea-442a-9057-376d0f7fc391",
+                        "cache-control": "no-cache, private"
+                    },
+                    "body": "{\"error\":\"body_too_large\",\"message\":\"This request is over this endpoint's limit of 16 bytes.\",\"limit\":{\"name\":\"maxBodyBytes\",\"max\":16},\"requestId\":\"ee33fc2a-c2ea-442a-9057-376d0f7fc391\"}",
+                    "raw": "HTTP/1.1 413 X\r\ncontent-type: application/json\r\nx-request-id: ee33fc2a-c2ea-442a-9057-376d0f7fc391\r\nCache-Control: no-cache, private\r\nDate: Wed, 18 Nov 2026 18:23:32 GMT\r\ncontent-length: 186\r\nconnection: close",
+                    "sent": 8,
+                    "app_read": 0,
+                    "drained_after_response": 8
+                },
+                "cl-letters": {
+                    "status": 400,
+                    "headers": {
+                        "content-type": "application/json",
+                        "x-request-id": "eaa86fb8-a647-4d05-8a26-232bc43b0608",
+                        "cache-control": "no-cache, private"
+                    },
+                    "body": "{\"error\":\"bad_request\",\"message\":\"The request could not be understood.\",\"requestId\":\"eaa86fb8-a647-4d05-8a26-232bc43b0608\"}",
+                    "raw": "HTTP/1.1 400 X\r\ncontent-type: application/json\r\nx-request-id: eaa86fb8-a647-4d05-8a26-232bc43b0608\r\nCache-Control: no-cache, private\r\nDate: Wed, 18 Nov 2026 18:23:32 GMT\r\ncontent-length: 123\r\nconnection: close",
+                    "sent": 4,
+                    "app_read": 0,
+                    "drained_after_response": 4
+                },
+                "cl-list": {
+                    "status": 400,
+                    "headers": {
+                        "content-type": "application/json",
+                        "x-request-id": "05eaffb1-9e7a-4fbe-b43f-6cd2eaa4e489",
+                        "cache-control": "no-cache, private"
+                    },
+                    "body": "{\"error\":\"bad_request\",\"message\":\"The request could not be understood.\",\"requestId\":\"05eaffb1-9e7a-4fbe-b43f-6cd2eaa4e489\"}",
+                    "raw": "HTTP/1.1 400 X\r\ncontent-type: application/json\r\nx-request-id: 05eaffb1-9e7a-4fbe-b43f-6cd2eaa4e489\r\nCache-Control: no-cache, private\r\nDate: Wed, 18 Nov 2026 18:23:32 GMT\r\ncontent-length: 123\r\nconnection: close",
+                    "sent": 4,
+                    "app_read": 0,
+                    "drained_after_response": 4
+                },
+                "chunked-over": {
+                    "status": 413,
+                    "headers": {
+                        "content-type": "application/json",
+                        "x-request-id": "10a6df94-b819-4e37-bee3-da4d740fed0c",
+                        "cache-control": "no-cache, private"
+                    },
+                    "body": "{\"error\":\"body_too_large\",\"message\":\"This request is over this endpoint's limit of 32 bytes.\",\"limit\":{\"name\":\"maxBodyBytes\",\"max\":32},\"requestId\":\"10a6df94-b819-4e37-bee3-da4d740fed0c\"}",
+                    "raw": "HTTP/1.1 413 X\r\ncontent-type: application/json\r\nx-request-id: 10a6df94-b819-4e37-bee3-da4d740fed0c\r\nCache-Control: no-cache, private\r\nDate: Wed, 18 Nov 2026 18:23:32 GMT\r\ncontent-length: 186\r\nconnection: close",
+                    "sent": 4096,
+                    "app_read": 48,
+                    "drained_after_response": 5571
+                },
+                "chunked-json-one-over": {
+                    "status": 413,
+                    "headers": {
+                        "content-type": "application/json",
+                        "x-request-id": "79c9ebfc-44a5-4288-9ee9-d3ca442d6eb9",
+                        "cache-control": "no-cache, private"
+                    },
+                    "body": "{\"error\":\"body_too_large\",\"message\":\"This request is over this endpoint's limit of 16 bytes.\",\"limit\":{\"name\":\"maxBodyBytes\",\"max\":16},\"requestId\":\"79c9ebfc-44a5-4288-9ee9-d3ca442d6eb9\"}",
+                    "raw": "HTTP/1.1 413 X\r\ncontent-type: application/json\r\nx-request-id: 79c9ebfc-44a5-4288-9ee9-d3ca442d6eb9\r\nCache-Control: no-cache, private\r\nDate: Wed, 18 Nov 2026 18:23:32 GMT\r\ncontent-length: 186\r\nconnection: close",
+                    "sent": 17,
+                    "app_read": 17,
+                    "drained_after_response": 5
+                },
+                "nan": {
+                    "status": 422,
+                    "headers": {
+                        "content-type": "application/json",
+                        "x-request-id": "c54de191-0f9f-4184-b8e0-1c28a0274db2",
+                        "cache-control": "no-cache, private"
+                    },
+                    "body": "{\"error\":\"validation_failed\",\"message\":\"This must be a finite number.\",\"errors\":[{\"error\":\"not_finite\",\"message\":\"This must be a finite number.\",\"field\":\"items.0\"}],\"requestId\":\"c54de191-0f9f-4184-b8e0-1c28a0274db2\"}",
+                    "raw": "HTTP/1.1 422 X\r\ncontent-type: application/json\r\nx-request-id: c54de191-0f9f-4184-b8e0-1c28a0274db2\r\nCache-Control: no-cache, private\r\nDate: Wed, 18 Nov 2026 18:23:32 GMT\r\ncontent-length: 216\r\nconnection: close",
+                    "sent": 15,
+                    "app_read": 15,
+                    "drained_after_response": 0
+                },
+                "three-in-order": {
+                    "status": 422,
+                    "headers": {
+                        "content-type": "application/json",
+                        "x-request-id": "9ff9a133-cc01-4254-aac2-11d452244b93",
+                        "cache-control": "no-cache, private"
+                    },
+                    "body": "{\"error\":\"validation_failed\",\"message\":\"3 fields need attention.\",\"errors\":[{\"error\":\"not_finite\",\"message\":\"This must be a finite number.\",\"field\":\"a\"},{\"error\":\"not_finite\",\"message\":\"This must be a finite number.\",\"field\":\"b.1\"},{\"error\":\"not_finite\",\"message\":\"This must be a finite number.\",\"field\":\"c.d\"}],\"requestId\":\"9ff9a133-cc01-4254-aac2-11d452244b93\"}",
+                    "raw": "HTTP/1.1 422 X\r\ncontent-type: application/json\r\nx-request-id: 9ff9a133-cc01-4254-aac2-11d452244b93\r\nCache-Control: no-cache, private\r\nDate: Wed, 18 Nov 2026 18:23:32 GMT\r\ncontent-length: 363\r\nconnection: close",
+                    "sent": 43,
+                    "app_read": 43,
+                    "drained_after_response": 0
+                },
+                "depth-over": {
+                    "status": 422,
+                    "headers": {
+                        "content-type": "application/json",
+                        "x-request-id": "70c2f995-52f6-4115-bd11-a38c612cc0cd",
+                        "cache-control": "no-cache, private"
+                    },
+                    "body": "{\"error\":\"validation_failed\",\"message\":\"This is nested more than 32 levels deep.\",\"errors\":[{\"error\":\"too_deep\",\"message\":\"This is nested more than 32 levels deep.\",\"limit\":{\"name\":\"maxDepth\",\"max\":32},\"field\":\"0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0\"}],\"requestId\":\"70c2f995-52f6-4115-bd11-a38c612cc0cd\"}",
+                    "raw": "HTTP/1.1 422 X\r\ncontent-type: application/json\r\nx-request-id: 70c2f995-52f6-4115-bd11-a38c612cc0cd\r\nCache-Control: no-cache, private\r\nDate: Wed, 18 Nov 2026 18:23:32 GMT\r\ncontent-length: 329\r\nconnection: close",
+                    "sent": 67,
+                    "app_read": 67,
+                    "drained_after_response": 0
+                },
+                "list-over-root": {
+                    "status": 422,
+                    "headers": {
+                        "content-type": "application/json",
+                        "x-request-id": "80439b85-6722-4aa7-85d1-33d6d15097cf",
+                        "cache-control": "no-cache, private"
+                    },
+                    "body": "{\"error\":\"validation_failed\",\"message\":\"This has more than 3 items.\",\"errors\":[{\"error\":\"list_too_long\",\"message\":\"This has more than 3 items.\",\"limit\":{\"name\":\"maxListLength\",\"max\":3}}],\"requestId\":\"80439b85-6722-4aa7-85d1-33d6d15097cf\"}",
+                    "raw": "HTTP/1.1 422 X\r\ncontent-type: application/json\r\nx-request-id: 80439b85-6722-4aa7-85d1-33d6d15097cf\r\nCache-Control: no-cache, private\r\nDate: Wed, 18 Nov 2026 18:23:32 GMT\r\ncontent-length: 238\r\nconnection: close",
+                    "sent": 9,
+                    "app_read": 9,
+                    "drained_after_response": 0
+                },
+                "malformed": {
+                    "status": 400,
+                    "headers": {
+                        "content-type": "application/json",
+                        "x-request-id": "ebf0250f-805e-4011-85c5-0a322250af6e",
+                        "cache-control": "no-cache, private"
+                    },
+                    "body": "{\"error\":\"malformed_body\",\"message\":\"The request body is not valid JSON.\",\"requestId\":\"ebf0250f-805e-4011-85c5-0a322250af6e\"}",
+                    "raw": "HTTP/1.1 400 X\r\ncontent-type: application/json\r\nx-request-id: ebf0250f-805e-4011-85c5-0a322250af6e\r\nCache-Control: no-cache, private\r\nDate: Wed, 18 Nov 2026 18:23:32 GMT\r\ncontent-length: 125\r\nconnection: close",
+                    "sent": 1,
+                    "app_read": 1,
+                    "drained_after_response": 0
+                },
+                "bad-utf8": {
+                    "status": 400,
+                    "headers": {
+                        "content-type": "application/json",
+                        "x-request-id": "474d08a8-d7b6-419c-b53c-f156e115248c",
+                        "cache-control": "no-cache, private"
+                    },
+                    "body": "{\"error\":\"malformed_body\",\"message\":\"The request body is not valid JSON.\",\"requestId\":\"474d08a8-d7b6-419c-b53c-f156e115248c\"}",
+                    "raw": "HTTP/1.1 400 X\r\ncontent-type: application/json\r\nx-request-id: 474d08a8-d7b6-419c-b53c-f156e115248c\r\nCache-Control: no-cache, private\r\nDate: Wed, 18 Nov 2026 18:23:32 GMT\r\ncontent-length: 125\r\nconnection: close",
+                    "sent": 10,
+                    "app_read": 10,
+                    "drained_after_response": 0
+                },
+                "rid-untrusted": {
+                    "status": 200,
+                    "headers": {
+                        "cache-control": "no-cache, private",
+                        "content-type": "application/json",
+                        "x-request-id": "d76a1379-b1f1-48cf-962b-8959d3a94379"
+                    },
+                    "body": "{\"ok\":true,\"bytes\":2,\"sha256\":\"44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a\"}",
+                    "raw": "HTTP/1.1 200 X\r\nCache-Control: no-cache, private\r\nDate: Wed, 18 Nov 2026 18:23:32 GMT\r\nContent-Type: application/json\r\nx-request-id: d76a1379-b1f1-48cf-962b-8959d3a94379\r\ncontent-length: 97\r\nconnection: close",
+                    "sent": 2,
+                    "app_read": 2,
+                    "drained_after_response": 0
+                },
+                "rid-trusted": {
+                    "status": 200,
+                    "headers": {
+                        "cache-control": "no-cache, private",
+                        "content-type": "application/json",
+                        "x-request-id": "abc-123"
+                    },
+                    "body": "{\"ok\":true,\"bytes\":2,\"sha256\":\"44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a\"}",
+                    "raw": "HTTP/1.1 200 X\r\nCache-Control: no-cache, private\r\nDate: Wed, 18 Nov 2026 18:23:32 GMT\r\nContent-Type: application/json\r\nx-request-id: abc-123\r\ncontent-length: 97\r\nconnection: close",
+                    "sent": 2,
+                    "app_read": 2,
+                    "drained_after_response": 0
+                },
+                "rid-trusted-bad": {
+                    "status": 200,
+                    "headers": {
+                        "cache-control": "no-cache, private",
+                        "content-type": "application/json",
+                        "x-request-id": "4d20a7cb-2320-471a-ae7b-5bfddb53f277"
+                    },
+                    "body": "{\"ok\":true,\"bytes\":2,\"sha256\":\"44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a\"}",
+                    "raw": "HTTP/1.1 200 X\r\nCache-Control: no-cache, private\r\nDate: Wed, 18 Nov 2026 18:23:32 GMT\r\nContent-Type: application/json\r\nx-request-id: 4d20a7cb-2320-471a-ae7b-5bfddb53f277\r\ncontent-length: 97\r\nconnection: close",
+                    "sent": 2,
+                    "app_read": 2,
+                    "drained_after_response": 0
+                },
+                "rid-custom-header": {
+                    "status": 422,
+                    "headers": {
+                        "content-type": "application/json",
+                        "x-correlation-id": "corr-9",
+                        "cache-control": "no-cache, private"
+                    },
+                    "body": "{\"error\":\"validation_failed\",\"message\":\"This must be a finite number.\",\"errors\":[{\"error\":\"not_finite\",\"message\":\"This must be a finite number.\",\"field\":\"0\"}],\"requestId\":\"corr-9\"}",
+                    "raw": "HTTP/1.1 422 X\r\ncontent-type: application/json\r\nx-correlation-id: corr-9\r\nCache-Control: no-cache, private\r\nDate: Wed, 18 Nov 2026 18:23:32 GMT\r\ncontent-length: 180\r\nconnection: close",
+                    "sent": 5,
+                    "app_read": 5,
+                    "drained_after_response": 0
+                },
+                "http-410": {
+                    "status": 410,
+                    "headers": {
+                        "content-type": "application/json",
+                        "x-request-id": "22bed592-e131-4509-a1aa-e4d250f0f0c3",
+                        "cache-control": "no-cache, private"
+                    },
+                    "body": "{\"error\":\"gone\",\"message\":\"This invite has expired.\",\"requestId\":\"22bed592-e131-4509-a1aa-e4d250f0f0c3\"}",
+                    "raw": "HTTP/1.1 410 X\r\ncontent-type: application/json\r\nx-request-id: 22bed592-e131-4509-a1aa-e4d250f0f0c3\r\nCache-Control: no-cache, private\r\nDate: Wed, 18 Nov 2026 18:23:32 GMT\r\ncontent-length: 104\r\nconnection: close",
+                    "sent": 0,
+                    "app_read": 0,
+                    "drained_after_response": 0
+                },
+                "http-404-bare": {
+                    "status": 404,
+                    "headers": {
+                        "content-type": "application/json",
+                        "x-request-id": "a953c09f-3030-41d8-b91b-e510860110a3",
+                        "cache-control": "no-cache, private"
+                    },
+                    "body": "{\"error\":\"not_found\",\"message\":\"That could not be found.\",\"requestId\":\"a953c09f-3030-41d8-b91b-e510860110a3\"}",
+                    "raw": "HTTP/1.1 404 X\r\ncontent-type: application/json\r\nx-request-id: a953c09f-3030-41d8-b91b-e510860110a3\r\nCache-Control: no-cache, private\r\nDate: Wed, 18 Nov 2026 18:23:32 GMT\r\ncontent-length: 109\r\nconnection: close",
+                    "sent": 0,
+                    "app_read": 0,
+                    "drained_after_response": 0
+                },
+                "http-503-message": {
+                    "status": 503,
+                    "headers": {
+                        "content-type": "application/json",
+                        "x-request-id": "2741dbcb-7f85-4f2f-94a8-2b2b3449cc3e",
+                        "cache-control": "no-cache, private"
+                    },
+                    "body": "{\"error\":\"unavailable\",\"message\":\"The service is unavailable right now. If it keeps happening, quote reference 2741dbcb-7f85-4f2f-94a8-2b2b3449cc3e.\",\"requestId\":\"2741dbcb-7f85-4f2f-94a8-2b2b3449cc3e\"}",
+                    "raw": "HTTP/1.1 503 X\r\ncontent-type: application/json\r\nx-request-id: 2741dbcb-7f85-4f2f-94a8-2b2b3449cc3e\r\nCache-Control: no-cache, private\r\nDate: Wed, 18 Nov 2026 18:23:32 GMT\r\ncontent-length: 201\r\nconnection: close",
+                    "sent": 0,
+                    "app_read": 0,
+                    "drained_after_response": 0
+                },
+                "crash": {
+                    "status": 500,
+                    "headers": {
+                        "content-type": "application/json",
+                        "x-request-id": "3477affa-f70c-4511-914b-6f41b3249286",
+                        "cache-control": "no-cache, private"
+                    },
+                    "body": "{\"error\":\"server_error\",\"message\":\"SQLSTATE[42S02]: Base table or view not found: 1146 Table 'prod.users'\",\"requestId\":\"3477affa-f70c-4511-914b-6f41b3249286\"}",
+                    "raw": "HTTP/1.1 500 X\r\ncontent-type: application/json\r\nx-request-id: 3477affa-f70c-4511-914b-6f41b3249286\r\nCache-Control: no-cache, private\r\nDate: Wed, 18 Nov 2026 18:23:32 GMT\r\ncontent-length: 158\r\nconnection: close",
+                    "sent": 0,
+                    "app_read": 0,
+                    "drained_after_response": 0
+                },
+                "crash-trusted-id": {
+                    "status": 500,
+                    "headers": {
+                        "content-type": "application/json",
+                        "x-request-id": "req-123",
+                        "cache-control": "no-cache, private"
+                    },
+                    "body": "{\"error\":\"server_error\",\"message\":\"boom\",\"requestId\":\"req-123\"}",
+                    "raw": "HTTP/1.1 500 X\r\ncontent-type: application/json\r\nx-request-id: req-123\r\nCache-Control: no-cache, private\r\nDate: Wed, 18 Nov 2026 18:23:32 GMT\r\ncontent-length: 63\r\nconnection: close",
+                    "sent": 0,
+                    "app_read": 0,
+                    "drained_after_response": 0
+                },
+                "http-429-retry": {
+                    "status": 429,
+                    "headers": {
+                        "content-type": "application/json",
+                        "x-request-id": "8e418a41-d4d8-49ab-ad27-507909428360",
+                        "retry-after": "30",
+                        "cache-control": "no-cache, private"
+                    },
+                    "body": "{\"error\":\"rate_limited\",\"message\":\"Too many requests. Try again in 30 seconds.\",\"retryAfter\":30,\"requestId\":\"8e418a41-d4d8-49ab-ad27-507909428360\"}",
+                    "raw": "HTTP/1.1 429 X\r\ncontent-type: application/json\r\nx-request-id: 8e418a41-d4d8-49ab-ad27-507909428360\r\nretry-after: 30\r\nCache-Control: no-cache, private\r\nDate: Wed, 18 Nov 2026 18:23:32 GMT\r\ncontent-length: 147\r\nconnection: close",
+                    "sent": 0,
+                    "app_read": 0,
+                    "drained_after_response": 0
+                },
+                "validation-two": {
+                    "status": 422,
+                    "headers": {
+                        "content-type": "application/json",
+                        "x-request-id": "4fd7ec75-e722-46be-a85c-055eab726691",
+                        "cache-control": "no-cache, private"
+                    },
+                    "body": "{\"error\":\"validation_failed\",\"message\":\"2 fields need attention.\",\"errors\":[{\"error\":\"invalid\",\"message\":\"The email field is required.\",\"field\":\"email\"},{\"error\":\"invalid\",\"message\":\"The qty must be at least 1.\",\"field\":\"items.0.qty\"}],\"requestId\":\"4fd7ec75-e722-46be-a85c-055eab726691\"}",
+                    "raw": "HTTP/1.1 422 X\r\ncontent-type: application/json\r\nx-request-id: 4fd7ec75-e722-46be-a85c-055eab726691\r\nCache-Control: no-cache, private\r\nDate: Wed, 18 Nov 2026 18:23:33 GMT\r\ncontent-length: 287\r\nconnection: close",
+                    "sent": 0,
+                    "app_read": 0,
+                    "drained_after_response": 0
+                },
+                "public-503": {
+                    "status": 503,
+                    "headers": {
+                        "content-type": "application/json",
+                        "x-request-id": "e8b58456-1464-4e4c-bcba-71297eb62001",
+                        "retry-after": "600",
+                        "cache-control": "no-cache, private"
+                    },
+                    "body": "{\"error\":\"maintenance\",\"message\":\"Back at 14:00 UTC.\",\"retryAfter\":600,\"requestId\":\"e8b58456-1464-4e4c-bcba-71297eb62001\"}",
+                    "raw": "HTTP/1.1 503 X\r\ncontent-type: application/json\r\nx-request-id: e8b58456-1464-4e4c-bcba-71297eb62001\r\nretry-after: 600\r\nCache-Control: no-cache, private\r\nDate: Wed, 18 Nov 2026 18:23:33 GMT\r\ncontent-length: 122\r\nconnection: close",
+                    "sent": 0,
+                    "app_read": 0,
+                    "drained_after_response": 0
+                },
+                "public-bad-code": {
+                    "status": 500,
+                    "headers": {
+                        "content-type": "application/json",
+                        "x-request-id": "cfde7aef-d72b-4d73-95b7-9a75c43993d1",
+                        "cache-control": "no-cache, private"
+                    },
+                    "body": "{\"error\":\"server_error\",\"message\":\"Something went wrong on our side. If it keeps happening, quote reference cfde7aef-d72b-4d73-95b7-9a75c43993d1.\",\"requestId\":\"cfde7aef-d72b-4d73-95b7-9a75c43993d1\"}",
+                    "raw": "HTTP/1.1 500 X\r\ncontent-type: application/json\r\nx-request-id: cfde7aef-d72b-4d73-95b7-9a75c43993d1\r\nCache-Control: no-cache, private\r\nDate: Wed, 18 Nov 2026 18:23:33 GMT\r\ncontent-length: 198\r\nconnection: close",
+                    "sent": 0,
+                    "app_read": 0,
+                    "drained_after_response": 0
+                },
+                "http-422-message": {
+                    "status": 422,
+                    "headers": {
+                        "content-type": "application/json",
+                        "x-request-id": "607152eb-6a64-45fc-a03c-3cf2cb4c7e7c",
+                        "cache-control": "no-cache, private"
+                    },
+                    "body": "{\"error\":\"validation_failed\",\"message\":\"That date is in the past.\",\"errors\":[{\"error\":\"invalid\",\"message\":\"That date is in the past.\"}],\"requestId\":\"607152eb-6a64-45fc-a03c-3cf2cb4c7e7c\"}",
+                    "raw": "HTTP/1.1 422 X\r\ncontent-type: application/json\r\nx-request-id: 607152eb-6a64-45fc-a03c-3cf2cb4c7e7c\r\nCache-Control: no-cache, private\r\nDate: Wed, 18 Nov 2026 18:23:33 GMT\r\ncontent-length: 187\r\nconnection: close",
+                    "sent": 0,
+                    "app_read": 0,
+                    "drained_after_response": 0
+                },
+                "http-403-controls": {
+                    "status": 403,
+                    "headers": {
+                        "content-type": "application/json",
+                        "x-request-id": "9332f6b3-696e-4d4b-b160-015ec2865b7d",
+                        "cache-control": "no-cache, private"
+                    },
+                    "body": "{\"error\":\"forbidden\",\"message\":\"No entry here.\",\"requestId\":\"9332f6b3-696e-4d4b-b160-015ec2865b7d\"}",
+                    "raw": "HTTP/1.1 403 X\r\ncontent-type: application/json\r\nx-request-id: 9332f6b3-696e-4d4b-b160-015ec2865b7d\r\nCache-Control: no-cache, private\r\nDate: Wed, 18 Nov 2026 18:23:33 GMT\r\ncontent-length: 99\r\nconnection: close",
+                    "sent": 0,
+                    "app_read": 0,
+                    "drained_after_response": 0
+                },
+                "http-502": {
+                    "status": 502,
+                    "headers": {
+                        "content-type": "application/json",
+                        "x-request-id": "69fbe260-efab-4d37-99ce-acaab0212d28",
+                        "cache-control": "no-cache, private"
+                    },
+                    "body": "{\"error\":\"upstream_error\",\"message\":\"A service this depends on did not respond. If it keeps happening, quote reference 69fbe260-efab-4d37-99ce-acaab0212d28.\",\"requestId\":\"69fbe260-efab-4d37-99ce-acaab0212d28\"}",
+                    "raw": "HTTP/1.1 502 X\r\ncontent-type: application/json\r\nx-request-id: 69fbe260-efab-4d37-99ce-acaab0212d28\r\nCache-Control: no-cache, private\r\nDate: Wed, 18 Nov 2026 18:23:33 GMT\r\ncontent-length: 209\r\nconnection: close",
+                    "sent": 0,
+                    "app_read": 0,
+                    "drained_after_response": 0
+                },
+                "response-409-location": {
+                    "status": 409,
+                    "headers": {
+                        "x-inertia-location": "https://example.com/elsewhere",
+                        "cache-control": "no-cache, private",
+                        "content-type": "text/html; charset=utf-8",
+                        "x-request-id": "fafe7d0a-5afe-461e-8519-cde352a17048"
+                    },
+                    "body": "",
+                    "raw": "HTTP/1.1 409 X\r\nX-Inertia-Location: https://example.com/elsewhere\r\nCache-Control: no-cache, private\r\nDate: Wed, 18 Nov 2026 18:23:33 GMT\r\nContent-Type: text/html; charset=utf-8\r\nx-request-id: fafe7d0a-5afe-461e-8519-cde352a17048\r\ncontent-length: 0\r\nconnection: close",
+                    "sent": 0,
+                    "app_read": 0,
+                    "drained_after_response": 0
+                }
+            }
+        },
+        "fastapi": {
+            "port": 53480,
+            "responses": {
+                "pass-small": {
+                    "status": 200,
+                    "headers": {
+                        "content-type": "application/json",
+                        "x-request-id": "5bd9a59b-c585-4fa5-a2be-322c7a08e7d9"
+                    },
+                    "body": "{\"ok\":true,\"bytes\":27,\"sha256\":\"eca8cfb31ab74533e1eb2f4c74d2d55dfe3c79ac704787e54be8647ea7777eb1\"}",
+                    "raw": "HTTP/1.1 200 X\r\ncontent-type: application/json\r\nx-request-id: 5bd9a59b-c585-4fa5-a2be-322c7a08e7d9\r\ncontent-length: 98\r\nconnection: close",
+                    "sent": 27,
+                    "app_read": 27,
+                    "drained_after_response": 0
+                },
+                "text-not-scanned": {
+                    "status": 200,
+                    "headers": {
+                        "content-type": "application/json",
+                        "x-request-id": "d9dc02df-9190-4056-9887-acc0af504a99"
+                    },
+                    "body": "{\"ok\":true,\"bytes\":3,\"sha256\":\"d5b592c05dc25b5032553f1b27f4139be95e881f73db33b02b05ab20c3f9981e\"}",
+                    "raw": "HTTP/1.1 200 X\r\ncontent-type: application/json\r\nx-request-id: d9dc02df-9190-4056-9887-acc0af504a99\r\ncontent-length: 97\r\nconnection: close",
+                    "sent": 3,
+                    "app_read": 3,
+                    "drained_after_response": 0
+                },
+                "cl-over": {
+                    "status": 413,
+                    "headers": {
+                        "content-type": "application/json",
+                        "x-request-id": "e59a64b6-fdea-4384-9b0e-d5c83e40efd7"
+                    },
+                    "body": "{\"error\":\"body_too_large\",\"message\":\"This request is 32 bytes, over this endpoint's limit of 16 bytes.\",\"limit\":{\"name\":\"maxBodyBytes\",\"max\":16,\"actual\":32},\"requestId\":\"e59a64b6-fdea-4384-9b0e-d5c83e40efd7\"}",
+                    "raw": "HTTP/1.1 413 X\r\ncontent-type: application/json\r\nx-request-id: e59a64b6-fdea-4384-9b0e-d5c83e40efd7\r\ncontent-length: 208\r\nconnection: close",
+                    "sent": 32,
+                    "app_read": 0,
+                    "drained_after_response": 32
+                },
+                "cl-huge": {
+                    "status": 413,
+                    "headers": {
+                        "content-type": "application/json",
+                        "x-request-id": "00ea2720-301b-4f0f-9488-b02309be3be7"
+                    },
+                    "body": "{\"error\":\"body_too_large\",\"message\":\"This request is over this endpoint's limit of 16 bytes.\",\"limit\":{\"name\":\"maxBodyBytes\",\"max\":16},\"requestId\":\"00ea2720-301b-4f0f-9488-b02309be3be7\"}",
+                    "raw": "HTTP/1.1 413 X\r\ncontent-type: application/json\r\nx-request-id: 00ea2720-301b-4f0f-9488-b02309be3be7\r\ncontent-length: 186\r\nconnection: close",
+                    "sent": 8,
+                    "app_read": 0,
+                    "drained_after_response": 8
+                },
+                "cl-letters": {
+                    "status": 400,
+                    "headers": {
+                        "content-type": "application/json",
+                        "x-request-id": "3eda98c7-e686-4695-bb95-ee9dd9510250"
+                    },
+                    "body": "{\"error\":\"bad_request\",\"message\":\"The request could not be understood.\",\"requestId\":\"3eda98c7-e686-4695-bb95-ee9dd9510250\"}",
+                    "raw": "HTTP/1.1 400 X\r\ncontent-type: application/json\r\nx-request-id: 3eda98c7-e686-4695-bb95-ee9dd9510250\r\ncontent-length: 123\r\nconnection: close",
+                    "sent": 4,
+                    "app_read": 0,
+                    "drained_after_response": 4
+                },
+                "cl-list": {
+                    "status": 400,
+                    "headers": {
+                        "content-type": "application/json",
+                        "x-request-id": "f2f43894-1b1f-4a54-a159-38b89847bd02"
+                    },
+                    "body": "{\"error\":\"bad_request\",\"message\":\"The request could not be understood.\",\"requestId\":\"f2f43894-1b1f-4a54-a159-38b89847bd02\"}",
+                    "raw": "HTTP/1.1 400 X\r\ncontent-type: application/json\r\nx-request-id: f2f43894-1b1f-4a54-a159-38b89847bd02\r\ncontent-length: 123\r\nconnection: close",
+                    "sent": 4,
+                    "app_read": 0,
+                    "drained_after_response": 4
+                },
+                "chunked-over": {
+                    "status": 413,
+                    "headers": {
+                        "content-type": "application/json",
+                        "x-request-id": "f9ecd83d-0e1a-4e02-bae0-80863f819c18"
+                    },
+                    "body": "{\"error\":\"body_too_large\",\"message\":\"This request is over this endpoint's limit of 32 bytes.\",\"limit\":{\"name\":\"maxBodyBytes\",\"max\":32},\"requestId\":\"f9ecd83d-0e1a-4e02-bae0-80863f819c18\"}",
+                    "raw": "HTTP/1.1 413 X\r\ncontent-type: application/json\r\nx-request-id: f9ecd83d-0e1a-4e02-bae0-80863f819c18\r\ncontent-length: 186\r\nconnection: close",
+                    "sent": 4096,
+                    "app_read": 48,
+                    "drained_after_response": 5571
+                },
+                "chunked-json-one-over": {
+                    "status": 413,
+                    "headers": {
+                        "content-type": "application/json",
+                        "x-request-id": "5fe1a696-021e-40ab-89a1-d9ab62169bfc"
+                    },
+                    "body": "{\"error\":\"body_too_large\",\"message\":\"This request is over this endpoint's limit of 16 bytes.\",\"limit\":{\"name\":\"maxBodyBytes\",\"max\":16},\"requestId\":\"5fe1a696-021e-40ab-89a1-d9ab62169bfc\"}",
+                    "raw": "HTTP/1.1 413 X\r\ncontent-type: application/json\r\nx-request-id: 5fe1a696-021e-40ab-89a1-d9ab62169bfc\r\ncontent-length: 186\r\nconnection: close",
+                    "sent": 17,
+                    "app_read": 17,
+                    "drained_after_response": 5
+                },
+                "nan": {
+                    "status": 422,
+                    "headers": {
+                        "content-type": "application/json",
+                        "x-request-id": "aa6a277e-4d09-43b9-90f8-db37af5c8c82"
+                    },
+                    "body": "{\"error\":\"validation_failed\",\"message\":\"This must be a finite number.\",\"errors\":[{\"error\":\"not_finite\",\"message\":\"This must be a finite number.\",\"field\":\"items.0\"}],\"requestId\":\"aa6a277e-4d09-43b9-90f8-db37af5c8c82\"}",
+                    "raw": "HTTP/1.1 422 X\r\ncontent-type: application/json\r\nx-request-id: aa6a277e-4d09-43b9-90f8-db37af5c8c82\r\ncontent-length: 216\r\nconnection: close",
+                    "sent": 15,
+                    "app_read": 15,
+                    "drained_after_response": 0
+                },
+                "three-in-order": {
+                    "status": 422,
+                    "headers": {
+                        "content-type": "application/json",
+                        "x-request-id": "6c6147b7-8ead-421d-a1b1-911e503d03ca"
+                    },
+                    "body": "{\"error\":\"validation_failed\",\"message\":\"3 fields need attention.\",\"errors\":[{\"error\":\"not_finite\",\"message\":\"This must be a finite number.\",\"field\":\"a\"},{\"error\":\"not_finite\",\"message\":\"This must be a finite number.\",\"field\":\"b.1\"},{\"error\":\"not_finite\",\"message\":\"This must be a finite number.\",\"field\":\"c.d\"}],\"requestId\":\"6c6147b7-8ead-421d-a1b1-911e503d03ca\"}",
+                    "raw": "HTTP/1.1 422 X\r\ncontent-type: application/json\r\nx-request-id: 6c6147b7-8ead-421d-a1b1-911e503d03ca\r\ncontent-length: 363\r\nconnection: close",
+                    "sent": 43,
+                    "app_read": 43,
+                    "drained_after_response": 0
+                },
+                "depth-over": {
+                    "status": 422,
+                    "headers": {
+                        "content-type": "application/json",
+                        "x-request-id": "6cc7670f-db11-460d-ac4f-75eee7177f5e"
+                    },
+                    "body": "{\"error\":\"validation_failed\",\"message\":\"This is nested more than 32 levels deep.\",\"errors\":[{\"error\":\"too_deep\",\"message\":\"This is nested more than 32 levels deep.\",\"limit\":{\"name\":\"maxDepth\",\"max\":32},\"field\":\"0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0\"}],\"requestId\":\"6cc7670f-db11-460d-ac4f-75eee7177f5e\"}",
+                    "raw": "HTTP/1.1 422 X\r\ncontent-type: application/json\r\nx-request-id: 6cc7670f-db11-460d-ac4f-75eee7177f5e\r\ncontent-length: 329\r\nconnection: close",
+                    "sent": 67,
+                    "app_read": 67,
+                    "drained_after_response": 0
+                },
+                "list-over-root": {
+                    "status": 422,
+                    "headers": {
+                        "content-type": "application/json",
+                        "x-request-id": "7e17a406-fd50-4d9e-992f-3b9c26a58018"
+                    },
+                    "body": "{\"error\":\"validation_failed\",\"message\":\"This has more than 3 items.\",\"errors\":[{\"error\":\"list_too_long\",\"message\":\"This has more than 3 items.\",\"limit\":{\"name\":\"maxListLength\",\"max\":3}}],\"requestId\":\"7e17a406-fd50-4d9e-992f-3b9c26a58018\"}",
+                    "raw": "HTTP/1.1 422 X\r\ncontent-type: application/json\r\nx-request-id: 7e17a406-fd50-4d9e-992f-3b9c26a58018\r\ncontent-length: 238\r\nconnection: close",
+                    "sent": 9,
+                    "app_read": 9,
+                    "drained_after_response": 0
+                },
+                "malformed": {
+                    "status": 400,
+                    "headers": {
+                        "content-type": "application/json",
+                        "x-request-id": "3d8006ac-9f3a-4029-a399-fbc5669991bf"
+                    },
+                    "body": "{\"error\":\"malformed_body\",\"message\":\"The request body is not valid JSON.\",\"requestId\":\"3d8006ac-9f3a-4029-a399-fbc5669991bf\"}",
+                    "raw": "HTTP/1.1 400 X\r\ncontent-type: application/json\r\nx-request-id: 3d8006ac-9f3a-4029-a399-fbc5669991bf\r\ncontent-length: 125\r\nconnection: close",
+                    "sent": 1,
+                    "app_read": 1,
+                    "drained_after_response": 0
+                },
+                "bad-utf8": {
+                    "status": 400,
+                    "headers": {
+                        "content-type": "application/json",
+                        "x-request-id": "d3f7f38a-f8b9-4d42-b8a0-6488671e8191"
+                    },
+                    "body": "{\"error\":\"malformed_body\",\"message\":\"The request body is not valid JSON.\",\"requestId\":\"d3f7f38a-f8b9-4d42-b8a0-6488671e8191\"}",
+                    "raw": "HTTP/1.1 400 X\r\ncontent-type: application/json\r\nx-request-id: d3f7f38a-f8b9-4d42-b8a0-6488671e8191\r\ncontent-length: 125\r\nconnection: close",
+                    "sent": 10,
+                    "app_read": 10,
+                    "drained_after_response": 0
+                },
+                "rid-untrusted": {
+                    "status": 200,
+                    "headers": {
+                        "content-type": "application/json",
+                        "x-request-id": "3cf78082-4ac7-4cc7-89a7-e5915120f851"
+                    },
+                    "body": "{\"ok\":true,\"bytes\":2,\"sha256\":\"44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a\"}",
+                    "raw": "HTTP/1.1 200 X\r\ncontent-type: application/json\r\nx-request-id: 3cf78082-4ac7-4cc7-89a7-e5915120f851\r\ncontent-length: 97\r\nconnection: close",
+                    "sent": 2,
+                    "app_read": 2,
+                    "drained_after_response": 0
+                },
+                "rid-trusted": {
+                    "status": 200,
+                    "headers": {
+                        "content-type": "application/json",
+                        "x-request-id": "abc-123"
+                    },
+                    "body": "{\"ok\":true,\"bytes\":2,\"sha256\":\"44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a\"}",
+                    "raw": "HTTP/1.1 200 X\r\ncontent-type: application/json\r\nx-request-id: abc-123\r\ncontent-length: 97\r\nconnection: close",
+                    "sent": 2,
+                    "app_read": 2,
+                    "drained_after_response": 0
+                },
+                "rid-trusted-bad": {
+                    "status": 200,
+                    "headers": {
+                        "content-type": "application/json",
+                        "x-request-id": "3c356a37-3f0a-4a39-b204-f7a2bfb4157d"
+                    },
+                    "body": "{\"ok\":true,\"bytes\":2,\"sha256\":\"44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a\"}",
+                    "raw": "HTTP/1.1 200 X\r\ncontent-type: application/json\r\nx-request-id: 3c356a37-3f0a-4a39-b204-f7a2bfb4157d\r\ncontent-length: 97\r\nconnection: close",
+                    "sent": 2,
+                    "app_read": 2,
+                    "drained_after_response": 0
+                },
+                "rid-custom-header": {
+                    "status": 422,
+                    "headers": {
+                        "content-type": "application/json",
+                        "x-correlation-id": "corr-9"
+                    },
+                    "body": "{\"error\":\"validation_failed\",\"message\":\"This must be a finite number.\",\"errors\":[{\"error\":\"not_finite\",\"message\":\"This must be a finite number.\",\"field\":\"0\"}],\"requestId\":\"corr-9\"}",
+                    "raw": "HTTP/1.1 422 X\r\ncontent-type: application/json\r\nx-correlation-id: corr-9\r\ncontent-length: 180\r\nconnection: close",
+                    "sent": 5,
+                    "app_read": 5,
+                    "drained_after_response": 0
+                },
+                "http-410": {
+                    "status": 410,
+                    "headers": {
+                        "content-type": "application/json",
+                        "x-request-id": "a1538336-e06d-422c-b536-133dbaeb944d"
+                    },
+                    "body": "{\"error\":\"gone\",\"message\":\"This invite has expired.\",\"requestId\":\"a1538336-e06d-422c-b536-133dbaeb944d\"}",
+                    "raw": "HTTP/1.1 410 X\r\ncontent-type: application/json\r\nx-request-id: a1538336-e06d-422c-b536-133dbaeb944d\r\ncontent-length: 104\r\nconnection: close",
+                    "sent": 0,
+                    "app_read": 0,
+                    "drained_after_response": 0
+                },
+                "http-404-bare": {
+                    "status": 404,
+                    "headers": {
+                        "content-type": "application/json",
+                        "x-request-id": "65d92c33-87b7-42c5-994e-fa3f91dae519"
+                    },
+                    "body": "{\"error\":\"not_found\",\"message\":\"That could not be found.\",\"requestId\":\"65d92c33-87b7-42c5-994e-fa3f91dae519\"}",
+                    "raw": "HTTP/1.1 404 X\r\ncontent-type: application/json\r\nx-request-id: 65d92c33-87b7-42c5-994e-fa3f91dae519\r\ncontent-length: 109\r\nconnection: close",
+                    "sent": 0,
+                    "app_read": 0,
+                    "drained_after_response": 0
+                },
+                "http-503-message": {
+                    "status": 503,
+                    "headers": {
+                        "content-type": "application/json",
+                        "x-request-id": "b4e4e0bc-6f99-47f6-929a-19630e6e8223"
+                    },
+                    "body": "{\"error\":\"unavailable\",\"message\":\"The service is unavailable right now. If it keeps happening, quote reference b4e4e0bc-6f99-47f6-929a-19630e6e8223.\",\"requestId\":\"b4e4e0bc-6f99-47f6-929a-19630e6e8223\"}",
+                    "raw": "HTTP/1.1 503 X\r\ncontent-type: application/json\r\nx-request-id: b4e4e0bc-6f99-47f6-929a-19630e6e8223\r\ncontent-length: 201\r\nconnection: close",
+                    "sent": 0,
+                    "app_read": 0,
+                    "drained_after_response": 0
+                },
+                "crash": {
+                    "status": 500,
+                    "headers": {
+                        "content-type": "application/json",
+                        "x-request-id": "74b1f0c0-1eb9-4225-8dd1-c0a55b162a5c"
+                    },
+                    "body": "{\"error\":\"server_error\",\"message\":\"Something went wrong on our side. If it keeps happening, quote reference 74b1f0c0-1eb9-4225-8dd1-c0a55b162a5c.\",\"requestId\":\"74b1f0c0-1eb9-4225-8dd1-c0a55b162a5c\"}",
+                    "raw": "HTTP/1.1 500 X\r\ncontent-type: application/json\r\nx-request-id: 74b1f0c0-1eb9-4225-8dd1-c0a55b162a5c\r\ncontent-length: 198\r\nconnection: close",
+                    "sent": 0,
+                    "app_read": 0,
+                    "drained_after_response": 0
+                },
+                "crash-trusted-id": {
+                    "status": 500,
+                    "headers": {
+                        "content-type": "application/json",
+                        "x-request-id": "req-123"
+                    },
+                    "body": "{\"error\":\"server_error\",\"message\":\"Something went wrong on our side. If it keeps happening, quote reference req-123.\",\"requestId\":\"req-123\"}",
+                    "raw": "HTTP/1.1 500 X\r\ncontent-type: application/json\r\nx-request-id: req-123\r\ncontent-length: 140\r\nconnection: close",
+                    "sent": 0,
+                    "app_read": 0,
+                    "drained_after_response": 0
+                },
+                "http-429-retry": {
+                    "status": 429,
+                    "headers": {
+                        "content-type": "application/json",
+                        "retry-after": "30",
+                        "x-request-id": "d0b548a1-f1f0-4160-84bd-2df28fa35cc5"
+                    },
+                    "body": "{\"error\":\"rate_limited\",\"message\":\"Too many requests. Try again in 30 seconds.\",\"retryAfter\":30,\"requestId\":\"d0b548a1-f1f0-4160-84bd-2df28fa35cc5\"}",
+                    "raw": "HTTP/1.1 429 X\r\ncontent-type: application/json\r\nretry-after: 30\r\nx-request-id: d0b548a1-f1f0-4160-84bd-2df28fa35cc5\r\ncontent-length: 147\r\nconnection: close",
+                    "sent": 0,
+                    "app_read": 0,
+                    "drained_after_response": 0
+                },
+                "validation-two": {
+                    "status": 422,
+                    "headers": {
+                        "content-type": "application/json",
+                        "x-request-id": "592b0746-78e2-4142-bb6b-884c1998fe4b"
+                    },
+                    "body": "{\"error\":\"validation_failed\",\"message\":\"2 fields need attention.\",\"errors\":[{\"error\":\"invalid\",\"message\":\"The email field is required.\",\"field\":\"email\"},{\"error\":\"invalid\",\"message\":\"The qty must be at least 1.\",\"field\":\"items.0.qty\"}],\"requestId\":\"592b0746-78e2-4142-bb6b-884c1998fe4b\"}",
+                    "raw": "HTTP/1.1 422 X\r\ncontent-type: application/json\r\nx-request-id: 592b0746-78e2-4142-bb6b-884c1998fe4b\r\ncontent-length: 287\r\nconnection: close",
+                    "sent": 0,
+                    "app_read": 0,
+                    "drained_after_response": 0
+                },
+                "public-503": {
+                    "status": 503,
+                    "headers": {
+                        "content-type": "application/json",
+                        "retry-after": "600",
+                        "x-request-id": "3da1ff24-5a84-4cff-9e56-e92d9ace8fea"
+                    },
+                    "body": "{\"error\":\"maintenance\",\"message\":\"Back at 14:00 UTC.\",\"retryAfter\":600,\"requestId\":\"3da1ff24-5a84-4cff-9e56-e92d9ace8fea\"}",
+                    "raw": "HTTP/1.1 503 X\r\ncontent-type: application/json\r\nretry-after: 600\r\nx-request-id: 3da1ff24-5a84-4cff-9e56-e92d9ace8fea\r\ncontent-length: 122\r\nconnection: close",
+                    "sent": 0,
+                    "app_read": 0,
+                    "drained_after_response": 0
+                },
+                "public-bad-code": {
+                    "status": 500,
+                    "headers": {
+                        "content-type": "application/json",
+                        "x-request-id": "b4cbfbe0-91a9-403a-b714-6955bda2cf9b"
+                    },
+                    "body": "{\"error\":\"server_error\",\"message\":\"Something went wrong on our side. If it keeps happening, quote reference b4cbfbe0-91a9-403a-b714-6955bda2cf9b.\",\"requestId\":\"b4cbfbe0-91a9-403a-b714-6955bda2cf9b\"}",
+                    "raw": "HTTP/1.1 500 X\r\ncontent-type: application/json\r\nx-request-id: b4cbfbe0-91a9-403a-b714-6955bda2cf9b\r\ncontent-length: 198\r\nconnection: close",
+                    "sent": 0,
+                    "app_read": 0,
+                    "drained_after_response": 0
+                },
+                "http-422-message": {
+                    "status": 422,
+                    "headers": {
+                        "content-type": "application/json",
+                        "x-request-id": "5933873a-baf7-430b-8f8a-91b31618c27c"
+                    },
+                    "body": "{\"error\":\"validation_failed\",\"message\":\"That date is in the past.\",\"errors\":[{\"error\":\"invalid\",\"message\":\"That date is in the past.\"}],\"requestId\":\"5933873a-baf7-430b-8f8a-91b31618c27c\"}",
+                    "raw": "HTTP/1.1 422 X\r\ncontent-type: application/json\r\nx-request-id: 5933873a-baf7-430b-8f8a-91b31618c27c\r\ncontent-length: 187\r\nconnection: close",
+                    "sent": 0,
+                    "app_read": 0,
+                    "drained_after_response": 0
+                },
+                "http-403-controls": {
+                    "status": 403,
+                    "headers": {
+                        "content-type": "application/json",
+                        "x-request-id": "f7f6e997-8f1d-4830-95e9-09ab285cc5b2"
+                    },
+                    "body": "{\"error\":\"forbidden\",\"message\":\"No entry here.\",\"requestId\":\"f7f6e997-8f1d-4830-95e9-09ab285cc5b2\"}",
+                    "raw": "HTTP/1.1 403 X\r\ncontent-type: application/json\r\nx-request-id: f7f6e997-8f1d-4830-95e9-09ab285cc5b2\r\ncontent-length: 99\r\nconnection: close",
+                    "sent": 0,
+                    "app_read": 0,
+                    "drained_after_response": 0
+                },
+                "http-502": {
+                    "status": 502,
+                    "headers": {
+                        "content-type": "application/json",
+                        "x-request-id": "d4f65e98-b1bd-4337-8642-d04d660371c6"
+                    },
+                    "body": "{\"error\":\"upstream_error\",\"message\":\"A service this depends on did not respond. If it keeps happening, quote reference d4f65e98-b1bd-4337-8642-d04d660371c6.\",\"requestId\":\"d4f65e98-b1bd-4337-8642-d04d660371c6\"}",
+                    "raw": "HTTP/1.1 502 X\r\ncontent-type: application/json\r\nx-request-id: d4f65e98-b1bd-4337-8642-d04d660371c6\r\ncontent-length: 209\r\nconnection: close",
+                    "sent": 0,
+                    "app_read": 0,
+                    "drained_after_response": 0
+                },
+                "response-409-location": {
+                    "status": 409,
+                    "headers": {
+                        "x-inertia-location": "https://example.com/elsewhere",
+                        "x-request-id": "97b69668-b148-4d90-8b0d-8abbf1499d0d"
+                    },
+                    "body": "",
+                    "raw": "HTTP/1.1 409 X\r\nx-inertia-location: https://example.com/elsewhere\r\nx-request-id: 97b69668-b148-4d90-8b0d-8abbf1499d0d\r\ncontent-length: 0\r\nconnection: close",
+                    "sent": 0,
+                    "app_read": 0,
+                    "drained_after_response": 0
+                }
+            }
+        }
+    },
+    "normalised": {
+        "laravel": {
+            "pass-small": null,
+            "text-not-scanned": null,
+            "cl-over": {
+                "status": 413,
+                "code": "body_too_large",
+                "sentence": "This request is 32 bytes, over this endpoint's limit of 16 bytes.",
+                "fields": [],
+                "retryAfter": null,
+                "requestId": "73eb6f2f-3d29-4116-bd48-5ca3fae197f4"
+            },
+            "cl-huge": {
+                "status": 413,
+                "code": "body_too_large",
+                "sentence": "This request is over this endpoint's limit of 16 bytes.",
+                "fields": [],
+                "retryAfter": null,
+                "requestId": "ee33fc2a-c2ea-442a-9057-376d0f7fc391"
+            },
+            "cl-letters": {
+                "status": 400,
+                "code": "bad_request",
+                "sentence": "The request could not be understood.",
+                "fields": [],
+                "retryAfter": null,
+                "requestId": "eaa86fb8-a647-4d05-8a26-232bc43b0608"
+            },
+            "cl-list": {
+                "status": 400,
+                "code": "bad_request",
+                "sentence": "The request could not be understood.",
+                "fields": [],
+                "retryAfter": null,
+                "requestId": "05eaffb1-9e7a-4fbe-b43f-6cd2eaa4e489"
+            },
+            "chunked-over": {
+                "status": 413,
+                "code": "body_too_large",
+                "sentence": "This request is over this endpoint's limit of 32 bytes.",
+                "fields": [],
+                "retryAfter": null,
+                "requestId": "10a6df94-b819-4e37-bee3-da4d740fed0c"
+            },
+            "chunked-json-one-over": {
+                "status": 413,
+                "code": "body_too_large",
+                "sentence": "This request is over this endpoint's limit of 16 bytes.",
+                "fields": [],
+                "retryAfter": null,
+                "requestId": "79c9ebfc-44a5-4288-9ee9-d3ca442d6eb9"
+            },
+            "nan": {
+                "status": 422,
+                "code": "validation_failed",
+                "sentence": "This must be a finite number.",
+                "fields": {
+                    "items.0": "This must be a finite number."
+                },
+                "retryAfter": null,
+                "requestId": "c54de191-0f9f-4184-b8e0-1c28a0274db2"
+            },
+            "three-in-order": {
+                "status": 422,
+                "code": "validation_failed",
+                "sentence": "3 fields need attention.",
+                "fields": {
+                    "a": "This must be a finite number.",
+                    "b.1": "This must be a finite number.",
+                    "c.d": "This must be a finite number."
+                },
+                "retryAfter": null,
+                "requestId": "9ff9a133-cc01-4254-aac2-11d452244b93"
+            },
+            "depth-over": {
+                "status": 422,
+                "code": "validation_failed",
+                "sentence": "This is nested more than 32 levels deep.",
+                "fields": {
+                    "0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0": "This is nested more than 32 levels deep."
+                },
+                "retryAfter": null,
+                "requestId": "70c2f995-52f6-4115-bd11-a38c612cc0cd"
+            },
+            "list-over-root": {
+                "status": 422,
+                "code": "validation_failed",
+                "sentence": "This has more than 3 items.",
+                "fields": [],
+                "retryAfter": null,
+                "requestId": "80439b85-6722-4aa7-85d1-33d6d15097cf"
+            },
+            "malformed": {
+                "status": 400,
+                "code": "malformed_body",
+                "sentence": "The request body is not valid JSON.",
+                "fields": [],
+                "retryAfter": null,
+                "requestId": "ebf0250f-805e-4011-85c5-0a322250af6e"
+            },
+            "bad-utf8": {
+                "status": 400,
+                "code": "malformed_body",
+                "sentence": "The request body is not valid JSON.",
+                "fields": [],
+                "retryAfter": null,
+                "requestId": "474d08a8-d7b6-419c-b53c-f156e115248c"
+            },
+            "rid-untrusted": null,
+            "rid-trusted": null,
+            "rid-trusted-bad": null,
+            "rid-custom-header": {
+                "status": 422,
+                "code": "validation_failed",
+                "sentence": "This must be a finite number.",
+                "fields": [
+                    "This must be a finite number."
+                ],
+                "retryAfter": null,
+                "requestId": "corr-9"
+            },
+            "http-410": {
+                "status": 410,
+                "code": "gone",
+                "sentence": "This invite has expired.",
+                "fields": [],
+                "retryAfter": null,
+                "requestId": "22bed592-e131-4509-a1aa-e4d250f0f0c3"
+            },
+            "http-404-bare": {
+                "status": 404,
+                "code": "not_found",
+                "sentence": "That could not be found.",
+                "fields": [],
+                "retryAfter": null,
+                "requestId": "a953c09f-3030-41d8-b91b-e510860110a3"
+            },
+            "http-503-message": {
+                "status": 503,
+                "code": "unavailable",
+                "sentence": "The service is unavailable right now. If it keeps happening, quote reference 2741dbcb-7f85-4f2f-94a8-2b2b3449cc3e.",
+                "fields": [],
+                "retryAfter": null,
+                "requestId": "2741dbcb-7f85-4f2f-94a8-2b2b3449cc3e"
+            },
+            "crash": {
+                "status": 500,
+                "code": "server_error",
+                "sentence": "Something went wrong on our side. If it keeps happening, quote reference 3477affa-f70c-4511-914b-6f41b3249286.",
+                "fields": [],
+                "retryAfter": null,
+                "requestId": "3477affa-f70c-4511-914b-6f41b3249286"
+            },
+            "crash-trusted-id": {
+                "status": 500,
+                "code": "server_error",
+                "sentence": "Something went wrong on our side. If it keeps happening, quote reference req-123.",
+                "fields": [],
+                "retryAfter": null,
+                "requestId": "req-123"
+            },
+            "http-429-retry": {
+                "status": 429,
+                "code": "rate_limited",
+                "sentence": "Too many requests. Try again in 30 seconds.",
+                "fields": [],
+                "retryAfter": 30,
+                "requestId": "8e418a41-d4d8-49ab-ad27-507909428360"
+            },
+            "validation-two": {
+                "status": 422,
+                "code": "validation_failed",
+                "sentence": "2 fields need attention.",
+                "fields": {
+                    "email": "The email field is required.",
+                    "items.0.qty": "The qty must be at least 1."
+                },
+                "retryAfter": null,
+                "requestId": "4fd7ec75-e722-46be-a85c-055eab726691"
+            },
+            "public-503": {
+                "status": 503,
+                "code": "maintenance",
+                "sentence": "The service is unavailable right now. Try again in 10 minutes. If it keeps happening, quote reference e8b58456-1464-4e4c-bcba-71297eb62001.",
+                "fields": [],
+                "retryAfter": 600,
+                "requestId": "e8b58456-1464-4e4c-bcba-71297eb62001"
+            },
+            "public-bad-code": {
+                "status": 500,
+                "code": "server_error",
+                "sentence": "Something went wrong on our side. If it keeps happening, quote reference cfde7aef-d72b-4d73-95b7-9a75c43993d1.",
+                "fields": [],
+                "retryAfter": null,
+                "requestId": "cfde7aef-d72b-4d73-95b7-9a75c43993d1"
+            },
+            "http-422-message": {
+                "status": 422,
+                "code": "validation_failed",
+                "sentence": "That date is in the past.",
+                "fields": [],
+                "retryAfter": null,
+                "requestId": "607152eb-6a64-45fc-a03c-3cf2cb4c7e7c"
+            },
+            "http-403-controls": {
+                "status": 403,
+                "code": "forbidden",
+                "sentence": "No entry here.",
+                "fields": [],
+                "retryAfter": null,
+                "requestId": "9332f6b3-696e-4d4b-b160-015ec2865b7d"
+            },
+            "http-502": {
+                "status": 502,
+                "code": "upstream_error",
+                "sentence": "A service this depends on did not respond. If it keeps happening, quote reference 69fbe260-efab-4d37-99ce-acaab0212d28.",
+                "fields": [],
+                "retryAfter": null,
+                "requestId": "69fbe260-efab-4d37-99ce-acaab0212d28"
+            },
+            "response-409-location": {
+                "status": 409,
+                "code": "conflict",
+                "sentence": "This conflicts with a change made elsewhere. Reload and try again.",
+                "fields": [],
+                "retryAfter": null,
+                "requestId": "fafe7d0a-5afe-461e-8519-cde352a17048"
+            }
+        },
+        "fastapi": {
+            "pass-small": null,
+            "text-not-scanned": null,
+            "cl-over": {
+                "status": 413,
+                "code": "body_too_large",
+                "sentence": "This request is 32 bytes, over this endpoint's limit of 16 bytes.",
+                "fields": [],
+                "retryAfter": null,
+                "requestId": "e59a64b6-fdea-4384-9b0e-d5c83e40efd7"
+            },
+            "cl-huge": {
+                "status": 413,
+                "code": "body_too_large",
+                "sentence": "This request is over this endpoint's limit of 16 bytes.",
+                "fields": [],
+                "retryAfter": null,
+                "requestId": "00ea2720-301b-4f0f-9488-b02309be3be7"
+            },
+            "cl-letters": {
+                "status": 400,
+                "code": "bad_request",
+                "sentence": "The request could not be understood.",
+                "fields": [],
+                "retryAfter": null,
+                "requestId": "3eda98c7-e686-4695-bb95-ee9dd9510250"
+            },
+            "cl-list": {
+                "status": 400,
+                "code": "bad_request",
+                "sentence": "The request could not be understood.",
+                "fields": [],
+                "retryAfter": null,
+                "requestId": "f2f43894-1b1f-4a54-a159-38b89847bd02"
+            },
+            "chunked-over": {
+                "status": 413,
+                "code": "body_too_large",
+                "sentence": "This request is over this endpoint's limit of 32 bytes.",
+                "fields": [],
+                "retryAfter": null,
+                "requestId": "f9ecd83d-0e1a-4e02-bae0-80863f819c18"
+            },
+            "chunked-json-one-over": {
+                "status": 413,
+                "code": "body_too_large",
+                "sentence": "This request is over this endpoint's limit of 16 bytes.",
+                "fields": [],
+                "retryAfter": null,
+                "requestId": "5fe1a696-021e-40ab-89a1-d9ab62169bfc"
+            },
+            "nan": {
+                "status": 422,
+                "code": "validation_failed",
+                "sentence": "This must be a finite number.",
+                "fields": {
+                    "items.0": "This must be a finite number."
+                },
+                "retryAfter": null,
+                "requestId": "aa6a277e-4d09-43b9-90f8-db37af5c8c82"
+            },
+            "three-in-order": {
+                "status": 422,
+                "code": "validation_failed",
+                "sentence": "3 fields need attention.",
+                "fields": {
+                    "a": "This must be a finite number.",
+                    "b.1": "This must be a finite number.",
+                    "c.d": "This must be a finite number."
+                },
+                "retryAfter": null,
+                "requestId": "6c6147b7-8ead-421d-a1b1-911e503d03ca"
+            },
+            "depth-over": {
+                "status": 422,
+                "code": "validation_failed",
+                "sentence": "This is nested more than 32 levels deep.",
+                "fields": {
+                    "0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0": "This is nested more than 32 levels deep."
+                },
+                "retryAfter": null,
+                "requestId": "6cc7670f-db11-460d-ac4f-75eee7177f5e"
+            },
+            "list-over-root": {
+                "status": 422,
+                "code": "validation_failed",
+                "sentence": "This has more than 3 items.",
+                "fields": [],
+                "retryAfter": null,
+                "requestId": "7e17a406-fd50-4d9e-992f-3b9c26a58018"
+            },
+            "malformed": {
+                "status": 400,
+                "code": "malformed_body",
+                "sentence": "The request body is not valid JSON.",
+                "fields": [],
+                "retryAfter": null,
+                "requestId": "3d8006ac-9f3a-4029-a399-fbc5669991bf"
+            },
+            "bad-utf8": {
+                "status": 400,
+                "code": "malformed_body",
+                "sentence": "The request body is not valid JSON.",
+                "fields": [],
+                "retryAfter": null,
+                "requestId": "d3f7f38a-f8b9-4d42-b8a0-6488671e8191"
+            },
+            "rid-untrusted": null,
+            "rid-trusted": null,
+            "rid-trusted-bad": null,
+            "rid-custom-header": {
+                "status": 422,
+                "code": "validation_failed",
+                "sentence": "This must be a finite number.",
+                "fields": [
+                    "This must be a finite number."
+                ],
+                "retryAfter": null,
+                "requestId": "corr-9"
+            },
+            "http-410": {
+                "status": 410,
+                "code": "gone",
+                "sentence": "This invite has expired.",
+                "fields": [],
+                "retryAfter": null,
+                "requestId": "a1538336-e06d-422c-b536-133dbaeb944d"
+            },
+            "http-404-bare": {
+                "status": 404,
+                "code": "not_found",
+                "sentence": "That could not be found.",
+                "fields": [],
+                "retryAfter": null,
+                "requestId": "65d92c33-87b7-42c5-994e-fa3f91dae519"
+            },
+            "http-503-message": {
+                "status": 503,
+                "code": "unavailable",
+                "sentence": "The service is unavailable right now. If it keeps happening, quote reference b4e4e0bc-6f99-47f6-929a-19630e6e8223.",
+                "fields": [],
+                "retryAfter": null,
+                "requestId": "b4e4e0bc-6f99-47f6-929a-19630e6e8223"
+            },
+            "crash": {
+                "status": 500,
+                "code": "server_error",
+                "sentence": "Something went wrong on our side. If it keeps happening, quote reference 74b1f0c0-1eb9-4225-8dd1-c0a55b162a5c.",
+                "fields": [],
+                "retryAfter": null,
+                "requestId": "74b1f0c0-1eb9-4225-8dd1-c0a55b162a5c"
+            },
+            "crash-trusted-id": {
+                "status": 500,
+                "code": "server_error",
+                "sentence": "Something went wrong on our side. If it keeps happening, quote reference req-123.",
+                "fields": [],
+                "retryAfter": null,
+                "requestId": "req-123"
+            },
+            "http-429-retry": {
+                "status": 429,
+                "code": "rate_limited",
+                "sentence": "Too many requests. Try again in 30 seconds.",
+                "fields": [],
+                "retryAfter": 30,
+                "requestId": "d0b548a1-f1f0-4160-84bd-2df28fa35cc5"
+            },
+            "validation-two": {
+                "status": 422,
+                "code": "validation_failed",
+                "sentence": "2 fields need attention.",
+                "fields": {
+                    "email": "The email field is required.",
+                    "items.0.qty": "The qty must be at least 1."
+                },
+                "retryAfter": null,
+                "requestId": "592b0746-78e2-4142-bb6b-884c1998fe4b"
+            },
+            "public-503": {
+                "status": 503,
+                "code": "maintenance",
+                "sentence": "The service is unavailable right now. Try again in 10 minutes. If it keeps happening, quote reference 3da1ff24-5a84-4cff-9e56-e92d9ace8fea.",
+                "fields": [],
+                "retryAfter": 600,
+                "requestId": "3da1ff24-5a84-4cff-9e56-e92d9ace8fea"
+            },
+            "public-bad-code": {
+                "status": 500,
+                "code": "server_error",
+                "sentence": "Something went wrong on our side. If it keeps happening, quote reference b4cbfbe0-91a9-403a-b714-6955bda2cf9b.",
+                "fields": [],
+                "retryAfter": null,
+                "requestId": "b4cbfbe0-91a9-403a-b714-6955bda2cf9b"
+            },
+            "http-422-message": {
+                "status": 422,
+                "code": "validation_failed",
+                "sentence": "That date is in the past.",
+                "fields": [],
+                "retryAfter": null,
+                "requestId": "5933873a-baf7-430b-8f8a-91b31618c27c"
+            },
+            "http-403-controls": {
+                "status": 403,
+                "code": "forbidden",
+                "sentence": "No entry here.",
+                "fields": [],
+                "retryAfter": null,
+                "requestId": "f7f6e997-8f1d-4830-95e9-09ab285cc5b2"
+            },
+            "http-502": {
+                "status": 502,
+                "code": "upstream_error",
+                "sentence": "A service this depends on did not respond. If it keeps happening, quote reference d4f65e98-b1bd-4337-8642-d04d660371c6.",
+                "fields": [],
+                "retryAfter": null,
+                "requestId": "d4f65e98-b1bd-4337-8642-d04d660371c6"
+            },
+            "response-409-location": {
+                "status": 409,
+                "code": "conflict",
+                "sentence": "This conflicts with a change made elsewhere. Reload and try again.",
+                "fields": [],
+                "retryAfter": null,
+                "requestId": "97b69668-b148-4d90-8b0d-8abbf1499d0d"
+            }
+        }
+    },
+    "versions": {
+        "laravel": {
+            "kind": "version",
+            "package": "particle-academy/fancy-http-guard",
+            "version": "0.1.0",
+            "installed": "dev-lab-candidate",
+            "laravel": "v13.42.0",
+            "php": "8.4.27"
+        },
+        "fastapi": {
+            "kind": "version",
+            "module": "/workspace/hg-venv\\Lib\\site-packages\\fancy_http_guard\\__init__.py",
+            "package": "fancy-http-guard",
+            "version": "0.1.0"
+        },
+        "npm": {
+            "package": "@particle-academy/fancy-http-errors",
+            "version": "0.1.0"
+        }
+    },
+    "errors": []
+}

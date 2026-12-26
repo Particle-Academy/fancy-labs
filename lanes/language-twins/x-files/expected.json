@@ -1,0 +1,332 @@
+{
+  "family": "x-files",
+  "runtimes": [
+    "php",
+    "node",
+    "python"
+  ],
+  "cases": [
+    {
+      "id": "robots-written",
+      "what": "protected paths land in every group, and the file reads back the same way",
+      "source": "the README example, text included; answers from RFC 9309",
+      "expect": {
+        "ok": {
+          "text": "User-agent: *\nDisallow: /internal\nDisallow: /admin\nDisallow: /drafts\n\nUser-agent: GPTBot\nDisallow: /internal\nDisallow: /admin\nAllow: /\n\nSitemap: https://example.com/sitemap.xml\n",
+          "issues": [],
+          "answers": [
+            false,
+            true,
+            false,
+            true
+          ]
+        }
+      }
+    },
+    {
+      "id": "robots-reopened",
+      "what": "an Allow that re-opens a protected path is dropped in every spelling; a narrower one is kept",
+      "source": "README, \"Protected paths\", which lists these spellings",
+      "expect": {
+        "ok": {
+          "text": "User-agent: *\nDisallow: /admin\nAllow: /admin/public\n",
+          "issues": [],
+          "answers": [
+            false,
+            false,
+            true,
+            false
+          ]
+        }
+      }
+    },
+    {
+      "id": "robots-edited",
+      "what": "protecting a path later cleans the groups already there, covers later ones, and covers crawlers nobody named",
+      "source": "README, \"Protected paths\": without a * group, one holding only the protected paths is written last",
+      "expect": {
+        "ok": {
+          "text": "User-agent: GPTBot\nDisallow: /admin\nAllow: /\n\nUser-agent: CCBot\nDisallow: /admin\nAllow: /\n\nUser-agent: *\nDisallow: /admin\n",
+          "issues": [],
+          "answers": [
+            false,
+            false,
+            true
+          ]
+        }
+      }
+    },
+    {
+      "id": "robots-config",
+      "what": "the same file from one JSON config",
+      "source": "AGENTS.md config keys; the group order is the one the README example shows",
+      "expect": {
+        "ok": {
+          "path": "/robots.txt",
+          "type": "text/plain",
+          "issues": [],
+          "text": "User-agent: GPTBot\nUser-agent: CCBot\nDisallow: /admin\nDisallow: /drafts\nAllow: /\nCrawl-delay: 5\n\nUser-agent: *\nDisallow: /admin\n\nHost: example.com\n\nSitemap: https://example.com/a.xml\nSitemap: https://example.com/b.xml\n"
+        }
+      }
+    },
+    {
+      "id": "robots-injected",
+      "what": "a value cannot add a directive of its own",
+      "source": "README, \"Values stay on one line\": a line break inside a value becomes a space",
+      "expect": {
+        "ok": {
+          "path": "/robots.txt",
+          "type": "text/plain",
+          "issues": [],
+          "text": "User-agent: GoodBot Allow: /admin\nDisallow: /x Allow: /\n\nSitemap: https://example.com/s.xml User-agent: EvilBot\n"
+        }
+      }
+    },
+    {
+      "id": "policy-precedence",
+      "what": "someone else's robots.txt: longest rule, ties, wildcards, end anchors, query strings",
+      "source": "RFC 9309 section 2.2 and the README: longest rule wins, Allow wins a tie, no rule means allowed",
+      "expect": {
+        "ok": [
+          false,
+          true,
+          true,
+          false,
+          true,
+          false,
+          true,
+          true,
+          false
+        ]
+      }
+    },
+    {
+      "id": "policy-groups",
+      "what": "two agents share a group, names ignore case, comments and CRLF are read, an empty Disallow opens all",
+      "source": "RFC 9309 sections 2.1 and 2.2.1",
+      "expect": {
+        "ok": [
+          false,
+          false,
+          true,
+          true,
+          false
+        ]
+      }
+    },
+    {
+      "id": "policy-utf8",
+      "what": "a rule's length is counted in UTF-8 bytes",
+      "source": "README and RFC 9309 section 2.2.2 (octets): /éé is 5 bytes, /*é is 4, so the Disallow is longer; in characters they would tie and Allow would win",
+      "expect": {
+        "ok": [
+          false,
+          true
+        ]
+      }
+    },
+    {
+      "id": "policy-empty",
+      "what": "an empty file, or one that is not robots.txt at all, allows everything",
+      "source": "README: default-open",
+      "expect": {
+        "ok": [
+          true
+        ]
+      }
+    },
+    {
+      "id": "policy-hostile",
+      "what": "a hostile pattern of 40 wildcards does not stall the crawler",
+      "source": "README: matching never uses a regular expression built from the file; the path has no b, so the rule cannot match",
+      "expect": {
+        "ok": true
+      }
+    },
+    {
+      "id": "security",
+      "what": "security.txt with every field",
+      "source": "README field list and RFC 9116; the date is the one given",
+      "why": "an expires keeps its offset in PHP and Python; JavaScript dates have none, so Node writes the same moment in UTC (README, Parity)",
+      "each": {
+        "php": {
+          "ok": {
+            "path": "/.well-known/security.txt",
+            "type": "text/plain",
+            "issues": [],
+            "text": "Contact: mailto:security@example.com\nContact: https://example.com/report\nExpires: 2099-06-30T12:00:00+02:00\nEncryption: https://example.com/pgp.txt\nAcknowledgments: https://example.com/thanks\nPreferred-Languages: en, es\nCanonical: https://example.com/.well-known/security.txt\nPolicy: https://example.com/policy\nHiring: https://example.com/jobs\n"
+          }
+        },
+        "node": {
+          "ok": {
+            "path": "/.well-known/security.txt",
+            "type": "text/plain",
+            "issues": [],
+            "text": "Contact: mailto:security@example.com\nContact: https://example.com/report\nExpires: 2099-06-30T10:00:00+00:00\nEncryption: https://example.com/pgp.txt\nAcknowledgments: https://example.com/thanks\nPreferred-Languages: en, es\nCanonical: https://example.com/.well-known/security.txt\nPolicy: https://example.com/policy\nHiring: https://example.com/jobs\n"
+          }
+        },
+        "python": {
+          "ok": {
+            "path": "/.well-known/security.txt",
+            "type": "text/plain",
+            "issues": [],
+            "text": "Contact: mailto:security@example.com\nContact: https://example.com/report\nExpires: 2099-06-30T12:00:00+02:00\nEncryption: https://example.com/pgp.txt\nAcknowledgments: https://example.com/thanks\nPreferred-Languages: en, es\nCanonical: https://example.com/.well-known/security.txt\nPolicy: https://example.com/policy\nHiring: https://example.com/jobs\n"
+          }
+        }
+      }
+    },
+    {
+      "id": "security-stale",
+      "what": "no contact and a past expiry are two issues",
+      "source": "README table: a contact and a future expiry",
+      "expect": {
+        "ok": 2
+      }
+    },
+    {
+      "id": "security-empty",
+      "what": "no contact and no expiry are two issues",
+      "source": "README table: a contact and a future expiry",
+      "expect": {
+        "ok": 2
+      }
+    },
+    {
+      "id": "security-bad-date",
+      "what": "a date that is not one is refused, never written",
+      "source": "AGENTS.md, traps",
+      "expect": {
+        "error": "bad date"
+      }
+    },
+    {
+      "id": "security-injected",
+      "what": "a contact cannot add an Expires of its own",
+      "source": "README, \"Values stay on one line\": a line break inside a value becomes a space",
+      "expect": {
+        "ok": {
+          "path": "/.well-known/security.txt",
+          "type": "text/plain",
+          "issues": [],
+          "text": "Contact: mailto:a@example.com Expires: 2100-01-01T00:00:00Z\nExpires: 2099-01-01T00:00:00+00:00\n"
+        }
+      }
+    },
+    {
+      "id": "llms",
+      "what": "llms.txt: title, summary, details, sections of links",
+      "source": "llmstxt.org layout and the AGENTS.md config",
+      "expect": {
+        "ok": {
+          "path": "/llms.txt",
+          "type": "text/markdown",
+          "issues": [],
+          "text": "# Example\n\n> Machine-readable index of this site.\n\nFirst line.\nSecond line.\n\n## Docs\n\n- [Guide](https://example.com/guide): start here\n- [API](https://example.com/api)\n\n## Optional\n\n- [Blog](https://example.com/blog)\n"
+        }
+      }
+    },
+    {
+      "id": "llms-injected",
+      "what": "a link title cannot add a section, and a link with no address is reported",
+      "source": "README, \"Values stay on one line\": a line break inside a value becomes a space; the README table wants a URL on every link",
+      "expect": {
+        "ok": {
+          "path": "/llms.txt",
+          "type": "text/markdown",
+          "issues": [
+            "llms.txt link \"x\n## Evil\" in section \"Docs\" has no url"
+          ],
+          "text": "# A # B\n\n## Docs\n\n- [x ## Evil]()\n"
+        }
+      }
+    },
+    {
+      "id": "humans",
+      "what": "humans.txt",
+      "source": "humanstxt.org layout and the AGENTS.md config",
+      "expect": {
+        "ok": {
+          "path": "/humans.txt",
+          "type": "text/plain",
+          "issues": [],
+          "text": "/* TEAM */\nDeveloper: Ada\nSite: @ada\n\n/* THANKS */\nName: Grace Hopper\n"
+        }
+      }
+    },
+    {
+      "id": "sitemap",
+      "what": "sitemap.xml, escaped for XML",
+      "source": "sitemaps.org protocol: the five characters are entity-escaped in every value; a numeric priority of 1.0 is written 1 (AGENTS.md)",
+      "expect": {
+        "ok": {
+          "path": "/sitemap.xml",
+          "type": "application/xml",
+          "issues": [],
+          "text": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n  <url>\n    <loc>https://example.com/?a=1&amp;b=&lt;2&gt;&quot;&apos;</loc>\n    <lastmod>2026-01-01</lastmod>\n    <changefreq>daily</changefreq>\n    <priority>0.8</priority>\n  </url>\n  <url>\n    <loc>https://example.com/ünï</loc>\n    <lastmod>2026&lt;/lastmod&gt;</lastmod>\n    <priority>1</priority>\n  </url>\n</urlset>\n"
+        }
+      }
+    },
+    {
+      "id": "agents",
+      "what": "the agent manifest, at a path of its own",
+      "source": "AGENTS.md config; one list item per line",
+      "expect": {
+        "ok": {
+          "path": "/.well-known/agents.md",
+          "type": "text/markdown",
+          "issues": [],
+          "text": "# Example\n\nHello.\nAgents welcome.\n\n- Capability: read docs\n- Capability: search - Policy: none\n- Contact: agents@example.com\n- Policy: https://example.com/agents\n"
+        }
+      }
+    },
+    {
+      "id": "registry",
+      "what": "one registry serves and checks everything; an unknown path is not ours",
+      "source": "README, \"Serving\" and the validate() column; 3600 seconds is the documented cache default",
+      "expect": {
+        "ok": {
+          "paths": [
+            "/robots.txt",
+            "/humans.txt",
+            "/ai.txt",
+            "/sitemap.xml"
+          ],
+          "issues": {
+            "/humans.txt": 1,
+            "/ai.txt": 1,
+            "/sitemap.xml": 1
+          },
+          "served": [
+            {
+              "status": 200,
+              "type": "text/plain",
+              "body": "User-agent: *\nDisallow: /admin\n"
+            },
+            {
+              "status": 200,
+              "type": "text/plain",
+              "body": "User-agent: *\nDisallow: /admin\n"
+            },
+            null
+          ]
+        }
+      }
+    },
+    {
+      "id": "registry-empty",
+      "what": "an empty registry is an issue, so CI cannot pass on nothing",
+      "source": "AGENTS.md, traps",
+      "expect": {
+        "ok": {
+          "paths": [],
+          "issues": {
+            "": 1
+          },
+          "served": [
+            null
+          ]
+        }
+      }
+    }
+  ]
+}

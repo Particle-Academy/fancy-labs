@@ -1,0 +1,318 @@
+{
+  "version": 1,
+  "brief": {
+    "slug": "pricing-page-site-images-v1",
+    "digest": "18a16719a6ec19f825785e390f47284a6a2d849bac75d4aac748d24033525794"
+  },
+  "assetSetVersion": 1,
+  "assets": [
+    {
+      "handle": "hero",
+      "role": "hero",
+      "alt": "Translucent panels and ordered abstract blocks.",
+      "synthetic": true,
+      "master": {
+        "file": "29b0bc1f72182f1c66d662f64e45e7da71b423baaa1c24eff1b40cb6a75c04e7.png",
+        "sha256": "29b0bc1f72182f1c66d662f64e45e7da71b423baaa1c24eff1b40cb6a75c04e7",
+        "bytes": 1799787,
+        "mime": "image/png",
+        "width": 1536,
+        "height": 1024
+      },
+      "variants": [
+        {
+          "file": "d3268d135bfb5a33afefedbc01b3f03668c8ee90d39cf6e1697f0f0db89c5fda.webp",
+          "sha256": "d3268d135bfb5a33afefedbc01b3f03668c8ee90d39cf6e1697f0f0db89c5fda",
+          "bytes": 10408,
+          "mime": "image/webp",
+          "width": 480,
+          "height": 320
+        },
+        {
+          "file": "cd2d0962ff7eb63d261e73e200a91e3174bd276d35f4391cdb93afb6cce02996.webp",
+          "sha256": "cd2d0962ff7eb63d261e73e200a91e3174bd276d35f4391cdb93afb6cce02996",
+          "bytes": 25448,
+          "mime": "image/webp",
+          "width": 960,
+          "height": 640
+        },
+        {
+          "file": "e4ad1acba9aa3e4f001f7bb044669bd21f86088a30efdf47001c582bbc013e8a.webp",
+          "sha256": "e4ad1acba9aa3e4f001f7bb044669bd21f86088a30efdf47001c582bbc013e8a",
+          "bytes": 43980,
+          "mime": "image/webp",
+          "width": 1440,
+          "height": 960
+        }
+      ],
+      "sizes": "100vw",
+      "provenance": {
+        "tool": "image_gen.imagegen",
+        "model": null,
+        "modelExplanation": "not exposed by the tool",
+        "cost": null,
+        "costExplanation": "not exposed",
+        "prompt": "Use case: photorealistic-natural\nAsset type: website hero; synthetic illustration, not documentary evidence\nPrimary request: A calm abstract still life of unlabelled translucent panels and small ordered data-like blocks; no literal analytics UI, chart labels, numbers or result claims.\nStyle and mood: restrained abstract website-analytics illustration. Polished editorial photography or a physically plausible still-life sculpture as described.\nComposition: landscape 3:2, one coherent uncluttered image, deliberate negative space, opaque background.\nConstraints: no people or body parts, no logos or brands, no readable text or numbers anywhere, no watermark, no badges or awards, no invented interface or product features. All paper, screens and packaging completely blank. No captions baked into the image.",
+        "promptSha256": "8437609841da445dae9f3b5421af66cfbd96f5710571cfc06a4a3a878ec1fc80",
+        "sourceFactIds": [
+          "pricing-page-site:hero"
+        ],
+        "sourceFacts": [
+          "privacy-friendly website analytics"
+        ],
+        "sourceFile": "repos/fancy-labs/database/data/site_briefs.php",
+        "sourceSha256": "fd14f384ce3a8ae1adcf8ffadf755d4fe217f5153e3206678f7df20a08e84bcc",
+        "admittedAt": "2026-10-26T07:09:43.542Z",
+        "responseRecordedAt": "2026-10-26T07:11:06.578Z",
+        "nativeOutputFile": "exec-926803d1-4de8-43e0-a9b8-9b284fda0bd7.png",
+        "nativeOutputMetadataSha256": "599bda7e73c8c562ca2342c9fbad186e77136e571bb39a4e1121991f146f92a4",
+        "nativeOutputKeys": [
+          "image_url",
+          "output_hint"
+        ],
+        "callId": "website-images-initial-v1:pricing-page-site-01",
+        "transparent_background": false,
+        "initialCall": true,
+        "automaticRetries": false,
+        "reviewApproval": "claude:fancy1543",
+        "reviewMessageId": "msg_f086d748-371b-49c4-87b6-992896b1c9a3",
+        "termsUrl": "https://openai.com/policies/terms-of-use/",
+        "termsDate": "2026-10-26",
+        "termsBasis": "Terms source linked in approved website-brief-images plan; no stock-photo licence or exclusivity claim",
+        "cropPolicy": "preserve aspect ratio",
+        "derivativeOperation": "GD imagecopyresampled, WebP quality84, full frame, no crop"
+      }
+    },
+    {
+      "handle": "data",
+      "role": "supporting",
+      "alt": "Small plain blocks arranged in an ordered grid.",
+      "synthetic": true,
+      "master": {
+        "file": "6ccd374d7030cf18247a639ec26b19e82e7274023aacdb6f709fb13b281aeefb.png",
+        "sha256": "6ccd374d7030cf18247a639ec26b19e82e7274023aacdb6f709fb13b281aeefb",
+        "bytes": 1941524,
+        "mime": "image/png",
+        "width": 1536,
+        "height": 1024
+      },
+      "variants": [
+        {
+          "file": "9c48902b1e4bc5f45b5a6173b2bfe949f8a365e5d81d31e8d16261e6213a6c08.webp",
+          "sha256": "9c48902b1e4bc5f45b5a6173b2bfe949f8a365e5d81d31e8d16261e6213a6c08",
+          "bytes": 8752,
+          "mime": "image/webp",
+          "width": 480,
+          "height": 320
+        },
+        {
+          "file": "362a4d6dd299840cc524fb6084c9fcc0fd0c20ae23e1e26492c2f9d02c70ae6d.webp",
+          "sha256": "362a4d6dd299840cc524fb6084c9fcc0fd0c20ae23e1e26492c2f9d02c70ae6d",
+          "bytes": 24098,
+          "mime": "image/webp",
+          "width": 960,
+          "height": 640
+        },
+        {
+          "file": "fc670de15c0763b1552ee8923efd68935650725ca8c48465c01aaecc637ca652.webp",
+          "sha256": "fc670de15c0763b1552ee8923efd68935650725ca8c48465c01aaecc637ca652",
+          "bytes": 46798,
+          "mime": "image/webp",
+          "width": 1440,
+          "height": 960
+        }
+      ],
+      "sizes": "100vw",
+      "provenance": {
+        "tool": "image_gen.imagegen",
+        "model": null,
+        "modelExplanation": "not exposed by the tool",
+        "cost": null,
+        "costExplanation": "not exposed",
+        "prompt": "Use case: photorealistic-natural\nAsset type: supporting website image; synthetic illustration, not documentary evidence\nPrimary request: A close-up sculptural composition of small plain blocks arranged in a gentle ordered grid, no graph axes, numbers, letters or interface.\nStyle and mood: restrained abstract website-analytics illustration. Polished editorial photography or a physically plausible still-life sculpture as described.\nComposition: landscape 3:2, one coherent uncluttered image, deliberate negative space, opaque background.\nConstraints: no people or body parts, no logos or brands, no readable text or numbers anywhere, no watermark, no badges or awards, no invented interface or product features. All paper, screens and packaging completely blank. No captions baked into the image.",
+        "promptSha256": "9d29038595839d4cc2daffdae43f97ff2ae733ca41bbc652559a7eb4ec55fb61",
+        "sourceFactIds": [
+          "pricing-page-site:data"
+        ],
+        "sourceFacts": [
+          "website analytics"
+        ],
+        "sourceFile": "repos/fancy-labs/database/data/site_briefs.php",
+        "sourceSha256": "fd14f384ce3a8ae1adcf8ffadf755d4fe217f5153e3206678f7df20a08e84bcc",
+        "admittedAt": "2026-10-26T07:09:43.547Z",
+        "responseRecordedAt": "2026-10-26T07:11:06.578Z",
+        "nativeOutputFile": "exec-ee5c3002-974d-4223-90d6-486a469f014b.png",
+        "nativeOutputMetadataSha256": "2ca3332c69d10399cfdd4a7a62782c282293f8661ef5396e6dd0cda75e367620",
+        "nativeOutputKeys": [
+          "image_url",
+          "output_hint"
+        ],
+        "callId": "website-images-initial-v1:pricing-page-site-02",
+        "transparent_background": false,
+        "initialCall": true,
+        "automaticRetries": false,
+        "reviewApproval": "claude:fancy1543",
+        "reviewMessageId": "msg_f086d748-371b-49c4-87b6-992896b1c9a3",
+        "termsUrl": "https://openai.com/policies/terms-of-use/",
+        "termsDate": "2026-10-26",
+        "termsBasis": "Terms source linked in approved website-brief-images plan; no stock-photo licence or exclusivity claim",
+        "cropPolicy": "preserve aspect ratio",
+        "derivativeOperation": "GD imagecopyresampled, WebP quality84, full frame, no crop"
+      }
+    },
+    {
+      "handle": "privacy",
+      "role": "supporting",
+      "alt": "Translucent panel surrounding a small group of plain blocks.",
+      "synthetic": true,
+      "master": {
+        "file": "acd923b6c7f5ffb8d98b628b361efc5c754c7c7a257279748260a5e451ac685f.png",
+        "sha256": "acd923b6c7f5ffb8d98b628b361efc5c754c7c7a257279748260a5e451ac685f",
+        "bytes": 1756033,
+        "mime": "image/png",
+        "width": 1536,
+        "height": 1024
+      },
+      "variants": [
+        {
+          "file": "0f020a447877c17c264549a3c1fdb80fc973428913f12c24019a52a9cb0d4f8c.webp",
+          "sha256": "0f020a447877c17c264549a3c1fdb80fc973428913f12c24019a52a9cb0d4f8c",
+          "bytes": 3828,
+          "mime": "image/webp",
+          "width": 480,
+          "height": 320
+        },
+        {
+          "file": "d4ed7da22c2aa1bd695005efbb388757f3e379f41b22adb4347c713407ccff8a.webp",
+          "sha256": "d4ed7da22c2aa1bd695005efbb388757f3e379f41b22adb4347c713407ccff8a",
+          "bytes": 10608,
+          "mime": "image/webp",
+          "width": 960,
+          "height": 640
+        },
+        {
+          "file": "da5531230627d168fcadff6d4553560ebecac715953468fa460d812e6288a41e.webp",
+          "sha256": "da5531230627d168fcadff6d4553560ebecac715953468fa460d812e6288a41e",
+          "bytes": 20776,
+          "mime": "image/webp",
+          "width": 1440,
+          "height": 960
+        }
+      ],
+      "sizes": "100vw",
+      "provenance": {
+        "tool": "image_gen.imagegen",
+        "model": null,
+        "modelExplanation": "not exposed by the tool",
+        "cost": null,
+        "costExplanation": "not exposed",
+        "prompt": "Use case: photorealistic-natural\nAsset type: supporting website image; synthetic illustration, not documentary evidence\nPrimary request: An abstract translucent plain panel softly shielding a small group of unlabelled blocks; a quiet privacy metaphor, no lock icon, certification, badge or words.\nStyle and mood: restrained abstract website-analytics illustration. Polished editorial photography or a physically plausible still-life sculpture as described.\nComposition: landscape 3:2, one coherent uncluttered image, deliberate negative space, opaque background.\nConstraints: no people or body parts, no logos or brands, no readable text or numbers anywhere, no watermark, no badges or awards, no invented interface or product features. All paper, screens and packaging completely blank. No captions baked into the image.",
+        "promptSha256": "0ba550b1c3ee321d455055c1fc57e00a0077dfd3d3e386257c8714bc4b88c3e6",
+        "sourceFactIds": [
+          "pricing-page-site:privacy"
+        ],
+        "sourceFacts": [
+          "privacy-friendly"
+        ],
+        "sourceFile": "repos/fancy-labs/database/data/site_briefs.php",
+        "sourceSha256": "fd14f384ce3a8ae1adcf8ffadf755d4fe217f5153e3206678f7df20a08e84bcc",
+        "admittedAt": "2026-10-26T07:09:43.551Z",
+        "responseRecordedAt": "2026-10-26T07:11:06.578Z",
+        "nativeOutputFile": "exec-3cdcf94f-67b8-46c1-b3d2-74e3e7d6694b.png",
+        "nativeOutputMetadataSha256": "b7ede1dd71feb55a647d19e19cb425cb5e52de2523d9f19010985af046e019ff",
+        "nativeOutputKeys": [
+          "image_url",
+          "output_hint"
+        ],
+        "callId": "website-images-initial-v1:pricing-page-site-03",
+        "transparent_background": false,
+        "initialCall": true,
+        "automaticRetries": false,
+        "reviewApproval": "claude:fancy1543",
+        "reviewMessageId": "msg_f086d748-371b-49c4-87b6-992896b1c9a3",
+        "termsUrl": "https://openai.com/policies/terms-of-use/",
+        "termsDate": "2026-10-26",
+        "termsBasis": "Terms source linked in approved website-brief-images plan; no stock-photo licence or exclusivity claim",
+        "cropPolicy": "preserve aspect ratio",
+        "derivativeOperation": "GD imagecopyresampled, WebP quality84, full frame, no crop"
+      }
+    },
+    {
+      "handle": "sites",
+      "role": "supporting",
+      "alt": "Overlapping blank panels in a balanced composition.",
+      "synthetic": true,
+      "master": {
+        "file": "e6557ff6ab6c4fb609bc77049eb76c4444b0a2fe1f84e0b8e01ae8246f032f1c.png",
+        "sha256": "e6557ff6ab6c4fb609bc77049eb76c4444b0a2fe1f84e0b8e01ae8246f032f1c",
+        "bytes": 1601815,
+        "mime": "image/png",
+        "width": 1536,
+        "height": 1024
+      },
+      "variants": [
+        {
+          "file": "29e2e71e8bad1eab13d12fee55b89c5dd7a5ef4b7a527c12ea50a62ef4d6357e.webp",
+          "sha256": "29e2e71e8bad1eab13d12fee55b89c5dd7a5ef4b7a527c12ea50a62ef4d6357e",
+          "bytes": 3444,
+          "mime": "image/webp",
+          "width": 480,
+          "height": 320
+        },
+        {
+          "file": "776dfc297302b3e290eb8cdcbd7a355bd3ecfd8c94399b897a9ce513a29c8e64.webp",
+          "sha256": "776dfc297302b3e290eb8cdcbd7a355bd3ecfd8c94399b897a9ce513a29c8e64",
+          "bytes": 8364,
+          "mime": "image/webp",
+          "width": 960,
+          "height": 640
+        },
+        {
+          "file": "16eb0969c2170909394c9c7aae50ea115c74f53f4994357926700a12c44a205c.webp",
+          "sha256": "16eb0969c2170909394c9c7aae50ea115c74f53f4994357926700a12c44a205c",
+          "bytes": 14342,
+          "mime": "image/webp",
+          "width": 1440,
+          "height": 960
+        }
+      ],
+      "sizes": "100vw",
+      "provenance": {
+        "tool": "image_gen.imagegen",
+        "model": null,
+        "modelExplanation": "not exposed by the tool",
+        "cost": null,
+        "costExplanation": "not exposed",
+        "prompt": "Use case: photorealistic-natural\nAsset type: supporting website image; synthetic illustration, not documentary evidence\nPrimary request: Several overlapping entirely blank rectangular webpage-like panels in a balanced abstract composition, no browser controls, text, plan comparisons or numerical claims.\nStyle and mood: restrained abstract website-analytics illustration. Polished editorial photography or a physically plausible still-life sculpture as described.\nComposition: landscape 3:2, one coherent uncluttered image, deliberate negative space, opaque background.\nConstraints: no people or body parts, no logos or brands, no readable text or numbers anywhere, no watermark, no badges or awards, no invented interface or product features. All paper, screens and packaging completely blank. No captions baked into the image.",
+        "promptSha256": "b255c69fecd47dbb8cad0b1122b0146e80374bb9f5eadfe9ee928dcc78c05e9a",
+        "sourceFactIds": [
+          "pricing-page-site:sites"
+        ],
+        "sourceFacts": [
+          "1 site; 10 sites; unlimited sites"
+        ],
+        "sourceFile": "repos/fancy-labs/database/data/site_briefs.php",
+        "sourceSha256": "fd14f384ce3a8ae1adcf8ffadf755d4fe217f5153e3206678f7df20a08e84bcc",
+        "admittedAt": "2026-10-26T07:09:43.569Z",
+        "responseRecordedAt": "2026-10-26T07:11:06.578Z",
+        "nativeOutputFile": "exec-d35f92c1-8a4d-4d3d-acbb-ab1025baf020.png",
+        "nativeOutputMetadataSha256": "564005fb0b7f56ae59023b1146863cd07734f5c72bfa88436556585cd32d0732",
+        "nativeOutputKeys": [
+          "image_url",
+          "output_hint"
+        ],
+        "callId": "website-images-initial-v1:pricing-page-site-04",
+        "transparent_background": false,
+        "initialCall": true,
+        "automaticRetries": false,
+        "reviewApproval": "claude:fancy1543",
+        "reviewMessageId": "msg_f086d748-371b-49c4-87b6-992896b1c9a3",
+        "termsUrl": "https://openai.com/policies/terms-of-use/",
+        "termsDate": "2026-10-26",
+        "termsBasis": "Terms source linked in approved website-brief-images plan; no stock-photo licence or exclusivity claim",
+        "cropPolicy": "preserve aspect ratio",
+        "derivativeOperation": "GD imagecopyresampled, WebP quality84, full frame, no crop"
+      }
+    }
+  ]
+}

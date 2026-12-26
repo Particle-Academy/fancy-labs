@@ -1,0 +1,1078 @@
+{
+ "scenarios": [
+  {
+   "name": "org-admin-turns-on-initials",
+   "started_at": 1794968582660,
+   "before": "none",
+   "saved": "initials",
+   "put": {
+    "status": 200,
+    "code": null,
+    "body": {
+     "org_id": "org-lab",
+     "per_page": "initials",
+     "updated_by": "user:1",
+     "updated_at": "2026-11-18T02:23:04Z"
+    }
+   },
+   "screenshot": "screenshots/org-admin.png",
+   "ms": 1776
+  },
+  {
+   "name": "sender-sends-quote",
+   "started_at": 1794968584436,
+   "locked_by_org": "org",
+   "staged_before_send": true,
+   "sent_before_confirm": false,
+   "create": {
+    "status": 201,
+    "code": null
+   },
+   "send": {
+    "status": 200,
+    "code": null
+   },
+   "ui_error": null,
+   "envelope": {
+    "id": "01M7P7E0S80NSK5XDFZXJXC9A5",
+    "status": "sent",
+    "pages": 3,
+    "as_sent_sha256": "375d3748cd9ef3b093cc19d39b5e34ff59fa6754fe3154309457e78b2c4b6456",
+    "settings": {
+     "per_page": "initials",
+     "otp": {
+      "view": true,
+      "accept": true
+     },
+     "step_up": "none",
+     "level": "ses",
+     "seal": "none",
+     "expires_at": null
+    },
+    "fields": [
+     {
+      "id": "accept-signature",
+      "kind": "signature",
+      "signer_id": "casey",
+      "anchor": {
+       "node": "accept-signature"
+      },
+      "required": true,
+      "pages": [
+       2
+      ]
+     },
+     {
+      "id": "accept-date",
+      "kind": "date_signed",
+      "signer_id": "casey",
+      "anchor": {
+       "node": "accept-date"
+      },
+      "required": true,
+      "pages": [
+       2
+      ]
+     },
+     {
+      "id": "final-signature-casey",
+      "kind": "signature",
+      "signer_id": "casey",
+      "anchor": {
+       "final_page": true
+      },
+      "required": true,
+      "pages": [
+       3
+      ]
+     },
+     {
+      "id": "final-date-casey",
+      "kind": "date_signed",
+      "signer_id": "casey",
+      "anchor": {
+       "final_page": true
+      },
+      "required": true,
+      "pages": [
+       3
+      ]
+     },
+     {
+      "id": "every-page-initials-casey",
+      "kind": "initials",
+      "signer_id": "casey",
+      "anchor": {
+       "every_page": true
+      },
+      "required": true,
+      "pages": [
+       1,
+       2
+      ]
+     }
+    ]
+   },
+   "screenshot": "screenshots/sender-sent.png",
+   "ms": 2281
+  },
+  {
+   "name": "signer-ceremony",
+   "started_at": 1794968586717,
+   "link_subject": "Please sign: Quote Q-2026-118",
+   "sender_session_in_signer_tab": null,
+   "wrong_view_code": {
+    "ui_error": "otp_invalid",
+    "exchange": {
+     "method": "POST",
+     "path": "/fancy-sign/s/{token}/otp/verify",
+     "status": 422,
+     "code": "otp_invalid",
+     "request_id": "9b1032cd-1880-4789-8924-3ffd1268de05",
+     "envelope": null
+    }
+   },
+   "right_view_code": {
+    "step": "consent"
+   },
+   "document_bytes": 5153,
+   "pages_marked_viewed": [
+    1,
+    2,
+    3
+   ],
+   "request_changes": {
+    "text": "Please itemise the delivery on the second batch.",
+    "sent": "1",
+    "ui_error": null,
+    "status": 200,
+    "code": null,
+    "step_after": "review",
+    "sign_button": true
+   },
+   "fields": [
+    {
+     "id": "accept-signature",
+     "completed": "true",
+     "required": "true"
+    },
+    {
+     "id": "accept-date",
+     "completed": "true",
+     "required": "true"
+    },
+    {
+     "id": "final-signature-casey",
+     "completed": "true",
+     "required": "true"
+    },
+    {
+     "id": "final-date-casey",
+     "completed": "true",
+     "required": "true"
+    },
+    {
+     "id": "every-page-initials-casey",
+     "completed": "true",
+     "required": "true"
+    }
+   ],
+   "view_code_as_accept": {
+    "ui_error": "otp_invalid",
+    "step": "review",
+    "exchange": {
+     "method": "POST",
+     "path": "/fancy-sign/s/{token}/sign",
+     "status": 422,
+     "code": "otp_invalid",
+     "request_id": "7d38790d-7683-4557-a8f6-1bf75267582d",
+     "envelope": null
+    }
+   },
+   "signed": {
+    "step": "signed",
+    "exchange": {
+     "method": "POST",
+     "path": "/fancy-sign/s/{token}/sign",
+     "status": 200,
+     "code": null,
+     "request_id": null,
+     "envelope": {
+      "envelope": {
+       "id": "01M7P7E0S80NSK5XDFZXJXC9A5",
+       "title": "Quote Q-2026-118",
+       "status": "completed",
+       "pages": 3
+      },
+      "signer": {
+       "id": "casey",
+       "name": "Casey Customer",
+       "email": "casey@example.test",
+       "status": "signed",
+       "consent_at": "2026-11-18T02:23:09Z",
+       "signed_at": "2026-11-18T02:23:15Z",
+       "declined_at": null
+      },
+      "consent": {
+       "required": false,
+       "text": "I agree to use electronic records and signatures for this document. I can ask the sender for a paper copy, and I can withdraw this consent before I sign by declining.",
+       "version": "1"
+      },
+      "adoption_text": "I adopt this as my signature, and I intend to sign this document.",
+      "changes_requested": 1,
+      "max_change_requests": 5,
+      "fields": [
+       {
+        "id": "accept-signature",
+        "signer_id": "casey",
+        "kind": "signature",
+        "anchor": {
+         "node": "accept-signature"
+        },
+        "required": true,
+        "label": "Accepted by",
+        "placement": [
+         {
+          "page": 2,
+          "rect": [
+           72,
+           521.7,
+           288,
+           561.7
+          ]
+         }
+        ],
+        "completed": true
+       },
+       {
+        "id": "accept-date",
+        "signer_id": "casey",
+        "kind": "date_signed",
+        "anchor": {
+         "node": "accept-date"
+        },
+        "required": true,
+        "label": "Date",
+        "placement": [
+         {
+          "page": 2,
+          "rect": [
+           72,
+           475.1,
+           216,
+           493.1
+          ]
+         }
+        ],
+        "completed": true
+       },
+       {
+        "id": "final-signature-casey",
+        "signer_id": "casey",
+        "kind": "signature",
+        "anchor": {
+         "final_page": true
+        },
+        "required": true,
+        "label": "Signature",
+        "placement": [
+         {
+          "page": 3,
+          "rect": [
+           72,
+           574.27,
+           288,
+           614.27
+          ]
+         }
+        ],
+        "completed": true
+       },
+       {
+        "id": "final-date-casey",
+        "signer_id": "casey",
+        "kind": "date_signed",
+        "anchor": {
+         "final_page": true
+        },
+        "required": true,
+        "label": "Date signed",
+        "placement": [
+         {
+          "page": 3,
+          "rect": [
+           72,
+           527.67,
+           216,
+           545.67
+          ]
+         }
+        ],
+        "completed": true
+       },
+       {
+        "id": "every-page-initials-casey",
+        "signer_id": "casey",
+        "kind": "initials",
+        "anchor": {
+         "every_page": true
+        },
+        "required": true,
+        "label": null,
+        "placement": [
+         {
+          "page": 1,
+          "rect": [
+           486,
+           46,
+           540,
+           68
+          ]
+         },
+         {
+          "page": 2,
+          "rect": [
+           486,
+           46,
+           540,
+           68
+          ]
+         }
+        ],
+        "completed": true
+       }
+      ]
+     }
+    }
+   },
+   "page_view_beacons": [
+    202,
+    202,
+    202
+   ],
+   "request_ids_on_errors": [
+    "9b1032cd-1880-4789-8924-3ffd1268de05",
+    "7d38790d-7683-4557-a8f6-1bf75267582d"
+   ],
+   "console_errors": [],
+   "screenshot": "screenshots/signer-signed.png",
+   "ms": 9210
+  },
+  {
+   "name": "sender-record",
+   "started_at": 1794968595927,
+   "status": "completed",
+   "timeline": [
+    {
+     "seq": 1,
+     "type": "envelope.created",
+     "source": "server",
+     "claim": null
+    },
+    {
+     "seq": 2,
+     "type": "envelope.sent",
+     "source": "server",
+     "claim": null
+    },
+    {
+     "seq": 3,
+     "type": "email.sent",
+     "source": "server",
+     "claim": null
+    },
+    {
+     "seq": 4,
+     "type": "link.opened",
+     "source": "server",
+     "claim": null
+    },
+    {
+     "seq": 5,
+     "type": "otp.sent",
+     "source": "server",
+     "claim": null
+    },
+    {
+     "seq": 6,
+     "type": "otp.failed",
+     "source": "server",
+     "claim": null
+    },
+    {
+     "seq": 7,
+     "type": "otp.verified",
+     "source": "server",
+     "claim": null
+    },
+    {
+     "seq": 8,
+     "type": "consent.accepted",
+     "source": "server",
+     "claim": null
+    },
+    {
+     "seq": 9,
+     "type": "document.opened",
+     "source": "server",
+     "claim": null
+    },
+    {
+     "seq": 10,
+     "type": "page.viewed",
+     "source": "client",
+     "claim": "reported by the signer's browser"
+    },
+    {
+     "seq": 11,
+     "type": "page.viewed",
+     "source": "client",
+     "claim": "reported by the signer's browser"
+    },
+    {
+     "seq": 12,
+     "type": "page.viewed",
+     "source": "client",
+     "claim": "reported by the signer's browser"
+    },
+    {
+     "seq": 13,
+     "type": "signer.requested_changes",
+     "source": "server",
+     "claim": null
+    },
+    {
+     "seq": 14,
+     "type": "otp.sent",
+     "source": "server",
+     "claim": null
+    },
+    {
+     "seq": 15,
+     "type": "otp.failed",
+     "source": "server",
+     "claim": null
+    },
+    {
+     "seq": 16,
+     "type": "otp.verified",
+     "source": "server",
+     "claim": null
+    },
+    {
+     "seq": 17,
+     "type": "field.completed",
+     "source": "server",
+     "claim": null
+    },
+    {
+     "seq": 18,
+     "type": "field.completed",
+     "source": "server",
+     "claim": null
+    },
+    {
+     "seq": 19,
+     "type": "field.completed",
+     "source": "server",
+     "claim": null
+    },
+    {
+     "seq": 20,
+     "type": "field.completed",
+     "source": "server",
+     "claim": null
+    },
+    {
+     "seq": 21,
+     "type": "field.completed",
+     "source": "server",
+     "claim": null
+    },
+    {
+     "seq": 22,
+     "type": "mark.adopted",
+     "source": "server",
+     "claim": null
+    },
+    {
+     "seq": 23,
+     "type": "signer.signed",
+     "source": "server",
+     "claim": null
+    },
+    {
+     "seq": 24,
+     "type": "envelope.completed",
+     "source": "server",
+     "claim": null
+    },
+    {
+     "seq": 25,
+     "type": "seal.applied",
+     "source": "server",
+     "claim": null
+    }
+   ],
+   "certificate_shown": true,
+   "certificate_pdf": {
+    "status": 200,
+    "type": "application/pdf",
+    "bytes": 5237
+   },
+   "envelope": {
+    "status": "completed",
+    "final_sha256": "160c1706b5f7de3fda3a430071298e4e319e86c09797350f89c052cd77093038"
+   },
+   "completion": {
+    "type": "fancy-sign.completion",
+    "version": 1,
+    "envelope_id": "01M7P7E0S80NSK5XDFZXJXC9A5",
+    "as_sent_sha256": "375d3748cd9ef3b093cc19d39b5e34ff59fa6754fe3154309457e78b2c4b6456",
+    "as_sent_bytes": 5153,
+    "final_sha256": "160c1706b5f7de3fda3a430071298e4e319e86c09797350f89c052cd77093038",
+    "signers": [
+     {
+      "id": "casey",
+      "name": "Casey Customer",
+      "email": "casey@example.test",
+      "signed_at": "2026-11-18T02:23:15Z",
+      "method": "otp",
+      "otp_seq": 16,
+      "consent_seq": 8
+     }
+    ],
+    "chain_head": "402ce3874f1c83db236ba49245ba740b358fcf6be28f6e4499f1d5e2ec48027d",
+    "key_id": "9239edbc651bfd67",
+    "nonce": "c9497f5ac10de52b74c0a2b5d219b054",
+    "token": "fsig_v1_929f426c46a056694a7e979c3b32f84579bef07f514b1ee03defad0665d375e5",
+    "seal": "AWQhdcwri5Ar8vx1l66C72/Z2cA49DvdDxmG1S2qbrZS/wGvsau5WHTf1xO+uYFwdPP/x6vTlTiiKqPLHqUkCA=="
+   },
+   "events": [
+    {
+     "envelope_id": "01M7P7E0S80NSK5XDFZXJXC9A5",
+     "seq": 1,
+     "at": "2026-11-18T02:23:05Z",
+     "type": "envelope.created",
+     "actor": "user:1",
+     "source": "server",
+     "ip": null,
+     "user_agent": null,
+     "data": {
+      "title": "Quote Q-2026-118"
+     },
+     "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+     "hash": "efe0c83a1402598263ca46c24b12812d12aa29dd811e7b238c8a29319e49ecac"
+    },
+    {
+     "envelope_id": "01M7P7E0S80NSK5XDFZXJXC9A5",
+     "seq": 2,
+     "at": "2026-11-18T02:23:06Z",
+     "type": "envelope.sent",
+     "actor": "user:1",
+     "source": "server",
+     "ip": null,
+     "user_agent": null,
+     "data": {
+      "as_sent_sha256": "375d3748cd9ef3b093cc19d39b5e34ff59fa6754fe3154309457e78b2c4b6456",
+      "pages": 3
+     },
+     "prev_hash": "efe0c83a1402598263ca46c24b12812d12aa29dd811e7b238c8a29319e49ecac",
+     "hash": "87534855324e62939f185ae905dfa3565d53eec58965a94e4b3a9174a527fcb3"
+    },
+    {
+     "envelope_id": "01M7P7E0S80NSK5XDFZXJXC9A5",
+     "seq": 3,
+     "at": "2026-11-18T02:23:06Z",
+     "type": "email.sent",
+     "actor": "user:1",
+     "source": "server",
+     "ip": null,
+     "user_agent": null,
+     "data": {
+      "signer_id": "casey"
+     },
+     "prev_hash": "87534855324e62939f185ae905dfa3565d53eec58965a94e4b3a9174a527fcb3",
+     "hash": "8f662e2ea3635cf0d8190d0a01c18696d1b5eb509f16aa5fd04aee9444213f85"
+    },
+    {
+     "envelope_id": "01M7P7E0S80NSK5XDFZXJXC9A5",
+     "seq": 4,
+     "at": "2026-11-18T02:23:07Z",
+     "type": "link.opened",
+     "actor": "signer:casey",
+     "source": "server",
+     "ip": "127.0.0.1",
+     "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/151.0.7922.34 Safari/537.36",
+     "data": {},
+     "prev_hash": "8f662e2ea3635cf0d8190d0a01c18696d1b5eb509f16aa5fd04aee9444213f85",
+     "hash": "c58540cdcc756fb8bab797e2389a04ea13595a5e3aa507850fdab0588b66890d"
+    },
+    {
+     "envelope_id": "01M7P7E0S80NSK5XDFZXJXC9A5",
+     "seq": 5,
+     "at": "2026-11-18T02:23:07Z",
+     "type": "otp.sent",
+     "actor": "signer:casey",
+     "source": "server",
+     "ip": "127.0.0.1",
+     "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/151.0.7922.34 Safari/537.36",
+     "data": {
+      "purpose": "view"
+     },
+     "prev_hash": "c58540cdcc756fb8bab797e2389a04ea13595a5e3aa507850fdab0588b66890d",
+     "hash": "c21db83cdd6c37e375475b712cb60f00a449a5ada1a7464712900fef0b530fca"
+    },
+    {
+     "envelope_id": "01M7P7E0S80NSK5XDFZXJXC9A5",
+     "seq": 6,
+     "at": "2026-11-18T02:23:08Z",
+     "type": "otp.failed",
+     "actor": "signer:casey",
+     "source": "server",
+     "ip": "127.0.0.1",
+     "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/151.0.7922.34 Safari/537.36",
+     "data": {
+      "purpose": "view",
+      "reason": "otp_wrong"
+     },
+     "prev_hash": "c21db83cdd6c37e375475b712cb60f00a449a5ada1a7464712900fef0b530fca",
+     "hash": "94808b79dd60aea6677f7715e7e5996226821204f0895c9970f8d0c126df4fc6"
+    },
+    {
+     "envelope_id": "01M7P7E0S80NSK5XDFZXJXC9A5",
+     "seq": 7,
+     "at": "2026-11-18T02:23:08Z",
+     "type": "otp.verified",
+     "actor": "signer:casey",
+     "source": "server",
+     "ip": "127.0.0.1",
+     "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/151.0.7922.34 Safari/537.36",
+     "data": {
+      "purpose": "view"
+     },
+     "prev_hash": "94808b79dd60aea6677f7715e7e5996226821204f0895c9970f8d0c126df4fc6",
+     "hash": "6f76ebb82fa7e026eb3d34f7b7120c15feab94e0f1ba781429874cdddce6b315"
+    },
+    {
+     "envelope_id": "01M7P7E0S80NSK5XDFZXJXC9A5",
+     "seq": 8,
+     "at": "2026-11-18T02:23:09Z",
+     "type": "consent.accepted",
+     "actor": "signer:casey",
+     "source": "server",
+     "ip": "127.0.0.1",
+     "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/151.0.7922.34 Safari/537.36",
+     "data": {
+      "text_sha256": "f4f34eaee8c013152dd31a86f399e7bf2848bfa604083b3aa89f3409712529e9",
+      "version": "1"
+     },
+     "prev_hash": "6f76ebb82fa7e026eb3d34f7b7120c15feab94e0f1ba781429874cdddce6b315",
+     "hash": "f8d7c16d6920b5bbd02c5296d8d10f699a7c31cafeebc628287f1fc00095e136"
+    },
+    {
+     "envelope_id": "01M7P7E0S80NSK5XDFZXJXC9A5",
+     "seq": 9,
+     "at": "2026-11-18T02:23:09Z",
+     "type": "document.opened",
+     "actor": "signer:casey",
+     "source": "server",
+     "ip": "127.0.0.1",
+     "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/151.0.7922.34 Safari/537.36",
+     "data": {
+      "as_sent_sha256": "375d3748cd9ef3b093cc19d39b5e34ff59fa6754fe3154309457e78b2c4b6456"
+     },
+     "prev_hash": "f8d7c16d6920b5bbd02c5296d8d10f699a7c31cafeebc628287f1fc00095e136",
+     "hash": "0c924f1a99c707c024a490287a9aa9e90c61bde7c53c8ce1a58602e668decc0a"
+    },
+    {
+     "envelope_id": "01M7P7E0S80NSK5XDFZXJXC9A5",
+     "seq": 10,
+     "at": "2026-11-18T02:23:10Z",
+     "type": "page.viewed",
+     "actor": "signer:casey",
+     "source": "client",
+     "ip": "127.0.0.1",
+     "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/151.0.7922.34 Safari/537.36",
+     "data": {
+      "page": 1,
+      "ms": 1182
+     },
+     "prev_hash": "0c924f1a99c707c024a490287a9aa9e90c61bde7c53c8ce1a58602e668decc0a",
+     "hash": "e82ea772a20df3402b603928103f80fe979433af4f20072b63ad4360c52ec2e3"
+    },
+    {
+     "envelope_id": "01M7P7E0S80NSK5XDFZXJXC9A5",
+     "seq": 11,
+     "at": "2026-11-18T02:23:11Z",
+     "type": "page.viewed",
+     "actor": "signer:casey",
+     "source": "client",
+     "ip": "127.0.0.1",
+     "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/151.0.7922.34 Safari/537.36",
+     "data": {
+      "page": 2,
+      "ms": 732
+     },
+     "prev_hash": "e82ea772a20df3402b603928103f80fe979433af4f20072b63ad4360c52ec2e3",
+     "hash": "7d45457ace6419ab4c1eff274e7c736310c043ab2d4adef3373177cf256d6175"
+    },
+    {
+     "envelope_id": "01M7P7E0S80NSK5XDFZXJXC9A5",
+     "seq": 12,
+     "at": "2026-11-18T02:23:12Z",
+     "type": "page.viewed",
+     "actor": "signer:casey",
+     "source": "client",
+     "ip": "127.0.0.1",
+     "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/151.0.7922.34 Safari/537.36",
+     "data": {
+      "page": 3,
+      "ms": 715
+     },
+     "prev_hash": "7d45457ace6419ab4c1eff274e7c736310c043ab2d4adef3373177cf256d6175",
+     "hash": "21ec2398c1a48baa60f8180832d13124af9aeb4fe1a078efd41f78585647a524"
+    },
+    {
+     "envelope_id": "01M7P7E0S80NSK5XDFZXJXC9A5",
+     "seq": 13,
+     "at": "2026-11-18T02:23:12Z",
+     "type": "signer.requested_changes",
+     "actor": "signer:casey",
+     "source": "server",
+     "ip": "127.0.0.1",
+     "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/151.0.7922.34 Safari/537.36",
+     "data": {
+      "text": "Please itemise the delivery on the second batch."
+     },
+     "prev_hash": "21ec2398c1a48baa60f8180832d13124af9aeb4fe1a078efd41f78585647a524",
+     "hash": "8de6da91df56392887165fb559f5b8c8ec727bcefdddee387a546391616bff29"
+    },
+    {
+     "envelope_id": "01M7P7E0S80NSK5XDFZXJXC9A5",
+     "seq": 14,
+     "at": "2026-11-18T02:23:14Z",
+     "type": "otp.sent",
+     "actor": "signer:casey",
+     "source": "server",
+     "ip": "127.0.0.1",
+     "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/151.0.7922.34 Safari/537.36",
+     "data": {
+      "purpose": "accept"
+     },
+     "prev_hash": "8de6da91df56392887165fb559f5b8c8ec727bcefdddee387a546391616bff29",
+     "hash": "adf7a6a3b091fe37befbc8ac1ba83f01545b993e4338ec9b1bc09e106b28cb9f"
+    },
+    {
+     "envelope_id": "01M7P7E0S80NSK5XDFZXJXC9A5",
+     "seq": 15,
+     "at": "2026-11-18T02:23:15Z",
+     "type": "otp.failed",
+     "actor": "signer:casey",
+     "source": "server",
+     "ip": "127.0.0.1",
+     "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/151.0.7922.34 Safari/537.36",
+     "data": {
+      "purpose": "accept",
+      "reason": "otp_wrong"
+     },
+     "prev_hash": "adf7a6a3b091fe37befbc8ac1ba83f01545b993e4338ec9b1bc09e106b28cb9f",
+     "hash": "94296559a716175139f8683206b94f77e7eeff0e56da92355194cd4c2a8285f7"
+    },
+    {
+     "envelope_id": "01M7P7E0S80NSK5XDFZXJXC9A5",
+     "seq": 16,
+     "at": "2026-11-18T02:23:15Z",
+     "type": "otp.verified",
+     "actor": "signer:casey",
+     "source": "server",
+     "ip": "127.0.0.1",
+     "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/151.0.7922.34 Safari/537.36",
+     "data": {
+      "purpose": "accept"
+     },
+     "prev_hash": "94296559a716175139f8683206b94f77e7eeff0e56da92355194cd4c2a8285f7",
+     "hash": "d405bb89cac5329d1d2a31eca704474ee2f1610dad6dfe5066a30b4399dfca09"
+    },
+    {
+     "envelope_id": "01M7P7E0S80NSK5XDFZXJXC9A5",
+     "seq": 17,
+     "at": "2026-11-18T02:23:15Z",
+     "type": "field.completed",
+     "actor": "signer:casey",
+     "source": "server",
+     "ip": "127.0.0.1",
+     "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/151.0.7922.34 Safari/537.36",
+     "data": {
+      "field_id": "accept-signature",
+      "kind": "signature"
+     },
+     "prev_hash": "d405bb89cac5329d1d2a31eca704474ee2f1610dad6dfe5066a30b4399dfca09",
+     "hash": "d640e3f6e17a6275da31418eda429bd541648b177f3de87f885ec3b913fda07f"
+    },
+    {
+     "envelope_id": "01M7P7E0S80NSK5XDFZXJXC9A5",
+     "seq": 18,
+     "at": "2026-11-18T02:23:15Z",
+     "type": "field.completed",
+     "actor": "signer:casey",
+     "source": "server",
+     "ip": "127.0.0.1",
+     "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/151.0.7922.34 Safari/537.36",
+     "data": {
+      "field_id": "accept-date",
+      "kind": "date_signed"
+     },
+     "prev_hash": "d640e3f6e17a6275da31418eda429bd541648b177f3de87f885ec3b913fda07f",
+     "hash": "e7ee96eee3c3af6414f7158e37e98c5e277f76d1a7869a63a8b2c1216ff99d62"
+    },
+    {
+     "envelope_id": "01M7P7E0S80NSK5XDFZXJXC9A5",
+     "seq": 19,
+     "at": "2026-11-18T02:23:15Z",
+     "type": "field.completed",
+     "actor": "signer:casey",
+     "source": "server",
+     "ip": "127.0.0.1",
+     "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/151.0.7922.34 Safari/537.36",
+     "data": {
+      "field_id": "final-signature-casey",
+      "kind": "signature"
+     },
+     "prev_hash": "e7ee96eee3c3af6414f7158e37e98c5e277f76d1a7869a63a8b2c1216ff99d62",
+     "hash": "0040ae73ea97e8a32802a1b191a0c07b50a21976a990c280893a6030aaad350f"
+    },
+    {
+     "envelope_id": "01M7P7E0S80NSK5XDFZXJXC9A5",
+     "seq": 20,
+     "at": "2026-11-18T02:23:15Z",
+     "type": "field.completed",
+     "actor": "signer:casey",
+     "source": "server",
+     "ip": "127.0.0.1",
+     "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/151.0.7922.34 Safari/537.36",
+     "data": {
+      "field_id": "final-date-casey",
+      "kind": "date_signed"
+     },
+     "prev_hash": "0040ae73ea97e8a32802a1b191a0c07b50a21976a990c280893a6030aaad350f",
+     "hash": "5fb1f4f7d2d70ed715dbb55f777b669a4c1615e191f6e0fd7bd6040da53dd2cd"
+    },
+    {
+     "envelope_id": "01M7P7E0S80NSK5XDFZXJXC9A5",
+     "seq": 21,
+     "at": "2026-11-18T02:23:15Z",
+     "type": "field.completed",
+     "actor": "signer:casey",
+     "source": "server",
+     "ip": "127.0.0.1",
+     "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/151.0.7922.34 Safari/537.36",
+     "data": {
+      "field_id": "every-page-initials-casey",
+      "kind": "initials"
+     },
+     "prev_hash": "5fb1f4f7d2d70ed715dbb55f777b669a4c1615e191f6e0fd7bd6040da53dd2cd",
+     "hash": "f8f177e7e1b681a7436fe4476f624ec32192f724b0cebc2f63014d8c7e9ae84f"
+    },
+    {
+     "envelope_id": "01M7P7E0S80NSK5XDFZXJXC9A5",
+     "seq": 22,
+     "at": "2026-11-18T02:23:15Z",
+     "type": "mark.adopted",
+     "actor": "signer:casey",
+     "source": "server",
+     "ip": "127.0.0.1",
+     "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/151.0.7922.34 Safari/537.36",
+     "data": {
+      "kind": "typed",
+      "mark_sha256": "ba5e441893333425ba575c47f86fd7a23d7665fd109c0332ae3de48eae417840",
+      "adoption_text_sha256": "77254e8fcd7c0f3459be4a4e93547057a1472696ac4a47d6a63bd71b049a2d8d"
+     },
+     "prev_hash": "f8f177e7e1b681a7436fe4476f624ec32192f724b0cebc2f63014d8c7e9ae84f",
+     "hash": "2c3a7ffec36b76871d0af8aeb487e0d57f995e2968c7fa632f2599c343181eba"
+    },
+    {
+     "envelope_id": "01M7P7E0S80NSK5XDFZXJXC9A5",
+     "seq": 23,
+     "at": "2026-11-18T02:23:15Z",
+     "type": "signer.signed",
+     "actor": "signer:casey",
+     "source": "server",
+     "ip": "127.0.0.1",
+     "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/151.0.7922.34 Safari/537.36",
+     "data": {
+      "as_sent_sha256": "375d3748cd9ef3b093cc19d39b5e34ff59fa6754fe3154309457e78b2c4b6456",
+      "method": "otp",
+      "otp_seq": 16,
+      "consent_seq": 8
+     },
+     "prev_hash": "2c3a7ffec36b76871d0af8aeb487e0d57f995e2968c7fa632f2599c343181eba",
+     "hash": "369f2fbad81fb209661bdfe9d5967ff2c8f7d3854e936750eea0fb80065b911e"
+    },
+    {
+     "envelope_id": "01M7P7E0S80NSK5XDFZXJXC9A5",
+     "seq": 24,
+     "at": "2026-11-18T02:23:15Z",
+     "type": "envelope.completed",
+     "actor": "system",
+     "source": "server",
+     "ip": null,
+     "user_agent": null,
+     "data": {
+      "final_sha256": "160c1706b5f7de3fda3a430071298e4e319e86c09797350f89c052cd77093038"
+     },
+     "prev_hash": "369f2fbad81fb209661bdfe9d5967ff2c8f7d3854e936750eea0fb80065b911e",
+     "hash": "402ce3874f1c83db236ba49245ba740b358fcf6be28f6e4499f1d5e2ec48027d"
+    },
+    {
+     "envelope_id": "01M7P7E0S80NSK5XDFZXJXC9A5",
+     "seq": 25,
+     "at": "2026-11-18T02:23:15Z",
+     "type": "seal.applied",
+     "actor": "system",
+     "source": "server",
+     "ip": null,
+     "user_agent": null,
+     "data": {
+      "token": "fsig_v1_929f426c46a056694a7e979c3b32f84579bef07f514b1ee03defad0665d375e5",
+      "key_id": "9239edbc651bfd67"
+     },
+     "prev_hash": "402ce3874f1c83db236ba49245ba740b358fcf6be28f6e4499f1d5e2ec48027d",
+     "hash": "2d05560e9bf4327b4fde450a819b132164bc0f794cf412eb9a97a3436eef5a7d"
+    }
+   ],
+   "screenshot": "screenshots/sender-record.png",
+   "ms": 2452
+  },
+  {
+   "name": "independent-verification",
+   "started_at": 1794968598379,
+   "genuine": {
+    "token": true,
+    "key_id": true,
+    "seal": true,
+    "final_hash": true,
+    "prefix": true,
+    "chain": {
+     "ok": true,
+     "checked": 25,
+     "head": "2d05560e9bf4327b4fde450a819b132164bc0f794cf412eb9a97a3436eef5a7d"
+    },
+    "chain_head": true,
+    "head_is_completion": true,
+    "seal_event_names_token": true
+   },
+   "tampered_pdf": {
+    "token": true,
+    "key_id": true,
+    "seal": true,
+    "final_hash": false,
+    "prefix": true,
+    "chain": {
+     "ok": true,
+     "checked": 25,
+     "head": "2d05560e9bf4327b4fde450a819b132164bc0f794cf412eb9a97a3436eef5a7d"
+    },
+    "chain_head": true,
+    "head_is_completion": true,
+    "seal_event_names_token": true
+   },
+   "tampered_events": {
+    "token": true,
+    "key_id": true,
+    "seal": true,
+    "final_hash": true,
+    "prefix": true,
+    "chain": {
+     "ok": false,
+     "seq": 4,
+     "problem": "hash_mismatch"
+    },
+    "chain_head": false,
+    "head_is_completion": false,
+    "seal_event_names_token": true
+   },
+   "tampered_record": {
+    "token": false,
+    "key_id": true,
+    "seal": false,
+    "final_hash": true,
+    "prefix": true,
+    "chain": {
+     "ok": true,
+     "checked": 25,
+     "head": "2d05560e9bf4327b4fde450a819b132164bc0f794cf412eb9a97a3436eef5a7d"
+    },
+    "chain_head": true,
+    "head_is_completion": true,
+    "seal_event_names_token": true
+   },
+   "secrets_in_record": {
+    "codes": 0,
+    "token": false
+   },
+   "pdf_bytes": 6905,
+   "ms": 6
+  },
+  {
+   "name": "ui-verifier",
+   "started_at": 1794968598385,
+   "runs": {
+    "genuine": {
+     "ok": "true",
+     "reason": null,
+     "error": null,
+     "screenshot": "screenshots/verifier-genuine.png"
+    },
+    "tampered_pdf": {
+     "ok": "false",
+     "reason": "final_hash_mismatch",
+     "error": null,
+     "screenshot": "screenshots/verifier-tampered_pdf.png"
+    },
+    "tampered_events": {
+     "ok": "false",
+     "reason": "chain_broken",
+     "error": null,
+     "screenshot": "screenshots/verifier-tampered_events.png"
+    }
+   },
+   "ms": 1944
+  }
+ ],
+ "coverage": {
+  "packages": [
+   "@particle-academy/fancy-sign-ui",
+   "@particle-academy/react-fancy"
+  ],
+  "scripts": 3,
+  "unmapped": []
+ },
+ "errors": [],
+ "browser": "151.0.7922.34",
+ "origin": "http://sign.localhost:51235",
+ "timing": {
+  "total_ms": 21831
+ },
+ "mail": [
+  {
+   "to": [
+    "casey@example.test"
+   ],
+   "subject": "Please sign: Quote Q-2026-118"
+  },
+  {
+   "to": [
+    "casey@example.test"
+   ],
+   "subject": "Your code to view: Quote Q-2026-118"
+  },
+  {
+   "to": [
+    "casey@example.test"
+   ],
+   "subject": "Your code to sign: Quote Q-2026-118"
+  }
+ ],
+ "codes": []
+}

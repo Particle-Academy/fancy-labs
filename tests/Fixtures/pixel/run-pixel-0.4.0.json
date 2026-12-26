@@ -1,0 +1,266 @@
+{
+    "provenance": {
+        "fancy-pixel": {
+            "commit": "a8a2c1ab40acdfca8f0658a7db5ac681acd5e659",
+            "version": "0.4.0",
+            "integrity": "sha512-xE+/qL7D+89+7zmr23f/xF5UUvRJSkTRIk/PVnbm5oDtUOOjM+H8VjdPlJ6Ip+EtfhTLInx3xMDVVoKYakZOSw==",
+            "source": "npm registry (published 0.4.0)"
+        },
+        "fancy-heuristics": {
+            "commit": "0fa1434f63a87be0634acbba28bd02fbfe54fb57",
+            "version": "0.6.0",
+            "source": "kept at the commit by lab:install-candidate"
+        }
+    },
+    "driver": {
+        "version": "0.4.0",
+        "bundle": {
+            "path": "node_modules/@particle-academy/fancy-pixel/dist/fancy-pixel.global.min.js",
+            "installed_sha256": "3aad7cb0ef088b2a4139564d2decb972628b93976b96f0f5e009302d134a2005",
+            "served_sha256": "3aad7cb0ef088b2a4139564d2decb972628b93976b96f0f5e009302d134a2005",
+            "served": 3
+        },
+        "browser": "159.0.8154.6",
+        "origin": "http://pixel.localhost:54014",
+        "coverage": {
+            "packages": [
+                "@particle-academy/fancy-heuristics-js",
+                "@particle-academy/fancy-pixel"
+            ],
+            "scripts": 7,
+            "unmapped": []
+        },
+        "observations": {
+            "requests": [
+                {
+                    "phase": "embed",
+                    "method": "POST",
+                    "path": "/heuristics/pixel",
+                    "content_type": "application/json",
+                    "body": {
+                        "siteKey": "lab-site",
+                        "style": "badge",
+                        "mode": "floating",
+                        "visible": false,
+                        "path": "/embed",
+                        "ts": 1794979834500
+                    }
+                },
+                {
+                    "phase": "embed",
+                    "method": "POST",
+                    "path": "/heuristics/pixel",
+                    "content_type": "application/json",
+                    "body": {
+                        "siteKey": "lab-site",
+                        "style": "badge",
+                        "mode": "floating",
+                        "visible": true,
+                        "path": "/embed",
+                        "ts": 1794979834544
+                    }
+                },
+                {
+                    "phase": "embed",
+                    "method": "POST",
+                    "path": "/heuristics/collect",
+                    "content_type": "application/json",
+                    "body": {
+                        "schemaVersion": 2,
+                        "batchId": "47dfea1a-a720-4f7a-9e57-67d65d3672af",
+                        "siteKey": "lab-site",
+                        "sessionId": "78dced50-d053-40c8-a9fb-5c53638d951f",
+                        "sentAt": 1794979836028,
+                        "events": [
+                            {
+                                "eventId": "e6568453-fb6b-4ffd-98ca-14e15096a54f",
+                                "name": "ui.view",
+                                "kind": "pageview",
+                                "actor": "human",
+                                "path": "/embed",
+                                "ts": 1794979834517,
+                                "title": "Acme: embed"
+                            },
+                            {
+                                "eventId": "7ddbda7b-1f35-4987-ba4a-8f6cb464118e",
+                                "name": "ui.activate",
+                                "kind": "click",
+                                "actor": "human",
+                                "path": "/embed",
+                                "ts": 1794979834623,
+                                "target": {
+                                    "component": "none",
+                                    "instance": "cta",
+                                    "role": "button",
+                                    "name": "Start a trial"
+                                },
+                                "x": 72,
+                                "y": 145,
+                                "vw": 1280,
+                                "vh": 800
+                            }
+                        ],
+                        "context": {
+                            "referrer": "",
+                            "lang": "en-US",
+                            "tz": "America/Chicago",
+                            "screenW": 1280,
+                            "screenH": 800,
+                            "dpr": 1
+                        }
+                    }
+                },
+                {
+                    "phase": "denied",
+                    "method": "POST",
+                    "path": "/heuristics/pixel",
+                    "content_type": "application/json",
+                    "body": {
+                        "siteKey": "lab-denied",
+                        "style": "badge",
+                        "mode": "floating",
+                        "visible": false,
+                        "path": "/denied",
+                        "ts": 1794979836904
+                    }
+                },
+                {
+                    "phase": "denied",
+                    "method": "POST",
+                    "path": "/heuristics/pixel",
+                    "content_type": "application/json",
+                    "body": {
+                        "siteKey": "lab-denied",
+                        "style": "badge",
+                        "mode": "floating",
+                        "visible": true,
+                        "path": "/denied",
+                        "ts": 1794979836932
+                    }
+                }
+            ],
+            "embed": {
+                "hosts": 1,
+                "style": "badge",
+                "mode": "floating",
+                "shadow": "open",
+                "width": 164.953125,
+                "height": 32,
+                "in_viewport": true,
+                "page_errors": []
+            },
+            "wordmark": {
+                "text": "Powered by Fancy UI",
+                "name": "Fancy UI"
+            },
+            "labels": {
+                "embed": "Powered by Fancy UI",
+                "badge": "Powered by Fancy UI",
+                "mark": "Powered by Fancy UI",
+                "beacon": "Powered by Fancy UI"
+            },
+            "denied": {
+                "clicked": true,
+                "left": true,
+                "page_errors": []
+            },
+            "styles": {
+                "badge": {
+                    "style": "badge",
+                    "in_slot": true,
+                    "width": 164.953125,
+                    "height": 32,
+                    "text": "Powered by Fancy UI",
+                    "glyph": true,
+                    "dot": false,
+                    "ring": false,
+                    "href": "https://ui.particle.academy"
+                },
+                "mark": {
+                    "style": "mark",
+                    "in_slot": true,
+                    "width": 34,
+                    "height": 34,
+                    "text": "",
+                    "glyph": true,
+                    "dot": false,
+                    "ring": false,
+                    "href": "https://ui.particle.academy"
+                },
+                "beacon": {
+                    "style": "beacon",
+                    "in_slot": true,
+                    "width": 14,
+                    "height": 14,
+                    "text": "",
+                    "glyph": false,
+                    "dot": true,
+                    "ring": true,
+                    "href": "https://ui.particle.academy"
+                }
+            },
+            "styles_page_errors": [],
+            "shown": [
+                {
+                    "style": "badge",
+                    "mode": "floating",
+                    "siteKey": "lab-site",
+                    "host": true
+                },
+                {
+                    "style": "badge",
+                    "mode": "floating",
+                    "siteKey": "lab-denied",
+                    "host": true
+                },
+                {
+                    "style": "mark",
+                    "mode": "placed",
+                    "siteKey": "lab-mark",
+                    "host": true
+                },
+                {
+                    "style": "badge",
+                    "mode": "placed",
+                    "siteKey": "lab-badge",
+                    "host": true
+                },
+                {
+                    "style": "beacon",
+                    "mode": "placed",
+                    "siteKey": "lab-beacon",
+                    "host": true
+                }
+            ]
+        },
+        "errors": []
+    },
+    "detection": {
+        "version": "dev-main",
+        "reference": "70edf9a3de76d673825f4b1c368a4f5bf911a86a",
+        "inputs": {
+            "current": "<footer>Powered by Fancy</footer>",
+            "legacy": "<footer>Powered by Fancy UI</footer>",
+            "other_brand": "<footer>Powered by Fancy Feast</footer>",
+            "longer_word": "<footer>Powered by Fancypants</footer>",
+            "hyphenated": "<footer>Powered by Fancy-Cats</footer>",
+            "plain": "<footer>Built with care in Portland</footer>",
+            "rendered": "<footer>Powered by Fancy UI</footer>",
+            "page": {
+                "bytes": 1075,
+                "sha256": "6ac903705b6f3d514a2d0bd8264ed75cf035a5c86afe6850cf1f9091a80ea573"
+            }
+        },
+        "verdicts": {
+            "current": true,
+            "legacy": true,
+            "other_brand": false,
+            "longer_word": false,
+            "hyphenated": false,
+            "plain": false,
+            "rendered": true,
+            "page": true
+        },
+        "errors": []
+    }
+}

@@ -1,0 +1,46 @@
+{
+    "about": "The fancy-live benchmark's script: which in-process scenario belongs to which step, and the fixture's constants. Read by App\\Lab\\LaravelHost (the runner and FancyLiveChecks), lanes/laravel-host/fancy-live/drive.php (in-process), live.php (over HTTP) and aux-server.php (the fake Pusher HTTP API). Committed, never written by a run. Expectations are written in FancyLiveChecks by hand, from fancy-live's README, AGENTS.md and the Pusher HTTP API and channel-auth protocol; the checks recompute every signature themselves rather than trusting the package's.",
+    "source": {
+        "repo": "fancy-live",
+        "note": "Hand-written from what fancy-live promises a consumer: private and presence channel authorization only after the host authenticates and authorizes, signatures in Pusher's exact format, one signed publish per broadcast with the body bytes it signed, the documented limits refused before anything is sent, failures that carry a fixed reason and nothing secret, and a secret that never reaches a browser."
+    },
+    "steps": {
+        "auth-private": [],
+        "auth-denied": ["guard-no-user", "guard-policy-denies", "guard-public-channel"],
+        "auth-presence": ["presence-identity"],
+        "publish-wire": ["publish-direct"],
+        "publish-limits": ["limit-payload", "limit-channels", "limit-reserved-event", "limit-encrypted", "limit-duplicate"],
+        "failure-handling": ["fail-http-500", "fail-http-401", "fail-redirect", "fail-unreachable", "fail-bad-config"],
+        "secret-hygiene": ["secret-debug"]
+    },
+    "credentials": {
+        "app_id": "lab-ok",
+        "key": "lab-public-key",
+        "secret": "lab-fixture-secret-9f2c4e1a"
+    },
+    "env": {
+        "BROADCAST_CONNECTION": "fancy-live",
+        "FANCY_LIVE_HTTP_URL": "{aux}",
+        "FANCY_LIVE_APP_ID": "lab-ok",
+        "FANCY_LIVE_APP_KEY": "lab-public-key",
+        "FANCY_LIVE_APP_SECRET": "lab-fixture-secret-9f2c4e1a",
+        "SESSION_DRIVER": "file"
+    },
+    "inproc_env": {
+        "APP_ENV": "testing"
+    },
+    "visible": {
+        "path": "/lab-live/rooms",
+        "contains": "lab-live-room-alpha"
+    },
+    "live": {
+        "owner_email": "owner@example.test",
+        "stranger_email": "stranger@example.test",
+        "password": "lab-password-1",
+        "socket_id": "123.456",
+        "sender_socket": "777.888",
+        "spoofed_user_id": 999,
+        "revision": "rev-lab-1",
+        "presence_info": {"name": "Room Owner"}
+    }
+}

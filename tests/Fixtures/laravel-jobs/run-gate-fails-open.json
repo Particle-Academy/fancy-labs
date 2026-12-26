@@ -1,0 +1,214 @@
+{
+    "sabotage": "laravel-jobs 0.5.0 with src/Support/EmployerGate.php as v0.2.0 shipped it: an employer instance that did not load the gate column is treated as ungated (defect 1, fixed in 0.3.0)",
+    "base": "http://127.0.0.1:58617",
+    "fixture_visible": true,
+    "fixture_body": "{\"data\":[{\"id\":1,\"employer_id\":1,\"title\":\"Security Officer\",\"slug\":\"live-serve-security-officer\",\"description\":\"Guard things.\",\"requirements\":null,\"employment_type\":null,\"employment_type_label\":null,\"location\":null,\"is_remote\":false,\"pay_min\":null,\"pay_max\":null,\"pay_unit\":null,\"currency\":null,\"contact_email\":null,\"contact_phone\":null,\"apply_url\":null,\"status\":\"published\",\"status_label\":\"Published\",\"published_at\":\"2026-11-19T18:54:45+00:00\",\"closed_at\":null,\"expires_at\":null,\"openings\":1,\"applications_count\":0,\"is_visible\":true,\"accepts_applications\":true,\"employer\":{\"id\":1,\"name\":\"Acme Hiring (live-serve-fixture)\"},\"created_at\":\"2026-11-19T18:54:45+00:00\",\"updated_at\":\"2026-11-19T18:54:45+00:00\"}],\"links\":{\"first\":\"http:\\/\\/127.0.0.1:58617\\/api\\/jobs\\/postings?page=1\",\"last\":\"http:\\/\\/127.0.0.1:58617\\/api\\/jobs\\/postings?page=1\",\"prev\":null,\"next\":null},\"meta\":{\"current_page\":1,\"from\":1,\"last_page\":1,\"links\":[{\"url\":null,\"label\":\"&laquo; Previous\",\"page\":null,\"active\":false},{\"url\":\"http:\\/\\/127.0.0.1:58617\\/api\\/jobs\\/postings?page=1\",\"label\":\"1\",\"page\":1,\"active\":true},{\"url\":null,\"label\":\"Next &raquo;\",\"page\":null,\"active\":false}],\"path\":\"http:\\/\\/127.0.0.1:58617\\/api\\/jobs\\/postings\",\"per_page\":20,\"to\":1,\"total\":1}}",
+    "host_boots": {
+        "status": 200,
+        "health_page": true
+    },
+    "http": {
+        "package": "@particle-academy/job-board",
+        "version": "0.5.0",
+        "board": {
+            "list": {
+                "status": 200,
+                "slugs": [
+                    "live-serve-security-officer"
+                ]
+            },
+            "get": {
+                "status": 200,
+                "slug": "live-serve-security-officer",
+                "title": "Security Officer"
+            },
+            "unknown": {
+                "status": 404
+            },
+            "draft": {
+                "status": 404
+            }
+        },
+        "canary": {
+            "status": 404
+        },
+        "routes": {
+            "listMyApplications": {
+                "status": 401
+            },
+            "apply": {
+                "status": 401
+            },
+            "withdraw": {
+                "status": 401
+            },
+            "listEmployerPostings": {
+                "status": 403
+            },
+            "createPosting": {
+                "status": 403
+            },
+            "updatePosting": {
+                "status": 403
+            },
+            "deletePosting": {
+                "status": 403
+            },
+            "publishPosting": {
+                "status": 403
+            },
+            "unpublishPosting": {
+                "status": 403
+            },
+            "closePosting": {
+                "status": 403
+            },
+            "listEmployerApplications": {
+                "status": 403
+            },
+            "setApplicationStatus": {
+                "status": 403
+            }
+        },
+        "spoofing": {
+            "query": {
+                "status": 401,
+                "body": "{\"message\":\"Unable to resolve the candidate for this request.\"}"
+            },
+            "header": {
+                "status": 401,
+                "body": "{\"message\":\"Unable to resolve the candidate for this request.\"}"
+            },
+            "anonymous": {
+                "status": 401,
+                "body": "{\"message\":\"Unable to resolve the candidate for this request.\"}"
+            }
+        },
+        "errors": []
+    },
+    "inproc": {
+        "versions": {
+            "laravel-jobs": {
+                "package": "particle-academy/laravel-jobs",
+                "version": "dev-lab-candidate",
+                "changelog": "0.5.0"
+            }
+        },
+        "scenarios": {
+            "gate-narrowed-pending": {
+                "narrowed_has_column": false,
+                "allows": true
+            },
+            "gate-narrowed-approved": {
+                "narrowed_has_column": false,
+                "allows": true
+            },
+            "gate-loaded": {
+                "pending_allows": false,
+                "approved_allows": true
+            },
+            "gate-app-default": {
+                "column": null,
+                "pending_allows": true
+            },
+            "gate-unknown-column": {
+                "allows": true
+            },
+            "identity-query": {
+                "status": 401,
+                "body": "{\"message\":\"Unable to resolve the candidate for this request.\"}",
+                "location": null
+            },
+            "identity-header": {
+                "status": 401,
+                "body": "{\"message\":\"Unable to resolve the candidate for this request.\"}",
+                "location": null
+            },
+            "identity-secrets": {
+                "status": 401,
+                "body": "{\"message\":\"Unable to resolve the candidate for this request.\"}",
+                "location": null
+            },
+            "identity-withdraw": {
+                "status": 401,
+                "body": "{\"message\":\"Unable to resolve the candidate for this request.\"}",
+                "location": null,
+                "row_status": "submitted"
+            },
+            "identity-own": {
+                "status": 200,
+                "body": "{\"data\":[{\"id\":1,\"job_posting_id\":1,\"user_id\":1,\"cover_letter\":\"Please hire me.\",\"resume_path\":\"resumes\\/victim-cv.pdf\",\"contact_email\":\"victim@example.test\",\"contact_phone\":\"555-0100\",\"status\":\"submitted\",\"status_label\":\"Submitted\",\"is_terminal\":false,\"employer_notes\":null,\"submitted_at\":null,\"status_changed_at\":null,\"job_posting\":{\"id\":1,\"employer_id\":1,\"title\":\"Security Officer\",\"slug\":\"security-officer\",\"description\":\"Guard things.\",\"requirements\":null,\"employment_type\":null,\"employment_type_label\":null,\"location\":null,\"is_remote\":false,\"pay_min\":null,\"pay_max\":null,\"pay_unit\":null,\"currency\":null,\"contact_email\":null,\"contact_phone\":null,\"apply_url\":null,\"status\":\"published\",\"status_label\":\"Published\",\"published_at\":\"2026-11-19T18:54:59+00:00\",\"closed_at\":null,\"expires_at\":null,\"openings\":1,\"applications_count\":0,\"is_visible\":true,\"accepts_applications\":true,\"employer\":{\"id\":1,\"name\":\"Acme Hiring\"},\"created_at\":\"2026-11-19T18:54:59+00:00\",\"updated_at\":\"2026-11-19T18:54:59+00:00\"},\"created_at\":\"2026-11-19T18:54:59+00:00\"}],\"links\":{\"first\":\"http:\\/\\/localhost\\/api\\/jobs\\/my-applications?page=1\",\"last\":\"http:\\/\\/localhost\\/api\\/jobs\\/my-applications?page=1\",\"prev\":null,\"next\":null},\"meta\":{\"current_page\":1,\"from\":1,\"last_page\":1,\"links\":[{\"url\":null,\"label\":\"&laquo; Previous\",\"page\":null,\"active\":false},{\"url\":\"http:\\/\\/localhost\\/api\\/jobs\\/my-applications?page=1\",\"label\":\"1\",\"page\":1,\"active\":true},{\"url\":null,\"label\":\"Next &raquo;\",\"page\":null,\"active\":false}],\"path\":\"http:\\/\\/localhost\\/api\\/jobs\\/my-applications\",\"per_page\":25,\"to\":1,\"total\":1}}",
+                "location": null,
+                "first_id": 1,
+                "expected_id": 1
+            },
+            "events-notify": {
+                "threw": null,
+                "sent": [
+                    "App\\Models\\User#2 => App\\Notifications\\ApplicationReceived",
+                    "App\\Models\\User#2 => App\\Notifications\\ApplicationReceived"
+                ],
+                "employer": "App\\Models\\User#2 => App\\Notifications\\ApplicationReceived",
+                "candidate_email": "applying.candidate.53ed1b@example.test",
+                "mail": "{\"level\":\"info\",\"subject\":\"New application: Security Officer\",\"greeting\":null,\"salutation\":null,\"introLines\":[\"You have a new application to review.\"],\"outroLines\":[],\"actionText\":\"Review it\",\"actionUrl\":\"http://localhost/applications/1/resume\",\"displayableActionUrl\":\"http://localhost/applications/1/resume\"}\n{\"level\":\"info\",\"subject\":\"New application: Security Officer\",\"greeting\":null,\"salutation\":null,\"introLines\":[\"You have a new application to review.\"],\"outroLines\":[],\"actionText\":\"Review it\",\"actionUrl\":\"http://localhost/applications/1/resume\",\"displayableActionUrl\":\"http://localhost/applications/1/resume\"}"
+            },
+            "events-registered": {
+                "listeners": [
+                    "App\\Listeners\\NotifyEmployerOfApplication",
+                    "App\\Listeners\\NotifyEmployerOfApplication@handle"
+                ],
+                "expected": "App\\Listeners\\NotifyEmployerOfApplication"
+            },
+            "isolation-dead-mail": {
+                "threw": null,
+                "row_exists": true
+            },
+            "isolation-orphan": {
+                "threw": null,
+                "row_exists": true,
+                "row_status": "submitted",
+                "sent": []
+            },
+            "isolation-uncaught": {
+                "threw": "RuntimeException: lab: a listener that does not catch",
+                "row_exists": true
+            },
+            "resume-persists": {
+                "path": "resumes/Zi8YE81edoV75xhfGRYyPSFYNy3xm5djRLjLB5ND.pdf",
+                "exists_on_local": true,
+                "fresh_path": "resumes/Zi8YE81edoV75xhfGRYyPSFYNy3xm5djRLjLB5ND.pdf"
+            },
+            "resume-not-public": {
+                "on_public_disk": false,
+                "storage_route_status": 404
+            },
+            "resume-disk-routed": {
+                "serve": true,
+                "route_exists": true,
+                "visibility": "private"
+            },
+            "resume-candidate": {
+                "status": 200
+            },
+            "resume-employer": {
+                "status": 200
+            },
+            "resume-stranger": {
+                "status": 404
+            },
+            "resume-missing-id": {
+                "status": 404
+            },
+            "resume-guest": {
+                "status": 302,
+                "location": "http://localhost/login",
+                "login_url": "http://localhost/login"
+            },
+            "resume-none": {
+                "status": 404
+            }
+        },
+        "errors": []
+    },
+    "errors": []
+}

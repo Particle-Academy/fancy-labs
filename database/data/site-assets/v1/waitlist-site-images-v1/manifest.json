@@ -1,0 +1,318 @@
+{
+  "version": 1,
+  "brief": {
+    "slug": "waitlist-site-images-v1",
+    "digest": "4d282de2e8895c12382805f4447ae0dcce05d22115db0c75a6edf490c2c90bd4"
+  },
+  "assetSetVersion": 1,
+  "assets": [
+    {
+      "handle": "hero",
+      "role": "hero",
+      "alt": "Generic tablet with a blank matte screen on a desk.",
+      "synthetic": true,
+      "master": {
+        "file": "c559818252ba58a72ec9d12ffc6141e35d36857ffbedd960d509ebae7d45fc56.png",
+        "sha256": "c559818252ba58a72ec9d12ffc6141e35d36857ffbedd960d509ebae7d45fc56",
+        "bytes": 1970608,
+        "mime": "image/png",
+        "width": 1536,
+        "height": 1024
+      },
+      "variants": [
+        {
+          "file": "33e41f23043cf2100b575732c61d2f2eff4b8e44997c0af56578bc25595fa493.webp",
+          "sha256": "33e41f23043cf2100b575732c61d2f2eff4b8e44997c0af56578bc25595fa493",
+          "bytes": 13784,
+          "mime": "image/webp",
+          "width": 480,
+          "height": 320
+        },
+        {
+          "file": "a5f700aef9be81f050b9683ae332a013a4787e07b400f8daa672954ea13459f9.webp",
+          "sha256": "a5f700aef9be81f050b9683ae332a013a4787e07b400f8daa672954ea13459f9",
+          "bytes": 35478,
+          "mime": "image/webp",
+          "width": 960,
+          "height": 640
+        },
+        {
+          "file": "84fb2898ce21b3d3a69d02d2a4cc1e8cbd6c43e7643f2aa7874d67b149652463.webp",
+          "sha256": "84fb2898ce21b3d3a69d02d2a4cc1e8cbd6c43e7643f2aa7874d67b149652463",
+          "bytes": 59932,
+          "mime": "image/webp",
+          "width": 1440,
+          "height": 960
+        }
+      ],
+      "sizes": "100vw",
+      "provenance": {
+        "tool": "image_gen.imagegen",
+        "model": null,
+        "modelExplanation": "not exposed by the tool",
+        "cost": null,
+        "costExplanation": "not exposed",
+        "prompt": "Use case: photorealistic-natural\nAsset type: website hero; synthetic illustration, not documentary evidence\nPrimary request: A generic minimal e-ink writing tablet with an entirely blank matte screen on a quiet desk; unbranded conceptual illustration, no invented buttons, ports, accessories or actual product-design claim.\nStyle and mood: quiet minimal illustration of distraction-free writing. Polished editorial photography or a physically plausible still-life sculpture as described.\nComposition: landscape 3:2, one coherent uncluttered image, deliberate negative space, opaque background.\nConstraints: no people or body parts, no logos or brands, no readable text or numbers anywhere, no watermark, no badges or awards, no invented interface or product features. All paper, screens and packaging completely blank. No captions baked into the image.",
+        "promptSha256": "e0f728b0546e230a43420a31c347202041ffc1265f84afccd989ba35a4d30f55",
+        "sourceFactIds": [
+          "waitlist-site:hero"
+        ],
+        "sourceFacts": [
+          "an e-ink tablet for writers"
+        ],
+        "sourceFile": "repos/fancy-labs/database/data/site_briefs.php",
+        "sourceSha256": "fd14f384ce3a8ae1adcf8ffadf755d4fe217f5153e3206678f7df20a08e84bcc",
+        "admittedAt": "2026-10-26T07:17:47.986Z",
+        "responseRecordedAt": "2026-10-26T07:19:19.991Z",
+        "nativeOutputFile": "exec-ca38d109-8d1e-4fec-9c61-402a25bb26a4.png",
+        "nativeOutputMetadataSha256": "819c4eb210328737da965f43993e9eabec4aaf40f782447ab3427a8249e7d0fb",
+        "nativeOutputKeys": [
+          "image_url",
+          "output_hint"
+        ],
+        "callId": "website-images-initial-v1:waitlist-site-01",
+        "transparent_background": false,
+        "initialCall": true,
+        "automaticRetries": false,
+        "reviewApproval": "claude:fancy1543",
+        "reviewMessageId": "msg_f086d748-371b-49c4-87b6-992896b1c9a3",
+        "termsUrl": "https://openai.com/policies/terms-of-use/",
+        "termsDate": "2026-10-26",
+        "termsBasis": "Terms source linked in approved website-brief-images plan; no stock-photo licence or exclusivity claim",
+        "cropPolicy": "preserve aspect ratio",
+        "derivativeOperation": "GD imagecopyresampled, WebP quality84, full frame, no crop"
+      }
+    },
+    {
+      "handle": "drafting",
+      "role": "supporting",
+      "alt": "Blank-screen tablet beside blank writing paper.",
+      "synthetic": true,
+      "master": {
+        "file": "47181a68e64392620d972bdfe233a1af5a244e36d554167bebb3c4e2c011b4f3.png",
+        "sha256": "47181a68e64392620d972bdfe233a1af5a244e36d554167bebb3c4e2c011b4f3",
+        "bytes": 2074966,
+        "mime": "image/png",
+        "width": 1536,
+        "height": 1024
+      },
+      "variants": [
+        {
+          "file": "8107b37f769a5e4550c4c388fbb3310aa2bbe4fc3da896deffe1d68603225c9b.webp",
+          "sha256": "8107b37f769a5e4550c4c388fbb3310aa2bbe4fc3da896deffe1d68603225c9b",
+          "bytes": 16192,
+          "mime": "image/webp",
+          "width": 480,
+          "height": 320
+        },
+        {
+          "file": "b5a7cbfe030776847739cea4f80ba40b2866dc485db2547ea190b3f8d933a6e5.webp",
+          "sha256": "b5a7cbfe030776847739cea4f80ba40b2866dc485db2547ea190b3f8d933a6e5",
+          "bytes": 43224,
+          "mime": "image/webp",
+          "width": 960,
+          "height": 640
+        },
+        {
+          "file": "a307b43ce4183ae38ede3b1576fd57c761b84e7ee98be91faf6ed0ad8eba3cf4.webp",
+          "sha256": "a307b43ce4183ae38ede3b1576fd57c761b84e7ee98be91faf6ed0ad8eba3cf4",
+          "bytes": 74164,
+          "mime": "image/webp",
+          "width": 1440,
+          "height": 960
+        }
+      ],
+      "sizes": "100vw",
+      "provenance": {
+        "tool": "image_gen.imagegen",
+        "model": null,
+        "modelExplanation": "not exposed by the tool",
+        "cost": null,
+        "costExplanation": "not exposed",
+        "prompt": "Use case: photorealistic-natural\nAsset type: supporting website image; synthetic illustration, not documentary evidence\nPrimary request: A generic blank-screen e-ink tablet beside several entirely blank sheets of writing paper, restrained desk still life, no keyboard accessory or actual product-design claim.\nStyle and mood: quiet minimal illustration of distraction-free writing. Polished editorial photography or a physically plausible still-life sculpture as described.\nComposition: landscape 3:2, one coherent uncluttered image, deliberate negative space, opaque background.\nConstraints: no people or body parts, no logos or brands, no readable text or numbers anywhere, no watermark, no badges or awards, no invented interface or product features. All paper, screens and packaging completely blank. No captions baked into the image.",
+        "promptSha256": "c4b35a13368c4d2f548e2256484b9308151968dc410c9c7a6daa837bac708a56",
+        "sourceFactIds": [
+          "waitlist-site:drafting"
+        ],
+        "sourceFacts": [
+          "distraction-free drafting"
+        ],
+        "sourceFile": "repos/fancy-labs/database/data/site_briefs.php",
+        "sourceSha256": "fd14f384ce3a8ae1adcf8ffadf755d4fe217f5153e3206678f7df20a08e84bcc",
+        "admittedAt": "2026-10-26T07:17:47.989Z",
+        "responseRecordedAt": "2026-10-26T07:19:19.991Z",
+        "nativeOutputFile": "exec-5bae1d1a-afc0-4490-9482-35ab927e5b66.png",
+        "nativeOutputMetadataSha256": "181f04331b5eeca0d2b6140ed94bed228686b9b80a39fa0e2079a4453ecfad0e",
+        "nativeOutputKeys": [
+          "image_url",
+          "output_hint"
+        ],
+        "callId": "website-images-initial-v1:waitlist-site-02",
+        "transparent_background": false,
+        "initialCall": true,
+        "automaticRetries": false,
+        "reviewApproval": "claude:fancy1543",
+        "reviewMessageId": "msg_f086d748-371b-49c4-87b6-992896b1c9a3",
+        "termsUrl": "https://openai.com/policies/terms-of-use/",
+        "termsDate": "2026-10-26",
+        "termsBasis": "Terms source linked in approved website-brief-images plan; no stock-photo licence or exclusivity claim",
+        "cropPolicy": "preserve aspect ratio",
+        "derivativeOperation": "GD imagecopyresampled, WebP quality84, full frame, no crop"
+      }
+    },
+    {
+      "handle": "screen",
+      "role": "supporting",
+      "alt": "Close view of a blank matte tablet screen and edge.",
+      "synthetic": true,
+      "master": {
+        "file": "e8e67530a4e208050edd1cf01689d59b0f6cbf424b7354e0aba774f026ae7574.png",
+        "sha256": "e8e67530a4e208050edd1cf01689d59b0f6cbf424b7354e0aba774f026ae7574",
+        "bytes": 1955128,
+        "mime": "image/png",
+        "width": 1536,
+        "height": 1024
+      },
+      "variants": [
+        {
+          "file": "758799b2c163281081d3c9315ad00c1a076584938c60b2745d349a67f9411ac0.webp",
+          "sha256": "758799b2c163281081d3c9315ad00c1a076584938c60b2745d349a67f9411ac0",
+          "bytes": 12156,
+          "mime": "image/webp",
+          "width": 480,
+          "height": 320
+        },
+        {
+          "file": "01a8cfd625f58f6dee46f36b8d5c267bce4d62ac8c62660994fa1e46568741ff.webp",
+          "sha256": "01a8cfd625f58f6dee46f36b8d5c267bce4d62ac8c62660994fa1e46568741ff",
+          "bytes": 33278,
+          "mime": "image/webp",
+          "width": 960,
+          "height": 640
+        },
+        {
+          "file": "349bb208e4e9bfc349ed3a0dadde1c75bbbb077c975ffcc86e389c144c2397c8.webp",
+          "sha256": "349bb208e4e9bfc349ed3a0dadde1c75bbbb077c975ffcc86e389c144c2397c8",
+          "bytes": 59198,
+          "mime": "image/webp",
+          "width": 1440,
+          "height": 960
+        }
+      ],
+      "sizes": "100vw",
+      "provenance": {
+        "tool": "image_gen.imagegen",
+        "model": null,
+        "modelExplanation": "not exposed by the tool",
+        "cost": null,
+        "costExplanation": "not exposed",
+        "prompt": "Use case: photorealistic-natural\nAsset type: supporting website image; synthetic illustration, not documentary evidence\nPrimary request: A close material study of the entirely blank matte screen and simple neutral edge of a generic e-ink tablet; no dimension labels, buttons, ports or asserted product design.\nStyle and mood: quiet minimal illustration of distraction-free writing. Polished editorial photography or a physically plausible still-life sculpture as described.\nComposition: landscape 3:2, one coherent uncluttered image, deliberate negative space, opaque background.\nConstraints: no people or body parts, no logos or brands, no readable text or numbers anywhere, no watermark, no badges or awards, no invented interface or product features. All paper, screens and packaging completely blank. No captions baked into the image.",
+        "promptSha256": "f59ebc4c26bbf267bbe62b1572ada355e4140db39a6e34e456e0e45bc2875b8b",
+        "sourceFactIds": [
+          "waitlist-site:screen"
+        ],
+        "sourceFacts": [
+          "10.3-inch screen"
+        ],
+        "sourceFile": "repos/fancy-labs/database/data/site_briefs.php",
+        "sourceSha256": "fd14f384ce3a8ae1adcf8ffadf755d4fe217f5153e3206678f7df20a08e84bcc",
+        "admittedAt": "2026-10-26T07:17:47.994Z",
+        "responseRecordedAt": "2026-10-26T07:19:19.991Z",
+        "nativeOutputFile": "exec-d195e5bd-6338-486e-aea6-d3123817ccce.png",
+        "nativeOutputMetadataSha256": "c7d9cffdd62f85ac27712b85bffb0f8cc17f4df692bc1bd46d57eebb9093872c",
+        "nativeOutputKeys": [
+          "image_url",
+          "output_hint"
+        ],
+        "callId": "website-images-initial-v1:waitlist-site-03",
+        "transparent_background": false,
+        "initialCall": true,
+        "automaticRetries": false,
+        "reviewApproval": "claude:fancy1543",
+        "reviewMessageId": "msg_f086d748-371b-49c4-87b6-992896b1c9a3",
+        "termsUrl": "https://openai.com/policies/terms-of-use/",
+        "termsDate": "2026-10-26",
+        "termsBasis": "Terms source linked in approved website-brief-images plan; no stock-photo licence or exclusivity claim",
+        "cropPolicy": "preserve aspect ratio",
+        "derivativeOperation": "GD imagecopyresampled, WebP quality84, full frame, no crop"
+      }
+    },
+    {
+      "handle": "sync",
+      "role": "supporting",
+      "alt": "Blank-screen tablet beside a blank-screen laptop.",
+      "synthetic": true,
+      "master": {
+        "file": "d848ae213b998d0256fdf12666cb83e8684e29a3db9f891460110847254e009f.png",
+        "sha256": "d848ae213b998d0256fdf12666cb83e8684e29a3db9f891460110847254e009f",
+        "bytes": 1597291,
+        "mime": "image/png",
+        "width": 1536,
+        "height": 1024
+      },
+      "variants": [
+        {
+          "file": "12e684005d40b58e8e96ba5e6ec1abfffe094b2f2e7b9696738804ad0aac0fef.webp",
+          "sha256": "12e684005d40b58e8e96ba5e6ec1abfffe094b2f2e7b9696738804ad0aac0fef",
+          "bytes": 10058,
+          "mime": "image/webp",
+          "width": 480,
+          "height": 320
+        },
+        {
+          "file": "75cd4878383c72f429c42a2ad056f12e37ea383cc594202768f5b387b80f0813.webp",
+          "sha256": "75cd4878383c72f429c42a2ad056f12e37ea383cc594202768f5b387b80f0813",
+          "bytes": 24026,
+          "mime": "image/webp",
+          "width": 960,
+          "height": 640
+        },
+        {
+          "file": "956caa9a3be4330f023183ddfbab310117b31a736bedd0ce4bdf2854f10bb95d.webp",
+          "sha256": "956caa9a3be4330f023183ddfbab310117b31a736bedd0ce4bdf2854f10bb95d",
+          "bytes": 39574,
+          "mime": "image/webp",
+          "width": 1440,
+          "height": 960
+        }
+      ],
+      "sizes": "100vw",
+      "provenance": {
+        "tool": "image_gen.imagegen",
+        "model": null,
+        "modelExplanation": "not exposed by the tool",
+        "cost": null,
+        "costExplanation": "not exposed",
+        "prompt": "Use case: photorealistic-natural\nAsset type: supporting website image; synthetic illustration, not documentary evidence\nPrimary request: A generic unbranded blank-screen tablet beside a generic laptop with an entirely blank screen, quiet conceptual writing-and-sync still life; no interface, cable specification or actual product-design claim.\nStyle and mood: quiet minimal illustration of distraction-free writing. Polished editorial photography or a physically plausible still-life sculpture as described.\nComposition: landscape 3:2, one coherent uncluttered image, deliberate negative space, opaque background.\nConstraints: no people or body parts, no logos or brands, no readable text or numbers anywhere, no watermark, no badges or awards, no invented interface or product features. All paper, screens and packaging completely blank. No captions baked into the image.",
+        "promptSha256": "3f657a4f016ad225bd6eb5760754df1f6f149e03ef33bb4dc6143d07afcbdc97",
+        "sourceFactIds": [
+          "waitlist-site:sync"
+        ],
+        "sourceFacts": [
+          "synced to your computer as plain text"
+        ],
+        "sourceFile": "repos/fancy-labs/database/data/site_briefs.php",
+        "sourceSha256": "fd14f384ce3a8ae1adcf8ffadf755d4fe217f5153e3206678f7df20a08e84bcc",
+        "admittedAt": "2026-10-26T07:17:48.006Z",
+        "responseRecordedAt": "2026-10-26T07:19:19.991Z",
+        "nativeOutputFile": "exec-a320bab1-494e-46a7-be7b-2c947a03696f.png",
+        "nativeOutputMetadataSha256": "4399f1d450884adb1da8a328bd9d195fff2c994b9529ac69074012b5c1b954ae",
+        "nativeOutputKeys": [
+          "image_url",
+          "output_hint"
+        ],
+        "callId": "website-images-initial-v1:waitlist-site-04",
+        "transparent_background": false,
+        "initialCall": true,
+        "automaticRetries": false,
+        "reviewApproval": "claude:fancy1543",
+        "reviewMessageId": "msg_f086d748-371b-49c4-87b6-992896b1c9a3",
+        "termsUrl": "https://openai.com/policies/terms-of-use/",
+        "termsDate": "2026-10-26",
+        "termsBasis": "Terms source linked in approved website-brief-images plan; no stock-photo licence or exclusivity claim",
+        "cropPolicy": "preserve aspect ratio",
+        "derivativeOperation": "GD imagecopyresampled, WebP quality84, full frame, no crop"
+      }
+    }
+  ]
+}

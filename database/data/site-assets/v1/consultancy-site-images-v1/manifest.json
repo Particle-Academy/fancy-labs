@@ -1,0 +1,318 @@
+{
+  "version": 1,
+  "brief": {
+    "slug": "consultancy-site-images-v1",
+    "digest": "0572486a317540a29bcab227a7f2a44d1a614f30047c9abada82c5a27d4aaf61"
+  },
+  "assetSetVersion": 1,
+  "assets": [
+    {
+      "handle": "hero",
+      "role": "hero",
+      "alt": "Plain cardboard boxes on shelves in an empty aisle.",
+      "synthetic": true,
+      "master": {
+        "file": "9e1b561d38f1be8a735c13d9bbdcd3ae6d91c51224c4d0ba64da9d9559ce394e.png",
+        "sha256": "9e1b561d38f1be8a735c13d9bbdcd3ae6d91c51224c4d0ba64da9d9559ce394e",
+        "bytes": 2391595,
+        "mime": "image/png",
+        "width": 1536,
+        "height": 1024
+      },
+      "variants": [
+        {
+          "file": "e10e58ec9cee4a78389bbf5cb7ad0ca8278cff6ac3ea7268e0944236201abed2.webp",
+          "sha256": "e10e58ec9cee4a78389bbf5cb7ad0ca8278cff6ac3ea7268e0944236201abed2",
+          "bytes": 24302,
+          "mime": "image/webp",
+          "width": 480,
+          "height": 320
+        },
+        {
+          "file": "6a457d9c20d13d80f6b426eb373a4038742482454b159cee6278b5d0d5697985.webp",
+          "sha256": "6a457d9c20d13d80f6b426eb373a4038742482454b159cee6278b5d0d5697985",
+          "bytes": 67948,
+          "mime": "image/webp",
+          "width": 960,
+          "height": 640
+        },
+        {
+          "file": "fc01348c1b77e6287ee089930f7177fe5206cfed3f46b845ec6bb027ec9b182f.webp",
+          "sha256": "fc01348c1b77e6287ee089930f7177fe5206cfed3f46b845ec6bb027ec9b182f",
+          "bytes": 120528,
+          "mime": "image/webp",
+          "width": 1440,
+          "height": 960
+        }
+      ],
+      "sizes": "100vw",
+      "provenance": {
+        "tool": "image_gen.imagegen",
+        "model": null,
+        "modelExplanation": "not exposed by the tool",
+        "cost": null,
+        "costExplanation": "not exposed",
+        "prompt": "Use case: photorealistic-natural\nAsset type: website hero; synthetic illustration, not documentary evidence\nPrimary request: An illustrative unoccupied warehouse picking aisle with plain unlabelled cardboard boxes on simple shelves, no people, brands or readable signs; not actual client premises.\nStyle and mood: practical, clear logistics illustration, no buzzwords. Polished editorial photography or a physically plausible still-life sculpture as described.\nComposition: landscape 3:2, one coherent uncluttered image, deliberate negative space, opaque background.\nConstraints: no people or body parts, no logos or brands, no readable text or numbers anywhere, no watermark, no badges or awards, no invented interface or product features. All paper, screens and packaging completely blank. No captions baked into the image.",
+        "promptSha256": "32d29b33e2ce578b666a9d07864b2fb790aec772abeffe902e286655da82c93e",
+        "sourceFactIds": [
+          "consultancy-site:hero"
+        ],
+        "sourceFacts": [
+          "helps logistics companies cut warehouse picking errors"
+        ],
+        "sourceFile": "repos/fancy-labs/database/data/site_briefs.php",
+        "sourceSha256": "fd14f384ce3a8ae1adcf8ffadf755d4fe217f5153e3206678f7df20a08e84bcc",
+        "admittedAt": "2026-10-26T07:12:16.882Z",
+        "responseRecordedAt": "2026-10-26T07:13:41.991Z",
+        "nativeOutputFile": "exec-3b6a5571-941a-4c23-a58c-f14eaa9abdf2.png",
+        "nativeOutputMetadataSha256": "804f9c51fef000cab0ee5e452e9ac9318efb5931cfd8404cdc26ac083a1ba064",
+        "nativeOutputKeys": [
+          "image_url",
+          "output_hint"
+        ],
+        "callId": "website-images-initial-v1:consultancy-site-01",
+        "transparent_background": false,
+        "initialCall": true,
+        "automaticRetries": false,
+        "reviewApproval": "claude:fancy1543",
+        "reviewMessageId": "msg_f086d748-371b-49c4-87b6-992896b1c9a3",
+        "termsUrl": "https://openai.com/policies/terms-of-use/",
+        "termsDate": "2026-10-26",
+        "termsBasis": "Terms source linked in approved website-brief-images plan; no stock-photo licence or exclusivity claim",
+        "cropPolicy": "preserve aspect ratio",
+        "derivativeOperation": "GD imagecopyresampled, WebP quality84, full frame, no crop"
+      }
+    },
+    {
+      "handle": "audit",
+      "role": "supporting",
+      "alt": "Blank clipboard and pen beside plain cardboard boxes.",
+      "synthetic": true,
+      "master": {
+        "file": "4f8ffdea4cbfea8fb71e0e99b3ccca3e677475f9ee4a767f705dc15361e288b4.png",
+        "sha256": "4f8ffdea4cbfea8fb71e0e99b3ccca3e677475f9ee4a767f705dc15361e288b4",
+        "bytes": 1984095,
+        "mime": "image/png",
+        "width": 1536,
+        "height": 1024
+      },
+      "variants": [
+        {
+          "file": "9f14c57f82a909ca566fae40b74d01a957fb2d0ef3cc204dd8b2d0b2e974de7a.webp",
+          "sha256": "9f14c57f82a909ca566fae40b74d01a957fb2d0ef3cc204dd8b2d0b2e974de7a",
+          "bytes": 10288,
+          "mime": "image/webp",
+          "width": 480,
+          "height": 320
+        },
+        {
+          "file": "3dc098648b9920f892115400b1ed707cc8d2856a5c23b7e33b3d8d8daa17659d.webp",
+          "sha256": "3dc098648b9920f892115400b1ed707cc8d2856a5c23b7e33b3d8d8daa17659d",
+          "bytes": 29318,
+          "mime": "image/webp",
+          "width": 960,
+          "height": 640
+        },
+        {
+          "file": "4025ee9c23f3e366bc8f5b5cffeb10926839f9a0f33da206275e220b88eb71fc.webp",
+          "sha256": "4025ee9c23f3e366bc8f5b5cffeb10926839f9a0f33da206275e220b88eb71fc",
+          "bytes": 56670,
+          "mime": "image/webp",
+          "width": 1440,
+          "height": 960
+        }
+      ],
+      "sizes": "100vw",
+      "provenance": {
+        "tool": "image_gen.imagegen",
+        "model": null,
+        "modelExplanation": "not exposed by the tool",
+        "cost": null,
+        "costExplanation": "not exposed",
+        "prompt": "Use case: photorealistic-natural\nAsset type: supporting website image; synthetic illustration, not documentary evidence\nPrimary request: A completely blank clipboard and plain pen beside a few unlabelled cardboard boxes, practical logistics audit still life.\nStyle and mood: practical, clear logistics illustration, no buzzwords. Polished editorial photography or a physically plausible still-life sculpture as described.\nComposition: landscape 3:2, one coherent uncluttered image, deliberate negative space, opaque background.\nConstraints: no people or body parts, no logos or brands, no readable text or numbers anywhere, no watermark, no badges or awards, no invented interface or product features. All paper, screens and packaging completely blank. No captions baked into the image.",
+        "promptSha256": "51f78ffa5bc91f46435bf2d201726c455cd85a65a5bf91c75fa2042613f22c5e",
+        "sourceFactIds": [
+          "consultancy-site:audit"
+        ],
+        "sourceFacts": [
+          "a two-week audit on site"
+        ],
+        "sourceFile": "repos/fancy-labs/database/data/site_briefs.php",
+        "sourceSha256": "fd14f384ce3a8ae1adcf8ffadf755d4fe217f5153e3206678f7df20a08e84bcc",
+        "admittedAt": "2026-10-26T07:12:16.887Z",
+        "responseRecordedAt": "2026-10-26T07:13:41.991Z",
+        "nativeOutputFile": "exec-8ffe0c30-c7ef-4a1e-ae1a-33050bf237ec.png",
+        "nativeOutputMetadataSha256": "d5addd106669551d334ce798ba3cab1620eb3da97f659c2813f6d6ce031b557d",
+        "nativeOutputKeys": [
+          "image_url",
+          "output_hint"
+        ],
+        "callId": "website-images-initial-v1:consultancy-site-02",
+        "transparent_background": false,
+        "initialCall": true,
+        "automaticRetries": false,
+        "reviewApproval": "claude:fancy1543",
+        "reviewMessageId": "msg_f086d748-371b-49c4-87b6-992896b1c9a3",
+        "termsUrl": "https://openai.com/policies/terms-of-use/",
+        "termsDate": "2026-10-26",
+        "termsBasis": "Terms source linked in approved website-brief-images plan; no stock-photo licence or exclusivity claim",
+        "cropPolicy": "preserve aspect ratio",
+        "derivativeOperation": "GD imagecopyresampled, WebP quality84, full frame, no crop"
+      }
+    },
+    {
+      "handle": "paths",
+      "role": "supporting",
+      "alt": "Plain cardboard boxes arranged around a clear open path.",
+      "synthetic": true,
+      "master": {
+        "file": "16c96b0880ab0d03cc0967020cd6861c8e1e1c3730663abac12976d78212fffd.png",
+        "sha256": "16c96b0880ab0d03cc0967020cd6861c8e1e1c3730663abac12976d78212fffd",
+        "bytes": 2580992,
+        "mime": "image/png",
+        "width": 1536,
+        "height": 1024
+      },
+      "variants": [
+        {
+          "file": "0b133e2f775bfb2641061ccabd66aa80a4d1f6b0b7e762187856e21043f9e241.webp",
+          "sha256": "0b133e2f775bfb2641061ccabd66aa80a4d1f6b0b7e762187856e21043f9e241",
+          "bytes": 10492,
+          "mime": "image/webp",
+          "width": 480,
+          "height": 320
+        },
+        {
+          "file": "73cbec553d4e9d5675f44919862bc3af7bbe69ba59d32037650d7b7a72d28c8f.webp",
+          "sha256": "73cbec553d4e9d5675f44919862bc3af7bbe69ba59d32037650d7b7a72d28c8f",
+          "bytes": 36518,
+          "mime": "image/webp",
+          "width": 960,
+          "height": 640
+        },
+        {
+          "file": "822118587ec4f3ba729532ae491dad7501bcc7dea2fa02b00983b3cc7566c8d4.webp",
+          "sha256": "822118587ec4f3ba729532ae491dad7501bcc7dea2fa02b00983b3cc7566c8d4",
+          "bytes": 80448,
+          "mime": "image/webp",
+          "width": 1440,
+          "height": 960
+        }
+      ],
+      "sizes": "100vw",
+      "provenance": {
+        "tool": "image_gen.imagegen",
+        "model": null,
+        "modelExplanation": "not exposed by the tool",
+        "cost": null,
+        "costExplanation": "not exposed",
+        "prompt": "Use case: photorealistic-natural\nAsset type: supporting website image; synthetic illustration, not documentary evidence\nPrimary request: A top-down abstract arrangement of plain cardboard boxes with a clear open path between them; no labels, arrows, numbers or claimed performance statistics.\nStyle and mood: practical, clear logistics illustration, no buzzwords. Polished editorial photography or a physically plausible still-life sculpture as described.\nComposition: landscape 3:2, one coherent uncluttered image, deliberate negative space, opaque background.\nConstraints: no people or body parts, no logos or brands, no readable text or numbers anywhere, no watermark, no badges or awards, no invented interface or product features. All paper, screens and packaging completely blank. No captions baked into the image.",
+        "promptSha256": "09734dcd6bf201705680a169bef63520af6a38a0d073b778b7c60cb05ffc4d73",
+        "sourceFactIds": [
+          "consultancy-site:paths"
+        ],
+        "sourceFacts": [
+          "a redesign of pick paths and labelling"
+        ],
+        "sourceFile": "repos/fancy-labs/database/data/site_briefs.php",
+        "sourceSha256": "fd14f384ce3a8ae1adcf8ffadf755d4fe217f5153e3206678f7df20a08e84bcc",
+        "admittedAt": "2026-10-26T07:12:16.892Z",
+        "responseRecordedAt": "2026-10-26T07:13:41.991Z",
+        "nativeOutputFile": "exec-0e35822c-09a6-4006-a8ce-0fdfa55b9f07.png",
+        "nativeOutputMetadataSha256": "ecbc229fececcabbca9a16ee50120e458e571c5ce7ad874c65848d1983f8566a",
+        "nativeOutputKeys": [
+          "image_url",
+          "output_hint"
+        ],
+        "callId": "website-images-initial-v1:consultancy-site-03",
+        "transparent_background": false,
+        "initialCall": true,
+        "automaticRetries": false,
+        "reviewApproval": "claude:fancy1543",
+        "reviewMessageId": "msg_f086d748-371b-49c4-87b6-992896b1c9a3",
+        "termsUrl": "https://openai.com/policies/terms-of-use/",
+        "termsDate": "2026-10-26",
+        "termsBasis": "Terms source linked in approved website-brief-images plan; no stock-photo licence or exclusivity claim",
+        "cropPolicy": "preserve aspect ratio",
+        "derivativeOperation": "GD imagecopyresampled, WebP quality84, full frame, no crop"
+      }
+    },
+    {
+      "handle": "operations",
+      "role": "supporting",
+      "alt": "Neatly sorted unlabelled boxes on a plain shelf.",
+      "synthetic": true,
+      "master": {
+        "file": "0a1bb10c3a3bf4f6a121f091ff64e4d9724f6b7efc3d65018bb473b4c33e2c8a.png",
+        "sha256": "0a1bb10c3a3bf4f6a121f091ff64e4d9724f6b7efc3d65018bb473b4c33e2c8a",
+        "bytes": 2248588,
+        "mime": "image/png",
+        "width": 1536,
+        "height": 1024
+      },
+      "variants": [
+        {
+          "file": "306b2a59faa913bc9e733cb12ba6b8981fe7b3aa5a0e392d55e0f6910acb95c9.webp",
+          "sha256": "306b2a59faa913bc9e733cb12ba6b8981fe7b3aa5a0e392d55e0f6910acb95c9",
+          "bytes": 9532,
+          "mime": "image/webp",
+          "width": 480,
+          "height": 320
+        },
+        {
+          "file": "8d7ed75926e7a230ed94332d6094a8c50c1cc49ecb07a8b02ab68af10807c5af.webp",
+          "sha256": "8d7ed75926e7a230ed94332d6094a8c50c1cc49ecb07a8b02ab68af10807c5af",
+          "bytes": 28902,
+          "mime": "image/webp",
+          "width": 960,
+          "height": 640
+        },
+        {
+          "file": "184e86aff96809162cbdcb919a985e0e5102c1562e792b9fedad2b6a3e18162a.webp",
+          "sha256": "184e86aff96809162cbdcb919a985e0e5102c1562e792b9fedad2b6a3e18162a",
+          "bytes": 56328,
+          "mime": "image/webp",
+          "width": 1440,
+          "height": 960
+        }
+      ],
+      "sizes": "100vw",
+      "provenance": {
+        "tool": "image_gen.imagegen",
+        "model": null,
+        "modelExplanation": "not exposed by the tool",
+        "cost": null,
+        "costExplanation": "not exposed",
+        "prompt": "Use case: photorealistic-natural\nAsset type: supporting website image; synthetic illustration, not documentary evidence\nPrimary request: A close practical still life of several neatly sorted unlabelled cardboard boxes on a plain picking shelf; no people or implied real client location.\nStyle and mood: practical, clear logistics illustration, no buzzwords. Polished editorial photography or a physically plausible still-life sculpture as described.\nComposition: landscape 3:2, one coherent uncluttered image, deliberate negative space, opaque background.\nConstraints: no people or body parts, no logos or brands, no readable text or numbers anywhere, no watermark, no badges or awards, no invented interface or product features. All paper, screens and packaging completely blank. No captions baked into the image.",
+        "promptSha256": "4324dd47551ff3b45908732e7a7dc416e1d680191296d6ce8afad96c37050a0c",
+        "sourceFactIds": [
+          "consultancy-site:operations"
+        ],
+        "sourceFacts": [
+          "eight weeks of coaching the floor leads"
+        ],
+        "sourceFile": "repos/fancy-labs/database/data/site_briefs.php",
+        "sourceSha256": "fd14f384ce3a8ae1adcf8ffadf755d4fe217f5153e3206678f7df20a08e84bcc",
+        "admittedAt": "2026-10-26T07:12:16.901Z",
+        "responseRecordedAt": "2026-10-26T07:13:41.991Z",
+        "nativeOutputFile": "exec-bb0d3b47-4d56-4e83-a820-1ca67c3e9ce6.png",
+        "nativeOutputMetadataSha256": "aeddb0e26798e4264a0547fc436604fa211cad64b5b5d68ffdce838ed3e0b5bd",
+        "nativeOutputKeys": [
+          "image_url",
+          "output_hint"
+        ],
+        "callId": "website-images-initial-v1:consultancy-site-04",
+        "transparent_background": false,
+        "initialCall": true,
+        "automaticRetries": false,
+        "reviewApproval": "claude:fancy1543",
+        "reviewMessageId": "msg_f086d748-371b-49c4-87b6-992896b1c9a3",
+        "termsUrl": "https://openai.com/policies/terms-of-use/",
+        "termsDate": "2026-10-26",
+        "termsBasis": "Terms source linked in approved website-brief-images plan; no stock-photo licence or exclusivity claim",
+        "cropPolicy": "preserve aspect ratio",
+        "derivativeOperation": "GD imagecopyresampled, WebP quality84, full frame, no crop"
+      }
+    }
+  ]
+}

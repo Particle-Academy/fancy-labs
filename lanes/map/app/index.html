@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Map lab</title>
+<style>
+body { margin: 0; padding: 20px; font-family: sans-serif; background: #fff; }
+.box { width: 800px; height: 480px; }
+/* The site's theme. data-palette="site" sets the kit's palette and focus tokens,
+   data-pins="own" sets the map's own pin tokens; each has a dark set. */
+:root[data-palette="site"] { --fancy-p-info-600: #0b6e4f; --fancy-focus: #b45309; }
+:root[data-palette="site"][data-theme="dark"] { --fancy-p-info-600: #7fd1b9; --fancy-focus: #fbbf24; }
+:root[data-pins="own"] { --fancy-map-pin: #8a1c7c; --fancy-map-pin-on: #fef08a; --fancy-map-pin-selected: #14532d; }
+:root[data-pins="own"][data-theme="dark"] { --fancy-map-pin: #f0abfc; --fancy-map-pin-on: #1e1b4b; --fancy-map-pin-selected: #86efac; }
+:root[data-theme="dark"] body { background: #111; }
+</style>
+</head>
+<body><main id="root"></main><div id="server" class="box" hidden></div><script type="module" src="/main.tsx"></script></body>
+</html>

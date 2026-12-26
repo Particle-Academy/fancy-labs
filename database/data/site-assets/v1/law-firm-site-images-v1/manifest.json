@@ -1,0 +1,318 @@
+{
+  "version": 1,
+  "brief": {
+    "slug": "law-firm-site-images-v1",
+    "digest": "914e348e69939549d59993f5b1a75dcfbfac0ec1eec174f195f2cf09d43c16ca"
+  },
+  "assetSetVersion": 1,
+  "assets": [
+    {
+      "handle": "hero",
+      "role": "hero",
+      "alt": "Plain folder, blank papers and a pen on a quiet table.",
+      "synthetic": true,
+      "master": {
+        "file": "4b2db647dd0c902ecdfa49b7f4b4c044d2045b4086f45786d7dddf12a28808e4.png",
+        "sha256": "4b2db647dd0c902ecdfa49b7f4b4c044d2045b4086f45786d7dddf12a28808e4",
+        "bytes": 1933109,
+        "mime": "image/png",
+        "width": 1536,
+        "height": 1024
+      },
+      "variants": [
+        {
+          "file": "160874f474d02eb7ef4055df10d5c31841d67a5a51330428e2da8d663954baf2.webp",
+          "sha256": "160874f474d02eb7ef4055df10d5c31841d67a5a51330428e2da8d663954baf2",
+          "bytes": 8856,
+          "mime": "image/webp",
+          "width": 480,
+          "height": 320
+        },
+        {
+          "file": "6e4d2dc8a6c98408af2c303be166560e77c766b9c0442d2f89b70a72021dcc2b.webp",
+          "sha256": "6e4d2dc8a6c98408af2c303be166560e77c766b9c0442d2f89b70a72021dcc2b",
+          "bytes": 29622,
+          "mime": "image/webp",
+          "width": 960,
+          "height": 640
+        },
+        {
+          "file": "5afb77cf87aeda985db4c20ba470e10870a08aedc1892eb6b8f14c78557f221d.webp",
+          "sha256": "5afb77cf87aeda985db4c20ba470e10870a08aedc1892eb6b8f14c78557f221d",
+          "bytes": 54758,
+          "mime": "image/webp",
+          "width": 1440,
+          "height": 960
+        }
+      ],
+      "sizes": "100vw",
+      "provenance": {
+        "tool": "image_gen.imagegen",
+        "model": null,
+        "modelExplanation": "not exposed by the tool",
+        "cost": null,
+        "costExplanation": "not exposed",
+        "prompt": "Use case: photorealistic-natural\nAsset type: website hero; synthetic illustration, not documentary evidence\nPrimary request: A neutral still life of a closed plain case folder, blank papers and a pen on a quiet table; no legal symbols.\nStyle and mood: serious, plain-spoken, reassuring, restrained neutral tones. Polished editorial photography or a physically plausible still-life sculpture as described.\nComposition: landscape 3:2, one coherent uncluttered image, deliberate negative space, opaque background.\nConstraints: no people or body parts, no logos or brands, no readable text or numbers anywhere, no watermark, no badges or awards, no invented interface or product features. All paper, screens and packaging completely blank. No captions baked into the image.",
+        "promptSha256": "dfb0f2509aa2b4f9e9b619ea409933eb464ad4f4b7c86c78e20bc5aabf700801",
+        "sourceFactIds": [
+          "law-firm-site:hero"
+        ],
+        "sourceFacts": [
+          "employment law for employees"
+        ],
+        "sourceFile": "repos/fancy-labs/database/data/site_briefs.php",
+        "sourceSha256": "fd14f384ce3a8ae1adcf8ffadf755d4fe217f5153e3206678f7df20a08e84bcc",
+        "admittedAt": "2026-10-26T06:58:33.242Z",
+        "responseRecordedAt": "2026-10-26T06:59:42.820Z",
+        "nativeOutputFile": "exec-e35f5a5f-ddf1-4070-aec6-74c098323f1d.png",
+        "nativeOutputMetadataSha256": "b9511abaa2ea7632d427a803a296450e49392e4ff45a798d6920cd9d6ec68571",
+        "nativeOutputKeys": [
+          "image_url",
+          "output_hint"
+        ],
+        "callId": "website-images-initial-v1:law-firm-site-01",
+        "transparent_background": false,
+        "initialCall": true,
+        "automaticRetries": false,
+        "reviewApproval": "claude:fancy1543",
+        "reviewMessageId": "msg_f086d748-371b-49c4-87b6-992896b1c9a3",
+        "termsUrl": "https://openai.com/policies/terms-of-use/",
+        "termsDate": "2026-10-26",
+        "termsBasis": "Terms source linked in approved website-brief-images plan; no stock-photo licence or exclusivity claim",
+        "cropPolicy": "preserve aspect ratio",
+        "derivativeOperation": "GD imagecopyresampled, WebP quality84, full frame, no crop"
+      }
+    },
+    {
+      "handle": "correspondence",
+      "role": "supporting",
+      "alt": "Sealed envelope resting on an unmarked document folder.",
+      "synthetic": true,
+      "master": {
+        "file": "207e8158c4d78d26f7cd4568795dc9bdd0e64957ffa974db5a1c4b37d2293ccb.png",
+        "sha256": "207e8158c4d78d26f7cd4568795dc9bdd0e64957ffa974db5a1c4b37d2293ccb",
+        "bytes": 2167073,
+        "mime": "image/png",
+        "width": 1536,
+        "height": 1024
+      },
+      "variants": [
+        {
+          "file": "73e83853bf7799efbf16b275f1cca434fb2261a4229fc474577171f68aa9bc31.webp",
+          "sha256": "73e83853bf7799efbf16b275f1cca434fb2261a4229fc474577171f68aa9bc31",
+          "bytes": 7570,
+          "mime": "image/webp",
+          "width": 480,
+          "height": 320
+        },
+        {
+          "file": "21214b29c69e344b171b00fce94a2e5e29c447426d313002ca77531f68c3a6e9.webp",
+          "sha256": "21214b29c69e344b171b00fce94a2e5e29c447426d313002ca77531f68c3a6e9",
+          "bytes": 26532,
+          "mime": "image/webp",
+          "width": 960,
+          "height": 640
+        },
+        {
+          "file": "28a3b344932bdb068e6a13ded3139ca574044d0dcdffedf354eff5b0311cf3a4.webp",
+          "sha256": "28a3b344932bdb068e6a13ded3139ca574044d0dcdffedf354eff5b0311cf3a4",
+          "bytes": 56492,
+          "mime": "image/webp",
+          "width": 1440,
+          "height": 960
+        }
+      ],
+      "sizes": "100vw",
+      "provenance": {
+        "tool": "image_gen.imagegen",
+        "model": null,
+        "modelExplanation": "not exposed by the tool",
+        "cost": null,
+        "costExplanation": "not exposed",
+        "prompt": "Use case: photorealistic-natural\nAsset type: supporting website image; synthetic illustration, not documentary evidence\nPrimary request: A plain sealed envelope resting on a closed unmarked document folder, gentle natural light, no letterhead.\nStyle and mood: serious, plain-spoken, reassuring, restrained neutral tones. Polished editorial photography or a physically plausible still-life sculpture as described.\nComposition: landscape 3:2, one coherent uncluttered image, deliberate negative space, opaque background.\nConstraints: no people or body parts, no logos or brands, no readable text or numbers anywhere, no watermark, no badges or awards, no invented interface or product features. All paper, screens and packaging completely blank. No captions baked into the image.",
+        "promptSha256": "f1cc7d2d0c075cab851a001461c69352b5b61855b1bb05827d0f0f783ea16822",
+        "sourceFactIds": [
+          "law-firm-site:correspondence"
+        ],
+        "sourceFacts": [
+          "unfair dismissal, discrimination"
+        ],
+        "sourceFile": "repos/fancy-labs/database/data/site_briefs.php",
+        "sourceSha256": "fd14f384ce3a8ae1adcf8ffadf755d4fe217f5153e3206678f7df20a08e84bcc",
+        "admittedAt": "2026-10-26T06:58:33.245Z",
+        "responseRecordedAt": "2026-10-26T06:59:42.820Z",
+        "nativeOutputFile": "exec-8ebef68f-230a-4b45-acdd-728d5814ab33.png",
+        "nativeOutputMetadataSha256": "a654ba0875becba3a9601529a29e80019be16f36399c5a3fd486aa00d5a252de",
+        "nativeOutputKeys": [
+          "image_url",
+          "output_hint"
+        ],
+        "callId": "website-images-initial-v1:law-firm-site-02",
+        "transparent_background": false,
+        "initialCall": true,
+        "automaticRetries": false,
+        "reviewApproval": "claude:fancy1543",
+        "reviewMessageId": "msg_f086d748-371b-49c4-87b6-992896b1c9a3",
+        "termsUrl": "https://openai.com/policies/terms-of-use/",
+        "termsDate": "2026-10-26",
+        "termsBasis": "Terms source linked in approved website-brief-images plan; no stock-photo licence or exclusivity claim",
+        "cropPolicy": "preserve aspect ratio",
+        "derivativeOperation": "GD imagecopyresampled, WebP quality84, full frame, no crop"
+      }
+    },
+    {
+      "handle": "consultation",
+      "role": "supporting",
+      "alt": "Blank phone and closed notebook on a simple table.",
+      "synthetic": true,
+      "master": {
+        "file": "8c786c5cab7a527b0e996b219d58b99ed391a07931e51d734b5c3fd0f978f2f9.png",
+        "sha256": "8c786c5cab7a527b0e996b219d58b99ed391a07931e51d734b5c3fd0f978f2f9",
+        "bytes": 2067441,
+        "mime": "image/png",
+        "width": 1536,
+        "height": 1024
+      },
+      "variants": [
+        {
+          "file": "b41eedc185698eea76bf9b2df95ca54e2a3e8be23df1cd57c24d4183143c956b.webp",
+          "sha256": "b41eedc185698eea76bf9b2df95ca54e2a3e8be23df1cd57c24d4183143c956b",
+          "bytes": 14358,
+          "mime": "image/webp",
+          "width": 480,
+          "height": 320
+        },
+        {
+          "file": "2aa9d10ac46ff660084963646733eda6d6da067d24f9a416fdde16132a3e2659.webp",
+          "sha256": "2aa9d10ac46ff660084963646733eda6d6da067d24f9a416fdde16132a3e2659",
+          "bytes": 43526,
+          "mime": "image/webp",
+          "width": 960,
+          "height": 640
+        },
+        {
+          "file": "698b0356cba0a897df6007e051cd3347e087fb4e378c1bed35bc7f50861774ab.webp",
+          "sha256": "698b0356cba0a897df6007e051cd3347e087fb4e378c1bed35bc7f50861774ab",
+          "bytes": 81676,
+          "mime": "image/webp",
+          "width": 1440,
+          "height": 960
+        }
+      ],
+      "sizes": "100vw",
+      "provenance": {
+        "tool": "image_gen.imagegen",
+        "model": null,
+        "modelExplanation": "not exposed by the tool",
+        "cost": null,
+        "costExplanation": "not exposed",
+        "prompt": "Use case: photorealistic-natural\nAsset type: supporting website image; synthetic illustration, not documentary evidence\nPrimary request: A blank-screen unbranded phone and a closed plain notebook on a simple table, abstract consultation still life rather than an office photograph.\nStyle and mood: serious, plain-spoken, reassuring, restrained neutral tones. Polished editorial photography or a physically plausible still-life sculpture as described.\nComposition: landscape 3:2, one coherent uncluttered image, deliberate negative space, opaque background.\nConstraints: no people or body parts, no logos or brands, no readable text or numbers anywhere, no watermark, no badges or awards, no invented interface or product features. All paper, screens and packaging completely blank. No captions baked into the image.",
+        "promptSha256": "1210e71ea77dac9c103f137ed9e00fdc2200c752032b1314c54a23271f3ea28c",
+        "sourceFactIds": [
+          "law-firm-site:consultation"
+        ],
+        "sourceFacts": [
+          "First consultation: 30 minutes, free, by phone or video"
+        ],
+        "sourceFile": "repos/fancy-labs/database/data/site_briefs.php",
+        "sourceSha256": "fd14f384ce3a8ae1adcf8ffadf755d4fe217f5153e3206678f7df20a08e84bcc",
+        "admittedAt": "2026-10-26T06:58:33.251Z",
+        "responseRecordedAt": "2026-10-26T06:59:42.820Z",
+        "nativeOutputFile": "exec-909e98c4-2c69-4874-9a56-e1a8d9c58f0f.png",
+        "nativeOutputMetadataSha256": "fe6d4131cb0a3ad6ee7aafa0240f10092a3b6cb389693848d9bc5b0bc7187d14",
+        "nativeOutputKeys": [
+          "image_url",
+          "output_hint"
+        ],
+        "callId": "website-images-initial-v1:law-firm-site-03",
+        "transparent_background": false,
+        "initialCall": true,
+        "automaticRetries": false,
+        "reviewApproval": "claude:fancy1543",
+        "reviewMessageId": "msg_f086d748-371b-49c4-87b6-992896b1c9a3",
+        "termsUrl": "https://openai.com/policies/terms-of-use/",
+        "termsDate": "2026-10-26",
+        "termsBasis": "Terms source linked in approved website-brief-images plan; no stock-photo licence or exclusivity claim",
+        "cropPolicy": "preserve aspect ratio",
+        "derivativeOperation": "GD imagecopyresampled, WebP quality84, full frame, no crop"
+      }
+    },
+    {
+      "handle": "agreement",
+      "role": "supporting",
+      "alt": "Pen across a stack of blank agreement papers.",
+      "synthetic": true,
+      "master": {
+        "file": "86762b944f1e46e7ae174f90d823bd39a1c759c4688c508337f7b36f1cda0f9f.png",
+        "sha256": "86762b944f1e46e7ae174f90d823bd39a1c759c4688c508337f7b36f1cda0f9f",
+        "bytes": 2099195,
+        "mime": "image/png",
+        "width": 1536,
+        "height": 1024
+      },
+      "variants": [
+        {
+          "file": "1da9c63605ee4f2cee9bcda73ffb34c4997c584a7888eed616a84c7cea503fff.webp",
+          "sha256": "1da9c63605ee4f2cee9bcda73ffb34c4997c584a7888eed616a84c7cea503fff",
+          "bytes": 12160,
+          "mime": "image/webp",
+          "width": 480,
+          "height": 320
+        },
+        {
+          "file": "a1ddc660aa2559b611a671fe757c3d02841fdf3617f459da47f1b7991cc480e9.webp",
+          "sha256": "a1ddc660aa2559b611a671fe757c3d02841fdf3617f459da47f1b7991cc480e9",
+          "bytes": 35238,
+          "mime": "image/webp",
+          "width": 960,
+          "height": 640
+        },
+        {
+          "file": "a94a5d2c00e281ba80225d1806ac754d22e9f5a28c8452c6d026697ad029f654.webp",
+          "sha256": "a94a5d2c00e281ba80225d1806ac754d22e9f5a28c8452c6d026697ad029f654",
+          "bytes": 65124,
+          "mime": "image/webp",
+          "width": 1440,
+          "height": 960
+        }
+      ],
+      "sizes": "100vw",
+      "provenance": {
+        "tool": "image_gen.imagegen",
+        "model": null,
+        "modelExplanation": "not exposed by the tool",
+        "cost": null,
+        "costExplanation": "not exposed",
+        "prompt": "Use case: photorealistic-natural\nAsset type: supporting website image; synthetic illustration, not documentary evidence\nPrimary request: A plain pen lying diagonally across aligned blank agreement papers, close-up of paper texture, no signature or text.\nStyle and mood: serious, plain-spoken, reassuring, restrained neutral tones. Polished editorial photography or a physically plausible still-life sculpture as described.\nComposition: landscape 3:2, one coherent uncluttered image, deliberate negative space, opaque background.\nConstraints: no people or body parts, no logos or brands, no readable text or numbers anywhere, no watermark, no badges or awards, no invented interface or product features. All paper, screens and packaging completely blank. No captions baked into the image.",
+        "promptSha256": "1e4d73d98419f16165f6af6ff0ff928c715386aff5f88c0f1835d383d878073e",
+        "sourceFactIds": [
+          "law-firm-site:agreement"
+        ],
+        "sourceFacts": [
+          "settlement agreements"
+        ],
+        "sourceFile": "repos/fancy-labs/database/data/site_briefs.php",
+        "sourceSha256": "fd14f384ce3a8ae1adcf8ffadf755d4fe217f5153e3206678f7df20a08e84bcc",
+        "admittedAt": "2026-10-26T06:58:33.254Z",
+        "responseRecordedAt": "2026-10-26T06:59:42.820Z",
+        "nativeOutputFile": "exec-1c1c6ca6-760f-4564-9afc-8b974f94559e.png",
+        "nativeOutputMetadataSha256": "929ce3d72f49782490150eff3a5a15463ed1b5fe33c4e0601c864104df8b6ae2",
+        "nativeOutputKeys": [
+          "image_url",
+          "output_hint"
+        ],
+        "callId": "website-images-initial-v1:law-firm-site-04",
+        "transparent_background": false,
+        "initialCall": true,
+        "automaticRetries": false,
+        "reviewApproval": "claude:fancy1543",
+        "reviewMessageId": "msg_f086d748-371b-49c4-87b6-992896b1c9a3",
+        "termsUrl": "https://openai.com/policies/terms-of-use/",
+        "termsDate": "2026-10-26",
+        "termsBasis": "Terms source linked in approved website-brief-images plan; no stock-photo licence or exclusivity claim",
+        "cropPolicy": "preserve aspect ratio",
+        "derivativeOperation": "GD imagecopyresampled, WebP quality84, full frame, no crop"
+      }
+    }
+  ]
+}

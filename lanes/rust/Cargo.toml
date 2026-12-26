@@ -1,0 +1,16 @@
+[package]
+name = "flabs-flow-lane"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "The flow lab's Rust lane: runs an exported WorkflowSchema on fancy-flow-rs with the lab's own kinds."
+
+[[bin]]
+name = "flabs-flow-lane"
+path = "src/main.rs"
+
+[dependencies]
+# First-party only, pinned by commit and tag. fancy-flow-rs has no release tag
+# yet, so the lane pins the commit it was checked against; move it deliberately.
+fancy-flow = { git = "https://github.com/Particle-Academy/fancy-flow-rs", rev = "e721ca7c60eb0b7b3c72bd26c9b95c6bde6fac7c" }
+fancy-json = { git = "https://github.com/Particle-Academy/fancy-json-rs", tag = "v0.1.1" }

@@ -1,0 +1,109 @@
+{
+  "about": "Actual already-declared HTTP types observed across the full zero-paid advisor corpus, including late listeners. Provider support alone is excluded. This upper-bound contract is never a passing run or candidate credit.",
+  "evidence_sha256": "982c11b4284689121fb886a9d0dc10d647cd82d60b61d4db081481f0954fe122",
+  "showcase_head": "3cfbd465f1594f32bf6182cb3eb6d4a3f727ea36",
+  "packages": {
+    "fancy-captcha": {
+      "name": "particle-academy/fancy-captcha",
+      "non_provider_examples": [
+        "FancyCaptcha\\Fields",
+        "FancyCaptcha\\Http\\ChallengeController",
+        "FancyCaptcha\\CaptchaManager"
+      ]
+    },
+    "fancy-chat-php": {
+      "name": "particle-academy/fancy-chat-php",
+      "non_provider_examples": [
+        "FancyChat\\Facades\\FancyChat",
+        "FancyChat\\FancyChat",
+        "FancyChat\\Store\\DatabaseThreadEventStore"
+      ]
+    },
+    "fancy-compliance": {
+      "name": "particle-academy/fancy-compliance",
+      "non_provider_examples": [
+        "FancyCompliance\\Http\\ShareInertiaProps",
+        "FancyCompliance\\ConsentManager",
+        "FancyCompliance\\Contracts\\ConsentGate"
+      ]
+    },
+    "fancy-flow-php": {
+      "name": "particle-academy/fancy-flow-php",
+      "non_provider_examples": [
+        "FancyFlow\\Capabilities\\Capabilities",
+        "FancyFlow\\Laravel\\ContainerWorkflowResolver",
+        "FancyFlow\\Laravel\\Http\\FlowRoutes"
+      ]
+    },
+    "fancy-heuristics": {
+      "name": "particle-academy/fancy-heuristics",
+      "non_provider_examples": [
+        "FancyHeuristics\\Http\\Controllers\\CollectController",
+        "FancyHeuristics\\Http\\Controllers\\PixelController"
+      ]
+    },
+    "fancy-mlm-php": {
+      "name": "particle-academy/fancy-mlm",
+      "non_provider_examples": [
+        "FancyMlm\\Laravel\\Listeners\\AwardReferralOnXp",
+        "FancyMlm\\Referral\\ReferralEngine",
+        "FancyMlm\\Plan\\CompensationPlan"
+      ]
+    },
+    "fancy-seo": {
+      "name": "particle-academy/fancy-seo",
+      "non_provider_examples": [
+        "FancySeo\\Http\\Controllers\\MarkdownController",
+        "FancySeo\\Facades\\FancySeo",
+        "FancySeo\\JsonLd"
+      ]
+    },
+    "fancy-x-files": {
+      "name": "particle-academy/fancy-x-files",
+      "non_provider_examples": [
+        "ParticleAcademy\\XFiles\\Registry",
+        "ParticleAcademy\\XFiles\\Files\\RobotsTxt",
+        "ParticleAcademy\\XFiles\\Robots\\Pattern"
+      ]
+    },
+    "laravel-feature-management-system": {
+      "name": "particle-academy/laravel-fms",
+      "non_provider_examples": [
+        "ParticleAcademy\\Fms\\Services\\FeatureManager",
+        "ParticleAcademy\\Fms\\Services\\FmsFeatureRegistry",
+        "ParticleAcademy\\Fms\\Services\\FmsFeatureGroupRegistry"
+      ]
+    },
+    "laravel-fun-lab": {
+      "name": "particle-academy/laravel-fun-lab",
+      "non_provider_examples": [
+        "LaravelFunLab\\Events\\XpAwarded",
+        "LaravelFunLab\\Listeners\\EventLogSubscriber",
+        "LaravelFunLab\\Contracts\\LflEvent"
+      ]
+    },
+    "prism": {
+      "name": "particle-academy/prism",
+      "non_provider_examples": [
+        "Prism\\Prism\\Tool",
+        "Prism\\Prism\\Schema\\StringSchema",
+        "Prism\\Prism\\Contracts\\Schema"
+      ]
+    },
+    "prism-harness": {
+      "name": "particle-academy/prism-harness",
+      "non_provider_examples": [
+        "Prism\\Harness\\Math\\DoMathManager",
+        "Prism\\Harness\\Sessions\\SessionAddress",
+        "Prism\\Harness\\Tools\\ToolRegistry"
+      ]
+    },
+    "fine-print": {
+      "name": "particle-academy/fine-print",
+      "non_provider_examples": [
+        "FinePrint\\Laravel\\PageImages",
+        "FinePrint\\Limits"
+      ]
+    }
+  }
+}

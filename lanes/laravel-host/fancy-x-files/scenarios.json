@@ -1,0 +1,132 @@
+{
+  "about": "Independent consumer-level HTTP contract for selected PHP x-files; expectations are hand-written in FancyXFilesChecks.",
+  "steps": {
+    "robots": [],
+    "protected-paths": [],
+    "security": [],
+    "llms": [],
+    "sitemap": [],
+    "line-breaks": [],
+    "hostile-matcher": []
+  },
+  "visible": {
+    "path": "/__lab/well-known",
+    "contains": "lab-xfiles-owned-database"
+  },
+  "env": {
+    "SESSION_DRIVER": "array"
+  },
+  "live": {
+    "newline_fields": [
+      "robots-agent",
+      "robots-disallow",
+      "robots-allow",
+      "robots-sitemap",
+      "robots-host",
+      "security-contact",
+      "security-canonical",
+      "security-language",
+      "llms-title",
+      "llms-summary",
+      "llms-section",
+      "llms-link"
+    ],
+    "breaks": {
+      "cr": "\r",
+      "lf": "\n",
+      "crlf": "\r\n",
+      "vt": "\u000b",
+      "ff": "\f",
+      "nel": "",
+      "ls": " ",
+      "ps": " "
+    },
+    "policies": {
+      "many-stars-match": {
+        "pattern": [
+          [
+            "/",
+            1
+          ],
+          [
+            "*a",
+            40
+          ],
+          [
+            "$",
+            1
+          ]
+        ],
+        "path": [
+          [
+            "/",
+            1
+          ],
+          [
+            "a",
+            20000
+          ]
+        ],
+        "allowed": false
+      },
+      "many-stars-miss": {
+        "pattern": [
+          [
+            "/",
+            1
+          ],
+          [
+            "*a",
+            40
+          ],
+          [
+            "b",
+            1
+          ]
+        ],
+        "path": [
+          [
+            "/",
+            1
+          ],
+          [
+            "a",
+            20000
+          ],
+          [
+            "c",
+            1
+          ]
+        ],
+        "allowed": true
+      },
+      "two-letter-miss": {
+        "pattern": [
+          [
+            "/",
+            1
+          ],
+          [
+            "*ab",
+            200
+          ],
+          [
+            "*c",
+            1
+          ]
+        ],
+        "path": [
+          [
+            "/",
+            1
+          ],
+          [
+            "ab",
+            20000
+          ]
+        ],
+        "allowed": true
+      }
+    }
+  }
+}

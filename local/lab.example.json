@@ -1,0 +1,18 @@
+{
+    "python_coverage": {
+        "reviewers": {},
+        "records": [],
+        "bindings": []
+    },
+    "terminology": {
+        "Example client": "mirrored"
+    },
+    "denylist": [],
+    "approval_answers": {},
+    "issue_repo": "",
+    "feedback_agent": "",
+    "kit_site_findings": {
+        "records": [],
+        "markdown": null
+    }
+}

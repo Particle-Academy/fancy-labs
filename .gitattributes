@@ -1,0 +1,16 @@
+* text=auto eol=lf
+
+*.blade.php diff=html
+*.css diff=css
+*.html diff=html
+*.md diff=markdown
+*.php diff=php
+
+# Licensed assets and their manifests retain exact upstream/imported bytes.
+resources/site-fonts/** -text -whitespace
+
+/.github export-ignore
+CHANGELOG.md export-ignore
+.styleci.yml export-ignore
+
+lanes/connector-forward/corpus/** -text -whitespace

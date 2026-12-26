@@ -1,0 +1,12 @@
+{
+    "$comment": "Kit islands that are invisible ON PURPOSE, each with the rule it must still prove (lanes/node/kit-site/focus.mjs, hiddenIsland). The kit site inspector reports any other island with no box as render.island. One entry per island type, never a blanket rule; App\\Lab\\KitSite\\HiddenIslands reads it and HiddenIslandsTest holds every entry to a known rule, a reason and a catalogue type.",
+    "react-fancy:SkipLink": {
+        "rule": "visible-on-focus",
+        "why": "A skip link is visually hidden until it is focused (WCAG 2.4.1). Focused from the keyboard it must get a box and a visible focus indicator."
+    },
+    "fancy-captcha-ui:Captcha": {
+        "rule": "hidden-fields-only",
+        "why": "In builtin mode the captcha renders only its hidden fields: the timing and proof-of-work tokens and an inert, aria-hidden honeypot. No widget is shown, so there is nothing to box.",
+        "requires": [{ "attribute": "data-fancy-captcha-mode", "values": ["builtin"] }]
+    }
+}

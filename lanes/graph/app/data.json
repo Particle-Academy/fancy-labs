@@ -1,0 +1,506 @@
+{
+ "nodes": [
+  {
+   "id": "n0",
+   "label": "Node 0",
+   "group": "person",
+   "data": {
+    "at": "2026-01-01"
+   }
+  },
+  {
+   "id": "n1",
+   "label": "Node 1",
+   "group": "project",
+   "data": {
+    "at": "2026-01-10"
+   }
+  },
+  {
+   "id": "n2",
+   "label": "Node 2",
+   "group": "topic",
+   "data": {
+    "at": "2026-01-19"
+   }
+  },
+  {
+   "id": "n3",
+   "label": "Node 3",
+   "group": "place",
+   "data": {
+    "at": "2026-01-28"
+   }
+  },
+  {
+   "id": "n4",
+   "label": "Node 4",
+   "group": "event",
+   "data": {
+    "at": "2026-02-06"
+   }
+  },
+  {
+   "id": "n5",
+   "label": "Node 5",
+   "group": "person",
+   "data": {
+    "at": "2026-02-15"
+   }
+  },
+  {
+   "id": "n6",
+   "label": "Node 6",
+   "group": "project",
+   "data": {
+    "at": "2026-02-24"
+   }
+  },
+  {
+   "id": "n7",
+   "label": "<b>bold</b> & <i>tags</i> stay text",
+   "group": "topic",
+   "data": {
+    "at": "2026-03-05"
+   }
+  },
+  {
+   "id": "n8",
+   "label": "Node 8",
+   "group": "place",
+   "data": {
+    "at": "2026-03-14"
+   }
+  },
+  {
+   "id": "n9",
+   "label": "Node 9",
+   "group": "event",
+   "data": {
+    "at": "2026-03-23"
+   }
+  },
+  {
+   "id": "n10",
+   "label": "Node 10",
+   "group": "person",
+   "data": {
+    "at": "2026-04-01"
+   }
+  },
+  {
+   "id": "n11",
+   "label": "Node 11",
+   "group": "project",
+   "data": {
+    "at": "2026-04-10"
+   }
+  },
+  {
+   "id": "n12",
+   "label": "Node 12",
+   "group": "topic",
+   "data": {
+    "at": "2026-04-19"
+   }
+  },
+  {
+   "id": "n13",
+   "label": "Node 13",
+   "group": "place",
+   "data": {
+    "at": "2026-04-28"
+   }
+  },
+  {
+   "id": "n14",
+   "label": "Node 14",
+   "group": "event",
+   "data": {
+    "at": "2026-05-07"
+   }
+  },
+  {
+   "id": "n15",
+   "label": "Node 15",
+   "group": "person",
+   "data": {
+    "at": "2026-05-16"
+   }
+  },
+  {
+   "id": "n16",
+   "label": "Node 16",
+   "group": "project",
+   "data": {
+    "at": "2026-05-25"
+   }
+  },
+  {
+   "id": "n17",
+   "label": "Node 17",
+   "group": "topic",
+   "data": {
+    "at": "2026-06-03"
+   }
+  },
+  {
+   "id": "n18",
+   "label": "Node 18",
+   "group": "place",
+   "data": {
+    "at": "2026-06-12"
+   }
+  },
+  {
+   "id": "n19",
+   "label": "Node 19",
+   "group": "event",
+   "data": {
+    "at": "2026-06-21"
+   }
+  },
+  {
+   "id": "n20",
+   "label": "Node 20",
+   "group": "person",
+   "data": {
+    "at": "2026-06-30"
+   }
+  },
+  {
+   "id": "n21",
+   "label": "Node 21",
+   "group": "project",
+   "data": {
+    "at": "2026-07-09"
+   }
+  },
+  {
+   "id": "n22",
+   "label": "Node 22",
+   "group": "topic",
+   "data": {
+    "at": "2026-07-18"
+   }
+  },
+  {
+   "id": "n23",
+   "label": "Node 23",
+   "group": "place",
+   "data": {
+    "at": "2026-07-27"
+   }
+  },
+  {
+   "id": "n24",
+   "label": "Node 24",
+   "group": "event",
+   "data": {
+    "at": "2026-08-05"
+   }
+  },
+  {
+   "id": "n25",
+   "label": "Node 25",
+   "group": "person",
+   "data": {
+    "at": "2026-08-14"
+   }
+  },
+  {
+   "id": "n26",
+   "label": "Node 26",
+   "group": "project",
+   "data": {
+    "at": "2026-08-23"
+   }
+  },
+  {
+   "id": "n27",
+   "label": "Node 27",
+   "group": "topic",
+   "data": {
+    "at": "2026-09-01"
+   }
+  },
+  {
+   "id": "n28",
+   "label": "Node 28",
+   "group": "place",
+   "data": {
+    "at": "2026-09-10"
+   }
+  },
+  {
+   "id": "n29",
+   "label": "Node 29",
+   "group": "event",
+   "data": {
+    "at": "2026-09-19"
+   }
+  },
+  {
+   "id": "n30",
+   "label": "Node 30",
+   "group": "person",
+   "data": {
+    "at": "2026-09-28"
+   }
+  },
+  {
+   "id": "n31",
+   "label": "Node 31",
+   "group": "project",
+   "data": {
+    "at": "2026-10-07"
+   }
+  },
+  {
+   "id": "n32",
+   "label": "Node 32",
+   "group": "topic",
+   "data": {
+    "at": "2026-10-16"
+   }
+  },
+  {
+   "id": "n33",
+   "label": "Node 33",
+   "group": "place",
+   "data": {
+    "at": "2026-10-25"
+   }
+  },
+  {
+   "id": "n34",
+   "label": "Node 34",
+   "group": "event",
+   "data": {
+    "at": "2026-11-03"
+   }
+  },
+  {
+   "id": "n35",
+   "label": "Node 35",
+   "group": "person",
+   "data": {
+    "at": "2026-11-12"
+   }
+  },
+  {
+   "id": "n36",
+   "label": "Node 36",
+   "group": "project",
+   "data": {
+    "at": "2026-11-21"
+   }
+  },
+  {
+   "id": "n37",
+   "label": "Node 37",
+   "group": "topic",
+   "data": {
+    "at": "2026-11-30"
+   }
+  },
+  {
+   "id": "n38",
+   "label": "Node 38",
+   "group": "place",
+   "data": {
+    "at": "2026-12-09"
+   }
+  },
+  {
+   "id": "n39",
+   "label": "Node 39",
+   "group": "event",
+   "data": {
+    "at": "2026-12-18"
+   }
+  }
+ ],
+ "links": [
+  {
+   "source": "n0",
+   "target": "n1"
+  },
+  {
+   "source": "n0",
+   "target": "n2"
+  },
+  {
+   "source": "n0",
+   "target": "n3"
+  },
+  {
+   "source": "n1",
+   "target": "n4"
+  },
+  {
+   "source": "n1",
+   "target": "n5"
+  },
+  {
+   "source": "n1",
+   "target": "n6"
+  },
+  {
+   "source": "n2",
+   "target": "n7"
+  },
+  {
+   "source": "n2",
+   "target": "n8"
+  },
+  {
+   "source": "n2",
+   "target": "n9"
+  },
+  {
+   "source": "n3",
+   "target": "n10"
+  },
+  {
+   "source": "n3",
+   "target": "n11"
+  },
+  {
+   "source": "n3",
+   "target": "n12"
+  },
+  {
+   "source": "n4",
+   "target": "n13"
+  },
+  {
+   "source": "n4",
+   "target": "n14"
+  },
+  {
+   "source": "n4",
+   "target": "n15"
+  },
+  {
+   "source": "n5",
+   "target": "n16"
+  },
+  {
+   "source": "n5",
+   "target": "n17"
+  },
+  {
+   "source": "n5",
+   "target": "n18"
+  },
+  {
+   "source": "n6",
+   "target": "n19"
+  },
+  {
+   "source": "n6",
+   "target": "n20"
+  },
+  {
+   "source": "n6",
+   "target": "n21"
+  },
+  {
+   "source": "n7",
+   "target": "n22"
+  },
+  {
+   "source": "n7",
+   "target": "n23"
+  },
+  {
+   "source": "n7",
+   "target": "n24"
+  },
+  {
+   "source": "n8",
+   "target": "n25"
+  },
+  {
+   "source": "n8",
+   "target": "n26"
+  },
+  {
+   "source": "n8",
+   "target": "n27"
+  },
+  {
+   "source": "n9",
+   "target": "n28"
+  },
+  {
+   "source": "n9",
+   "target": "n29"
+  },
+  {
+   "source": "n9",
+   "target": "n30"
+  },
+  {
+   "source": "n10",
+   "target": "n31"
+  },
+  {
+   "source": "n10",
+   "target": "n32"
+  },
+  {
+   "source": "n10",
+   "target": "n33"
+  },
+  {
+   "source": "n11",
+   "target": "n34"
+  },
+  {
+   "source": "n11",
+   "target": "n35"
+  },
+  {
+   "source": "n11",
+   "target": "n36"
+  },
+  {
+   "source": "n12",
+   "target": "n37"
+  },
+  {
+   "source": "n12",
+   "target": "n38"
+  },
+  {
+   "source": "n12",
+   "target": "n39"
+  },
+  {
+   "source": "n0",
+   "target": "n7"
+  },
+  {
+   "source": "n6",
+   "target": "n13"
+  },
+  {
+   "source": "n12",
+   "target": "n19"
+  },
+  {
+   "source": "n18",
+   "target": "n25"
+  },
+  {
+   "source": "n24",
+   "target": "n31"
+  },
+  {
+   "source": "n30",
+   "target": "n37"
+  }
+ ]
+}

@@ -1,0 +1,318 @@
+{
+  "version": 1,
+  "brief": {
+    "slug": "saas-landing-site-images-v1",
+    "digest": "7b673ab45a37a022167760c64ce06e9cbd9a5196605fde7eca1d5e0a1a029cb3"
+  },
+  "assetSetVersion": 1,
+  "assets": [
+    {
+      "handle": "hero",
+      "role": "hero",
+      "alt": "Blank laptop, receipt and calculator on a cream desk.",
+      "synthetic": true,
+      "master": {
+        "file": "77c69f773063ed5ada16f4d455cc052f872560b894a7c9cffd66548d941d5965.png",
+        "sha256": "77c69f773063ed5ada16f4d455cc052f872560b894a7c9cffd66548d941d5965",
+        "bytes": 1838898,
+        "mime": "image/png",
+        "width": 1536,
+        "height": 1024
+      },
+      "variants": [
+        {
+          "file": "605f597f30c8e095e43bb5d77c37332aa62cd925da9cd1310e59ae6a57e5f926.webp",
+          "sha256": "605f597f30c8e095e43bb5d77c37332aa62cd925da9cd1310e59ae6a57e5f926",
+          "bytes": 12924,
+          "mime": "image/webp",
+          "width": 480,
+          "height": 320
+        },
+        {
+          "file": "ba4acd5a42b86e52604e9d4252434fd7d8141f7fc18ee5bac1c9a6e45542fc2b.webp",
+          "sha256": "ba4acd5a42b86e52604e9d4252434fd7d8141f7fc18ee5bac1c9a6e45542fc2b",
+          "bytes": 30918,
+          "mime": "image/webp",
+          "width": 960,
+          "height": 640
+        },
+        {
+          "file": "9ba2e2cabea6256f0cfd77f27c54e94739838e6ba70f7fdcf8ec61baef797920.webp",
+          "sha256": "9ba2e2cabea6256f0cfd77f27c54e94739838e6ba70f7fdcf8ec61baef797920",
+          "bytes": 51874,
+          "mime": "image/webp",
+          "width": 1440,
+          "height": 960
+        }
+      ],
+      "sizes": "100vw",
+      "provenance": {
+        "tool": "image_gen.imagegen",
+        "model": null,
+        "modelExplanation": "not exposed by the tool",
+        "cost": null,
+        "costExplanation": "not exposed",
+        "prompt": "Use case: photorealistic-natural\nAsset type: website hero; synthetic illustration, not documentary evidence\nPrimary request: A quiet still life of a blank laptop, blank receipt, plain paper and a calculator with unmarked keys, on a warm off-white desk.\nStyle and mood: calm, trustworthy; deep teal and warm off-white. Polished editorial photography or a physically plausible still-life sculpture as described.\nComposition: landscape 3:2, one coherent uncluttered image, deliberate negative space, opaque background.\nConstraints: no people or body parts, no logos or brands, no readable text or numbers anywhere, no watermark, no badges or awards, no invented interface or product features. All paper, screens and packaging completely blank. No captions baked into the image.",
+        "promptSha256": "b5d789879ec9296c99223dfa34d058b6f76d0be1faf08adba74704443a45d863",
+        "sourceFactIds": [
+          "saas-landing-site:hero"
+        ],
+        "sourceFacts": [
+          "accounting software for freelancers"
+        ],
+        "sourceFile": "repos/fancy-labs/database/data/site_briefs.php",
+        "sourceSha256": "fd14f384ce3a8ae1adcf8ffadf755d4fe217f5153e3206678f7df20a08e84bcc",
+        "admittedAt": "2026-10-26T06:54:20.772Z",
+        "responseRecordedAt": "2026-10-26T06:56:53.777Z",
+        "nativeOutputFile": "exec-ea18ea45-7c26-4f5b-ab2d-0d8bb8333ca2.png",
+        "nativeOutputMetadataSha256": "5ddfc091e5c5768142f3febb292686192da4cc62385daf39b0920afc87eb4df2",
+        "nativeOutputKeys": [
+          "image_url",
+          "output_hint"
+        ],
+        "callId": "website-images-initial-v1:saas-landing-site-01",
+        "transparent_background": false,
+        "initialCall": true,
+        "automaticRetries": false,
+        "reviewApproval": "claude:fancy1543",
+        "reviewMessageId": "msg_f086d748-371b-49c4-87b6-992896b1c9a3",
+        "termsUrl": "https://openai.com/policies/terms-of-use/",
+        "termsDate": "2026-10-26",
+        "termsBasis": "Terms source linked in approved website-brief-images plan; no stock-photo licence or exclusivity claim",
+        "cropPolicy": "preserve aspect ratio",
+        "derivativeOperation": "GD imagecopyresampled, WebP quality84, full frame, no crop"
+      }
+    },
+    {
+      "handle": "invoice",
+      "role": "supporting",
+      "alt": "Blank invoice paper and a pen beside a closed laptop.",
+      "synthetic": true,
+      "master": {
+        "file": "9a202857248e90637fc474b9e61fcc9a0baa67ecc724d86e375aafa08b94a537.png",
+        "sha256": "9a202857248e90637fc474b9e61fcc9a0baa67ecc724d86e375aafa08b94a537",
+        "bytes": 1955047,
+        "mime": "image/png",
+        "width": 1536,
+        "height": 1024
+      },
+      "variants": [
+        {
+          "file": "8a93d81777d3f95d9142a703d20865e430f91d3d16ff2eff91828cb11d21c4fe.webp",
+          "sha256": "8a93d81777d3f95d9142a703d20865e430f91d3d16ff2eff91828cb11d21c4fe",
+          "bytes": 8496,
+          "mime": "image/webp",
+          "width": 480,
+          "height": 320
+        },
+        {
+          "file": "a3a126da43210a30e9e0bac928db85841be7ca1ed1f52930e8fe8be115dfa525.webp",
+          "sha256": "a3a126da43210a30e9e0bac928db85841be7ca1ed1f52930e8fe8be115dfa525",
+          "bytes": 21570,
+          "mime": "image/webp",
+          "width": 960,
+          "height": 640
+        },
+        {
+          "file": "ec8f5a090be6292635d904fed38638ef79409ca92cef6b2fcb49031575c9f3b2.webp",
+          "sha256": "ec8f5a090be6292635d904fed38638ef79409ca92cef6b2fcb49031575c9f3b2",
+          "bytes": 39454,
+          "mime": "image/webp",
+          "width": 1440,
+          "height": 960
+        }
+      ],
+      "sizes": "100vw",
+      "provenance": {
+        "tool": "image_gen.imagegen",
+        "model": null,
+        "modelExplanation": "not exposed by the tool",
+        "cost": null,
+        "costExplanation": "not exposed",
+        "prompt": "Use case: photorealistic-natural\nAsset type: supporting website image; synthetic illustration, not documentary evidence\nPrimary request: A plain blank sheet of invoice paper beside a simple pen and a closed blank laptop; no printing or interface.\nStyle and mood: calm, trustworthy; deep teal and warm off-white. Polished editorial photography or a physically plausible still-life sculpture as described.\nComposition: landscape 3:2, one coherent uncluttered image, deliberate negative space, opaque background.\nConstraints: no people or body parts, no logos or brands, no readable text or numbers anywhere, no watermark, no badges or awards, no invented interface or product features. All paper, screens and packaging completely blank. No captions baked into the image.",
+        "promptSha256": "f883c2579df6577539e79930778529afd77fe5a55c9624028af5939e81702696",
+        "sourceFactIds": [
+          "saas-landing-site:invoice"
+        ],
+        "sourceFacts": [
+          "send an invoice"
+        ],
+        "sourceFile": "repos/fancy-labs/database/data/site_briefs.php",
+        "sourceSha256": "fd14f384ce3a8ae1adcf8ffadf755d4fe217f5153e3206678f7df20a08e84bcc",
+        "admittedAt": "2026-10-26T06:54:20.777Z",
+        "responseRecordedAt": "2026-10-26T06:56:53.809Z",
+        "nativeOutputFile": "exec-9c67801b-7326-484f-8362-2baf85649ce5.png",
+        "nativeOutputMetadataSha256": "f87d2d4cc8eae13301591e84ea59ac7623e93598c027a1b4e9bed70b27d4c5f3",
+        "nativeOutputKeys": [
+          "image_url",
+          "output_hint"
+        ],
+        "callId": "website-images-initial-v1:saas-landing-site-02",
+        "transparent_background": false,
+        "initialCall": true,
+        "automaticRetries": false,
+        "reviewApproval": "claude:fancy1543",
+        "reviewMessageId": "msg_f086d748-371b-49c4-87b6-992896b1c9a3",
+        "termsUrl": "https://openai.com/policies/terms-of-use/",
+        "termsDate": "2026-10-26",
+        "termsBasis": "Terms source linked in approved website-brief-images plan; no stock-photo licence or exclusivity claim",
+        "cropPolicy": "preserve aspect ratio",
+        "derivativeOperation": "GD imagecopyresampled, WebP quality84, full frame, no crop"
+      }
+    },
+    {
+      "handle": "receipt",
+      "role": "supporting",
+      "alt": "Blank phone and paper receipt on a cream surface.",
+      "synthetic": true,
+      "master": {
+        "file": "2c8df18c3bdca6f8f95482daaa481a7537b13c07ac9df0d4f28c229ca9fe0929.png",
+        "sha256": "2c8df18c3bdca6f8f95482daaa481a7537b13c07ac9df0d4f28c229ca9fe0929",
+        "bytes": 2064852,
+        "mime": "image/png",
+        "width": 1536,
+        "height": 1024
+      },
+      "variants": [
+        {
+          "file": "fb58a0829c853498bc841256ef793c0da7fd6086546df6d826574dc1d1d079cd.webp",
+          "sha256": "fb58a0829c853498bc841256ef793c0da7fd6086546df6d826574dc1d1d079cd",
+          "bytes": 10686,
+          "mime": "image/webp",
+          "width": 480,
+          "height": 320
+        },
+        {
+          "file": "aadf4de3f2ab994f9a4a4274158053d442c66a84309678421b828dfc04963925.webp",
+          "sha256": "aadf4de3f2ab994f9a4a4274158053d442c66a84309678421b828dfc04963925",
+          "bytes": 34762,
+          "mime": "image/webp",
+          "width": 960,
+          "height": 640
+        },
+        {
+          "file": "8cf8db157b7fc89e6e9c3dd95ed6cc135fcb7308c109e1066eb085e9369de5b5.webp",
+          "sha256": "8cf8db157b7fc89e6e9c3dd95ed6cc135fcb7308c109e1066eb085e9369de5b5",
+          "bytes": 65734,
+          "mime": "image/webp",
+          "width": 1440,
+          "height": 960
+        }
+      ],
+      "sizes": "100vw",
+      "provenance": {
+        "tool": "image_gen.imagegen",
+        "model": null,
+        "modelExplanation": "not exposed by the tool",
+        "cost": null,
+        "costExplanation": "not exposed",
+        "prompt": "Use case: photorealistic-natural\nAsset type: supporting website image; synthetic illustration, not documentary evidence\nPrimary request: An unbranded phone with a blank screen beside a blank paper receipt, carefully arranged on a warm off-white surface.\nStyle and mood: calm, trustworthy; deep teal and warm off-white. Polished editorial photography or a physically plausible still-life sculpture as described.\nComposition: landscape 3:2, one coherent uncluttered image, deliberate negative space, opaque background.\nConstraints: no people or body parts, no logos or brands, no readable text or numbers anywhere, no watermark, no badges or awards, no invented interface or product features. All paper, screens and packaging completely blank. No captions baked into the image.",
+        "promptSha256": "0b638b282ac6577ac7d6eabb0c2d4b7f281091592e6666180b6692c0201aeaf6",
+        "sourceFactIds": [
+          "saas-landing-site:receipt"
+        ],
+        "sourceFacts": [
+          "snap a receipt"
+        ],
+        "sourceFile": "repos/fancy-labs/database/data/site_briefs.php",
+        "sourceSha256": "fd14f384ce3a8ae1adcf8ffadf755d4fe217f5153e3206678f7df20a08e84bcc",
+        "admittedAt": "2026-10-26T06:54:20.780Z",
+        "responseRecordedAt": "2026-10-26T06:56:53.816Z",
+        "nativeOutputFile": "exec-2931e226-4ff4-49ad-9e0c-532f5727227d.png",
+        "nativeOutputMetadataSha256": "f4497800cece3702b2e94e8c25396c50df022a4ad6d7f63b36bad23daae4a363",
+        "nativeOutputKeys": [
+          "image_url",
+          "output_hint"
+        ],
+        "callId": "website-images-initial-v1:saas-landing-site-03",
+        "transparent_background": false,
+        "initialCall": true,
+        "automaticRetries": false,
+        "reviewApproval": "claude:fancy1543",
+        "reviewMessageId": "msg_f086d748-371b-49c4-87b6-992896b1c9a3",
+        "termsUrl": "https://openai.com/policies/terms-of-use/",
+        "termsDate": "2026-10-26",
+        "termsBasis": "Terms source linked in approved website-brief-images plan; no stock-photo licence or exclusivity claim",
+        "cropPolicy": "preserve aspect ratio",
+        "derivativeOperation": "GD imagecopyresampled, WebP quality84, full frame, no crop"
+      }
+    },
+    {
+      "handle": "tax",
+      "role": "supporting",
+      "alt": "Blank accounting papers and an unmarked calculator.",
+      "synthetic": true,
+      "master": {
+        "file": "0464ca81d38602cb4cc50ae03eacdc60577f00e58a1fef2d82e02a3a9c286399.png",
+        "sha256": "0464ca81d38602cb4cc50ae03eacdc60577f00e58a1fef2d82e02a3a9c286399",
+        "bytes": 1925626,
+        "mime": "image/png",
+        "width": 1536,
+        "height": 1024
+      },
+      "variants": [
+        {
+          "file": "b3b499ea7c4838245cf29fc2fdde047ceaae2fe1e2f80b18ccbea8a2650c1249.webp",
+          "sha256": "b3b499ea7c4838245cf29fc2fdde047ceaae2fe1e2f80b18ccbea8a2650c1249",
+          "bytes": 12968,
+          "mime": "image/webp",
+          "width": 480,
+          "height": 320
+        },
+        {
+          "file": "02eb05e425c0de7ada4035b010bd444e76102a1a480f516fdcb541d5bba96d30.webp",
+          "sha256": "02eb05e425c0de7ada4035b010bd444e76102a1a480f516fdcb541d5bba96d30",
+          "bytes": 35420,
+          "mime": "image/webp",
+          "width": 960,
+          "height": 640
+        },
+        {
+          "file": "f5f2a8ae16826c94f1f5b943f440518d56f901e16cb44c8bdfecbf6a92719fb0.webp",
+          "sha256": "f5f2a8ae16826c94f1f5b943f440518d56f901e16cb44c8bdfecbf6a92719fb0",
+          "bytes": 59548,
+          "mime": "image/webp",
+          "width": 1440,
+          "height": 960
+        }
+      ],
+      "sizes": "100vw",
+      "provenance": {
+        "tool": "image_gen.imagegen",
+        "model": null,
+        "modelExplanation": "not exposed by the tool",
+        "cost": null,
+        "costExplanation": "not exposed",
+        "prompt": "Use case: photorealistic-natural\nAsset type: supporting website image; synthetic illustration, not documentary evidence\nPrimary request: A neatly ordered stack of blank accounting paper and a calculator with blank screen and unmarked keys; gentle teal accent.\nStyle and mood: calm, trustworthy; deep teal and warm off-white. Polished editorial photography or a physically plausible still-life sculpture as described.\nComposition: landscape 3:2, one coherent uncluttered image, deliberate negative space, opaque background.\nConstraints: no people or body parts, no logos or brands, no readable text or numbers anywhere, no watermark, no badges or awards, no invented interface or product features. All paper, screens and packaging completely blank. No captions baked into the image.",
+        "promptSha256": "f84a2220cd2c202f95c7c53d8ef5f17e6327bdded73e718c14a9bba4f49c5321",
+        "sourceFactIds": [
+          "saas-landing-site:tax"
+        ],
+        "sourceFacts": [
+          "a running estimate of the tax"
+        ],
+        "sourceFile": "repos/fancy-labs/database/data/site_briefs.php",
+        "sourceSha256": "fd14f384ce3a8ae1adcf8ffadf755d4fe217f5153e3206678f7df20a08e84bcc",
+        "admittedAt": "2026-10-26T06:54:20.783Z",
+        "responseRecordedAt": "2026-10-26T06:56:53.822Z",
+        "nativeOutputFile": "exec-593c508b-3bc4-4086-b9a2-5a05be5b53f1.png",
+        "nativeOutputMetadataSha256": "070e903a7a01d10c96e226a581e265a115cd746b1bd0525526ae81683c3698df",
+        "nativeOutputKeys": [
+          "image_url",
+          "output_hint"
+        ],
+        "callId": "website-images-initial-v1:saas-landing-site-04",
+        "transparent_background": false,
+        "initialCall": true,
+        "automaticRetries": false,
+        "reviewApproval": "claude:fancy1543",
+        "reviewMessageId": "msg_f086d748-371b-49c4-87b6-992896b1c9a3",
+        "termsUrl": "https://openai.com/policies/terms-of-use/",
+        "termsDate": "2026-10-26",
+        "termsBasis": "Terms source linked in approved website-brief-images plan; no stock-photo licence or exclusivity claim",
+        "cropPolicy": "preserve aspect ratio",
+        "derivativeOperation": "GD imagecopyresampled, WebP quality84, full frame, no crop"
+      }
+    }
+  ]
+}

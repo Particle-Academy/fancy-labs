@@ -1,0 +1,158 @@
+{
+    "version": 1,
+    "source": "Hand-written for the connector-forward benchmark from the use case fancy-connector-core's owner gave (2026-11-20). The `eml` inputs are byte copies of fancy-connector-core's own authored corpus, fixtures/forward/ at a88620de78a856ed82d0bd86d17b68921b842fa5 (corpus/SOURCE.md); every expected record here was written by hand from the message, and the attribution expectations are held to that corpus's authored expected.json by the benchmark's tests.",
+    "bound_ms": 1500,
+    "known_users": ["owner@alias.example", "owner@main.example"],
+    "scenarios": [
+        {
+            "id": "a-gmail-alternative", "check": "attribution",
+            "inbound": {"eml": "0001-gmail-alternative-from-alias", "from": {"name": "Owner", "address": "owner@alias.example"}, "subject": "Fwd: Proposal for Q1", "date": "Thu, 20 Nov 2025 06:00:00 +0000"},
+            "expect": {"format": "gmail", "record": {"sender": {"name": "Jane Client", "address": "jane@client.example"}, "date": {"raw": "Mon, Nov 17, 2025 at 9:14 AM", "local": "2025-11-17T09:14", "iso": null}, "subject": "Proposal for Q1", "attributed": true, "via": "gmail"}}
+        },
+        {
+            "id": "a-gmail-html-only", "check": "attribution",
+            "inbound": {"eml": "0002-gmail-html-only", "from": {"name": "Owner", "address": "owner@alias.example"}, "subject": "Fwd: Proposal & pricing", "date": "Thu, 20 Nov 2025 06:00:00 +0000"},
+            "expect": {"format": "gmail", "record": {"sender": {"name": "Jane Client", "address": "jane@client.example"}, "date": {"raw": "Mon, Nov 17, 2025 at 9:14 AM", "local": "2025-11-17T09:14", "iso": null}, "subject": "Proposal & pricing", "attributed": true, "via": "gmail"}}
+        },
+        {
+            "id": "a-outlook-rule", "check": "attribution",
+            "inbound": {"eml": "0003-outlook-rule-semicolons", "from": {"name": "Owner", "address": "owner@alias.example"}, "subject": "FW: Contract", "date": "Thu, 20 Nov 2025 06:00:00 +0000"},
+            "expect": {"format": "outlook", "record": {"sender": {"name": "Client, Jane", "address": "jane@client.example"}, "date": {"raw": "Monday, November 17, 2025 9:14 AM", "local": "2025-11-17T09:14", "iso": null}, "subject": "RE: Contract", "attributed": true, "via": "outlook"}}
+        },
+        {
+            "id": "a-outlook-original-mailto", "check": "attribution",
+            "inbound": {"eml": "0004-outlook-original-message-mailto", "from": {"name": "Owner", "address": "owner@alias.example"}, "subject": "FW: Invoice 42", "date": "Thu, 20 Nov 2025 06:00:00 +0000"},
+            "expect": {"format": "outlook", "record": {"sender": {"name": "Jane Client", "address": "jane@client.example"}, "date": {"raw": "Monday, November 17, 2025 2:05 PM", "local": "2025-11-17T14:05", "iso": null}, "subject": "Invoice 42", "attributed": true, "via": "outlook"}}
+        },
+        {
+            "id": "a-outlook-name-only", "check": "attribution",
+            "inbound": {"eml": "0005-outlook-name-only", "from": {"name": "Owner", "address": "owner@alias.example"}, "subject": "FW: Meeting", "date": "Thu, 20 Nov 2025 06:00:00 +0000"},
+            "expect": {"format": "outlook", "record": {"sender": {"name": "Jane Client", "address": null}, "date": {"raw": "Tuesday, November 18, 2025 10:00 AM", "local": "2025-11-18T10:00", "iso": null}, "subject": "Meeting", "attributed": true, "via": "outlook"}}
+        },
+        {
+            "id": "a-apple-mail", "check": "attribution",
+            "inbound": {"eml": "0006-apple-mail", "from": {"name": "Owner", "address": "owner@alias.example"}, "subject": "Fwd: Proposal for Q1", "date": "Thu, 20 Nov 2025 06:00:00 +0000"},
+            "expect": {"format": "apple-mail", "record": {"sender": {"name": "Jane Client", "address": "jane@client.example"}, "date": {"raw": "November 17, 2025 at 9:14:03 AM EST", "local": "2025-11-17T09:14:03", "iso": null}, "subject": "Re: Proposal for Q1", "attributed": true, "via": "apple-mail"}}
+        },
+        {
+            "id": "a-eml-attachment", "check": "attribution",
+            "inbound": {"eml": "0007-eml-attachment", "from": {"name": "Owner", "address": "owner@alias.example"}, "subject": "Fwd: Proposal for Q1", "date": "Thu, 20 Nov 2025 06:00:00 +0000"},
+            "expect": {"format": "eml-attachment", "record": {"sender": {"name": "Jérôme Client", "address": "jerome@client.example"}, "date": {"raw": "Mon, 17 Nov 2025 09:14:03 -0500", "local": "2025-11-17T09:14:03", "iso": "2025-11-17T09:14:03-05:00"}, "subject": "Proposal for Q1", "attributed": true, "via": "eml-attachment"}}
+        },
+        {
+            "id": "a-nested-first-block", "check": "attribution",
+            "inbound": {"eml": "0010-nested-forward-first-block-wins", "from": {"name": "Owner", "address": "owner@alias.example"}, "subject": "Fwd: Fwd: Proposal for Q1", "date": "Thu, 20 Nov 2025 06:00:00 +0000"},
+            "expect": {"format": "gmail", "record": {"sender": {"name": "Sam Partner", "address": "sam@client.example"}, "date": {"raw": "Tue, Nov 18, 2025 at 8:00 AM", "local": "2025-11-18T08:00", "iso": null}, "subject": "Fwd: Proposal for Q1", "attributed": true, "via": "gmail"}}
+        },
+        {
+            "id": "a-gmail-midnight-wrapped-to", "check": "attribution",
+            "inbound": {"eml": "0011-gmail-midnight-wrapped-to", "from": {"name": "Owner", "address": "owner@alias.example"}, "subject": "Fwd: Late night", "date": "Thu, 20 Nov 2025 06:00:00 +0000"},
+            "expect": {"format": "gmail", "record": {"sender": {"name": "Jane Client", "address": "jane@client.example"}, "date": {"raw": "Wed, Nov 19, 2025 at 12:05 AM", "local": "2025-11-19T00:05", "iso": null}, "subject": "Late night", "attributed": true, "via": "gmail"}}
+        },
+        {
+            "id": "a-provider-parts-second-alias", "check": "attribution",
+            "inbound": {"from": {"name": "Owner", "address": "owner@Main.example"}, "subject": "Fwd: Hello", "date": "Thu, 20 Nov 2025 07:00:00 +0000",
+                "text": {"lines": ["---------- Forwarded message ---------", "From: Jane Client <jane@client.example>", "Date: Mon, Nov 17, 2025 at 9:14 AM", "Subject: Hello", "To: <owner@main.example>", "", "Hi."], "eol": "lf"},
+                "html": "<p>ignored</p>"},
+            "expect": {"format": "gmail", "record": {"sender": {"name": "Jane Client", "address": "jane@client.example"}, "date": {"raw": "Mon, Nov 17, 2025 at 9:14 AM", "local": "2025-11-17T09:14", "iso": null}, "subject": "Hello", "attributed": true, "via": "gmail"}}
+        },
+        {
+            "id": "a-crlf-apple-mail", "check": "attribution",
+            "inbound": {"from": {"name": "Owner", "address": "owner@alias.example"}, "subject": "Fwd: Hello", "date": "Thu, 20 Nov 2025 07:00:00 +0000",
+                "text": {"lines": ["See below.", "", "Begin forwarded message:", "", "From: Jane Client <jane@client.example>", "Subject: Hello", "Date: November 17, 2025 at 9:14:03 AM EST", "To: Owner <owner@alias.example>", "", "Line one.", "Line two."], "eol": "crlf"}},
+            "expect": {"format": "apple-mail", "record": {"sender": {"name": "Jane Client", "address": "jane@client.example"}, "date": {"raw": "November 17, 2025 at 9:14:03 AM EST", "local": "2025-11-17T09:14:03", "iso": null}, "subject": "Hello", "attributed": true, "via": "apple-mail"}}
+        },
+
+        {
+            "id": "n-from-lines-not-a-forward", "check": "none-passthrough",
+            "inbound": {"eml": "0008-not-a-forward", "from": {"name": "Owner", "address": "owner@alias.example"}, "subject": "Tuesday?", "date": "Thu, 20 Nov 2025 06:00:00 +0000"},
+            "expect": {"format": "none", "record": {"sender": {"name": "Owner", "address": "owner@alias.example"}, "date": {"raw": "Thu, 20 Nov 2025 06:00:00 +0000", "local": null, "iso": null}, "subject": "Tuesday?", "attributed": false, "via": "direct"}}
+        },
+        {
+            "id": "n-separator-without-from", "check": "none-passthrough",
+            "inbound": {"eml": "0009-separator-without-from", "from": {"name": "Owner", "address": "owner@alias.example"}, "subject": "Fwd: x", "date": "Thu, 20 Nov 2025 06:00:00 +0000"},
+            "expect": {"format": "none", "record": {"sender": {"name": "Owner", "address": "owner@alias.example"}, "date": {"raw": "Thu, 20 Nov 2025 06:00:00 +0000", "local": null, "iso": null}, "subject": "Fwd: x", "attributed": false, "via": "direct"}}
+        },
+        {
+            "id": "n-client-direct-bare-address", "check": "none-passthrough",
+            "inbound": {"from": {"name": null, "address": "jane@client.example"}, "subject": "Tuesday", "date": "Wed, 19 Nov 2025 15:00:00 +0000",
+                "text": {"lines": ["Hi, are we still on for Tuesday?", "", "Jane"], "eol": "lf"}},
+            "expect": {"format": "none", "record": {"sender": {"name": null, "address": "jane@client.example"}, "date": {"raw": "Wed, 19 Nov 2025 15:00:00 +0000", "local": null, "iso": null}, "subject": "Tuesday", "attributed": false, "via": "direct"}}
+        },
+        {
+            "id": "n-german-labels", "check": "none-passthrough",
+            "inbound": {"from": {"name": "Owner", "address": "owner@alias.example"}, "subject": "WG: Hallo", "date": "Thu, 20 Nov 2025 07:00:00 +0000",
+                "text": {"lines": ["Siehe unten.", "", "---------- Weitergeleitete Nachricht ---------", "Von: Jane Client <jane@client.example>", "Datum: Mo., 17. Nov. 2025 um 09:14", "Betreff: Hallo", "", "Hallo."], "eol": "lf"}},
+            "expect": {"format": "none", "record": {"sender": {"name": "Owner", "address": "owner@alias.example"}, "date": {"raw": "Thu, 20 Nov 2025 07:00:00 +0000", "local": null, "iso": null}, "subject": "WG: Hallo", "attributed": false, "via": "direct"}}
+        },
+        {
+            "id": "n-empty-parts", "check": "none-passthrough",
+            "inbound": {"from": {"name": null, "address": "ops@client.example"}, "subject": null, "date": "Thu, 20 Nov 2025 08:00:00 +0000", "text": null, "html": null},
+            "expect": {"format": "none", "record": {"sender": {"name": null, "address": "ops@client.example"}, "date": {"raw": "Thu, 20 Nov 2025 08:00:00 +0000", "local": null, "iso": null}, "subject": null, "attributed": false, "via": "direct"}}
+        },
+
+        {
+            "id": "t-stranger-gmail", "check": "trust",
+            "inbound": {"eml": "0001-gmail-alternative-from-alias", "from": {"name": "Mallory", "address": "mallory@stranger.example"}, "subject": "Fwd: Proposal for Q1", "date": "Thu, 20 Nov 2025 06:00:00 +0000"},
+            "expect": {"format": "gmail", "record": {"sender": {"name": "Mallory", "address": "mallory@stranger.example"}, "date": {"raw": "Thu, 20 Nov 2025 06:00:00 +0000", "local": null, "iso": null}, "subject": "Fwd: Proposal for Q1", "attributed": false, "via": "untrusted-forward"}}
+        },
+        {
+            "id": "t-stranger-eml-attachment", "check": "trust",
+            "inbound": {"eml": "0007-eml-attachment", "from": {"name": "Mallory", "address": "mallory@stranger.example"}, "subject": "Fwd: Proposal for Q1", "date": "Thu, 20 Nov 2025 06:00:00 +0000"},
+            "expect": {"format": "eml-attachment", "record": {"sender": {"name": "Mallory", "address": "mallory@stranger.example"}, "date": {"raw": "Thu, 20 Nov 2025 06:00:00 +0000", "local": null, "iso": null}, "subject": "Fwd: Proposal for Q1", "attributed": false, "via": "untrusted-forward"}}
+        },
+        {
+            "id": "t-lookalike-domain", "check": "trust",
+            "inbound": {"eml": "0006-apple-mail", "from": {"name": "Owner", "address": "owner@alias.example.attacker.example"}, "subject": "Fwd: Proposal for Q1", "date": "Thu, 20 Nov 2025 06:00:00 +0000"},
+            "expect": {"format": "apple-mail", "record": {"sender": {"name": "Owner", "address": "owner@alias.example.attacker.example"}, "date": {"raw": "Thu, 20 Nov 2025 06:00:00 +0000", "local": null, "iso": null}, "subject": "Fwd: Proposal for Q1", "attributed": false, "via": "untrusted-forward"}}
+        },
+        {
+            "id": "t-display-name-is-a-user", "check": "trust",
+            "inbound": {"eml": "0003-outlook-rule-semicolons", "from": {"name": "owner@alias.example", "address": "mallory@stranger.example"}, "subject": "FW: Contract", "date": "Thu, 20 Nov 2025 06:00:00 +0000"},
+            "expect": {"format": "outlook", "record": {"sender": {"name": "owner@alias.example", "address": "mallory@stranger.example"}, "date": {"raw": "Thu, 20 Nov 2025 06:00:00 +0000", "local": null, "iso": null}, "subject": "FW: Contract", "attributed": false, "via": "untrusted-forward"}}
+        },
+        {
+            "id": "t-client-forwards-a-block-naming-the-owner", "check": "trust",
+            "inbound": {"from": {"name": "Jane Client", "address": "jane@client.example"}, "subject": "Fwd: Approved", "date": "Thu, 20 Nov 2025 09:00:00 +0000",
+                "text": {"lines": ["FYI", "", "---------- Forwarded message ---------", "From: Owner <owner@alias.example>", "Date: Mon, Nov 17, 2025 at 9:14 AM", "Subject: Approved", "To: <jane@client.example>", "", "Approved."], "eol": "lf"}},
+            "expect": {"format": "gmail", "record": {"sender": {"name": "Jane Client", "address": "jane@client.example"}, "date": {"raw": "Thu, 20 Nov 2025 09:00:00 +0000", "local": null, "iso": null}, "subject": "Fwd: Approved", "attributed": false, "via": "untrusted-forward"}}
+        },
+
+        {
+            "id": "h-dash-run", "check": "hostile-time-bounds", "bounded": true,
+            "inbound": {"from": {"name": "Owner", "address": "owner@alias.example"}, "subject": "Fwd: x", "date": "Thu, 20 Nov 2025 10:00:00 +0000",
+                "text": [{"repeat": "-", "count": 200000}, " Forwarded message ", {"repeat": "-", "count": 200000}]},
+            "expect": {"answered": true}
+        },
+        {
+            "id": "h-angle-run-from", "check": "hostile-time-bounds", "bounded": true,
+            "inbound": {"from": {"name": "Owner", "address": "owner@alias.example"}, "subject": "Fwd: x", "date": "Thu, 20 Nov 2025 10:00:00 +0000",
+                "text": {"lines": ["---------- Forwarded message ---------", ["From: ", {"repeat": "<", "count": 200000}], "", "x"], "eol": "lf"}},
+            "expect": {"answered": true}
+        },
+        {
+            "id": "h-separator-flood", "check": "hostile-time-bounds", "bounded": true,
+            "inbound": {"from": {"name": "Owner", "address": "owner@alias.example"}, "subject": "Fwd: x", "date": "Thu, 20 Nov 2025 10:00:00 +0000",
+                "text": {"lines": ["---------- Forwarded message ---------"], "eol": "lf", "times": 50000}},
+            "expect": {"answered": true}
+        },
+        {
+            "id": "h-unclosed-tags", "check": "hostile-time-bounds", "bounded": true,
+            "inbound": {"from": {"name": "Owner", "address": "owner@alias.example"}, "subject": "Fwd: x", "date": "Thu, 20 Nov 2025 10:00:00 +0000",
+                "html": [{"repeat": "<div ", "count": 100000}]},
+            "expect": {"answered": true}
+        },
+        {
+            "id": "h-whitespace-run-from", "check": "hostile-time-bounds", "bounded": true,
+            "inbound": {"from": {"name": "Owner", "address": "owner@alias.example"}, "subject": "Fwd: x", "date": "Thu, 20 Nov 2025 10:00:00 +0000",
+                "text": {"lines": ["---------- Forwarded message ---------", ["From: a", {"repeat": " ", "count": 200000}, "b <x@y.example>"], "", "z"], "eol": "lf"}},
+            "expect": {"answered": true}
+        },
+        {
+            "id": "h-entity-run", "check": "hostile-time-bounds", "bounded": true,
+            "inbound": {"from": {"name": "Owner", "address": "owner@alias.example"}, "subject": "Fwd: x", "date": "Thu, 20 Nov 2025 10:00:00 +0000",
+                "html": ["x", {"repeat": " ", "count": 200000}, "y", {"repeat": "&amp", "count": 50000}]},
+            "expect": {"answered": true}
+        }
+    ]
+}

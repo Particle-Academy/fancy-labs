@@ -1,0 +1,5 @@
+/* The lab app has no Tailwind build, so react-fancy's utility classes do not
+   apply. These few rules give the editing surfaces the size a styled consumer
+   app gives them, so a person (and the driver) can click into an empty field. */
+[data-react-fancy-editor-content] { min-height: 2.5em; border: 1px solid #d4d4d8; padding: 4px; }
+[data-ftb-builder] { font: 14px/1.4 system-ui, sans-serif; }

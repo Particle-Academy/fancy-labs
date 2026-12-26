@@ -1,0 +1,11 @@
+# The Python lane's writers, pinned. First-party packages only.
+# These published versions require Python 3.11 or newer.
+#
+# Pinned rather than ranged because a lane's verdict is about THESE versions:
+# the stack each lane records reads them back from the installed metadata, and
+# an unpinned install would move a verdict without anyone editing this repo.
+# Advance a pin deliberately, like any other dogfooded release.
+fancy-holy-sheet==0.14.1
+fancy-dark-slide==0.15.3
+fancy-last-word==0.14.0
+fancy-flow==0.30.3

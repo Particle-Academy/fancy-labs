@@ -1,0 +1,142 @@
+{
+    "version": "dev-main",
+    "reference": "231f9b227d6cc87a12df4f43081908f45f628e8b",
+    "fine_print": "v0.8.0",
+    "observations": {
+        "inspect-clean": {
+            "ok": true,
+            "issues": []
+        },
+        "editor-bounded": {
+            "issues": [
+                "TEMPLATE_EDITOR_TOO_LARGE /editor"
+            ]
+        },
+        "rendered": {
+            "keys": [
+                "page",
+                "blocks"
+            ]
+        },
+        "block-order": [
+            "heading",
+            "heading",
+            "table",
+            "paragraph",
+            "pageBreak",
+            "heading",
+            "table",
+            "paragraph",
+            "pageBreak",
+            "heading",
+            "table",
+            "paragraph",
+            "paragraph"
+        ],
+        "headings": [
+            "Quote for Acme Corp",
+            "Starter",
+            "Growth",
+            "Scale"
+        ],
+        "tables": [
+            [
+                [
+                    "Item",
+                    "Qty",
+                    "Amount"
+                ],
+                [
+                    "Seats",
+                    "5",
+                    "$500.00"
+                ],
+                [
+                    "Onboarding",
+                    "1",
+                    "$1,200.00"
+                ]
+            ],
+            [
+                [
+                    "Item",
+                    "Qty",
+                    "Amount"
+                ],
+                [
+                    "Seats",
+                    "20",
+                    "$1,800.00"
+                ],
+                [
+                    "Annual discount",
+                    "1",
+                    "-$50.00"
+                ]
+            ],
+            [
+                [
+                    "Item",
+                    "Qty",
+                    "Amount"
+                ],
+                [
+                    "Seats",
+                    "100",
+                    "$12,345.67"
+                ]
+            ]
+        ],
+        "paragraphs": [
+            "Subtotal: $1,700.00",
+            "Subtotal: $1,750.00",
+            "Subtotal: $12,345.67",
+            "Total: $15,795.67"
+        ],
+        "editor-untouched": {
+            "rendered": true,
+            "unchanged": true,
+            "in_output": false
+        },
+        "spread-alone": [
+            "heading",
+            "heading",
+            "table",
+            "paragraph",
+            "pageBreak",
+            "heading",
+            "table",
+            "paragraph",
+            "pageBreak",
+            "heading",
+            "table",
+            "paragraph",
+            "paragraph"
+        ],
+        "control-each": [
+            [
+                "Seats",
+                "5",
+                "$500.00"
+            ],
+            [
+                "Onboarding",
+                "1",
+                "$1,200.00"
+            ]
+        ],
+        "fine-print-accepts": {
+            "validate": 0,
+            "lint_errors": 0
+        },
+        "read-back": {
+            "pageCount": 3,
+            "pages": [
+                "Quote for Acme Corp\n\nStarter\nItem Qty Amount\n\nSeats 5 $500.00\n\nOnboarding 1 $1,200.00\n\nSubtotal: $1,700.00\n\nPage 1 of 3",
+                "Growth\nItem Qty Amount\n\nSeats 20 $1,800.00\n\nAnnual discount 1 -$50.00\n\nSubtotal: $1,750.00\n\nPage 2 of 3",
+                "Scale\nItem Qty Amount\n\nSeats 100 $12,345.67\n\nSubtotal: $12,345.67\n\nTotal: $15,795.67\n\nPage 3 of 3"
+            ]
+        }
+    },
+    "errors": []
+}

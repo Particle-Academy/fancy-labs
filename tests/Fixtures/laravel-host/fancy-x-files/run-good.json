@@ -1,0 +1,787 @@
+{
+  "repo": "fancy-x-files",
+  "base": "http://127.0.0.1:64870",
+  "fixture_visible": true,
+  "host_boots": {
+    "status": 200,
+    "health_page": true
+  },
+  "live": {
+    "fetched_at": 1797893299,
+    "files": {
+      "robots": {
+        "status": 200,
+        "body": "User-agent: *\nDisallow: /internal\nDisallow: /admin\nDisallow: \n\nUser-agent: ResearchBot\nDisallow: /admin\nDisallow: /internal\nAllow: /docs\n\nSitemap: http://127.0.0.1:64870/sitemap.xml\n",
+        "type": "text/plain; charset=utf-8"
+      },
+      "security": {
+        "status": 200,
+        "body": "Contact: mailto:security@example.test\nExpires: 2027-01-20T22:48:19+00:00\nPreferred-Languages: en\nCanonical: http://127.0.0.1:64870/.well-known/security.txt\n",
+        "type": "text/plain; charset=utf-8"
+      },
+      "llms": {
+        "status": 200,
+        "body": "# Lab Well Known\n\n> Real candidate HTTP host\n\n## Guides\n\n- [First guide](http://127.0.0.1:64870/docs?one=1&two=2): Published guide\n",
+        "type": "text/markdown; charset=utf-8"
+      },
+      "sitemap": {
+        "status": 200,
+        "body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n  <url>\n    <loc>http://127.0.0.1:64870/docs?one=1&amp;two=2</loc>\n    <lastmod>2026-12-21</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.8</priority>\n  </url>\n  <url>\n    <loc>http://127.0.0.1:64870/about</loc>\n  </url>\n</urlset>\n",
+        "type": "application/xml"
+      }
+    },
+    "policies": {
+      "many-stars-match": {
+        "status": 200,
+        "answer": {
+          "allowed": false,
+          "elapsed_ms": 6.6903
+        }
+      },
+      "many-stars-miss": {
+        "status": 200,
+        "answer": {
+          "allowed": true,
+          "elapsed_ms": 0.4901
+        }
+      },
+      "two-letter-miss": {
+        "status": 200,
+        "answer": {
+          "allowed": true,
+          "elapsed_ms": 0.4301
+        }
+      }
+    },
+    "lines": {
+      "robots-agent": {
+        "cr": {
+          "status": 200,
+          "answer": {
+            "body": "User-agent: alpha Injected: yes\n"
+          }
+        },
+        "lf": {
+          "status": 200,
+          "answer": {
+            "body": "User-agent: alpha Injected: yes\n"
+          }
+        },
+        "crlf": {
+          "status": 200,
+          "answer": {
+            "body": "User-agent: alpha Injected: yes\n"
+          }
+        },
+        "vt": {
+          "status": 200,
+          "answer": {
+            "body": "User-agent: alpha Injected: yes\n"
+          }
+        },
+        "ff": {
+          "status": 200,
+          "answer": {
+            "body": "User-agent: alpha Injected: yes\n"
+          }
+        },
+        "nel": {
+          "status": 200,
+          "answer": {
+            "body": "User-agent: alpha Injected: yes\n"
+          }
+        },
+        "ls": {
+          "status": 200,
+          "answer": {
+            "body": "User-agent: alpha Injected: yes\n"
+          }
+        },
+        "ps": {
+          "status": 200,
+          "answer": {
+            "body": "User-agent: alpha Injected: yes\n"
+          }
+        }
+      },
+      "robots-disallow": {
+        "cr": {
+          "status": 200,
+          "answer": {
+            "body": "User-agent: *\nDisallow: alpha Injected: yes\n"
+          }
+        },
+        "lf": {
+          "status": 200,
+          "answer": {
+            "body": "User-agent: *\nDisallow: alpha Injected: yes\n"
+          }
+        },
+        "crlf": {
+          "status": 200,
+          "answer": {
+            "body": "User-agent: *\nDisallow: alpha Injected: yes\n"
+          }
+        },
+        "vt": {
+          "status": 200,
+          "answer": {
+            "body": "User-agent: *\nDisallow: alpha Injected: yes\n"
+          }
+        },
+        "ff": {
+          "status": 200,
+          "answer": {
+            "body": "User-agent: *\nDisallow: alpha Injected: yes\n"
+          }
+        },
+        "nel": {
+          "status": 200,
+          "answer": {
+            "body": "User-agent: *\nDisallow: alpha Injected: yes\n"
+          }
+        },
+        "ls": {
+          "status": 200,
+          "answer": {
+            "body": "User-agent: *\nDisallow: alpha Injected: yes\n"
+          }
+        },
+        "ps": {
+          "status": 200,
+          "answer": {
+            "body": "User-agent: *\nDisallow: alpha Injected: yes\n"
+          }
+        }
+      },
+      "robots-allow": {
+        "cr": {
+          "status": 200,
+          "answer": {
+            "body": "User-agent: *\nAllow: alpha Injected: yes\n"
+          }
+        },
+        "lf": {
+          "status": 200,
+          "answer": {
+            "body": "User-agent: *\nAllow: alpha Injected: yes\n"
+          }
+        },
+        "crlf": {
+          "status": 200,
+          "answer": {
+            "body": "User-agent: *\nAllow: alpha Injected: yes\n"
+          }
+        },
+        "vt": {
+          "status": 200,
+          "answer": {
+            "body": "User-agent: *\nAllow: alpha Injected: yes\n"
+          }
+        },
+        "ff": {
+          "status": 200,
+          "answer": {
+            "body": "User-agent: *\nAllow: alpha Injected: yes\n"
+          }
+        },
+        "nel": {
+          "status": 200,
+          "answer": {
+            "body": "User-agent: *\nAllow: alpha Injected: yes\n"
+          }
+        },
+        "ls": {
+          "status": 200,
+          "answer": {
+            "body": "User-agent: *\nAllow: alpha Injected: yes\n"
+          }
+        },
+        "ps": {
+          "status": 200,
+          "answer": {
+            "body": "User-agent: *\nAllow: alpha Injected: yes\n"
+          }
+        }
+      },
+      "robots-sitemap": {
+        "cr": {
+          "status": 200,
+          "answer": {
+            "body": "User-agent: *\nDisallow:\n\nSitemap: alpha Injected: yes\n"
+          }
+        },
+        "lf": {
+          "status": 200,
+          "answer": {
+            "body": "User-agent: *\nDisallow:\n\nSitemap: alpha Injected: yes\n"
+          }
+        },
+        "crlf": {
+          "status": 200,
+          "answer": {
+            "body": "User-agent: *\nDisallow:\n\nSitemap: alpha Injected: yes\n"
+          }
+        },
+        "vt": {
+          "status": 200,
+          "answer": {
+            "body": "User-agent: *\nDisallow:\n\nSitemap: alpha Injected: yes\n"
+          }
+        },
+        "ff": {
+          "status": 200,
+          "answer": {
+            "body": "User-agent: *\nDisallow:\n\nSitemap: alpha Injected: yes\n"
+          }
+        },
+        "nel": {
+          "status": 200,
+          "answer": {
+            "body": "User-agent: *\nDisallow:\n\nSitemap: alpha Injected: yes\n"
+          }
+        },
+        "ls": {
+          "status": 200,
+          "answer": {
+            "body": "User-agent: *\nDisallow:\n\nSitemap: alpha Injected: yes\n"
+          }
+        },
+        "ps": {
+          "status": 200,
+          "answer": {
+            "body": "User-agent: *\nDisallow:\n\nSitemap: alpha Injected: yes\n"
+          }
+        }
+      },
+      "robots-host": {
+        "cr": {
+          "status": 200,
+          "answer": {
+            "body": "User-agent: *\nDisallow:\n\nHost: alpha Injected: yes\n"
+          }
+        },
+        "lf": {
+          "status": 200,
+          "answer": {
+            "body": "User-agent: *\nDisallow:\n\nHost: alpha Injected: yes\n"
+          }
+        },
+        "crlf": {
+          "status": 200,
+          "answer": {
+            "body": "User-agent: *\nDisallow:\n\nHost: alpha Injected: yes\n"
+          }
+        },
+        "vt": {
+          "status": 200,
+          "answer": {
+            "body": "User-agent: *\nDisallow:\n\nHost: alpha Injected: yes\n"
+          }
+        },
+        "ff": {
+          "status": 200,
+          "answer": {
+            "body": "User-agent: *\nDisallow:\n\nHost: alpha Injected: yes\n"
+          }
+        },
+        "nel": {
+          "status": 200,
+          "answer": {
+            "body": "User-agent: *\nDisallow:\n\nHost: alpha Injected: yes\n"
+          }
+        },
+        "ls": {
+          "status": 200,
+          "answer": {
+            "body": "User-agent: *\nDisallow:\n\nHost: alpha Injected: yes\n"
+          }
+        },
+        "ps": {
+          "status": 200,
+          "answer": {
+            "body": "User-agent: *\nDisallow:\n\nHost: alpha Injected: yes\n"
+          }
+        }
+      },
+      "security-contact": {
+        "cr": {
+          "status": 200,
+          "answer": {
+            "body": "Contact: alpha Injected: yes\n"
+          }
+        },
+        "lf": {
+          "status": 200,
+          "answer": {
+            "body": "Contact: alpha Injected: yes\n"
+          }
+        },
+        "crlf": {
+          "status": 200,
+          "answer": {
+            "body": "Contact: alpha Injected: yes\n"
+          }
+        },
+        "vt": {
+          "status": 200,
+          "answer": {
+            "body": "Contact: alpha Injected: yes\n"
+          }
+        },
+        "ff": {
+          "status": 200,
+          "answer": {
+            "body": "Contact: alpha Injected: yes\n"
+          }
+        },
+        "nel": {
+          "status": 200,
+          "answer": {
+            "body": "Contact: alpha Injected: yes\n"
+          }
+        },
+        "ls": {
+          "status": 200,
+          "answer": {
+            "body": "Contact: alpha Injected: yes\n"
+          }
+        },
+        "ps": {
+          "status": 200,
+          "answer": {
+            "body": "Contact: alpha Injected: yes\n"
+          }
+        }
+      },
+      "security-canonical": {
+        "cr": {
+          "status": 200,
+          "answer": {
+            "body": "Canonical: alpha Injected: yes\n"
+          }
+        },
+        "lf": {
+          "status": 200,
+          "answer": {
+            "body": "Canonical: alpha Injected: yes\n"
+          }
+        },
+        "crlf": {
+          "status": 200,
+          "answer": {
+            "body": "Canonical: alpha Injected: yes\n"
+          }
+        },
+        "vt": {
+          "status": 200,
+          "answer": {
+            "body": "Canonical: alpha Injected: yes\n"
+          }
+        },
+        "ff": {
+          "status": 200,
+          "answer": {
+            "body": "Canonical: alpha Injected: yes\n"
+          }
+        },
+        "nel": {
+          "status": 200,
+          "answer": {
+            "body": "Canonical: alpha Injected: yes\n"
+          }
+        },
+        "ls": {
+          "status": 200,
+          "answer": {
+            "body": "Canonical: alpha Injected: yes\n"
+          }
+        },
+        "ps": {
+          "status": 200,
+          "answer": {
+            "body": "Canonical: alpha Injected: yes\n"
+          }
+        }
+      },
+      "security-language": {
+        "cr": {
+          "status": 200,
+          "answer": {
+            "body": "Preferred-Languages: alpha Injected: yes\n"
+          }
+        },
+        "lf": {
+          "status": 200,
+          "answer": {
+            "body": "Preferred-Languages: alpha Injected: yes\n"
+          }
+        },
+        "crlf": {
+          "status": 200,
+          "answer": {
+            "body": "Preferred-Languages: alpha Injected: yes\n"
+          }
+        },
+        "vt": {
+          "status": 200,
+          "answer": {
+            "body": "Preferred-Languages: alpha Injected: yes\n"
+          }
+        },
+        "ff": {
+          "status": 200,
+          "answer": {
+            "body": "Preferred-Languages: alpha Injected: yes\n"
+          }
+        },
+        "nel": {
+          "status": 200,
+          "answer": {
+            "body": "Preferred-Languages: alpha Injected: yes\n"
+          }
+        },
+        "ls": {
+          "status": 200,
+          "answer": {
+            "body": "Preferred-Languages: alpha Injected: yes\n"
+          }
+        },
+        "ps": {
+          "status": 200,
+          "answer": {
+            "body": "Preferred-Languages: alpha Injected: yes\n"
+          }
+        }
+      },
+      "llms-title": {
+        "cr": {
+          "status": 200,
+          "answer": {
+            "body": "# alpha Injected: yes\n"
+          }
+        },
+        "lf": {
+          "status": 200,
+          "answer": {
+            "body": "# alpha Injected: yes\n"
+          }
+        },
+        "crlf": {
+          "status": 200,
+          "answer": {
+            "body": "# alpha Injected: yes\n"
+          }
+        },
+        "vt": {
+          "status": 200,
+          "answer": {
+            "body": "# alpha Injected: yes\n"
+          }
+        },
+        "ff": {
+          "status": 200,
+          "answer": {
+            "body": "# alpha Injected: yes\n"
+          }
+        },
+        "nel": {
+          "status": 200,
+          "answer": {
+            "body": "# alpha Injected: yes\n"
+          }
+        },
+        "ls": {
+          "status": 200,
+          "answer": {
+            "body": "# alpha Injected: yes\n"
+          }
+        },
+        "ps": {
+          "status": 200,
+          "answer": {
+            "body": "# alpha Injected: yes\n"
+          }
+        }
+      },
+      "llms-summary": {
+        "cr": {
+          "status": 200,
+          "answer": {
+            "body": "# Fixture\n\n> alpha Injected: yes\n"
+          }
+        },
+        "lf": {
+          "status": 200,
+          "answer": {
+            "body": "# Fixture\n\n> alpha Injected: yes\n"
+          }
+        },
+        "crlf": {
+          "status": 200,
+          "answer": {
+            "body": "# Fixture\n\n> alpha Injected: yes\n"
+          }
+        },
+        "vt": {
+          "status": 200,
+          "answer": {
+            "body": "# Fixture\n\n> alpha Injected: yes\n"
+          }
+        },
+        "ff": {
+          "status": 200,
+          "answer": {
+            "body": "# Fixture\n\n> alpha Injected: yes\n"
+          }
+        },
+        "nel": {
+          "status": 200,
+          "answer": {
+            "body": "# Fixture\n\n> alpha Injected: yes\n"
+          }
+        },
+        "ls": {
+          "status": 200,
+          "answer": {
+            "body": "# Fixture\n\n> alpha Injected: yes\n"
+          }
+        },
+        "ps": {
+          "status": 200,
+          "answer": {
+            "body": "# Fixture\n\n> alpha Injected: yes\n"
+          }
+        }
+      },
+      "llms-section": {
+        "cr": {
+          "status": 200,
+          "answer": {
+            "body": "# Fixture\n\n## alpha Injected: yes\n\n"
+          }
+        },
+        "lf": {
+          "status": 200,
+          "answer": {
+            "body": "# Fixture\n\n## alpha Injected: yes\n\n"
+          }
+        },
+        "crlf": {
+          "status": 200,
+          "answer": {
+            "body": "# Fixture\n\n## alpha Injected: yes\n\n"
+          }
+        },
+        "vt": {
+          "status": 200,
+          "answer": {
+            "body": "# Fixture\n\n## alpha Injected: yes\n\n"
+          }
+        },
+        "ff": {
+          "status": 200,
+          "answer": {
+            "body": "# Fixture\n\n## alpha Injected: yes\n\n"
+          }
+        },
+        "nel": {
+          "status": 200,
+          "answer": {
+            "body": "# Fixture\n\n## alpha Injected: yes\n\n"
+          }
+        },
+        "ls": {
+          "status": 200,
+          "answer": {
+            "body": "# Fixture\n\n## alpha Injected: yes\n\n"
+          }
+        },
+        "ps": {
+          "status": 200,
+          "answer": {
+            "body": "# Fixture\n\n## alpha Injected: yes\n\n"
+          }
+        }
+      },
+      "llms-link": {
+        "cr": {
+          "status": 200,
+          "answer": {
+            "body": "# Fixture\n\n## Guide\n\n- [alpha Injected: yes](https://example.test/guide)\n"
+          }
+        },
+        "lf": {
+          "status": 200,
+          "answer": {
+            "body": "# Fixture\n\n## Guide\n\n- [alpha Injected: yes](https://example.test/guide)\n"
+          }
+        },
+        "crlf": {
+          "status": 200,
+          "answer": {
+            "body": "# Fixture\n\n## Guide\n\n- [alpha Injected: yes](https://example.test/guide)\n"
+          }
+        },
+        "vt": {
+          "status": 200,
+          "answer": {
+            "body": "# Fixture\n\n## Guide\n\n- [alpha Injected: yes](https://example.test/guide)\n"
+          }
+        },
+        "ff": {
+          "status": 200,
+          "answer": {
+            "body": "# Fixture\n\n## Guide\n\n- [alpha Injected: yes](https://example.test/guide)\n"
+          }
+        },
+        "nel": {
+          "status": 200,
+          "answer": {
+            "body": "# Fixture\n\n## Guide\n\n- [alpha Injected: yes](https://example.test/guide)\n"
+          }
+        },
+        "ls": {
+          "status": 200,
+          "answer": {
+            "body": "# Fixture\n\n## Guide\n\n- [alpha Injected: yes](https://example.test/guide)\n"
+          }
+        },
+        "ps": {
+          "status": 200,
+          "answer": {
+            "body": "# Fixture\n\n## Guide\n\n- [alpha Injected: yes](https://example.test/guide)\n"
+          }
+        }
+      }
+    },
+    "protected": {
+      "*": {
+        "/admin": {
+          "status": 200,
+          "answer": {
+            "allowed": false,
+            "elapsed_ms": 0.5239
+          }
+        },
+        "/admin/users": {
+          "status": 200,
+          "answer": {
+            "allowed": false,
+            "elapsed_ms": 0.3896
+          }
+        },
+        "/internal": {
+          "status": 200,
+          "answer": {
+            "allowed": false,
+            "elapsed_ms": 0.3951
+          }
+        },
+        "/internal/key": {
+          "status": 200,
+          "answer": {
+            "allowed": false,
+            "elapsed_ms": 0.3767
+          }
+        },
+        "/docs": {
+          "status": 200,
+          "answer": {
+            "allowed": true,
+            "elapsed_ms": 0.3833
+          }
+        }
+      },
+      "ResearchBot": {
+        "/admin": {
+          "status": 200,
+          "answer": {
+            "allowed": false,
+            "elapsed_ms": 0.4061
+          }
+        },
+        "/admin/users": {
+          "status": 200,
+          "answer": {
+            "allowed": false,
+            "elapsed_ms": 0.4611
+          }
+        },
+        "/internal": {
+          "status": 200,
+          "answer": {
+            "allowed": false,
+            "elapsed_ms": 0.35
+          }
+        },
+        "/internal/key": {
+          "status": 200,
+          "answer": {
+            "allowed": false,
+            "elapsed_ms": 0.3761
+          }
+        },
+        "/docs": {
+          "status": 200,
+          "answer": {
+            "allowed": true,
+            "elapsed_ms": 0.3586
+          }
+        }
+      },
+      "UnknownCrawler": {
+        "/admin": {
+          "status": 200,
+          "answer": {
+            "allowed": false,
+            "elapsed_ms": 0.4442
+          }
+        },
+        "/admin/users": {
+          "status": 200,
+          "answer": {
+            "allowed": false,
+            "elapsed_ms": 0.3607
+          }
+        },
+        "/internal": {
+          "status": 200,
+          "answer": {
+            "allowed": false,
+            "elapsed_ms": 0.8275
+          }
+        },
+        "/internal/key": {
+          "status": 200,
+          "answer": {
+            "allowed": false,
+            "elapsed_ms": 0.4543
+          }
+        },
+        "/docs": {
+          "status": 200,
+          "answer": {
+            "allowed": true,
+            "elapsed_ms": 0.3624
+          }
+        }
+      }
+    },
+    "errors": []
+  },
+  "inproc": {
+    "versions": {
+      "fancy-x-files": {
+        "package": "particle-academy/fancy-x-files",
+        "installed": true,
+        "version": "dev-lab-candidate",
+        "changelog": "0.4.0"
+      }
+    },
+    "scenarios": [],
+    "errors": []
+  },
+  "errors": [],
+  "matcher_budget_ms": 1000
+}

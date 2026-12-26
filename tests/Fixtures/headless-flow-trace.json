@@ -1,0 +1,23 @@
+{
+  "mode": "zero-paid import/version observation, not an official run",
+  "engine_version": "0.85.0",
+  "engine_reference": null,
+  "packages": [
+    "@particle-academy/fancy-flow"
+  ],
+  "modules": [
+    "@particle-academy/fancy-flow/dist/engine.js",
+    "@particle-academy/fancy-flow/dist/chunk-I7KQBPQN.js",
+    "@particle-academy/fancy-flow/dist/chunk-QCQET4BT.js",
+    "@particle-academy/fancy-flow/dist/chunk-2QXKDLGT.js",
+    "@particle-academy/fancy-flow/dist/chunk-LND3RM7S.js",
+    "@particle-academy/fancy-flow/dist/registry.js",
+    "@particle-academy/fancy-flow/dist/chunk-HHAB6FFK.js",
+    "@particle-academy/fancy-flow/dist/chunk-F5RPRB7A.js",
+    "@particle-academy/fancy-flow/dist/chunk-OGWD7S76.js",
+    "@particle-academy/fancy-flow/dist/schema.js",
+    "@particle-academy/fancy-flow/dist/chunk-JXN3EQGX.js"
+  ],
+  "scope_limit": "Startup import proves what the configured entry points load; historical versions and execution paths require separate source/history inspection.",
+  "historical_null_reference_absence": "UNPROVEN"
+}

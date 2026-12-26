@@ -1,0 +1,644 @@
+{
+    "sabotage": "mlm-retention-unguarded",
+    "repo": "fancy-mlm-php",
+    "base": "http://127.0.0.1:49777",
+    "aux": null,
+    "fixture_visible": true,
+    "fixture_body": "{\"sponsors\":[{\"member_id\":\"1\",\"name\":\"lab-mlm-sponsor-alpha\",\"code\":\"1e3ka8c5nd36b053\"},{\"member_id\":\"2\",\"name\":\"lab-mlm-sponsor-beta\",\"code\":\"n4p60qv6rmw554wz\"}]}",
+    "host_boots": {
+        "status": 200,
+        "health_page": true
+    },
+    "live": {
+        "sponsors": {
+            "alpha": "1",
+            "beta": "2"
+        },
+        "scan_first": {
+            "status": 200,
+            "body": {
+                "status": "recorded",
+                "session": "02a483b25e8cbeb708125c8edf9e307fc6815d7ea25cac5bd2c114bfeb02adea"
+            }
+        },
+        "scan_repeat": {
+            "status": 200,
+            "body": {
+                "status": "duplicate",
+                "session": "02a483b25e8cbeb708125c8edf9e307fc6815d7ea25cac5bd2c114bfeb02adea"
+            }
+        },
+        "scan_second": {
+            "status": 200,
+            "body": {
+                "status": "recorded",
+                "session": "02a483b25e8cbeb708125c8edf9e307fc6815d7ea25cac5bd2c114bfeb02adea"
+            }
+        },
+        "scan_unknown": {
+            "status": 200,
+            "body": {
+                "status": "unknown_code",
+                "session": "02a483b25e8cbeb708125c8edf9e307fc6815d7ea25cac5bd2c114bfeb02adea"
+            }
+        },
+        "register": {
+            "status": 201,
+            "body": "\"\""
+        },
+        "onboard": {
+            "status": 200,
+            "body": {
+                "member_id": "3",
+                "decision": {
+                    "attributed": true,
+                    "reason": "attributed",
+                    "sponsorMemberId": "1",
+                    "code": "1e3ka8c5nd36b053",
+                    "scope": "lab-campaign",
+                    "scanId": "1"
+                },
+                "session": "0050a49a9dabacc2ee7c3502e3fb56a8bcbefd70f951e5fe95c92f690a0e0320"
+            }
+        },
+        "onboard_again": {
+            "status": 200,
+            "body": {
+                "member_id": "3",
+                "decision": {
+                    "attributed": true,
+                    "reason": "already_attributed",
+                    "sponsorMemberId": "1",
+                    "code": "1e3ka8c5nd36b053",
+                    "scope": "lab-campaign",
+                    "scanId": "1"
+                },
+                "session": "0050a49a9dabacc2ee7c3502e3fb56a8bcbefd70f951e5fe95c92f690a0e0320"
+            }
+        },
+        "unreferred_register": {
+            "status": 201,
+            "body": "\"\""
+        },
+        "unreferred_onboard": {
+            "status": 200,
+            "body": {
+                "member_id": "4",
+                "decision": {
+                    "attributed": false,
+                    "reason": "no_scan",
+                    "sponsorMemberId": null,
+                    "code": null,
+                    "scope": null,
+                    "scanId": null
+                },
+                "session": "d40ea00a494f5e8e8bbfa5b1088e5558cb92ef52dc9caddf3d94eda7eb95acb1"
+            }
+        },
+        "db": {
+            "mlm_members": [
+                {
+                    "id": 1,
+                    "user_id": 1,
+                    "sponsor_id": null,
+                    "placement_id": null,
+                    "tier": "default",
+                    "active": 1,
+                    "meta": "{\"label\":\"lab-mlm-sponsor-alpha\"}",
+                    "created_at": "2026-11-20 01:33:25",
+                    "updated_at": "2026-11-20 01:33:25"
+                },
+                {
+                    "id": 2,
+                    "user_id": 2,
+                    "sponsor_id": null,
+                    "placement_id": null,
+                    "tier": "default",
+                    "active": 1,
+                    "meta": "{\"label\":\"lab-mlm-sponsor-beta\"}",
+                    "created_at": "2026-11-20 01:33:25",
+                    "updated_at": "2026-11-20 01:33:25"
+                },
+                {
+                    "id": 3,
+                    "user_id": 3,
+                    "sponsor_id": 1,
+                    "placement_id": null,
+                    "tier": "default",
+                    "active": 1,
+                    "meta": null,
+                    "created_at": "2026-11-20 01:33:32",
+                    "updated_at": "2026-11-20 01:33:32"
+                },
+                {
+                    "id": 4,
+                    "user_id": 4,
+                    "sponsor_id": null,
+                    "placement_id": null,
+                    "tier": "default",
+                    "active": 1,
+                    "meta": null,
+                    "created_at": "2026-11-20 01:33:33",
+                    "updated_at": "2026-11-20 01:33:33"
+                }
+            ],
+            "mlm_referral_codes": [
+                {
+                    "id": 1,
+                    "code": "1e3ka8c5nd36b053",
+                    "member_id": 1,
+                    "scope": "lab-campaign",
+                    "status": "active",
+                    "expires_at": null,
+                    "revoked_at": null,
+                    "created_at": "2026-11-20 01:33:25",
+                    "updated_at": "2026-11-20 01:33:25"
+                },
+                {
+                    "id": 2,
+                    "code": "n4p60qv6rmw554wz",
+                    "member_id": 2,
+                    "scope": "lab-campaign",
+                    "status": "active",
+                    "expires_at": null,
+                    "revoked_at": null,
+                    "created_at": "2026-11-20 01:33:25",
+                    "updated_at": "2026-11-20 01:33:25"
+                }
+            ],
+            "mlm_referral_scans": [
+                {
+                    "id": 1,
+                    "code": "1e3ka8c5nd36b053",
+                    "member_id": 1,
+                    "scope": "lab-campaign",
+                    "session_hash": "e9efbcca0eb8ee161cf18353d4bef2b969d62b08282d9e336a8ad800c908244c",
+                    "context": null,
+                    "scanned_at": "2026-11-20 01:33:29"
+                },
+                {
+                    "id": 2,
+                    "code": "n4p60qv6rmw554wz",
+                    "member_id": 2,
+                    "scope": "lab-campaign",
+                    "session_hash": "e9efbcca0eb8ee161cf18353d4bef2b969d62b08282d9e336a8ad800c908244c",
+                    "context": null,
+                    "scanned_at": "2026-11-20 01:33:30"
+                }
+            ],
+            "mlm_attributions": [
+                {
+                    "id": 1,
+                    "member_id": 3,
+                    "sponsor_member_id": 1,
+                    "code": "1e3ka8c5nd36b053",
+                    "scope": "lab-campaign",
+                    "scan_id": 1,
+                    "model": "first_touch",
+                    "attributed_at": "2026-11-20 01:33:32"
+                }
+            ],
+            "mlm_sponsor_corrections": []
+        },
+        "errors": []
+    },
+    "inproc": {
+        "versions": {
+            "fancy-mlm-php": {
+                "package": "particle-academy/fancy-mlm",
+                "installed": true,
+                "version": "dev-lab-candidate",
+                "changelog": "0.5.0"
+            }
+        },
+        "scenarios": {
+            "math-unilevel": {
+                "origin": "5",
+                "rewards": [
+                    {
+                        "originMemberId": "5",
+                        "recipientMemberId": "4",
+                        "level": 1,
+                        "metric": "referral-bonus",
+                        "baseAmount": 100,
+                        "tier": "default",
+                        "tierMultiplier": 1,
+                        "levelFactor": 1,
+                        "amount": 100,
+                        "context": []
+                    },
+                    {
+                        "originMemberId": "5",
+                        "recipientMemberId": "3",
+                        "level": 2,
+                        "metric": "referral-bonus",
+                        "baseAmount": 100,
+                        "tier": "gold",
+                        "tierMultiplier": 1.5,
+                        "levelFactor": 0.5,
+                        "amount": 75,
+                        "context": []
+                    },
+                    {
+                        "originMemberId": "5",
+                        "recipientMemberId": "2",
+                        "level": 3,
+                        "metric": "referral-bonus",
+                        "baseAmount": 100,
+                        "tier": "silver",
+                        "tierMultiplier": 1.25,
+                        "levelFactor": 0.25,
+                        "amount": 31.25,
+                        "context": []
+                    }
+                ],
+                "ledger": [
+                    {
+                        "origin_member_id": "5",
+                        "recipient_member_id": "4",
+                        "level": 1,
+                        "tier": "default",
+                        "amount_cents": 10000
+                    },
+                    {
+                        "origin_member_id": "5",
+                        "recipient_member_id": "3",
+                        "level": 2,
+                        "tier": "gold",
+                        "amount_cents": 7500
+                    },
+                    {
+                        "origin_member_id": "5",
+                        "recipient_member_id": "2",
+                        "level": 3,
+                        "tier": "silver",
+                        "amount_cents": 3125
+                    }
+                ],
+                "chain": [
+                    "4",
+                    "3",
+                    "2",
+                    "1"
+                ]
+            },
+            "math-compression": {
+                "origin": "5",
+                "rewards": [
+                    {
+                        "originMemberId": "5",
+                        "recipientMemberId": "3",
+                        "level": 1,
+                        "metric": "referral-bonus",
+                        "baseAmount": 100,
+                        "tier": "gold",
+                        "tierMultiplier": 1.5,
+                        "levelFactor": 1,
+                        "amount": 150,
+                        "context": []
+                    },
+                    {
+                        "originMemberId": "5",
+                        "recipientMemberId": "2",
+                        "level": 2,
+                        "metric": "referral-bonus",
+                        "baseAmount": 100,
+                        "tier": "default",
+                        "tierMultiplier": 1,
+                        "levelFactor": 0.5,
+                        "amount": 50,
+                        "context": []
+                    },
+                    {
+                        "originMemberId": "5",
+                        "recipientMemberId": "1",
+                        "level": 3,
+                        "metric": "referral-bonus",
+                        "baseAmount": 100,
+                        "tier": "default",
+                        "tierMultiplier": 1,
+                        "levelFactor": 0.25,
+                        "amount": 25,
+                        "context": []
+                    }
+                ],
+                "ledger": [
+                    {
+                        "origin_member_id": "5",
+                        "recipient_member_id": "3",
+                        "level": 1,
+                        "tier": "gold",
+                        "amount_cents": 15000
+                    },
+                    {
+                        "origin_member_id": "5",
+                        "recipient_member_id": "2",
+                        "level": 2,
+                        "tier": "default",
+                        "amount_cents": 5000
+                    },
+                    {
+                        "origin_member_id": "5",
+                        "recipient_member_id": "1",
+                        "level": 3,
+                        "tier": "default",
+                        "amount_cents": 2500
+                    }
+                ],
+                "chain": [
+                    "4",
+                    "3",
+                    "2",
+                    "1"
+                ]
+            },
+            "math-no-compression": {
+                "origin": "3",
+                "rewards": [],
+                "ledger": [],
+                "chain": [
+                    "2",
+                    "1"
+                ]
+            },
+            "math-binary": {
+                "origin": "4",
+                "rewards": [
+                    {
+                        "originMemberId": "4",
+                        "recipientMemberId": "3",
+                        "level": 1,
+                        "metric": "referral-bonus",
+                        "baseAmount": 100,
+                        "tier": "default",
+                        "tierMultiplier": 1,
+                        "levelFactor": 1,
+                        "amount": 100,
+                        "context": []
+                    },
+                    {
+                        "originMemberId": "4",
+                        "recipientMemberId": "2",
+                        "level": 2,
+                        "metric": "referral-bonus",
+                        "baseAmount": 100,
+                        "tier": "gold",
+                        "tierMultiplier": 1.5,
+                        "levelFactor": 0.5,
+                        "amount": 75,
+                        "context": []
+                    }
+                ],
+                "ledger": [
+                    {
+                        "origin_member_id": "4",
+                        "recipient_member_id": "3",
+                        "level": 1,
+                        "tier": "default",
+                        "amount_cents": 10000
+                    },
+                    {
+                        "origin_member_id": "4",
+                        "recipient_member_id": "2",
+                        "level": 2,
+                        "tier": "gold",
+                        "amount_cents": 7500
+                    }
+                ],
+                "placement": [
+                    "3",
+                    "2"
+                ],
+                "enroller": "1"
+            },
+            "math-matrix": {
+                "origin": "3",
+                "rewards": [
+                    {
+                        "originMemberId": "3",
+                        "recipientMemberId": "2",
+                        "level": 1,
+                        "metric": "referral-bonus",
+                        "baseAmount": 100,
+                        "tier": "default",
+                        "tierMultiplier": 1,
+                        "levelFactor": 1,
+                        "amount": 100,
+                        "context": []
+                    },
+                    {
+                        "originMemberId": "3",
+                        "recipientMemberId": "1",
+                        "level": 2,
+                        "metric": "referral-bonus",
+                        "baseAmount": 100,
+                        "tier": "silver",
+                        "tierMultiplier": 1.25,
+                        "levelFactor": 0.5,
+                        "amount": 62.5,
+                        "context": []
+                    }
+                ],
+                "ledger": [
+                    {
+                        "origin_member_id": "3",
+                        "recipient_member_id": "2",
+                        "level": 1,
+                        "tier": "default",
+                        "amount_cents": 10000
+                    },
+                    {
+                        "origin_member_id": "3",
+                        "recipient_member_id": "1",
+                        "level": 2,
+                        "tier": "silver",
+                        "amount_cents": 6250
+                    }
+                ],
+                "chain": [
+                    "2",
+                    "1"
+                ]
+            },
+            "math-no-base": {
+                "zero": [],
+                "negative": [],
+                "unknown": [],
+                "ledger_rows": 0
+            },
+            "attr-window": {
+                "sponsor": "1",
+                "scans": [
+                    "recorded",
+                    "recorded"
+                ],
+                "outside": {
+                    "attributed": false,
+                    "reason": "no_scan",
+                    "sponsorMemberId": null,
+                    "code": null,
+                    "scope": null,
+                    "scanId": null
+                },
+                "inside": {
+                    "attributed": true,
+                    "reason": "attributed",
+                    "sponsorMemberId": "1",
+                    "code": "5z5hyh93y59nbfpb",
+                    "scope": "lab-campaign",
+                    "scanId": "2"
+                }
+            },
+            "attr-revoked": {
+                "revoked": true,
+                "decision": {
+                    "attributed": false,
+                    "reason": "code_inactive",
+                    "sponsorMemberId": null,
+                    "code": null,
+                    "scope": null,
+                    "scanId": null
+                },
+                "sponsor_after": null,
+                "scan_after_revoke": "code_inactive"
+            },
+            "attr-self": {
+                "decision": {
+                    "attributed": false,
+                    "reason": "self_referral",
+                    "sponsorMemberId": null,
+                    "code": null,
+                    "scope": null,
+                    "scanId": null
+                },
+                "sponsor_after": null
+            },
+            "perm-facade": {
+                "a": "1",
+                "again_same": null,
+                "change": "FancyMlm\\Attribution\\Exceptions\\SponsorImmutable: fancy-mlm: sponsor_id is permanent. Member 3 is sponsored by 1; refusing to change it to 2.",
+                "sponsor_after": "1"
+            },
+            "perm-model": {
+                "a": "1",
+                "change": "FancyMlm\\Attribution\\Exceptions\\SponsorImmutable: fancy-mlm: sponsor_id is permanent. Member 3 is sponsored by 1; refusing to change it to 2.",
+                "clear": "FancyMlm\\Attribution\\Exceptions\\SponsorImmutable: fancy-mlm: sponsor_id is permanent. Member 3 is sponsored by 1; refusing to change it to null.",
+                "sponsor_after": "1"
+            },
+            "perm-trigger": {
+                "a": "1",
+                "b": "2",
+                "change": "Illuminate\\Database\\QueryException: SQLSTATE[23000]: Integrity constraint violation: 19 fancy-mlm: sponsor_id is permanent (Connection: sqlite, Database: :memory:, SQL: update \"mlm_members\" set \"sponsor_id\" = 2 where \"id\" = 3)",
+                "clear": "Illuminate\\Database\\QueryException: SQLSTATE[23000]: Integrity constraint violation: 19 fancy-mlm: sponsor_id is permanent (Connection: sqlite, Database: :memory:, SQL: update \"mlm_members\" set \"sponsor_id\" = ? where \"id\" = 3)",
+                "sponsor_after": "1",
+                "first_set": null,
+                "first_set_after": "1"
+            },
+            "perm-self-cycle": {
+                "self": "FancyMlm\\Attribution\\Exceptions\\SelfReferral: fancy-mlm: member 3 cannot sponsor themselves.",
+                "cycle": "FancyMlm\\Attribution\\Exceptions\\SponsorCycle: fancy-mlm: 2 is already in 1's downline; sponsoring would create a cycle.",
+                "self_raw": "Illuminate\\Database\\QueryException: SQLSTATE[23000]: Integrity constraint violation: 19 fancy-mlm: sponsor_id cannot be the member itself (Connection: sqlite, Database: :memory:, SQL: update \"mlm_members\" set \"sponsor_id\" = 3 where \"id\" = 3)",
+                "top_after": null,
+                "loner_after": null
+            },
+            "corr-default-deny": {
+                "allows_anything_else": true,
+                "threw": "FancyMlm\\Attribution\\Exceptions\\CorrectionUnauthorized: fancy-mlm: not authorized to correct the sponsor of member 3.",
+                "a": "1",
+                "sponsor_after": "1",
+                "audit_rows": 0
+            },
+            "corr-non-admin": {
+                "threw": "FancyMlm\\Attribution\\Exceptions\\CorrectionUnauthorized: fancy-mlm: not authorized to correct the sponsor of member 3.",
+                "a": "1",
+                "sponsor_after": "1",
+                "audit_rows": 0
+            },
+            "corr-admin": {
+                "a": "1",
+                "b": "2",
+                "m": "3",
+                "actor": "user:1",
+                "returned": {
+                    "member": "3",
+                    "from": "1",
+                    "to": "2",
+                    "reason": "Support ticket 42: signed up through the wrong link",
+                    "actor": "user:1"
+                },
+                "sponsor_after": "2",
+                "audit": [
+                    {
+                        "member_id": "3",
+                        "from_sponsor_id": "1",
+                        "to_sponsor_id": "2",
+                        "reason": "Support ticket 42: signed up through the wrong link",
+                        "actor_id": "user:1"
+                    }
+                ],
+                "listed": 1,
+                "events": [
+                    {
+                        "member": "3",
+                        "from": "1",
+                        "to": "2"
+                    }
+                ]
+            },
+            "corr-rollback": {
+                "threw": "RuntimeException: lab: the surrounding work failed",
+                "a": "1",
+                "sponsor_after": "1",
+                "audit_rows": 0,
+                "events": []
+            },
+            "corr-validation": {
+                "no_reason": "FancyMlm\\Attribution\\Exceptions\\InvalidInput: A sponsor correction needs a reason.",
+                "no_actor": "FancyMlm\\Attribution\\Exceptions\\InvalidInput: A sponsor correction names the actor who made it.",
+                "same_sponsor": "FancyMlm\\Attribution\\Exceptions\\InvalidInput: Member 3 is already sponsored by 1.",
+                "no_sponsor_yet": "FancyMlm\\Attribution\\Exceptions\\InvalidInput: Member 4 has no sponsor to correct; set one with assignSponsor().",
+                "to_self": "FancyMlm\\Attribution\\Exceptions\\SelfReferral: fancy-mlm: member 3 cannot sponsor themselves.",
+                "audit_rows": 0
+            },
+            "corr-append-only": {
+                "update": "Illuminate\\Database\\QueryException: SQLSTATE[23000]: Integrity constraint violation: 19 fancy-mlm: sponsor corrections are append-only (Connection: sqlite, Database: :memory:, SQL: update \"mlm_sponsor_corrections\" set \"reason\" = rewritten)",
+                "delete": "Illuminate\\Database\\QueryException: SQLSTATE[23000]: Integrity constraint violation: 19 fancy-mlm: sponsor corrections are append-only (Connection: sqlite, Database: :memory:, SQL: delete from \"mlm_sponsor_corrections\")",
+                "replay": "Illuminate\\Database\\QueryException: SQLSTATE[23000]: Integrity constraint violation: 19 fancy-mlm: sponsor_id is permanent (Connection: sqlite, Database: :memory:, SQL: update \"mlm_members\" set \"sponsor_id\" = 1 where \"id\" = 3)",
+                "b": "2",
+                "sponsor_after": "2",
+                "audit_rows": 1,
+                "reason_after": "Support ticket 44"
+            },
+            "privacy-hash-keyed": {
+                "stored": "d4e2a12fc2f6e805d4ae902b570cb90cb6d19b921c97b68938aed9a548ba5572",
+                "keyed": "d4e2a12fc2f6e805d4ae902b570cb90cb6d19b921c97b68938aed9a548ba5572",
+                "other_key": "636011bd7712b3102920db2921ffc7c126397c162dc9d3a2c8b6b8e95e431ccb",
+                "unkeyed": "68445178fa79c591663d740bd0412d29d0b0d4212f5af4612f8b9a133f016be1",
+                "raw": "lab-raw-session-token",
+                "columns": [
+                    "id",
+                    "code",
+                    "member_id",
+                    "scope",
+                    "session_hash",
+                    "context",
+                    "scanned_at"
+                ]
+            },
+            "retention-refuses": {
+                "exit": 0,
+                "output": "Pruned 1 referral scan(s) older than 10 day(s).",
+                "scans_after": 0,
+                "window_days": 30
+            },
+            "retention-prunes": {
+                "attributed": true,
+                "exit": 0,
+                "scans_after": 1,
+                "attributions_after": 1
+            }
+        },
+        "errors": []
+    },
+    "errors": []
+}

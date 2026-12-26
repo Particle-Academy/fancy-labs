@@ -1,0 +1,694 @@
+{
+ "steps": [
+  {
+   "name": "opens",
+   "ok": true,
+   "ms": 289,
+   "blocks": [
+    "host:acme:totals"
+   ],
+   "totals": "b_mwlq71ib0001e9g2",
+   "removeDisabled": true,
+   "offeredAgain": false,
+   "handles": {
+    "builder": true,
+    "list": true,
+    "preview": true
+   }
+  },
+  {
+   "name": "page",
+   "ok": true,
+   "ms": 2059,
+   "page": {
+    "size": "a4",
+    "header": {
+     "left": "Acme Engines Ltd",
+     "right": "Quote {{ quote.number }}"
+    },
+    "footer": {
+     "center": "Page {page} of {pages}"
+    }
+   }
+  },
+  {
+   "name": "blocks",
+   "ok": true,
+   "ms": 3214,
+   "ids": {
+    "totals": "b_mwlq71ib0001e9g2",
+    "heading": "b_mwlq73pm0012qmzi",
+    "text": "b_mwlq74ax001ctwsc",
+    "image": "b_mwlq75og0031tmz2"
+   }
+  },
+  {
+   "name": "repeat",
+   "ok": true,
+   "ms": 3265,
+   "inRepeat": [
+    "heading",
+    "text"
+   ]
+  },
+  {
+   "name": "keyboard-move",
+   "ok": true,
+   "ms": 409,
+   "before": [
+    "host:acme:totals",
+    "heading",
+    "text",
+    "image",
+    "repeat"
+   ],
+   "after": [
+    "heading",
+    "text",
+    "image",
+    "repeat",
+    "host:acme:totals"
+   ]
+  },
+  {
+   "name": "exact-preview",
+   "ok": true,
+   "ms": 5512,
+   "mode": "exact",
+   "previews": 2,
+   "count": 3,
+   "key": "225ca2e3306f3b80b2e6084cbbcee5419ef54f9f8255b8e4fa3c21371ffdac1f",
+   "hashes": [
+    "7ffd7e980f4c7258a8bac9f3b5b4d0749acb3b4323ac37295b8c514d84c2ff94",
+    "fa4cc5ca79d791e57a7a4bb415575f1f6930ee2bc768870d6d04392c10643624",
+    "1023ac74452a4b47efec3ef2e1df02a675fc2c290618cd04517651effc575604"
+   ],
+   "shown": 3
+  },
+  {
+   "name": "pending",
+   "ok": true,
+   "ms": 1438,
+   "before": {
+    "changes": 126,
+    "accent": "#1F4E79"
+   },
+   "whileStaged": {
+    "changes": 126,
+    "accent": "#1F4E79"
+   },
+   "afterReject": {
+    "changes": 126,
+    "hasBreakNode": false
+   },
+   "afterAccept": {
+    "changes": 127,
+    "accent": "#AA3300",
+    "hasBreakNode": false
+   },
+   "accepted": [
+    "agent-accent"
+   ],
+   "rejected": [
+    "agent-break"
+   ]
+  },
+  {
+   "name": "verify",
+   "ok": true,
+   "ms": 296,
+   "status": 200,
+   "count": 3,
+   "previewCount": 3,
+   "pages": [
+    "b5386c8237703a1ddb38a986738c06e331ad442313455e5cd274bc203c065a12",
+    "5c338c11f737a41dc36453f736f569398cae93a6d0cd947978afb59832dbabcc",
+    "2830f02cdbc2653c4c8b821d50530af67ba87186f33f2f5dd06c2d725f426bc7"
+   ],
+   "previewPages": [
+    "b5386c8237703a1ddb38a986738c06e331ad442313455e5cd274bc203c065a12",
+    "5c338c11f737a41dc36453f736f569398cae93a6d0cd947978afb59832dbabcc",
+    "2830f02cdbc2653c4c8b821d50530af67ba87186f33f2f5dd06c2d725f426bc7"
+   ],
+   "inspect": {
+    "ok": true,
+    "issues": []
+   },
+   "error": null
+  },
+  {
+   "name": "reopen",
+   "ok": true,
+   "ms": 2740,
+   "changes": 0,
+   "drift": false,
+   "identical": true
+  }
+ ],
+ "observations": {
+  "template": {
+   "fancyTemplate": 1,
+   "writer": "fine-print",
+   "variables": {
+    "quote": {
+     "type": "object",
+     "required": true,
+     "properties": {
+      "number": {
+       "type": "string",
+       "required": true,
+       "description": "Quote number",
+       "example": "Q-1001"
+      },
+      "total": {
+       "type": "string",
+       "required": true,
+       "description": "Quote total",
+       "example": "1,250.00"
+      }
+     }
+    },
+    "customer": {
+     "type": "object",
+     "required": true,
+     "properties": {
+      "name": {
+       "type": "string",
+       "required": true,
+       "description": "Customer name",
+       "example": "Ada Lovelace"
+      }
+     }
+    },
+    "lines": {
+     "type": "array",
+     "required": true,
+     "description": "Line items",
+     "items": {
+      "type": "object",
+      "properties": {
+       "title": {
+        "type": "string",
+        "required": true,
+        "description": "Title",
+        "example": "Engine"
+       },
+       "body": {
+        "type": "string",
+        "required": true,
+        "description": "Description",
+        "example": "One analytical engine."
+       },
+       "amount": {
+        "type": "string",
+        "required": true,
+        "description": "Amount",
+        "example": "100.00"
+       }
+      }
+     }
+    }
+   },
+   "editor": {
+    "kind": "fancy-template-ui",
+    "version": 1,
+    "tree": {
+     "nodes": {
+      "b_mwlq71ib0001e9g2": {
+       "id": "b_mwlq71ib0001e9g2",
+       "type": "host:acme:totals",
+       "parent": null,
+       "order": "VVVVVV",
+       "props": {
+        "label": "Total"
+       },
+       "cache": [
+        {
+         "type": "paragraph",
+         "align": "right",
+         "runs": [
+          {
+           "text": "Total: ",
+           "bold": true
+          },
+          {
+           "text": "{{ quote.total }}",
+           "bold": true
+          }
+         ]
+        }
+       ]
+      },
+      "b_mwlq73pm0012qmzi": {
+       "id": "b_mwlq73pm0012qmzi",
+       "type": "heading",
+       "parent": null,
+       "order": "VV",
+       "props": {
+        "level": 2,
+        "runs": [
+         {
+          "text": "Quote "
+         },
+         {
+          "field": "quote.number"
+         }
+        ]
+       }
+      },
+      "b_mwlq74ax001ctwsc": {
+       "id": "b_mwlq74ax001ctwsc",
+       "type": "text",
+       "parent": null,
+       "order": "VVV",
+       "props": {
+        "paras": [
+         {
+          "type": "paragraph",
+          "runs": [
+           {
+            "text": "Dear "
+           },
+           {
+            "field": "customer.name"
+           },
+           {
+            "text": ", here is the quote you asked for. {{ not a field }}"
+           }
+          ]
+         }
+        ]
+       }
+      },
+      "b_mwlq75og0031tmz2": {
+       "id": "b_mwlq75og0031tmz2",
+       "type": "image",
+       "parent": null,
+       "order": "VVVV",
+       "props": {
+        "widthPx": 48,
+        "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==",
+        "heightPx": 48,
+        "name": "seal.png"
+       }
+      },
+      "b_mwlq766y0034e9xx": {
+       "id": "b_mwlq766y0034e9xx",
+       "type": "repeat",
+       "parent": null,
+       "order": "VVVVV",
+       "props": {
+        "list": "lines",
+        "pageEach": true
+       }
+      },
+      "b_mwlq76h5003b0z14": {
+       "id": "b_mwlq76h5003b0z14",
+       "type": "heading",
+       "parent": "b_mwlq766y0034e9xx",
+       "order": "V",
+       "props": {
+        "level": 2,
+        "runs": [
+         {
+          "field": "item.title"
+         }
+        ]
+       }
+      },
+      "b_mwlq777a003inq9x": {
+       "id": "b_mwlq777a003inq9x",
+       "type": "text",
+       "parent": "b_mwlq766y0034e9xx",
+       "order": "VV",
+       "props": {
+        "paras": [
+         {
+          "type": "paragraph",
+          "runs": [
+           {
+            "field": "item.body"
+           },
+           {
+            "text": " Amount: "
+           },
+           {
+            "field": "item.amount"
+           }
+          ]
+         }
+        ]
+       }
+      }
+     }
+    },
+    "page": {
+     "size": "a4",
+     "orientation": "portrait",
+     "margins": {
+      "top": 72,
+      "right": 72,
+      "bottom": 72,
+      "left": 72
+     },
+     "accent": "#AA3300",
+     "implicit": [
+      "orientation",
+      "margins"
+     ],
+     "header": {
+      "left": [
+       {
+        "text": "Acme Engines Ltd"
+       }
+      ],
+      "right": [
+       {
+        "text": "Quote "
+       },
+       {
+        "field": "quote.number"
+       }
+      ]
+     },
+     "footer": {
+      "center": [
+       {
+        "text": "Page "
+       },
+       {
+        "page": "page"
+       },
+       {
+        "text": " of "
+       },
+       {
+        "page": "pages"
+       }
+      ]
+     }
+    },
+    "docExtra": {
+     "blocks": null
+    }
+   },
+   "document": {
+    "blocks": [
+     {
+      "type": "heading",
+      "level": 2,
+      "runs": [
+       {
+        "text": "Quote ",
+        "color": "#AA3300"
+       },
+       {
+        "text": "{{ quote.number }}",
+        "color": "#AA3300"
+       }
+      ]
+     },
+     {
+      "type": "paragraph",
+      "runs": [
+       {
+        "text": "Dear "
+       },
+       {
+        "text": "{{ customer.name }}"
+       },
+       {
+        "text": ", here is the quote you asked for. {{ \"{{\" }} not a field }}"
+       }
+      ]
+     },
+     {
+      "type": "image",
+      "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==",
+      "widthPx": 48,
+      "heightPx": 48
+     },
+     {
+      "$each": "lines",
+      "$as": "item",
+      "$spread": true,
+      "$value": [
+       {
+        "$if": "!$first",
+        "type": "pageBreak"
+       },
+       {
+        "type": "heading",
+        "level": 2,
+        "runs": [
+         {
+          "text": "{{ item.title }}",
+          "color": "#AA3300"
+         }
+        ]
+       },
+       {
+        "type": "paragraph",
+        "runs": [
+         {
+          "text": "{{ item.body }}"
+         },
+         {
+          "text": " Amount: "
+         },
+         {
+          "text": "{{ item.amount }}"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "paragraph",
+      "align": "right",
+      "runs": [
+       {
+        "text": "Total: ",
+        "bold": true
+       },
+       {
+        "text": "{{ quote.total }}",
+        "bold": true
+       }
+      ]
+     }
+    ],
+    "page": {
+     "size": "a4",
+     "header": {
+      "left": "Acme Engines Ltd",
+      "right": "Quote {{ quote.number }}"
+     },
+     "footer": {
+      "center": "Page {page} of {pages}"
+     }
+    }
+   }
+  },
+  "data": {
+   "customer": {
+    "name": "Ada Lovelace"
+   },
+   "quote": {
+    "number": "Q-2042",
+    "total": "3,600.00"
+   },
+   "lines": [
+    {
+     "title": "Difference engine",
+     "body": "A calculating machine for polynomial tables.",
+     "amount": "1,200.00"
+    },
+    {
+     "title": "Analytical engine",
+     "body": "A general-purpose machine with a mill and a store.",
+     "amount": "2,000.00"
+    },
+    {
+     "title": "Installation",
+     "body": "Delivery, assembly and a week of training.",
+     "amount": "400.00"
+    }
+   ]
+  },
+  "verify": {
+   "inspect": {
+    "ok": true,
+    "issues": []
+   },
+   "count": 3,
+   "pages": [
+    "b5386c8237703a1ddb38a986738c06e331ad442313455e5cd274bc203c065a12",
+    "5c338c11f737a41dc36453f736f569398cae93a6d0cd947978afb59832dbabcc",
+    "2830f02cdbc2653c4c8b821d50530af67ba87186f33f2f5dd06c2d725f426bc7"
+   ],
+   "document": {
+    "blocks": [
+     {
+      "type": "heading",
+      "level": 2,
+      "runs": [
+       {
+        "text": "Quote ",
+        "color": "#AA3300"
+       },
+       {
+        "text": "Q-2042",
+        "color": "#AA3300"
+       }
+      ]
+     },
+     {
+      "type": "paragraph",
+      "runs": [
+       {
+        "text": "Dear "
+       },
+       {
+        "text": "Ada Lovelace"
+       },
+       {
+        "text": ", here is the quote you asked for. {{ not a field }}"
+       }
+      ]
+     },
+     {
+      "type": "image",
+      "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==",
+      "widthPx": 48,
+      "heightPx": 48
+     },
+     {
+      "type": "heading",
+      "level": 2,
+      "runs": [
+       {
+        "text": "Difference engine",
+        "color": "#AA3300"
+       }
+      ]
+     },
+     {
+      "type": "paragraph",
+      "runs": [
+       {
+        "text": "A calculating machine for polynomial tables."
+       },
+       {
+        "text": " Amount: "
+       },
+       {
+        "text": "1,200.00"
+       }
+      ]
+     },
+     {
+      "type": "pageBreak"
+     },
+     {
+      "type": "heading",
+      "level": 2,
+      "runs": [
+       {
+        "text": "Analytical engine",
+        "color": "#AA3300"
+       }
+      ]
+     },
+     {
+      "type": "paragraph",
+      "runs": [
+       {
+        "text": "A general-purpose machine with a mill and a store."
+       },
+       {
+        "text": " Amount: "
+       },
+       {
+        "text": "2,000.00"
+       }
+      ]
+     },
+     {
+      "type": "pageBreak"
+     },
+     {
+      "type": "heading",
+      "level": 2,
+      "runs": [
+       {
+        "text": "Installation",
+        "color": "#AA3300"
+       }
+      ]
+     },
+     {
+      "type": "paragraph",
+      "runs": [
+       {
+        "text": "Delivery, assembly and a week of training."
+       },
+       {
+        "text": " Amount: "
+       },
+       {
+        "text": "400.00"
+       }
+      ]
+     },
+     {
+      "type": "paragraph",
+      "align": "right",
+      "runs": [
+       {
+        "text": "Total: ",
+        "bold": true
+       },
+       {
+        "text": "3,600.00",
+        "bold": true
+       }
+      ]
+     }
+    ],
+    "page": {
+     "size": "a4",
+     "header": {
+      "left": "Acme Engines Ltd",
+      "right": "Quote Q-2042"
+     },
+     "footer": {
+      "center": "Page {page} of {pages}"
+     }
+    }
+   },
+   "versions": {
+    "fancy-template": "v0.5.0",
+    "fine-print": "v0.8.0"
+   }
+  }
+ },
+ "coverage": {
+  "packages": [
+   "@particle-academy/fancy-doc-commons",
+   "@particle-academy/fancy-expr",
+   "@particle-academy/fancy-file-commons",
+   "@particle-academy/fancy-template",
+   "@particle-academy/fancy-template-ui",
+   "@particle-academy/react-fancy"
+  ],
+  "scripts": 1,
+  "unmapped": []
+ },
+ "errors": [],
+ "console": [],
+ "browser": "159.0.8154.6",
+ "timing": {
+  "total_ms": 24122
+ }
+}

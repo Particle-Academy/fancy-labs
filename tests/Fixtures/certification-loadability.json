@@ -1,0 +1,3277 @@
+{
+  "about": "Public metadata only, read-only snapshot. All 1065 relations remain checked. Six headless npm dependency claims are corrected by execution entrypoint, not by a per-package exception. Historical null-reference absence is UNPROVEN. Eight other impossible paths remain explicit refusals.",
+  "snapshot_at": "2026-12-22T07:53:35+00:00",
+  "tests": {
+    "71": {
+      "id": 71,
+      "slug": "copilot-content-reaction-v1",
+      "lab": "sites",
+      "kind": "copilot",
+      "lanes": [
+        {
+          "runtime": "php",
+          "builder": "reference",
+          "model": null,
+          "reference": "copilot-v1"
+        }
+      ]
+    },
+    "87": {
+      "id": 87,
+      "slug": "cowork-laravel-v2",
+      "lab": "sites",
+      "kind": "cowork",
+      "lanes": [
+        {
+          "runtime": "php",
+          "builder": "reference",
+          "model": null,
+          "reference": "cowork-v1"
+        }
+      ]
+    },
+    "88": {
+      "id": 88,
+      "slug": "cowork-node-v1",
+      "lab": "sites",
+      "kind": "cowork",
+      "lanes": [
+        {
+          "runtime": "php",
+          "builder": "reference",
+          "model": null,
+          "reference": "cowork-v1"
+        }
+      ]
+    },
+    "27": {
+      "id": 27,
+      "slug": "saas-landing-site",
+      "lab": "sites",
+      "kind": "page",
+      "lanes": [
+        {
+          "runtime": "php",
+          "builder": "model",
+          "model": "claude-sonnet-5",
+          "reference": null
+        },
+        {
+          "runtime": "php",
+          "builder": "model",
+          "model": "claude-sonnet-5-5",
+          "reference": null
+        },
+        {
+          "runtime": "php",
+          "builder": "model",
+          "model": "claude-opus-5-5",
+          "reference": null
+        },
+        {
+          "runtime": "php",
+          "builder": "model",
+          "model": "claude-haiku-5-5",
+          "reference": null
+        },
+        {
+          "runtime": "php",
+          "builder": "model",
+          "model": "claude-fable-5-2",
+          "reference": null
+        }
+      ]
+    },
+    "29": {
+      "id": 29,
+      "slug": "law-firm-site",
+      "lab": "sites",
+      "kind": "page",
+      "lanes": [
+        {
+          "runtime": "php",
+          "builder": "model",
+          "model": "claude-sonnet-5",
+          "reference": null
+        },
+        {
+          "runtime": "php",
+          "builder": "model",
+          "model": "claude-sonnet-5-5",
+          "reference": null
+        },
+        {
+          "runtime": "php",
+          "builder": "model",
+          "model": "claude-opus-5-5",
+          "reference": null
+        },
+        {
+          "runtime": "php",
+          "builder": "model",
+          "model": "claude-haiku-5-5",
+          "reference": null
+        },
+        {
+          "runtime": "php",
+          "builder": "model",
+          "model": "claude-fable-5-2",
+          "reference": null
+        }
+      ]
+    },
+    "33": {
+      "id": 33,
+      "slug": "restaurant-menu-site",
+      "lab": "sites",
+      "kind": "page",
+      "lanes": [
+        {
+          "runtime": "php",
+          "builder": "model",
+          "model": "claude-sonnet-5",
+          "reference": null
+        },
+        {
+          "runtime": "php",
+          "builder": "model",
+          "model": "claude-sonnet-5-5",
+          "reference": null
+        },
+        {
+          "runtime": "php",
+          "builder": "model",
+          "model": "claude-opus-5-5",
+          "reference": null
+        },
+        {
+          "runtime": "php",
+          "builder": "model",
+          "model": "claude-haiku-5-5",
+          "reference": null
+        },
+        {
+          "runtime": "php",
+          "builder": "model",
+          "model": "claude-fable-5-2",
+          "reference": null
+        }
+      ]
+    },
+    "37": {
+      "id": 37,
+      "slug": "fitness-studio-site",
+      "lab": "sites",
+      "kind": "page",
+      "lanes": [
+        {
+          "runtime": "php",
+          "builder": "model",
+          "model": "claude-sonnet-5",
+          "reference": null
+        },
+        {
+          "runtime": "php",
+          "builder": "model",
+          "model": "claude-sonnet-5-5",
+          "reference": null
+        },
+        {
+          "runtime": "php",
+          "builder": "model",
+          "model": "claude-opus-5-5",
+          "reference": null
+        },
+        {
+          "runtime": "php",
+          "builder": "model",
+          "model": "claude-haiku-5-5",
+          "reference": null
+        },
+        {
+          "runtime": "php",
+          "builder": "model",
+          "model": "claude-fable-5-2",
+          "reference": null
+        }
+      ]
+    },
+    "39": {
+      "id": 39,
+      "slug": "saas-landing-site-images-v1",
+      "lab": "sites",
+      "kind": "page",
+      "lanes": [
+        {
+          "runtime": "php",
+          "builder": "model",
+          "model": "claude-sonnet-5",
+          "reference": null
+        },
+        {
+          "runtime": "php",
+          "builder": "reference",
+          "model": null,
+          "reference": "premium-v3"
+        },
+        {
+          "runtime": "php",
+          "builder": "reference",
+          "model": null,
+          "reference": "plain-v3"
+        },
+        {
+          "runtime": "php",
+          "builder": "reference",
+          "model": null,
+          "reference": "mobile-overflow-v3"
+        },
+        {
+          "runtime": "php",
+          "builder": "reference",
+          "model": null,
+          "reference": "low-contrast-v3"
+        },
+        {
+          "runtime": "php",
+          "builder": "reference",
+          "model": null,
+          "reference": "invented-fact-v3"
+        },
+        {
+          "runtime": "php",
+          "builder": "reference",
+          "model": null,
+          "reference": "missing-fact-v3"
+        },
+        {
+          "runtime": "php",
+          "builder": "reference",
+          "model": null,
+          "reference": "broken-hierarchy-v3"
+        },
+        {
+          "runtime": "php",
+          "builder": "reference",
+          "model": null,
+          "reference": "missing-alt-v3"
+        }
+      ]
+    },
+    "40": {
+      "id": 40,
+      "slug": "bakery-local-site-images-v1",
+      "lab": "sites",
+      "kind": "page",
+      "lanes": [
+        {
+          "runtime": "php",
+          "builder": "model",
+          "model": "claude-sonnet-5",
+          "reference": null
+        },
+        {
+          "runtime": "php",
+          "builder": "model",
+          "model": "claude-sonnet-5-5",
+          "reference": null
+        },
+        {
+          "runtime": "php",
+          "builder": "model",
+          "model": "claude-opus-5-5",
+          "reference": null
+        },
+        {
+          "runtime": "php",
+          "builder": "model",
+          "model": "claude-haiku-5-5",
+          "reference": null
+        },
+        {
+          "runtime": "php",
+          "builder": "model",
+          "model": "claude-fable-5-2",
+          "reference": null
+        }
+      ]
+    },
+    "41": {
+      "id": 41,
+      "slug": "law-firm-site-images-v1",
+      "lab": "sites",
+      "kind": "page",
+      "lanes": [
+        {
+          "runtime": "php",
+          "builder": "model",
+          "model": "claude-sonnet-5",
+          "reference": null
+        },
+        {
+          "runtime": "php",
+          "builder": "model",
+          "model": "claude-sonnet-5-5",
+          "reference": null
+        },
+        {
+          "runtime": "php",
+          "builder": "model",
+          "model": "claude-opus-5-5",
+          "reference": null
+        },
+        {
+          "runtime": "php",
+          "builder": "model",
+          "model": "claude-haiku-5-5",
+          "reference": null
+        },
+        {
+          "runtime": "php",
+          "builder": "model",
+          "model": "claude-fable-5-2",
+          "reference": null
+        }
+      ]
+    },
+    "44": {
+      "id": 44,
+      "slug": "app-launch-site-images-v1",
+      "lab": "sites",
+      "kind": "page",
+      "lanes": [
+        {
+          "runtime": "php",
+          "builder": "model",
+          "model": "claude-sonnet-5",
+          "reference": null
+        },
+        {
+          "runtime": "php",
+          "builder": "model",
+          "model": "claude-sonnet-5-5",
+          "reference": null
+        },
+        {
+          "runtime": "php",
+          "builder": "model",
+          "model": "claude-opus-5-5",
+          "reference": null
+        },
+        {
+          "runtime": "php",
+          "builder": "model",
+          "model": "claude-haiku-5-5",
+          "reference": null
+        },
+        {
+          "runtime": "php",
+          "builder": "model",
+          "model": "claude-fable-5-2",
+          "reference": null
+        }
+      ]
+    },
+    "48": {
+      "id": 48,
+      "slug": "consultancy-site-images-v1",
+      "lab": "sites",
+      "kind": "page",
+      "lanes": [
+        {
+          "runtime": "php",
+          "builder": "model",
+          "model": "claude-sonnet-5",
+          "reference": null
+        },
+        {
+          "runtime": "php",
+          "builder": "model",
+          "model": "claude-sonnet-5-5",
+          "reference": null
+        },
+        {
+          "runtime": "php",
+          "builder": "model",
+          "model": "claude-opus-5-5",
+          "reference": null
+        },
+        {
+          "runtime": "php",
+          "builder": "model",
+          "model": "claude-haiku-5-5",
+          "reference": null
+        },
+        {
+          "runtime": "php",
+          "builder": "model",
+          "model": "claude-fable-5-2",
+          "reference": null
+        }
+      ]
+    },
+    "51": {
+      "id": 51,
+      "slug": "saas-landing-kit-v1",
+      "lab": "sites",
+      "kind": "site",
+      "lanes": [
+        {
+          "runtime": "php",
+          "builder": "reference",
+          "model": null,
+          "reference": "kit-v1"
+        }
+      ]
+    },
+    "53": {
+      "id": 53,
+      "slug": "law-firm-kit-v1",
+      "lab": "sites",
+      "kind": "site",
+      "lanes": [
+        {
+          "runtime": "php",
+          "builder": "reference",
+          "model": null,
+          "reference": "kit-v1"
+        }
+      ]
+    },
+    "55": {
+      "id": 55,
+      "slug": "nonprofit-donation-kit-v1",
+      "lab": "sites",
+      "kind": "site",
+      "lanes": [
+        {
+          "runtime": "php",
+          "builder": "reference",
+          "model": null,
+          "reference": "kit-v1"
+        }
+      ]
+    },
+    "56": {
+      "id": 56,
+      "slug": "app-launch-kit-v1",
+      "lab": "sites",
+      "kind": "site",
+      "lanes": [
+        {
+          "runtime": "php",
+          "builder": "reference",
+          "model": null,
+          "reference": "kit-v1"
+        }
+      ]
+    },
+    "58": {
+      "id": 58,
+      "slug": "studio-portfolio-kit-v1",
+      "lab": "sites",
+      "kind": "site",
+      "lanes": [
+        {
+          "runtime": "php",
+          "builder": "reference",
+          "model": null,
+          "reference": "kit-v1"
+        }
+      ]
+    },
+    "59": {
+      "id": 59,
+      "slug": "pricing-page-kit-v1",
+      "lab": "sites",
+      "kind": "site",
+      "lanes": [
+        {
+          "runtime": "php",
+          "builder": "reference",
+          "model": null,
+          "reference": "kit-v1"
+        }
+      ]
+    },
+    "60": {
+      "id": 60,
+      "slug": "consultancy-kit-v1",
+      "lab": "sites",
+      "kind": "site",
+      "lanes": [
+        {
+          "runtime": "php",
+          "builder": "reference",
+          "model": null,
+          "reference": "kit-v1"
+        }
+      ]
+    },
+    "62": {
+      "id": 62,
+      "slug": "waitlist-kit-v1",
+      "lab": "sites",
+      "kind": "site",
+      "lanes": [
+        {
+          "runtime": "php",
+          "builder": "reference",
+          "model": null,
+          "reference": "kit-v1"
+        }
+      ]
+    },
+    "63": {
+      "id": 63,
+      "slug": "docs-site-kit-v1",
+      "lab": "sites",
+      "kind": "site",
+      "lanes": [
+        {
+          "runtime": "php",
+          "builder": "reference",
+          "model": null,
+          "reference": "kit-v1"
+        }
+      ]
+    },
+    "64": {
+      "id": 64,
+      "slug": "report-site-kit-v1",
+      "lab": "sites",
+      "kind": "site",
+      "lanes": [
+        {
+          "runtime": "php",
+          "builder": "reference",
+          "model": null,
+          "reference": "kit-v1"
+        }
+      ]
+    },
+    "65": {
+      "id": 65,
+      "slug": "hostile-facts-kit-v1",
+      "lab": "sites",
+      "kind": "site",
+      "lanes": [
+        {
+          "runtime": "php",
+          "builder": "reference",
+          "model": null,
+          "reference": "kit-v1"
+        }
+      ]
+    },
+    "66": {
+      "id": 66,
+      "slug": "bakery-local-kit-v1",
+      "lab": "sites",
+      "kind": "site",
+      "lanes": [
+        {
+          "runtime": "php",
+          "builder": "reference",
+          "model": null,
+          "reference": "kit-v1"
+        }
+      ]
+    },
+    "67": {
+      "id": 67,
+      "slug": "conference-event-kit-v1",
+      "lab": "sites",
+      "kind": "site",
+      "lanes": [
+        {
+          "runtime": "php",
+          "builder": "reference",
+          "model": null,
+          "reference": "kit-v1"
+        }
+      ]
+    },
+    "68": {
+      "id": 68,
+      "slug": "restaurant-menu-kit-v1",
+      "lab": "sites",
+      "kind": "site",
+      "lanes": [
+        {
+          "runtime": "php",
+          "builder": "reference",
+          "model": null,
+          "reference": "kit-v1"
+        }
+      ]
+    },
+    "69": {
+      "id": 69,
+      "slug": "fitness-studio-kit-v1",
+      "lab": "sites",
+      "kind": "site",
+      "lanes": [
+        {
+          "runtime": "php",
+          "builder": "reference",
+          "model": null,
+          "reference": "kit-v1"
+        }
+      ]
+    },
+    "70": {
+      "id": 70,
+      "slug": "community-blog-kit-v1",
+      "lab": "sites",
+      "kind": "site",
+      "lanes": [
+        {
+          "runtime": "php",
+          "builder": "reference",
+          "model": null,
+          "reference": "kit-v1"
+        }
+      ]
+    },
+    "72": {
+      "id": 72,
+      "slug": "report-dashboard-kit-v1",
+      "lab": "sites",
+      "kind": "site",
+      "lanes": [
+        {
+          "runtime": "php",
+          "builder": "reference",
+          "model": null,
+          "reference": "kit-v1"
+        }
+      ]
+    },
+    "81": {
+      "id": 81,
+      "slug": "every-component-kit-v1",
+      "lab": "sites",
+      "kind": "site",
+      "lanes": [
+        {
+          "runtime": "php",
+          "builder": "reference",
+          "model": null,
+          "reference": "kit-v1"
+        }
+      ]
+    },
+    "16": {
+      "id": 16,
+      "slug": "brand-pitch-deck",
+      "lab": "documents",
+      "kind": "deck",
+      "lanes": [
+        {
+          "runtime": "php",
+          "builder": "model",
+          "model": "claude-sonnet-5",
+          "reference": null
+        }
+      ]
+    },
+    "21": {
+      "id": 21,
+      "slug": "investor-update-deck",
+      "lab": "documents",
+      "kind": "deck",
+      "lanes": [
+        {
+          "runtime": "php",
+          "builder": "model",
+          "model": "claude-sonnet-5",
+          "reference": null
+        }
+      ]
+    },
+    "22": {
+      "id": 22,
+      "slug": "product-launch-deck",
+      "lab": "documents",
+      "kind": "deck",
+      "lanes": [
+        {
+          "runtime": "php",
+          "builder": "model",
+          "model": "claude-sonnet-5",
+          "reference": null
+        }
+      ]
+    },
+    "23": {
+      "id": 23,
+      "slug": "ops-review-deck",
+      "lab": "documents",
+      "kind": "deck",
+      "lanes": [
+        {
+          "runtime": "php",
+          "builder": "model",
+          "model": "claude-sonnet-5",
+          "reference": null
+        },
+        {
+          "runtime": "node",
+          "builder": "model",
+          "model": "claude-haiku-5-5",
+          "reference": null
+        },
+        {
+          "runtime": "python",
+          "builder": "model",
+          "model": "claude-haiku-5-5",
+          "reference": null
+        }
+      ]
+    },
+    "117": {
+      "id": 117,
+      "slug": "graph-views-v1",
+      "lab": "sites",
+      "kind": "graph",
+      "lanes": [
+        {
+          "runtime": "php",
+          "builder": "reference",
+          "model": null,
+          "reference": "graph-v1"
+        }
+      ]
+    },
+    "7": {
+      "id": 7,
+      "slug": null,
+      "lab": "flow",
+      "kind": null,
+      "lanes": [
+        {
+          "runtime": "php",
+          "builder": "model",
+          "model": "claude-haiku-4-5-20251001",
+          "reference": null
+        },
+        {
+          "runtime": "node",
+          "builder": "model",
+          "model": "claude-haiku-4-5-20251001",
+          "reference": null
+        },
+        {
+          "runtime": "python",
+          "builder": "model",
+          "model": "claude-haiku-4-5-20251001",
+          "reference": null
+        },
+        {
+          "runtime": "rust",
+          "builder": "model",
+          "model": "claude-haiku-4-5-20251001",
+          "reference": null
+        }
+      ]
+    },
+    "116": {
+      "id": 116,
+      "slug": "showcase-advisor-chat-v1",
+      "lab": "sites",
+      "kind": "advisor",
+      "lanes": [
+        {
+          "runtime": "php",
+          "builder": "reference",
+          "model": null,
+          "reference": "showcase-advisor-v1"
+        }
+      ]
+    },
+    "89": {
+      "id": 89,
+      "slug": "agent-chat-laravel-v1",
+      "lab": "sites",
+      "kind": "agent-chat",
+      "lanes": [
+        {
+          "runtime": "php",
+          "builder": "reference",
+          "model": null,
+          "reference": "agent-chat-v1"
+        }
+      ]
+    },
+    "111": {
+      "id": 111,
+      "slug": "connector-core-forward-v1",
+      "lab": "sites",
+      "kind": "connector-forward",
+      "lanes": [
+        {
+          "runtime": "php",
+          "builder": "reference",
+          "model": null,
+          "reference": "connector-forward-v1"
+        }
+      ]
+    },
+    "113": {
+      "id": 113,
+      "slug": "template-builder-v1",
+      "lab": "sites",
+      "kind": "template",
+      "lanes": [
+        {
+          "runtime": "php",
+          "builder": "reference",
+          "model": null,
+          "reference": "template-builder-v1"
+        }
+      ]
+    },
+    "109": {
+      "id": 109,
+      "slug": "laravel-courses-host-v1",
+      "lab": "sites",
+      "kind": "laravel-host",
+      "lanes": [
+        {
+          "runtime": "php",
+          "builder": "reference",
+          "model": null,
+          "reference": "laravel-courses-v1"
+        }
+      ]
+    },
+    "112": {
+      "id": 112,
+      "slug": "template-quote-v1",
+      "lab": "sites",
+      "kind": "template",
+      "lanes": [
+        {
+          "runtime": "php",
+          "builder": "reference",
+          "model": null,
+          "reference": "template-v1"
+        }
+      ]
+    },
+    "105": {
+      "id": 105,
+      "slug": "laravel-jobs-host-v1",
+      "lab": "sites",
+      "kind": "laravel-jobs",
+      "lanes": [
+        {
+          "runtime": "php",
+          "builder": "reference",
+          "model": null,
+          "reference": "laravel-jobs-v1"
+        }
+      ]
+    },
+    "8": {
+      "id": 8,
+      "slug": "intake-triage",
+      "lab": "flow",
+      "kind": null,
+      "lanes": [
+        {
+          "runtime": "php",
+          "builder": "model",
+          "model": "claude-sonnet-5",
+          "reference": null
+        }
+      ]
+    },
+    "9": {
+      "id": 9,
+      "slug": "batch-scoring",
+      "lab": "flow",
+      "kind": null,
+      "lanes": [
+        {
+          "runtime": "php",
+          "builder": "model",
+          "model": "claude-sonnet-5",
+          "reference": null
+        }
+      ]
+    },
+    "10": {
+      "id": 10,
+      "slug": "nightly-sync",
+      "lab": "flow",
+      "kind": null,
+      "lanes": [
+        {
+          "runtime": "php",
+          "builder": "model",
+          "model": "claude-sonnet-5",
+          "reference": null
+        }
+      ]
+    },
+    "11": {
+      "id": 11,
+      "slug": "smart-routing",
+      "lab": "flow",
+      "kind": null,
+      "lanes": [
+        {
+          "runtime": "php",
+          "builder": "model",
+          "model": "claude-sonnet-5",
+          "reference": null
+        }
+      ]
+    },
+    "12": {
+      "id": 12,
+      "slug": "research-agent",
+      "lab": "flow",
+      "kind": null,
+      "lanes": [
+        {
+          "runtime": "php",
+          "builder": "model",
+          "model": "claude-sonnet-5",
+          "reference": null
+        }
+      ]
+    },
+    "13": {
+      "id": 13,
+      "slug": "human-in-loop",
+      "lab": "flow",
+      "kind": null,
+      "lanes": [
+        {
+          "runtime": "php",
+          "builder": "model",
+          "model": "claude-sonnet-5",
+          "reference": null
+        }
+      ]
+    },
+    "14": {
+      "id": 14,
+      "slug": "composed",
+      "lab": "flow",
+      "kind": null,
+      "lanes": [
+        {
+          "runtime": "php",
+          "builder": "model",
+          "model": "claude-sonnet-5",
+          "reference": null
+        }
+      ]
+    },
+    "92": {
+      "id": 92,
+      "slug": "fun-lab-quest-v1",
+      "lab": "sites",
+      "kind": "fun-lab",
+      "lanes": [
+        {
+          "runtime": "php",
+          "builder": "reference",
+          "model": null,
+          "reference": "fun-lab-v1"
+        }
+      ]
+    },
+    "104": {
+      "id": 104,
+      "slug": "git-adapter-bitbucket-v1",
+      "lab": "sites",
+      "kind": "git-adapter",
+      "lanes": [
+        {
+          "runtime": "php",
+          "builder": "reference",
+          "model": null,
+          "reference": "git-adapter-v1"
+        }
+      ]
+    },
+    "106": {
+      "id": 106,
+      "slug": "git-adapter-github-v1",
+      "lab": "sites",
+      "kind": "git-adapter",
+      "lanes": [
+        {
+          "runtime": "php",
+          "builder": "reference",
+          "model": null,
+          "reference": "git-adapter-v1"
+        }
+      ]
+    },
+    "103": {
+      "id": 103,
+      "slug": "git-adapter-gitlab-v1",
+      "lab": "sites",
+      "kind": "git-adapter",
+      "lanes": [
+        {
+          "runtime": "php",
+          "builder": "reference",
+          "model": null,
+          "reference": "git-adapter-v1"
+        }
+      ]
+    },
+    "97": {
+      "id": 97,
+      "slug": "pixel-badge-v1",
+      "lab": "sites",
+      "kind": "pixel",
+      "lanes": [
+        {
+          "runtime": "php",
+          "builder": "reference",
+          "model": null,
+          "reference": "pixel-v1"
+        }
+      ]
+    },
+    "99": {
+      "id": 99,
+      "slug": "http-guard-envelope-v1",
+      "lab": "sites",
+      "kind": "http-guard",
+      "lanes": [
+        {
+          "runtime": "php",
+          "builder": "reference",
+          "model": null,
+          "reference": "http-guard-v1"
+        }
+      ]
+    },
+    "107": {
+      "id": 107,
+      "slug": "fancy-live-host-v1",
+      "lab": "sites",
+      "kind": "laravel-host",
+      "lanes": [
+        {
+          "runtime": "php",
+          "builder": "reference",
+          "model": null,
+          "reference": "fancy-live-v1"
+        }
+      ]
+    },
+    "110": {
+      "id": 110,
+      "slug": "fancy-mlm-host-v1",
+      "lab": "sites",
+      "kind": "laravel-host",
+      "lanes": [
+        {
+          "runtime": "php",
+          "builder": "reference",
+          "model": null,
+          "reference": "fancy-mlm-v1"
+        }
+      ]
+    },
+    "79": {
+      "id": 79,
+      "slug": "passkeys-laravel-v1",
+      "lab": "sites",
+      "kind": "passkeys",
+      "lanes": [
+        {
+          "runtime": "php",
+          "builder": "reference",
+          "model": null,
+          "reference": "passkeys-v1"
+        }
+      ]
+    },
+    "80": {
+      "id": 80,
+      "slug": "passkeys-node-v1",
+      "lab": "sites",
+      "kind": "passkeys",
+      "lanes": [
+        {
+          "runtime": "php",
+          "builder": "reference",
+          "model": null,
+          "reference": "passkeys-v1"
+        }
+      ]
+    },
+    "108": {
+      "id": 108,
+      "slug": "fancy-seo-host-v1",
+      "lab": "sites",
+      "kind": "laravel-host",
+      "lanes": [
+        {
+          "runtime": "php",
+          "builder": "reference",
+          "model": null,
+          "reference": "fancy-seo-v1"
+        }
+      ]
+    },
+    "100": {
+      "id": 100,
+      "slug": "sidecar-auth-python-v1",
+      "lab": "sites",
+      "kind": "sidecar",
+      "lanes": [
+        {
+          "runtime": "php",
+          "builder": "reference",
+          "model": null,
+          "reference": "sidecar-v1"
+        }
+      ]
+    },
+    "101": {
+      "id": 101,
+      "slug": "sidecar-auth-node-v1",
+      "lab": "sites",
+      "kind": "sidecar",
+      "lanes": [
+        {
+          "runtime": "php",
+          "builder": "reference",
+          "model": null,
+          "reference": "sidecar-v1"
+        }
+      ]
+    },
+    "95": {
+      "id": 95,
+      "slug": "sign-quote-v1",
+      "lab": "sites",
+      "kind": "sign",
+      "lanes": [
+        {
+          "runtime": "php",
+          "builder": "reference",
+          "model": null,
+          "reference": "sign-v1"
+        }
+      ]
+    },
+    "90": {
+      "id": 90,
+      "slug": "cli-vendor-v1",
+      "lab": "sites",
+      "kind": "cli",
+      "lanes": [
+        {
+          "runtime": "php",
+          "builder": "reference",
+          "model": null,
+          "reference": "cli-v1"
+        }
+      ]
+    },
+    "15": {
+      "id": 15,
+      "slug": "quarterly-revenue-workbook",
+      "lab": "documents",
+      "kind": "workbook",
+      "lanes": [
+        {
+          "runtime": "php",
+          "builder": "model",
+          "model": "claude-sonnet-5",
+          "reference": null
+        }
+      ]
+    },
+    "18": {
+      "id": 18,
+      "slug": "saas-metrics-workbook",
+      "lab": "documents",
+      "kind": "workbook",
+      "lanes": [
+        {
+          "runtime": "php",
+          "builder": "model",
+          "model": "claude-sonnet-5",
+          "reference": null
+        },
+        {
+          "runtime": "node",
+          "builder": "model",
+          "model": "claude-haiku-5-5",
+          "reference": null
+        },
+        {
+          "runtime": "python",
+          "builder": "model",
+          "model": "claude-haiku-5-5",
+          "reference": null
+        }
+      ]
+    },
+    "19": {
+      "id": 19,
+      "slug": "budget-vs-actual-workbook",
+      "lab": "documents",
+      "kind": "workbook",
+      "lanes": [
+        {
+          "runtime": "php",
+          "builder": "model",
+          "model": "claude-sonnet-5",
+          "reference": null
+        }
+      ]
+    },
+    "20": {
+      "id": 20,
+      "slug": "sales-pipeline-workbook",
+      "lab": "documents",
+      "kind": "workbook",
+      "lanes": [
+        {
+          "runtime": "php",
+          "builder": "model",
+          "model": "claude-sonnet-5",
+          "reference": null
+        }
+      ]
+    },
+    "6": {
+      "id": 6,
+      "slug": null,
+      "lab": "documents",
+      "kind": "workbook",
+      "lanes": [
+        {
+          "runtime": "node",
+          "builder": "model",
+          "model": "claude-haiku-4-5-20251001",
+          "reference": null
+        },
+        {
+          "runtime": "python",
+          "builder": "model",
+          "model": "claude-haiku-4-5-20251001",
+          "reference": null
+        }
+      ]
+    },
+    "2": {
+      "id": 2,
+      "slug": null,
+      "lab": "documents",
+      "kind": "document",
+      "lanes": [
+        {
+          "runtime": "php",
+          "builder": "model",
+          "model": "claude-sonnet-5",
+          "reference": null
+        },
+        {
+          "runtime": "php",
+          "builder": "model",
+          "model": "claude-opus-5",
+          "reference": null
+        },
+        {
+          "runtime": "php",
+          "builder": "model",
+          "model": "claude-haiku-4-5-20251001",
+          "reference": null
+        }
+      ]
+    },
+    "17": {
+      "id": 17,
+      "slug": "board-memo-document",
+      "lab": "documents",
+      "kind": "document",
+      "lanes": [
+        {
+          "runtime": "php",
+          "builder": "model",
+          "model": "claude-sonnet-5",
+          "reference": null
+        }
+      ]
+    },
+    "24": {
+      "id": 24,
+      "slug": "incident-postmortem-document",
+      "lab": "documents",
+      "kind": "document",
+      "lanes": [
+        {
+          "runtime": "php",
+          "builder": "model",
+          "model": "claude-sonnet-5",
+          "reference": null
+        },
+        {
+          "runtime": "node",
+          "builder": "model",
+          "model": "claude-haiku-5-5",
+          "reference": null
+        },
+        {
+          "runtime": "python",
+          "builder": "model",
+          "model": "claude-haiku-5-5",
+          "reference": null
+        }
+      ]
+    },
+    "25": {
+      "id": 25,
+      "slug": "consulting-proposal-document",
+      "lab": "documents",
+      "kind": "document",
+      "lanes": [
+        {
+          "runtime": "php",
+          "builder": "model",
+          "model": "claude-sonnet-5",
+          "reference": null
+        }
+      ]
+    },
+    "26": {
+      "id": 26,
+      "slug": "remote-work-policy-document",
+      "lab": "documents",
+      "kind": "document",
+      "lanes": [
+        {
+          "runtime": "php",
+          "builder": "model",
+          "model": "claude-sonnet-5",
+          "reference": null
+        }
+      ]
+    },
+    "30": {
+      "id": 30,
+      "slug": "conference-event-site",
+      "lab": "sites",
+      "kind": "page",
+      "lanes": [
+        {
+          "runtime": "php",
+          "builder": "model",
+          "model": "claude-sonnet-5",
+          "reference": null
+        }
+      ]
+    },
+    "35": {
+      "id": 35,
+      "slug": "pricing-page-site",
+      "lab": "sites",
+      "kind": "page",
+      "lanes": [
+        {
+          "runtime": "php",
+          "builder": "model",
+          "model": "claude-sonnet-5",
+          "reference": null
+        }
+      ]
+    },
+    "36": {
+      "id": 36,
+      "slug": "consultancy-site",
+      "lab": "sites",
+      "kind": "page",
+      "lanes": [
+        {
+          "runtime": "php",
+          "builder": "model",
+          "model": "claude-sonnet-5",
+          "reference": null
+        }
+      ]
+    },
+    "38": {
+      "id": 38,
+      "slug": "waitlist-site",
+      "lab": "sites",
+      "kind": "page",
+      "lanes": [
+        {
+          "runtime": "php",
+          "builder": "model",
+          "model": "claude-sonnet-5",
+          "reference": null
+        }
+      ]
+    },
+    "42": {
+      "id": 42,
+      "slug": "conference-event-site-images-v1",
+      "lab": "sites",
+      "kind": "page",
+      "lanes": [
+        {
+          "runtime": "php",
+          "builder": "model",
+          "model": "claude-sonnet-5",
+          "reference": null
+        }
+      ]
+    },
+    "43": {
+      "id": 43,
+      "slug": "nonprofit-donation-site-images-v1",
+      "lab": "sites",
+      "kind": "page",
+      "lanes": [
+        {
+          "runtime": "php",
+          "builder": "model",
+          "model": "claude-sonnet-5",
+          "reference": null
+        }
+      ]
+    },
+    "45": {
+      "id": 45,
+      "slug": "restaurant-menu-site-images-v1",
+      "lab": "sites",
+      "kind": "page",
+      "lanes": [
+        {
+          "runtime": "php",
+          "builder": "model",
+          "model": "claude-sonnet-5",
+          "reference": null
+        }
+      ]
+    },
+    "46": {
+      "id": 46,
+      "slug": "studio-portfolio-site-images-v1",
+      "lab": "sites",
+      "kind": "page",
+      "lanes": [
+        {
+          "runtime": "php",
+          "builder": "model",
+          "model": "claude-sonnet-5",
+          "reference": null
+        }
+      ]
+    },
+    "47": {
+      "id": 47,
+      "slug": "pricing-page-site-images-v1",
+      "lab": "sites",
+      "kind": "page",
+      "lanes": [
+        {
+          "runtime": "php",
+          "builder": "model",
+          "model": "claude-sonnet-5",
+          "reference": null
+        }
+      ]
+    },
+    "49": {
+      "id": 49,
+      "slug": "fitness-studio-site-images-v1",
+      "lab": "sites",
+      "kind": "page",
+      "lanes": [
+        {
+          "runtime": "php",
+          "builder": "model",
+          "model": "claude-sonnet-5",
+          "reference": null
+        }
+      ]
+    },
+    "50": {
+      "id": 50,
+      "slug": "waitlist-site-images-v1",
+      "lab": "sites",
+      "kind": "page",
+      "lanes": [
+        {
+          "runtime": "php",
+          "builder": "model",
+          "model": "claude-sonnet-5",
+          "reference": null
+        }
+      ]
+    },
+    "75": {
+      "id": 75,
+      "slug": "bakery-local-site",
+      "lab": "sites",
+      "kind": "page",
+      "lanes": [
+        {
+          "runtime": "php",
+          "builder": "model",
+          "model": "claude-sonnet-5",
+          "reference": null
+        }
+      ]
+    },
+    "76": {
+      "id": 76,
+      "slug": "nonprofit-donation-site",
+      "lab": "sites",
+      "kind": "page",
+      "lanes": [
+        {
+          "runtime": "php",
+          "builder": "model",
+          "model": "claude-sonnet-5",
+          "reference": null
+        }
+      ]
+    },
+    "77": {
+      "id": 77,
+      "slug": "app-launch-site",
+      "lab": "sites",
+      "kind": "page",
+      "lanes": [
+        {
+          "runtime": "php",
+          "builder": "model",
+          "model": "claude-sonnet-5",
+          "reference": null
+        }
+      ]
+    },
+    "78": {
+      "id": 78,
+      "slug": "studio-portfolio-site",
+      "lab": "sites",
+      "kind": "page",
+      "lanes": [
+        {
+          "runtime": "php",
+          "builder": "model",
+          "model": "claude-sonnet-5",
+          "reference": null
+        }
+      ]
+    }
+  },
+  "packages": {
+    "agent-integrations": {
+      "measured": [
+        71,
+        87,
+        88
+      ],
+      "controls": []
+    },
+    "charlotte": {
+      "measured": [
+        27,
+        29,
+        33,
+        37,
+        40,
+        41,
+        44,
+        48
+      ],
+      "controls": [
+        39
+      ]
+    },
+    "classroom": {
+      "measured": [
+        81
+      ],
+      "controls": [
+        51,
+        53,
+        55,
+        56,
+        58,
+        59,
+        60,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        72
+      ]
+    },
+    "dark-slide": {
+      "measured": [
+        16,
+        21,
+        22,
+        23
+      ],
+      "controls": []
+    },
+    "dark-slide-js": {
+      "measured": [
+        23
+      ],
+      "controls": []
+    },
+    "dark-slide-py": {
+      "measured": [
+        23
+      ],
+      "controls": []
+    },
+    "fancy-3d": {
+      "measured": [
+        81,
+        117
+      ],
+      "controls": [
+        51,
+        53,
+        55,
+        56,
+        58,
+        59,
+        60,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        72
+      ]
+    },
+    "fancy-3d-babylon": {
+      "measured": [
+        81
+      ],
+      "controls": [
+        51,
+        53,
+        55,
+        56,
+        58,
+        59,
+        60,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        72
+      ]
+    },
+    "fancy-3d-three": {
+      "measured": [
+        81,
+        117
+      ],
+      "controls": [
+        51,
+        53,
+        55,
+        56,
+        58,
+        59,
+        60,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        72
+      ]
+    },
+    "fancy-app-update": {
+      "measured": [
+        51,
+        53,
+        55,
+        56,
+        58,
+        59,
+        60,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        81
+      ],
+      "controls": []
+    },
+    "fancy-artboard": {
+      "measured": [
+        81
+      ],
+      "controls": [
+        51,
+        53,
+        55,
+        56,
+        58,
+        59,
+        60,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        72
+      ]
+    },
+    "fancy-auto-common": {
+      "measured": [
+        7,
+        71
+      ],
+      "controls": []
+    },
+    "fancy-brand-icons": {
+      "measured": [
+        81
+      ],
+      "controls": [
+        51,
+        53,
+        55,
+        56,
+        58,
+        59,
+        60,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        72
+      ]
+    },
+    "fancy-captcha": {
+      "measured": [
+        51,
+        53,
+        55,
+        56,
+        58,
+        59,
+        60,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        81,
+        116
+      ],
+      "controls": []
+    },
+    "fancy-captcha-ui": {
+      "measured": [
+        53,
+        62,
+        81
+      ],
+      "controls": [
+        51,
+        55,
+        56,
+        58,
+        59,
+        60,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        72
+      ]
+    },
+    "fancy-cf-relay": {
+      "measured": [
+        71
+      ],
+      "controls": []
+    },
+    "fancy-chat-js": {
+      "measured": [
+        89
+      ],
+      "controls": []
+    },
+    "fancy-chat-php": {
+      "measured": [
+        89,
+        116
+      ],
+      "controls": []
+    },
+    "fancy-chat-prism-php": {
+      "measured": [
+        89
+      ],
+      "controls": []
+    },
+    "fancy-chat-ui": {
+      "measured": [
+        89
+      ],
+      "controls": []
+    },
+    "fancy-cms": {
+      "measured": [
+        39,
+        51,
+        53,
+        55,
+        56,
+        58,
+        59,
+        60,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        81
+      ],
+      "controls": []
+    },
+    "fancy-cms-ui": {
+      "measured": [
+        51,
+        53,
+        55,
+        56,
+        58,
+        59,
+        60,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        81
+      ],
+      "controls": []
+    },
+    "fancy-code": {
+      "measured": [
+        81
+      ],
+      "controls": [
+        51,
+        53,
+        55,
+        56,
+        58,
+        59,
+        60,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        72
+      ]
+    },
+    "fancy-compliance": {
+      "measured": [
+        51,
+        53,
+        55,
+        56,
+        58,
+        59,
+        60,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        81,
+        116
+      ],
+      "controls": []
+    },
+    "fancy-compliance-ui": {
+      "measured": [
+        51,
+        53,
+        62
+      ],
+      "controls": [
+        55,
+        56,
+        58,
+        59,
+        60,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        72,
+        81
+      ]
+    },
+    "fancy-connector-core": {
+      "measured": [
+        111
+      ],
+      "controls": []
+    },
+    "fancy-cowork-js": {
+      "measured": [
+        88
+      ],
+      "controls": []
+    },
+    "fancy-cowork-php": {
+      "measured": [
+        87
+      ],
+      "controls": []
+    },
+    "fancy-diff": {
+      "measured": [
+        81
+      ],
+      "controls": [
+        51,
+        53,
+        55,
+        56,
+        58,
+        59,
+        60,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        72
+      ]
+    },
+    "fancy-doc-commons": {
+      "measured": [
+        51,
+        53,
+        55,
+        56,
+        58,
+        59,
+        60,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        81,
+        113
+      ],
+      "controls": []
+    },
+    "fancy-docs": {
+      "measured": [
+        81
+      ],
+      "controls": [
+        51,
+        53,
+        55,
+        56,
+        58,
+        59,
+        60,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        72
+      ]
+    },
+    "fancy-echarts": {
+      "measured": [
+        51,
+        53,
+        55,
+        56,
+        58,
+        59,
+        60,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        81
+      ],
+      "controls": []
+    },
+    "fancy-expr": {
+      "measured": [
+        109,
+        112,
+        113
+      ],
+      "controls": []
+    },
+    "fancy-file-commons": {
+      "measured": [
+        51,
+        53,
+        55,
+        56,
+        58,
+        59,
+        60,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        81,
+        89,
+        105,
+        113
+      ],
+      "controls": []
+    },
+    "fancy-flow": {
+      "measured": [
+        7,
+        81
+      ],
+      "controls": [
+        51,
+        53,
+        55,
+        56,
+        58,
+        59,
+        60,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        72
+      ]
+    },
+    "fancy-flow-mcp": {
+      "measured": [
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "controls": []
+    },
+    "fancy-flow-php": {
+      "measured": [
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        116
+      ],
+      "controls": []
+    },
+    "fancy-flow-py": {
+      "measured": [
+        7
+      ],
+      "controls": []
+    },
+    "fancy-flow-rs": {
+      "measured": [
+        7
+      ],
+      "controls": []
+    },
+    "fancy-fun-lab-js": {
+      "measured": [
+        92
+      ],
+      "controls": []
+    },
+    "fancy-fun-lab-py": {
+      "measured": [
+        92
+      ],
+      "controls": []
+    },
+    "fancy-fun-lab-ui": {
+      "measured": [
+        81
+      ],
+      "controls": [
+        51,
+        53,
+        55,
+        56,
+        58,
+        59,
+        60,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        72
+      ]
+    },
+    "fancy-git-bitbucket-js": {
+      "measured": [
+        104
+      ],
+      "controls": []
+    },
+    "fancy-git-bitbucket-php": {
+      "measured": [
+        104
+      ],
+      "controls": []
+    },
+    "fancy-git-github-js": {
+      "measured": [
+        106
+      ],
+      "controls": []
+    },
+    "fancy-git-github-php": {
+      "measured": [
+        106
+      ],
+      "controls": []
+    },
+    "fancy-git-gitlab-js": {
+      "measured": [
+        103
+      ],
+      "controls": []
+    },
+    "fancy-git-gitlab-php": {
+      "measured": [
+        103
+      ],
+      "controls": []
+    },
+    "fancy-git-js": {
+      "measured": [
+        103,
+        104,
+        106
+      ],
+      "controls": []
+    },
+    "fancy-git-php": {
+      "measured": [
+        103,
+        104,
+        106
+      ],
+      "controls": []
+    },
+    "fancy-git-ui": {
+      "measured": [
+        81
+      ],
+      "controls": [
+        51,
+        53,
+        55,
+        56,
+        58,
+        59,
+        60,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        72
+      ]
+    },
+    "fancy-graph": {
+      "measured": [
+        117
+      ],
+      "controls": []
+    },
+    "fancy-grid": {
+      "measured": [
+        81
+      ],
+      "controls": [
+        51,
+        53,
+        55,
+        56,
+        58,
+        59,
+        60,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        72
+      ]
+    },
+    "fancy-heuristics": {
+      "measured": [
+        97,
+        116
+      ],
+      "controls": []
+    },
+    "fancy-http-errors": {
+      "measured": [
+        99
+      ],
+      "controls": []
+    },
+    "fancy-http-guard": {
+      "measured": [
+        99
+      ],
+      "controls": []
+    },
+    "fancy-http-guard-py": {
+      "measured": [
+        99
+      ],
+      "controls": []
+    },
+    "fancy-inertia": {
+      "measured": [
+        51,
+        53,
+        55,
+        56,
+        58,
+        59,
+        60,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        81
+      ],
+      "controls": []
+    },
+    "fancy-json-rs": {
+      "measured": [
+        7
+      ],
+      "controls": []
+    },
+    "fancy-live": {
+      "measured": [
+        107
+      ],
+      "controls": []
+    },
+    "fancy-map": {
+      "measured": [
+        66,
+        67,
+        68,
+        69
+      ],
+      "controls": [
+        51,
+        53,
+        55,
+        56,
+        58,
+        59,
+        60,
+        62,
+        63,
+        64,
+        65,
+        70,
+        72,
+        81
+      ]
+    },
+    "fancy-mlm-php": {
+      "measured": [
+        110,
+        116
+      ],
+      "controls": []
+    },
+    "fancy-mlm-ui": {
+      "measured": [
+        81
+      ],
+      "controls": [
+        51,
+        53,
+        55,
+        56,
+        58,
+        59,
+        60,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        72
+      ]
+    },
+    "fancy-motion": {
+      "measured": [
+        81
+      ],
+      "controls": [
+        51,
+        53,
+        55,
+        56,
+        58,
+        59,
+        60,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        72
+      ]
+    },
+    "fancy-passkeys-js": {
+      "measured": [
+        80
+      ],
+      "controls": [
+        79
+      ]
+    },
+    "fancy-passkeys-php": {
+      "measured": [
+        79
+      ],
+      "controls": [
+        80
+      ]
+    },
+    "fancy-passkeys-ui": {
+      "measured": [
+        79,
+        80,
+        81
+      ],
+      "controls": [
+        51,
+        53,
+        55,
+        56,
+        58,
+        59,
+        60,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        72
+      ]
+    },
+    "fancy-pixel": {
+      "measured": [
+        97
+      ],
+      "controls": []
+    },
+    "fancy-query": {
+      "measured": [
+        87,
+        88
+      ],
+      "controls": []
+    },
+    "fancy-screens": {
+      "measured": [],
+      "controls": []
+    },
+    "fancy-seo": {
+      "measured": [
+        108,
+        116
+      ],
+      "controls": []
+    },
+    "fancy-service-token": {
+      "measured": [
+        100,
+        101
+      ],
+      "controls": []
+    },
+    "fancy-service-token-js": {
+      "measured": [
+        101
+      ],
+      "controls": [
+        100
+      ]
+    },
+    "fancy-service-token-py": {
+      "measured": [
+        100
+      ],
+      "controls": [
+        101
+      ]
+    },
+    "fancy-sheets": {
+      "measured": [
+        81
+      ],
+      "controls": [
+        51,
+        53,
+        55,
+        56,
+        58,
+        59,
+        60,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        72
+      ]
+    },
+    "fancy-sign-php": {
+      "measured": [
+        95
+      ],
+      "controls": []
+    },
+    "fancy-sign-ui": {
+      "measured": [
+        95
+      ],
+      "controls": []
+    },
+    "fancy-slides": {
+      "measured": [
+        81
+      ],
+      "controls": [
+        51,
+        53,
+        55,
+        56,
+        58,
+        59,
+        60,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        72
+      ]
+    },
+    "fancy-sockets": {
+      "measured": [
+        87
+      ],
+      "controls": []
+    },
+    "fancy-starter-kit": {
+      "measured": [
+        51,
+        53,
+        55,
+        56,
+        58,
+        59,
+        60,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        81
+      ],
+      "controls": []
+    },
+    "fancy-template": {
+      "measured": [
+        109,
+        112,
+        113
+      ],
+      "controls": []
+    },
+    "fancy-template-ui": {
+      "measured": [
+        113
+      ],
+      "controls": []
+    },
+    "fancy-term": {
+      "measured": [
+        81
+      ],
+      "controls": [
+        51,
+        53,
+        55,
+        56,
+        58,
+        59,
+        60,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        72
+      ]
+    },
+    "fancy-trading-js": {
+      "measured": [
+        81
+      ],
+      "controls": [
+        51,
+        53,
+        55,
+        56,
+        58,
+        59,
+        60,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        72
+      ]
+    },
+    "fancy-trading-ui": {
+      "measured": [
+        81
+      ],
+      "controls": [
+        51,
+        53,
+        55,
+        56,
+        58,
+        59,
+        60,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        72
+      ]
+    },
+    "fancy-ui-cli": {
+      "measured": [
+        90
+      ],
+      "controls": []
+    },
+    "fancy-walkthrough": {
+      "measured": [
+        81
+      ],
+      "controls": [
+        51,
+        53,
+        55,
+        56,
+        58,
+        59,
+        60,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        72
+      ]
+    },
+    "fancy-whats-new": {
+      "measured": [
+        81
+      ],
+      "controls": [
+        51,
+        53,
+        55,
+        56,
+        58,
+        59,
+        60,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        72
+      ]
+    },
+    "fancy-whiteboard": {
+      "measured": [
+        81
+      ],
+      "controls": [
+        51,
+        53,
+        55,
+        56,
+        58,
+        59,
+        60,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        72
+      ]
+    },
+    "fancy-ws": {
+      "measured": [
+        87
+      ],
+      "controls": []
+    },
+    "fancy-x-files": {
+      "measured": [
+        51,
+        53,
+        55,
+        56,
+        58,
+        59,
+        60,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        81,
+        116
+      ],
+      "controls": []
+    },
+    "fancy-x-files-ui": {
+      "measured": [
+        81
+      ],
+      "controls": [
+        51,
+        53,
+        55,
+        56,
+        58,
+        59,
+        60,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        72
+      ]
+    },
+    "fine-print": {
+      "measured": [
+        95,
+        109,
+        112,
+        113,
+        116
+      ],
+      "controls": []
+    },
+    "holy-sheet": {
+      "measured": [
+        15,
+        18,
+        19,
+        20
+      ],
+      "controls": []
+    },
+    "holy-sheet-js": {
+      "measured": [
+        6,
+        18
+      ],
+      "controls": []
+    },
+    "holy-sheet-py": {
+      "measured": [
+        6,
+        18
+      ],
+      "controls": []
+    },
+    "job-board": {
+      "measured": [
+        81,
+        105
+      ],
+      "controls": [
+        51,
+        53,
+        55,
+        56,
+        58,
+        59,
+        60,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        72
+      ]
+    },
+    "laravel-courses": {
+      "measured": [
+        109
+      ],
+      "controls": []
+    },
+    "laravel-feature-management-system": {
+      "measured": [
+        116
+      ],
+      "controls": []
+    },
+    "laravel-fun-lab": {
+      "measured": [
+        92,
+        116
+      ],
+      "controls": []
+    },
+    "laravel-jobs": {
+      "measured": [
+        105
+      ],
+      "controls": []
+    },
+    "last-word": {
+      "measured": [
+        2,
+        17,
+        24,
+        25,
+        26
+      ],
+      "controls": []
+    },
+    "last-word-js": {
+      "measured": [
+        24
+      ],
+      "controls": []
+    },
+    "last-word-py": {
+      "measured": [
+        24
+      ],
+      "controls": []
+    },
+    "last-word-ui": {
+      "measured": [
+        81
+      ],
+      "controls": [
+        51,
+        53,
+        55,
+        56,
+        58,
+        59,
+        60,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        72
+      ]
+    },
+    "prism": {
+      "measured": [
+        2,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        29,
+        30,
+        33,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        75,
+        76,
+        77,
+        78,
+        89,
+        100,
+        101,
+        116,
+        117
+      ],
+      "controls": [
+        50
+      ]
+    },
+    "prism-browser": {
+      "measured": [
+        27,
+        29,
+        30,
+        33,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        75,
+        76,
+        77,
+        78
+      ],
+      "controls": [
+        50
+      ]
+    },
+    "prism-graph": {
+      "measured": [
+        89
+      ],
+      "controls": []
+    },
+    "prism-harness": {
+      "measured": [
+        2,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        29,
+        30,
+        33,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        75,
+        76,
+        77,
+        78,
+        89,
+        100,
+        101,
+        116,
+        117
+      ],
+      "controls": [
+        50
+      ]
+    },
+    "prism-mcp": {
+      "measured": [
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "controls": []
+    },
+    "react-fancy": {
+      "measured": [
+        51,
+        53,
+        55,
+        56,
+        58,
+        59,
+        60,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        79,
+        80,
+        81,
+        89,
+        95,
+        105,
+        113
+      ],
+      "controls": []
+    },
+    "teachers-aid-ui": {
+      "measured": [
+        81
+      ],
+      "controls": [
+        51,
+        53,
+        55,
+        56,
+        58,
+        59,
+        60,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        72
+      ]
+    }
+  },
+  "expected_inapplicable": [
+    [
+      "fancy-auto-common",
+      7
+    ],
+    [
+      "fancy-chat-prism-php",
+      89
+    ],
+    [
+      "prism",
+      100
+    ],
+    [
+      "prism",
+      101
+    ],
+    [
+      "prism",
+      117
+    ],
+    [
+      "prism-harness",
+      100
+    ],
+    [
+      "prism-harness",
+      101
+    ],
+    [
+      "prism-harness",
+      117
+    ]
+  ]
+}

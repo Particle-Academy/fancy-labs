@@ -1,0 +1,685 @@
+{
+  "family": "formula",
+  "cases": [
+    {
+      "id": "quote",
+      "op": "evaluate",
+      "args": {
+        "request": {
+          "version": 1,
+          "formulas": {
+            "unit_price": "=VLOOKUP(qty, price_breaks, 2, TRUE)",
+            "subtotal": "=qty*unit_price",
+            "total": "=ROUND(subtotal*(1-discount), 2)"
+          },
+          "inputs": {
+            "qty": {
+              "type": "number",
+              "value": 120,
+              "constraints": {
+                "integer": true,
+                "min": 1
+              }
+            },
+            "price_breaks": {
+              "type": "range",
+              "header": true,
+              "rows": [
+                [
+                  "min_qty",
+                  "unit_price"
+                ],
+                [
+                  1,
+                  12.5
+                ],
+                [
+                  50,
+                  11
+                ],
+                [
+                  100,
+                  9.75
+                ],
+                [
+                  500,
+                  8.4
+                ]
+              ]
+            },
+            "discount": {
+              "type": "percent",
+              "value": "5%"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "quote-trace",
+      "op": "trace",
+      "args": {
+        "output": "unit_price",
+        "request": {
+          "version": 1,
+          "formulas": {
+            "unit_price": "=vlookup(qty,price_breaks,2,true)"
+          },
+          "inputs": {
+            "qty": {
+              "type": "number",
+              "value": 120
+            },
+            "price_breaks": {
+              "type": "range",
+              "header": true,
+              "rows": [
+                [
+                  "min_qty",
+                  "unit_price"
+                ],
+                [
+                  1,
+                  12.5
+                ],
+                [
+                  50,
+                  11
+                ],
+                [
+                  100,
+                  9.75
+                ],
+                [
+                  500,
+                  8.4
+                ]
+              ]
+            }
+          },
+          "trace": "lookups"
+        }
+      }
+    },
+    {
+      "id": "price-break-edges",
+      "op": "evaluate",
+      "args": {
+        "request": {
+          "version": 1,
+          "formulas": {
+            "at_49": "=VLOOKUP(49, price_breaks, 2, TRUE)",
+            "at_50": "=VLOOKUP(50, price_breaks, 2, TRUE)",
+            "at_500": "=VLOOKUP(500, price_breaks, 2, TRUE)",
+            "at_9000": "=VLOOKUP(9000, price_breaks, 2, TRUE)",
+            "below": "=VLOOKUP(0.5, price_breaks, 2, TRUE)",
+            "exact_missing": "=VLOOKUP(75, price_breaks, 2, FALSE)"
+          },
+          "inputs": {
+            "price_breaks": {
+              "type": "range",
+              "header": true,
+              "rows": [
+                [
+                  "min_qty",
+                  "unit_price"
+                ],
+                [
+                  1,
+                  12.5
+                ],
+                [
+                  50,
+                  11
+                ],
+                [
+                  100,
+                  9.75
+                ],
+                [
+                  500,
+                  8.4
+                ]
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "operators",
+      "op": "evaluate",
+      "args": {
+        "request": {
+          "version": 1,
+          "formulas": {
+            "neg_pow": "=-2^2",
+            "minus_pow": "=0-2^2",
+            "pow_right": "=2^3^2",
+            "percent_pow": "=ROUND(2^50%, 6)",
+            "percent": "=200*5%",
+            "concat_last": "=1+2&\"x\"",
+            "compare_last": "=\"a\"&\"b\"=\"ab\"",
+            "division": "=7/2*2"
+          }
+        }
+      }
+    },
+    {
+      "id": "numbers",
+      "op": "evaluate",
+      "args": {
+        "request": {
+          "version": 1,
+          "formulas": {
+            "fifteen_digits": "=0.1+0.2=0.3",
+            "no_snap": "=(0.1+0.2)-0.3=0",
+            "raw": "=0.1+0.2",
+            "round_half": "=ROUND(1.005, 2)",
+            "round_away": "=ROUND(-2.5, 0)",
+            "down": "=ROUNDDOWN(-2.55, 1)",
+            "up": "=ROUNDUP(2.01, 1)",
+            "nearest": "=MROUND(7, 3)",
+            "int_floor": "=INT(-2.5)",
+            "trunc": "=TRUNC(-2.5)",
+            "mod_decimal": "=MOD(0.3, 0.1)",
+            "mod_neg": "=MOD(-7, 3)",
+            "mod_neg_divisor": "=MOD(7, -3)",
+            "ceiling": "=CEILING(-2.5, 2)",
+            "floor": "=FLOOR(2.5, -2)",
+            "pow_zero": "=POWER(0, 0)",
+            "third": "=1/3&\"\"",
+            "long": "=123456789012345678&\"\""
+          }
+        }
+      }
+    },
+    {
+      "id": "coercion",
+      "op": "evaluate",
+      "args": {
+        "request": {
+          "version": 1,
+          "formulas": {
+            "literal_args": "=SUM(1, \"2\", TRUE)",
+            "array_args": "=SUM({1,\"2\",TRUE})",
+            "range_args": "=SUM(mixed)",
+            "text_is_not_number": "=\"1\"=1",
+            "text_maths": "=\"5\"*\"2\"",
+            "currency_text": "=\"$5\"+1",
+            "words": "=\"abc\"+1",
+            "case": "=\"ABC\"=\"abc\"",
+            "accents": "=\"É\"=\"é\"",
+            "emoji": "=LEN(\"😀\")",
+            "counted": "=COUNT(mixed)",
+            "counted_all": "=COUNTA(mixed)",
+            "order": "=1<\"a\""
+          },
+          "inputs": {
+            "mixed": {
+              "type": "range",
+              "rows": [
+                [
+                  2
+                ],
+                [
+                  "3"
+                ],
+                [
+                  null
+                ],
+                [
+                  4
+                ],
+                [
+                  true
+                ]
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "error-values",
+      "op": "evaluate",
+      "args": {
+        "request": {
+          "version": 1,
+          "formulas": {
+            "div": "=1/0",
+            "na": "=NA()",
+            "first": "=NA()+1/0",
+            "second": "=1/0+NA()",
+            "root": "=SQRT(-1)",
+            "caught": "=IFERROR(1/0, \"none\")",
+            "ifna_other": "=IFNA(1/0, \"x\")",
+            "index_past": "=INDEX({1;2;3}, 9)",
+            "seen": "=ISERROR(1/0)",
+            "lazy": "=IF(TRUE, 1, 1/0)",
+            "spreads": "=SUM(1, NA())"
+          }
+        }
+      }
+    },
+    {
+      "id": "dates",
+      "op": "evaluate",
+      "args": {
+        "request": {
+          "version": 1,
+          "formulas": {
+            "serial": "=DATE(2026, 10, 27)",
+            "no_leap_bug": "=DATE(1900, 2, 29)",
+            "short_year": "=YEAR(DATE(119, 2, 1))",
+            "month_end": "=EDATE(DATE(2024, 1, 31), 1)",
+            "eomonth": "=EOMONTH(DATE(2023, 2, 1), 0)",
+            "due": "=issued+30",
+            "today": "=TODAY()",
+            "now": "=NOW()",
+            "year_too_big": "=DATE(10000, 1, 1)"
+          },
+          "inputs": {
+            "issued": {
+              "type": "date",
+              "value": "2026-10-27"
+            }
+          }
+        },
+        "host": {
+          "clock": [
+            "2026-10-27T09:00:00",
+            "Europe/London"
+          ]
+        }
+      }
+    },
+    {
+      "id": "lookups",
+      "op": "evaluate",
+      "args": {
+        "request": {
+          "version": 1,
+          "formulas": {
+            "widget_total": "=SUMIF(sku, \"widget\", qty)",
+            "large": "=COUNTIF(qty, \">=100\")",
+            "widget_large": "=COUNTIFS(sku, \"widget\", qty, \">100\")",
+            "average": "=AVERAGEIF(sku, \"gadget\", qty)",
+            "wild": "=COUNTIF(sku, \"?adget\")",
+            "value": "=SUMPRODUCT(qty, price)",
+            "found": "=XLOOKUP(\"gizmo\", sku, price)",
+            "fallback": "=XLOOKUP(\"none\", sku, price, \"not sold\")",
+            "position": "=MATCH(\"GADGET\", sku, 0)",
+            "choose": "=CHOOSE(2, \"a\", \"b\")",
+            "switched": "=SWITCH(3, 1, \"one\", 3, \"three\", \"other\")",
+            "ifs": "=IFS(FALSE, 1, TRUE, 2)",
+            "let": "=LET(x, 5, y, x*2, x+y)",
+            "rows": "=ROWS(qty)"
+          },
+          "inputs": {
+            "sku": {
+              "type": "range",
+              "rows": [
+                [
+                  "widget"
+                ],
+                [
+                  "gadget"
+                ],
+                [
+                  "gizmo"
+                ],
+                [
+                  "widget"
+                ],
+                [
+                  "gadget"
+                ]
+              ]
+            },
+            "qty": {
+              "type": "range",
+              "rows": [
+                [
+                  120
+                ],
+                [
+                  100
+                ],
+                [
+                  5
+                ],
+                [
+                  50
+                ],
+                [
+                  10
+                ]
+              ]
+            },
+            "price": {
+              "type": "range",
+              "rows": [
+                [
+                  5
+                ],
+                [
+                  4
+                ],
+                [
+                  6
+                ],
+                [
+                  8
+                ],
+                [
+                  16
+                ]
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "text-inputs-are-data",
+      "op": "evaluate",
+      "args": {
+        "request": {
+          "version": 1,
+          "formulas": {
+            "shown": "=note",
+            "length": "=LEN(note)",
+            "joined": "=note&\"!\"",
+            "quote": "=\"say \"\"hi\"\"\"",
+            "tab": "=LEN(tabbed)"
+          },
+          "inputs": {
+            "note": {
+              "type": "text",
+              "value": "=1+1"
+            },
+            "tabbed": {
+              "type": "text",
+              "value": "\t=A1\r"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "check-refusals",
+      "op": "check",
+      "args": {
+        "request": {
+          "version": 1,
+          "inputs": {},
+          "formulas": {
+            "a": "=10%%",
+            "b": "=SUM()",
+            "c": "=NOPE(1)",
+            "d": "=missing+1",
+            "e": "=NOW()",
+            "f": "=RAND()",
+            "g": "=IMPORTXML(\"https://example.com\", \"//a\")",
+            "h": "=INDIRECT(\"A1\")",
+            "i": "=cmd|' /C calc'!A0",
+            "j": "=1+1"
+          }
+        }
+      }
+    },
+    {
+      "id": "circular",
+      "op": "evaluate",
+      "args": {
+        "request": {
+          "version": 1,
+          "inputs": {},
+          "formulas": {
+            "a": "=b+1",
+            "b": "=a+1"
+          }
+        }
+      }
+    },
+    {
+      "id": "parse-position",
+      "op": "parse",
+      "args": {
+        "source": "=10%%"
+      }
+    },
+    {
+      "id": "parse-position-in-bytes",
+      "op": "parse",
+      "args": {
+        "source": "=\"é\"&|"
+      }
+    },
+    {
+      "id": "parse-normalised",
+      "op": "parse",
+      "args": {
+        "source": "= vlookup( qty,price_breaks , 2,true )"
+      }
+    },
+    {
+      "id": "parse-too-long",
+      "op": "parse",
+      "args": {
+        "source": "=",
+        "repeat": "1",
+        "times": 8192
+      }
+    },
+    {
+      "id": "parse-too-deep",
+      "op": "parse-code",
+      "args": {
+        "source": "=",
+        "repeat": "(",
+        "times": 300
+      }
+    },
+    {
+      "id": "constraints",
+      "op": "evaluate",
+      "args": {
+        "request": {
+          "version": 1,
+          "formulas": {
+            "total": "=qty*term_years"
+          },
+          "inputs": {
+            "qty": {
+              "type": "number",
+              "value": 0.5,
+              "constraints": {
+                "integer": true,
+                "min": 1
+              }
+            },
+            "term_years": {
+              "type": "number",
+              "value": 4,
+              "constraints": {
+                "oneOf": [
+                  3,
+                  5
+                ]
+              }
+            },
+            "region": {
+              "type": "text",
+              "constraints": {
+                "required": true
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "wrong-type",
+      "op": "evaluate",
+      "args": {
+        "request": {
+          "version": 1,
+          "formulas": {
+            "x": "=n"
+          },
+          "inputs": {
+            "n": {
+              "type": "number",
+              "value": "=1+1"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "limit-aborts",
+      "op": "evaluate",
+      "args": {
+        "host": {
+          "limits": {
+            "maxSteps": 5
+          }
+        },
+        "request": {
+          "version": 1,
+          "limits": {
+            "maxSteps": 1000000
+          },
+          "inputs": {},
+          "formulas": {
+            "cheap": "=1",
+            "costly": "=1+2+3+4+5+6+7+8+9+10"
+          }
+        }
+      }
+    },
+    {
+      "id": "function-policy",
+      "op": "evaluate",
+      "args": {
+        "host": {
+          "deny": [
+            "sum"
+          ]
+        },
+        "request": {
+          "version": 1,
+          "inputs": {},
+          "formulas": {
+            "a": "=SUM(1,2)",
+            "b": "=1+2"
+          }
+        }
+      }
+    },
+    {
+      "id": "provider",
+      "op": "evaluate",
+      "args": {
+        "request": {
+          "version": 1,
+          "formulas": {
+            "rate": "=GOOGLEFINANCE(\"GBPUSD\")",
+            "priced": "=200*GOOGLEFINANCE(\"GBPUSD\")",
+            "unknown": "=GOOGLEFINANCE(\"NOPE\")"
+          },
+          "inputs": {}
+        },
+        "host": {
+          "provider": {
+            "name": "GOOGLEFINANCE",
+            "answers": {
+              "GBPUSD": {
+                "t": "number",
+                "v": 1.25
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "fingerprint",
+      "op": "fingerprint",
+      "args": {
+        "host": {
+          "clock": [
+            "2026-10-27T09:00:00",
+            "Europe/London"
+          ],
+          "seed": "quote-8812"
+        },
+        "request": {
+          "version": 1,
+          "formulas": {
+            "unit_price": "=vlookup(qty, price_breaks, 2, TRUE)",
+            "label": "=\"é\"&qty"
+          },
+          "inputs": {
+            "qty": {
+              "type": "number",
+              "value": 120
+            },
+            "price_breaks": {
+              "type": "range",
+              "header": true,
+              "rows": [
+                [
+                  "min_qty",
+                  "unit_price"
+                ],
+                [
+                  1,
+                  12.5
+                ],
+                [
+                  50,
+                  11
+                ],
+                [
+                  100,
+                  9.75
+                ],
+                [
+                  500,
+                  8.4
+                ]
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "fingerprint-moves",
+      "op": "fingerprint-moves",
+      "args": {
+        "request": {
+          "version": 1,
+          "formulas": {
+            "x": "=n+1"
+          },
+          "inputs": {
+            "n": {
+              "type": "number",
+              "value": 1
+            }
+          }
+        },
+        "changed": {
+          "n": {
+            "type": "number",
+            "value": 2
+          }
+        }
+      }
+    }
+  ]
+}

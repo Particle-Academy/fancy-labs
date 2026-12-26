@@ -1,0 +1,318 @@
+{
+  "version": 1,
+  "brief": {
+    "slug": "fitness-studio-site-images-v1",
+    "digest": "e93eca9b8212cad7b0e55fe99fbe0b5af084dae1d6a1056970852b0d2217e645"
+  },
+  "assetSetVersion": 1,
+  "assets": [
+    {
+      "handle": "hero",
+      "role": "hero",
+      "alt": "Unbranded dumbbells beside a plain exercise mat.",
+      "synthetic": true,
+      "master": {
+        "file": "74fd65678d0021f5ac612562aee6b7325867f4b53c430f056643b4536536991e.png",
+        "sha256": "74fd65678d0021f5ac612562aee6b7325867f4b53c430f056643b4536536991e",
+        "bytes": 2357839,
+        "mime": "image/png",
+        "width": 1536,
+        "height": 1024
+      },
+      "variants": [
+        {
+          "file": "6b8cb13da9c459d842cba305a25037a3b3e44032a18a3ab3d3cc764f92b3e3d6.webp",
+          "sha256": "6b8cb13da9c459d842cba305a25037a3b3e44032a18a3ab3d3cc764f92b3e3d6",
+          "bytes": 16326,
+          "mime": "image/webp",
+          "width": 480,
+          "height": 320
+        },
+        {
+          "file": "31f4bc0b1c7f8ee2df949480ccb2cc538555f50f0b2ad5877e563284a7c060ca.webp",
+          "sha256": "31f4bc0b1c7f8ee2df949480ccb2cc538555f50f0b2ad5877e563284a7c060ca",
+          "bytes": 55120,
+          "mime": "image/webp",
+          "width": 960,
+          "height": 640
+        },
+        {
+          "file": "bb030ba81fff230536101d90fbea0f32d4502ac73b3363c539f6c03d2d82c7db.webp",
+          "sha256": "bb030ba81fff230536101d90fbea0f32d4502ac73b3363c539f6c03d2d82c7db",
+          "bytes": 103962,
+          "mime": "image/webp",
+          "width": 1440,
+          "height": 960
+        }
+      ],
+      "sizes": "100vw",
+      "provenance": {
+        "tool": "image_gen.imagegen",
+        "model": null,
+        "modelExplanation": "not exposed by the tool",
+        "cost": null,
+        "costExplanation": "not exposed",
+        "prompt": "Use case: photorealistic-natural\nAsset type: website hero; synthetic illustration, not documentary evidence\nPrimary request: A pair of unbranded dumbbells beside a simple exercise mat on a neutral floor, no people, gym logos or weight numbers; illustrative equipment still life.\nStyle and mood: quiet purposeful strength and mobility still life. Polished editorial photography or a physically plausible still-life sculpture as described.\nComposition: landscape 3:2, one coherent uncluttered image, deliberate negative space, opaque background.\nConstraints: no people or body parts, no logos or brands, no readable text or numbers anywhere, no watermark, no badges or awards, no invented interface or product features. All paper, screens and packaging completely blank. No captions baked into the image.",
+        "promptSha256": "7909b1771798cf8770499c5752aa44f39fd4696e5055fc4c88ddf6eac2b64247",
+        "sourceFactIds": [
+          "fitness-studio-site:hero"
+        ],
+        "sourceFacts": [
+          "small-group strength studio"
+        ],
+        "sourceFile": "repos/fancy-labs/database/data/site_briefs.php",
+        "sourceSha256": "fd14f384ce3a8ae1adcf8ffadf755d4fe217f5153e3206678f7df20a08e84bcc",
+        "admittedAt": "2026-10-26T07:15:18.530Z",
+        "responseRecordedAt": "2026-10-26T07:16:52.465Z",
+        "nativeOutputFile": "exec-2decca2a-45f2-4e45-b40d-e124937b132e.png",
+        "nativeOutputMetadataSha256": "48110726febaae178ee949de9be628f76a6ae5b1a50edca49dd621da71aabe6f",
+        "nativeOutputKeys": [
+          "image_url",
+          "output_hint"
+        ],
+        "callId": "website-images-initial-v1:fitness-studio-site-01",
+        "transparent_background": false,
+        "initialCall": true,
+        "automaticRetries": false,
+        "reviewApproval": "claude:fancy1543",
+        "reviewMessageId": "msg_f086d748-371b-49c4-87b6-992896b1c9a3",
+        "termsUrl": "https://openai.com/policies/terms-of-use/",
+        "termsDate": "2026-10-26",
+        "termsBasis": "Terms source linked in approved website-brief-images plan; no stock-photo licence or exclusivity claim",
+        "cropPolicy": "preserve aspect ratio",
+        "derivativeOperation": "GD imagecopyresampled, WebP quality84, full frame, no crop"
+      }
+    },
+    {
+      "handle": "foundations",
+      "role": "supporting",
+      "alt": "Small unbranded dumbbells on an exercise mat.",
+      "synthetic": true,
+      "master": {
+        "file": "aefc00059966849effa79846fd04831d9275c496842ff6bc8a259dc84fa7a537.png",
+        "sha256": "aefc00059966849effa79846fd04831d9275c496842ff6bc8a259dc84fa7a537",
+        "bytes": 2461038,
+        "mime": "image/png",
+        "width": 1536,
+        "height": 1024
+      },
+      "variants": [
+        {
+          "file": "7ffa86a25bc21bba1edc61ead73cc3af9ec92730e084dc07d0e49992a03a0b72.webp",
+          "sha256": "7ffa86a25bc21bba1edc61ead73cc3af9ec92730e084dc07d0e49992a03a0b72",
+          "bytes": 22842,
+          "mime": "image/webp",
+          "width": 480,
+          "height": 320
+        },
+        {
+          "file": "7881141111ea7720d4d0945eb1814c52a75aadcf49d6a88dd24949c8ca912701.webp",
+          "sha256": "7881141111ea7720d4d0945eb1814c52a75aadcf49d6a88dd24949c8ca912701",
+          "bytes": 75210,
+          "mime": "image/webp",
+          "width": 960,
+          "height": 640
+        },
+        {
+          "file": "057b596bd3768e8d0fcfabbc92bc1a962e5989fe004ee76e91d74e28c73c77e6.webp",
+          "sha256": "057b596bd3768e8d0fcfabbc92bc1a962e5989fe004ee76e91d74e28c73c77e6",
+          "bytes": 137924,
+          "mime": "image/webp",
+          "width": 1440,
+          "height": 960
+        }
+      ],
+      "sizes": "100vw",
+      "provenance": {
+        "tool": "image_gen.imagegen",
+        "model": null,
+        "modelExplanation": "not exposed by the tool",
+        "cost": null,
+        "costExplanation": "not exposed",
+        "prompt": "Use case: photorealistic-natural\nAsset type: supporting website image; synthetic illustration, not documentary evidence\nPrimary request: Two modest unbranded dumbbells on a neatly laid exercise mat, approachable natural light, no printed weight markings.\nStyle and mood: quiet purposeful strength and mobility still life. Polished editorial photography or a physically plausible still-life sculpture as described.\nComposition: landscape 3:2, one coherent uncluttered image, deliberate negative space, opaque background.\nConstraints: no people or body parts, no logos or brands, no readable text or numbers anywhere, no watermark, no badges or awards, no invented interface or product features. All paper, screens and packaging completely blank. No captions baked into the image.",
+        "promptSha256": "cf95f136beb8c3af7a9a80b105b2d6a7ec962be33c4efce1b12bb817bbd21b09",
+        "sourceFactIds": [
+          "fitness-studio-site:foundations"
+        ],
+        "sourceFacts": [
+          "Foundations (beginners)"
+        ],
+        "sourceFile": "repos/fancy-labs/database/data/site_briefs.php",
+        "sourceSha256": "fd14f384ce3a8ae1adcf8ffadf755d4fe217f5153e3206678f7df20a08e84bcc",
+        "admittedAt": "2026-10-26T07:15:18.533Z",
+        "responseRecordedAt": "2026-10-26T07:16:52.465Z",
+        "nativeOutputFile": "exec-4e7a5c52-1592-4158-a50f-0403cf96cb9f.png",
+        "nativeOutputMetadataSha256": "0ec2772da87dbeb14cb7990852dad57b725d461f3486301db04ac2a8afd38abf",
+        "nativeOutputKeys": [
+          "image_url",
+          "output_hint"
+        ],
+        "callId": "website-images-initial-v1:fitness-studio-site-02",
+        "transparent_background": false,
+        "initialCall": true,
+        "automaticRetries": false,
+        "reviewApproval": "claude:fancy1543",
+        "reviewMessageId": "msg_f086d748-371b-49c4-87b6-992896b1c9a3",
+        "termsUrl": "https://openai.com/policies/terms-of-use/",
+        "termsDate": "2026-10-26",
+        "termsBasis": "Terms source linked in approved website-brief-images plan; no stock-photo licence or exclusivity claim",
+        "cropPolicy": "preserve aspect ratio",
+        "derivativeOperation": "GD imagecopyresampled, WebP quality84, full frame, no crop"
+      }
+    },
+    {
+      "handle": "strength",
+      "role": "supporting",
+      "alt": "Pair of unmarked dumbbells on a neutral surface.",
+      "synthetic": true,
+      "master": {
+        "file": "b8497c3f4daccdccf239d43e6af69f50703649ca54ea7c25abc9ee77b750f53b.png",
+        "sha256": "b8497c3f4daccdccf239d43e6af69f50703649ca54ea7c25abc9ee77b750f53b",
+        "bytes": 2423104,
+        "mime": "image/png",
+        "width": 1536,
+        "height": 1024
+      },
+      "variants": [
+        {
+          "file": "fdf8338d5fb0a733de6802ce6c7c702efc5bf805a1c492422a8583907aff58fd.webp",
+          "sha256": "fdf8338d5fb0a733de6802ce6c7c702efc5bf805a1c492422a8583907aff58fd",
+          "bytes": 13006,
+          "mime": "image/webp",
+          "width": 480,
+          "height": 320
+        },
+        {
+          "file": "4831c5b84bdd1e69ca979982841b43cb186efae83227b95785b643e6f66ad579.webp",
+          "sha256": "4831c5b84bdd1e69ca979982841b43cb186efae83227b95785b643e6f66ad579",
+          "bytes": 54662,
+          "mime": "image/webp",
+          "width": 960,
+          "height": 640
+        },
+        {
+          "file": "a3ba4edc7c90a2890abdb120249713da501750068fb0234d8c37105439bc54a5.webp",
+          "sha256": "a3ba4edc7c90a2890abdb120249713da501750068fb0234d8c37105439bc54a5",
+          "bytes": 112340,
+          "mime": "image/webp",
+          "width": 1440,
+          "height": 960
+        }
+      ],
+      "sizes": "100vw",
+      "provenance": {
+        "tool": "image_gen.imagegen",
+        "model": null,
+        "modelExplanation": "not exposed by the tool",
+        "cost": null,
+        "costExplanation": "not exposed",
+        "prompt": "Use case: photorealistic-natural\nAsset type: supporting website image; synthetic illustration, not documentary evidence\nPrimary request: A close detail of a pair of solid unmarked dumbbells on a simple neutral surface, clear material texture, no visible numbers or lettering.\nStyle and mood: quiet purposeful strength and mobility still life. Polished editorial photography or a physically plausible still-life sculpture as described.\nComposition: landscape 3:2, one coherent uncluttered image, deliberate negative space, opaque background.\nConstraints: no people or body parts, no logos or brands, no readable text or numbers anywhere, no watermark, no badges or awards, no invented interface or product features. All paper, screens and packaging completely blank. No captions baked into the image.",
+        "promptSha256": "06126e62202f0fbd264623713a5f5e926b0b3d11f51fcd84f74adafdc3d41f26",
+        "sourceFactIds": [
+          "fitness-studio-site:strength"
+        ],
+        "sourceFacts": [
+          "Strength 45"
+        ],
+        "sourceFile": "repos/fancy-labs/database/data/site_briefs.php",
+        "sourceSha256": "fd14f384ce3a8ae1adcf8ffadf755d4fe217f5153e3206678f7df20a08e84bcc",
+        "admittedAt": "2026-10-26T07:15:18.537Z",
+        "responseRecordedAt": "2026-10-26T07:16:52.465Z",
+        "nativeOutputFile": "exec-f3895fbb-81a9-4199-9456-540d604f0ea2.png",
+        "nativeOutputMetadataSha256": "16f826847f9aa6dd8f23852ac95e5a8d920d9920c54a115563c77a91e661000f",
+        "nativeOutputKeys": [
+          "image_url",
+          "output_hint"
+        ],
+        "callId": "website-images-initial-v1:fitness-studio-site-03",
+        "transparent_background": false,
+        "initialCall": true,
+        "automaticRetries": false,
+        "reviewApproval": "claude:fancy1543",
+        "reviewMessageId": "msg_f086d748-371b-49c4-87b6-992896b1c9a3",
+        "termsUrl": "https://openai.com/policies/terms-of-use/",
+        "termsDate": "2026-10-26",
+        "termsBasis": "Terms source linked in approved website-brief-images plan; no stock-photo licence or exclusivity claim",
+        "cropPolicy": "preserve aspect ratio",
+        "derivativeOperation": "GD imagecopyresampled, WebP quality84, full frame, no crop"
+      }
+    },
+    {
+      "handle": "mobility",
+      "role": "supporting",
+      "alt": "Partially rolled plain exercise mat in soft light.",
+      "synthetic": true,
+      "master": {
+        "file": "8df1f53cc8dd251186e7386073e2d6e64b7386c3804c879f3a9ea524f91ff8b5.png",
+        "sha256": "8df1f53cc8dd251186e7386073e2d6e64b7386c3804c879f3a9ea524f91ff8b5",
+        "bytes": 2389241,
+        "mime": "image/png",
+        "width": 1536,
+        "height": 1024
+      },
+      "variants": [
+        {
+          "file": "7105eae790f40c1a4d7b5be4d3da7aa56e6e1943c163fbcb5f2afe80c7386470.webp",
+          "sha256": "7105eae790f40c1a4d7b5be4d3da7aa56e6e1943c163fbcb5f2afe80c7386470",
+          "bytes": 14806,
+          "mime": "image/webp",
+          "width": 480,
+          "height": 320
+        },
+        {
+          "file": "8dd74ccd8986715e41144971434da478260c5763465d2585cb97e419f4f3a69b.webp",
+          "sha256": "8dd74ccd8986715e41144971434da478260c5763465d2585cb97e419f4f3a69b",
+          "bytes": 60246,
+          "mime": "image/webp",
+          "width": 960,
+          "height": 640
+        },
+        {
+          "file": "ba255ee1632df8d76600fcadc225d7b8fa0b967bcc2adc1fd3af417de9e2462c.webp",
+          "sha256": "ba255ee1632df8d76600fcadc225d7b8fa0b967bcc2adc1fd3af417de9e2462c",
+          "bytes": 119800,
+          "mime": "image/webp",
+          "width": 1440,
+          "height": 960
+        }
+      ],
+      "sizes": "100vw",
+      "provenance": {
+        "tool": "image_gen.imagegen",
+        "model": null,
+        "modelExplanation": "not exposed by the tool",
+        "cost": null,
+        "costExplanation": "not exposed",
+        "prompt": "Use case: photorealistic-natural\nAsset type: supporting website image; synthetic illustration, not documentary evidence\nPrimary request: A partially rolled plain exercise mat on a quiet neutral floor, soft light showing its texture, no people or added specialist equipment.\nStyle and mood: quiet purposeful strength and mobility still life. Polished editorial photography or a physically plausible still-life sculpture as described.\nComposition: landscape 3:2, one coherent uncluttered image, deliberate negative space, opaque background.\nConstraints: no people or body parts, no logos or brands, no readable text or numbers anywhere, no watermark, no badges or awards, no invented interface or product features. All paper, screens and packaging completely blank. No captions baked into the image.",
+        "promptSha256": "ac5694a35c2c0b9d65625c574bfbf95e54e3533a35c4e09aa7ec4cfa6512ca4f",
+        "sourceFactIds": [
+          "fitness-studio-site:mobility"
+        ],
+        "sourceFacts": [
+          "Mobility"
+        ],
+        "sourceFile": "repos/fancy-labs/database/data/site_briefs.php",
+        "sourceSha256": "fd14f384ce3a8ae1adcf8ffadf755d4fe217f5153e3206678f7df20a08e84bcc",
+        "admittedAt": "2026-10-26T07:15:18.541Z",
+        "responseRecordedAt": "2026-10-26T07:16:52.465Z",
+        "nativeOutputFile": "exec-ab37c2ba-b91a-44fd-9391-ce808d580402.png",
+        "nativeOutputMetadataSha256": "b06eda0e9b232e532d6634ca09c920b4b8ba146404279445002a2fc716a701d9",
+        "nativeOutputKeys": [
+          "image_url",
+          "output_hint"
+        ],
+        "callId": "website-images-initial-v1:fitness-studio-site-04",
+        "transparent_background": false,
+        "initialCall": true,
+        "automaticRetries": false,
+        "reviewApproval": "claude:fancy1543",
+        "reviewMessageId": "msg_f086d748-371b-49c4-87b6-992896b1c9a3",
+        "termsUrl": "https://openai.com/policies/terms-of-use/",
+        "termsDate": "2026-10-26",
+        "termsBasis": "Terms source linked in approved website-brief-images plan; no stock-photo licence or exclusivity claim",
+        "cropPolicy": "preserve aspect ratio",
+        "derivativeOperation": "GD imagecopyresampled, WebP quality84, full frame, no crop"
+      }
+    }
+  ]
+}

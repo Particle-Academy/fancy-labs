@@ -1,0 +1,123 @@
+{
+    "reviewers": {
+        "reviewer:fixture": "reviewer@example.test"
+    },
+    "records": [
+        {
+            "id": "python-setup-1378",
+            "test_id": 99,
+            "revision": 1,
+            "digest": "9484b8cab2e586d37ac1d4136c78139074e104863a338b41356a4695a1e16c6b",
+            "run_id": 1109,
+            "lane_id": 1378,
+            "package": {
+                "name": "fancy-holy-sheet",
+                "repo": "holy-sheet-py",
+                "version": "0.9.1",
+                "ecosystem": "pypi",
+                "reference": null
+            },
+            "report_sha256": "216cbf16aa985a8534583fae6d6857d7203f9c3559ca756655f8ecf610a62028",
+            "used_sha256": "2d50686ed7ee47a62f5b0735ebc5a2f62bec07deaba5eaf4e8af71b33ea4e42f",
+            "evidence_sha256": "43e97d705e0b4260e6b60473ca30f10a94a5b4d3c2083cb686a30e4b0dd91d56",
+            "original_python_sha256": "d7aea3e3f143c00cbf2a3bffd6eb91214792c2d1b4a30e79201cfcb81f43067f",
+            "reason": "This exact legacy import observed exception registration only. Both historical host variants have no workbook endpoint; exact guard133b104 and the original artifact were reviewed individually. See story311 source audit.",
+            "approval": {
+                "from": "reviewer:fixture",
+                "address": "reviewer@example.test",
+                "message_id": "msg_cf3d00d1-3887-4171-82f7-ef5b823d029c"
+            }
+        },
+        {
+            "id": "python-setup-1405",
+            "test_id": 99,
+            "revision": 1,
+            "digest": "9484b8cab2e586d37ac1d4136c78139074e104863a338b41356a4695a1e16c6b",
+            "run_id": 1136,
+            "lane_id": 1405,
+            "package": {
+                "name": "fancy-holy-sheet",
+                "repo": "holy-sheet-py",
+                "version": "0.13.3",
+                "ecosystem": "pypi",
+                "reference": "afd407fff0e443fc1ee1db85dd1aa0912ce79952"
+            },
+            "report_sha256": "1087473f885feaec9bc3280ad2a9d11881e06f12452492ef5c8438fc15fe417c",
+            "used_sha256": "f32ff7bb775782a285096b183a1caa9e9fc68c74518e95e463fe75835ead23bd",
+            "evidence_sha256": "43e97d705e0b4260e6b60473ca30f10a94a5b4d3c2083cb686a30e4b0dd91d56",
+            "original_python_sha256": "ec1f3823aed7b2d64a8327d4e910e6a2fe6d2accbf8f4f9c914d0ff5646ceeaf",
+            "reason": "This exact legacy import observed exception registration only. Both historical host variants have no workbook endpoint; exact guard133b104 and the original artifact were reviewed individually. See story311 source audit.",
+            "approval": {
+                "from": "reviewer:fixture",
+                "address": "reviewer@example.test",
+                "message_id": "msg_cf3d00d1-3887-4171-82f7-ef5b823d029c"
+            }
+        },
+        {
+            "id": "python-setup-1551",
+            "test_id": 99,
+            "revision": 1,
+            "digest": "9484b8cab2e586d37ac1d4136c78139074e104863a338b41356a4695a1e16c6b",
+            "run_id": 1268,
+            "lane_id": 1551,
+            "package": {
+                "name": "fancy-holy-sheet",
+                "repo": "holy-sheet-py",
+                "version": "0.9.1",
+                "ecosystem": "pypi",
+                "reference": null
+            },
+            "report_sha256": "2101e9a4934579cfa5f67eb99e248a51d4f5d2977ffe544bb5ceb6f99a5037de",
+            "used_sha256": "2d50686ed7ee47a62f5b0735ebc5a2f62bec07deaba5eaf4e8af71b33ea4e42f",
+            "evidence_sha256": "43e97d705e0b4260e6b60473ca30f10a94a5b4d3c2083cb686a30e4b0dd91d56",
+            "original_python_sha256": "c70478bee010e2515798eadac3c8a5c872ba5273741f0c4432e17fcc4ee17ac6",
+            "reason": "This exact legacy import observed exception registration only. Both historical host variants have no workbook endpoint; exact guard133b104 and the original artifact were reviewed individually. See story311 source audit.",
+            "approval": {
+                "from": "reviewer:fixture",
+                "address": "reviewer@example.test",
+                "message_id": "msg_cf3d00d1-3887-4171-82f7-ef5b823d029c"
+            }
+        }
+    ],
+    "bindings": [
+        {
+            "id": "canonical-python-setup-1378-v1",
+            "event_id": "python-setup-1378",
+            "schema": "flabs.canonical-json.v1",
+            "event_sha256": "21a533fa4978cc974091e22deedbca2dcfe2307c653ceca03fa1429136e35d28",
+            "report_sha256": "2bb7ad6fc94cdd965bddf8c07fab955f1aaaeb365d24a9b36eba0dbd34400b9d",
+            "used_sha256": "5430856fb48d5cef1a02dc9fafa4a392dafa616b69d8200e94f2056da845628a",
+            "approval": {
+                "from": "reviewer:fixture",
+                "address": "reviewer@example.test",
+                "message_id": "msg_d56a225b-6c73-4afe-aa99-15c2b69c3c39"
+            }
+        },
+        {
+            "id": "canonical-python-setup-1405-v1",
+            "event_id": "python-setup-1405",
+            "schema": "flabs.canonical-json.v1",
+            "event_sha256": "a4d64f821092314cc59a3c8e652e0b158e537a412972e2beb4e561ca6c2bf4d2",
+            "report_sha256": "3eff037388af4e6cbf4358c3d78483492cbcd0e10389aa5dccdbba15a426f3a5",
+            "used_sha256": "59292706e20df3d5101a333c4b6da028cf1cd6657d27976a1339f1c0cd96403a",
+            "approval": {
+                "from": "reviewer:fixture",
+                "address": "reviewer@example.test",
+                "message_id": "msg_d56a225b-6c73-4afe-aa99-15c2b69c3c39"
+            }
+        },
+        {
+            "id": "canonical-python-setup-1551-v1",
+            "event_id": "python-setup-1551",
+            "schema": "flabs.canonical-json.v1",
+            "event_sha256": "21dd1e9892a987cc44d07276a1436b42774efba439db9dceaf82c750efd45dab",
+            "report_sha256": "5a127bb459037a713a08b922665276734cae8692d3e8991cef8ed8f0ff14fd30",
+            "used_sha256": "5430856fb48d5cef1a02dc9fafa4a392dafa616b69d8200e94f2056da845628a",
+            "approval": {
+                "from": "reviewer:fixture",
+                "address": "reviewer@example.test",
+                "message_id": "msg_d56a225b-6c73-4afe-aa99-15c2b69c3c39"
+            }
+        }
+    ]
+}

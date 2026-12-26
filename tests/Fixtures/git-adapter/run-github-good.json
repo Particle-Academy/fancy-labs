@@ -1,0 +1,1432 @@
+{
+    "sabotage": "none",
+    "provider": "github",
+    "origin": "https://127.0.0.1:62788",
+    "twins": {
+        "js": {
+            "twin": "js",
+            "provider": "github",
+            "versions": {
+                "@particle-academy/fancy-git-github": "0.3.0",
+                "@particle-academy/fancy-git": "0.3.3"
+            },
+            "results": {
+                "identify-ghes": {
+                    "outcome": "ok",
+                    "value": {
+                        "baseUrl": "https://127.0.0.1:62788/api/v3",
+                        "name": "app",
+                        "owner": "octo",
+                        "provider": "github"
+                    },
+                    "ms": 0
+                },
+                "repository": {
+                    "outcome": "ok",
+                    "value": {
+                        "baseUrl": "https://127.0.0.1:62788/api/v3",
+                        "defaultBranch": "main",
+                        "description": "The lab's fake repository",
+                        "id": "1296269",
+                        "name": "app",
+                        "owner": "octo",
+                        "private": false,
+                        "provider": "github",
+                        "webUrl": "https://ghes.example.test/octo/app"
+                    },
+                    "ms": 16
+                },
+                "get-review": {
+                    "outcome": "ok",
+                    "value": {
+                        "author": "mona",
+                        "body": "What it does.",
+                        "createdAt": "2026-11-01T10:00:00Z",
+                        "id": "1007",
+                        "mergeable": true,
+                        "number": 7,
+                        "sourceBranch": "feature-x",
+                        "state": "open",
+                        "targetBranch": "main",
+                        "title": "Add the thing",
+                        "updatedAt": "2026-11-02T10:00:00Z",
+                        "webUrl": "https://ghes.example.test/octo/app/pull/7"
+                    },
+                    "ms": 4
+                },
+                "create-review": {
+                    "outcome": "ok",
+                    "value": {
+                        "author": "mona",
+                        "id": "1007",
+                        "number": 7,
+                        "sourceBranch": "feature-x",
+                        "state": "open",
+                        "targetBranch": "main",
+                        "title": "Add the thing",
+                        "webUrl": "https://ghes.example.test/octo/app/pull/7"
+                    },
+                    "ms": 2
+                },
+                "compare": {
+                    "outcome": "ok",
+                    "value": {
+                        "aheadBy": 1,
+                        "behindBy": 0,
+                        "commits": [
+                            {
+                                "authorEmail": "mona@example.test",
+                                "authorName": "Mona Lisa",
+                                "authoredAt": "2026-11-01T09:00:00Z",
+                                "id": "4c3f9b1a6d2e8f7051c9a3b2d4e6f8091a2b3c4d",
+                                "parents": [
+                                    "0f1e2d3c4b5a69788796a5b4c3d2e1f00f1e2d3c"
+                                ],
+                                "shortId": "4c3f9b1",
+                                "subject": "Add the thing"
+                            }
+                        ],
+                        "patchUrl": "https://ghes.example.test/octo/app/compare/main...feature-x.diff"
+                    },
+                    "ms": 2
+                },
+                "checks": {
+                    "outcome": "ok",
+                    "value": [
+                        {
+                            "completedAt": "2026-11-01T09:05:00Z",
+                            "id": "11",
+                            "name": "build",
+                            "startedAt": "2026-11-01T09:01:00Z",
+                            "state": "passed",
+                            "webUrl": "https://ghes.example.test/octo/app/runs/11"
+                        },
+                        {
+                            "id": "21",
+                            "name": "ci/lint",
+                            "state": "failed",
+                            "webUrl": "https://ci.example.test/lint/21"
+                        }
+                    ],
+                    "ms": 7
+                },
+                "create-issue": {
+                    "outcome": "ok",
+                    "value": {
+                        "assignees": [
+                            "hubot"
+                        ],
+                        "author": "mona",
+                        "createdAt": "2026-11-03T10:00:00Z",
+                        "id": "2011",
+                        "labels": [
+                            "bug"
+                        ],
+                        "number": 11,
+                        "state": "open",
+                        "title": "It broke",
+                        "updatedAt": "2026-11-03T11:00:00Z",
+                        "webUrl": "https://ghes.example.test/octo/app/issues/11"
+                    },
+                    "ms": 3
+                },
+                "reviews-walk": {
+                    "outcome": "ok",
+                    "value": {
+                        "items": [
+                            {
+                                "author": "mona",
+                                "id": "1001",
+                                "number": 1,
+                                "sourceBranch": "feature-1",
+                                "state": "open",
+                                "targetBranch": "main",
+                                "title": "PR 1",
+                                "webUrl": "https://ghes.example.test/octo/app/pull/1"
+                            },
+                            {
+                                "author": "hubot",
+                                "id": "1002",
+                                "number": 2,
+                                "sourceBranch": "feature-2",
+                                "state": "draft",
+                                "targetBranch": "main",
+                                "title": "PR 2",
+                                "webUrl": "https://ghes.example.test/octo/app/pull/2"
+                            },
+                            {
+                                "author": "mona",
+                                "id": "1003",
+                                "number": 3,
+                                "sourceBranch": "feature-3",
+                                "state": "closed",
+                                "targetBranch": "main",
+                                "title": "PR 3",
+                                "webUrl": "https://ghes.example.test/octo/app/pull/3"
+                            },
+                            {
+                                "author": "mona",
+                                "id": "1004",
+                                "number": 4,
+                                "sourceBranch": "feature-4",
+                                "state": "open",
+                                "targetBranch": "release",
+                                "title": "PR 4",
+                                "webUrl": "https://ghes.example.test/octo/app/pull/4"
+                            },
+                            {
+                                "author": "hubot",
+                                "id": "1005",
+                                "number": 5,
+                                "sourceBranch": "feature-5",
+                                "state": "open",
+                                "targetBranch": "main",
+                                "title": "PR 5",
+                                "webUrl": "https://ghes.example.test/octo/app/pull/5"
+                            },
+                            {
+                                "author": "mona",
+                                "id": "1006",
+                                "number": 6,
+                                "sourceBranch": "feature-6",
+                                "state": "closed",
+                                "targetBranch": "main",
+                                "title": "PR 6",
+                                "webUrl": "https://ghes.example.test/octo/app/pull/6"
+                            }
+                        ],
+                        "pages": [
+                            {
+                                "count": 2,
+                                "nextCursor": "2"
+                            },
+                            {
+                                "count": 2,
+                                "nextCursor": "3"
+                            },
+                            {
+                                "count": 2
+                            }
+                        ]
+                    },
+                    "ms": 6
+                },
+                "issues-walk": {
+                    "outcome": "ok",
+                    "value": {
+                        "items": [
+                            {
+                                "assignees": [
+                                    "hubot"
+                                ],
+                                "author": "mona",
+                                "createdAt": "2026-11-03T10:00:00Z",
+                                "id": "2011",
+                                "labels": [
+                                    "bug"
+                                ],
+                                "number": 11,
+                                "state": "open",
+                                "title": "It broke",
+                                "updatedAt": "2026-11-03T11:00:00Z",
+                                "webUrl": "https://ghes.example.test/octo/app/issues/11"
+                            },
+                            {
+                                "assignees": [],
+                                "author": "hubot",
+                                "createdAt": "2026-11-04T10:00:00Z",
+                                "id": "2013",
+                                "labels": [
+                                    "docs",
+                                    "good first issue"
+                                ],
+                                "number": 13,
+                                "state": "open",
+                                "title": "Docs typo",
+                                "updatedAt": "2026-11-04T10:30:00Z",
+                                "webUrl": "https://ghes.example.test/octo/app/issues/13"
+                            }
+                        ],
+                        "pages": [
+                            {
+                                "count": 1,
+                                "nextCursor": "2"
+                            },
+                            {
+                                "count": 1
+                            }
+                        ]
+                    },
+                    "ms": 5
+                },
+                "link-100k": {
+                    "outcome": "ok",
+                    "value": {
+                        "items": [
+                            {
+                                "author": "mona",
+                                "id": "1001",
+                                "number": 1,
+                                "sourceBranch": "feature-1",
+                                "state": "open",
+                                "targetBranch": "main",
+                                "title": "PR 1",
+                                "webUrl": "https://ghes.example.test/octo/app/pull/1"
+                            },
+                            {
+                                "author": "hubot",
+                                "id": "1002",
+                                "number": 2,
+                                "sourceBranch": "feature-2",
+                                "state": "draft",
+                                "targetBranch": "main",
+                                "title": "PR 2",
+                                "webUrl": "https://ghes.example.test/octo/app/pull/2"
+                            }
+                        ],
+                        "pages": [
+                            {
+                                "count": 2
+                            }
+                        ]
+                    },
+                    "ms": 2
+                },
+                "link-over-cap": {
+                    "outcome": "ok",
+                    "value": {
+                        "items": [
+                            {
+                                "author": "mona",
+                                "id": "1001",
+                                "number": 1,
+                                "sourceBranch": "feature-1",
+                                "state": "open",
+                                "targetBranch": "main",
+                                "title": "PR 1",
+                                "webUrl": "https://ghes.example.test/octo/app/pull/1"
+                            },
+                            {
+                                "author": "hubot",
+                                "id": "1002",
+                                "number": 2,
+                                "sourceBranch": "feature-2",
+                                "state": "draft",
+                                "targetBranch": "main",
+                                "title": "PR 2",
+                                "webUrl": "https://ghes.example.test/octo/app/pull/2"
+                            }
+                        ],
+                        "pages": [
+                            {
+                                "count": 2
+                            }
+                        ]
+                    },
+                    "ms": 1
+                },
+                "error-401": {
+                    "outcome": "error",
+                    "error": {
+                        "code": null,
+                        "status": 401,
+                        "class": "GitHubApiError",
+                        "message": "GitHub API 401 GET https://127.0.0.1:62788/api/v3/repos/octo/app: Bad credentials"
+                    },
+                    "ms": 2
+                },
+                "error-403": {
+                    "outcome": "error",
+                    "error": {
+                        "code": null,
+                        "status": 403,
+                        "class": "GitHubApiError",
+                        "message": "GitHub API 403 GET https://127.0.0.1:62788/api/v3/repos/octo/app: Resource not accessible by integration"
+                    },
+                    "ms": 2
+                },
+                "error-404": {
+                    "outcome": "error",
+                    "error": {
+                        "code": null,
+                        "status": 404,
+                        "class": "GitHubApiError",
+                        "message": "GitHub API 404 GET https://127.0.0.1:62788/api/v3/repos/octo/app/pulls/999: Not Found"
+                    },
+                    "ms": 1
+                },
+                "error-422": {
+                    "outcome": "error",
+                    "error": {
+                        "code": null,
+                        "status": 422,
+                        "class": "GitHubApiError",
+                        "message": "GitHub API 422 POST https://127.0.0.1:62788/api/v3/repos/octo/app/pulls: Validation Failed"
+                    },
+                    "ms": 1
+                },
+                "rate-limit-long": {
+                    "outcome": "error",
+                    "error": {
+                        "code": null,
+                        "status": 429,
+                        "class": "GitHubRateLimitError",
+                        "message": "GitHub API 429 GET https://127.0.0.1:62788/api/v3/repos/octo/app: API rate limit exceeded"
+                    },
+                    "ms": 1
+                },
+                "get-503-once": {
+                    "outcome": "ok",
+                    "value": {
+                        "baseUrl": "https://127.0.0.1:62788/api/v3",
+                        "defaultBranch": "main",
+                        "description": "The lab's fake repository",
+                        "id": "1296269",
+                        "name": "app",
+                        "owner": "octo",
+                        "private": false,
+                        "provider": "github",
+                        "webUrl": "https://ghes.example.test/octo/app"
+                    },
+                    "ms": 505
+                },
+                "post-502": {
+                    "outcome": "error",
+                    "error": {
+                        "code": null,
+                        "status": 502,
+                        "class": "GitHubApiError",
+                        "message": "GitHub API 502 POST https://127.0.0.1:62788/api/v3/repos/octo/app/pulls: Bad Gateway"
+                    },
+                    "ms": 1
+                },
+                "baseurl-trailing-slashes": {
+                    "outcome": "ok",
+                    "value": {
+                        "baseUrl": "https://127.0.0.1:62788/api/v3",
+                        "defaultBranch": "main",
+                        "description": "The lab's fake repository",
+                        "id": "1296269",
+                        "name": "app",
+                        "owner": "octo",
+                        "private": false,
+                        "provider": "github",
+                        "webUrl": "https://ghes.example.test/octo/app"
+                    },
+                    "ms": 3
+                },
+                "baseurl-slash-run": {
+                    "outcome": "error",
+                    "error": {
+                        "code": null,
+                        "status": 404,
+                        "class": "GitHubApiError",
+                        "message": "GitHub API 404 GET https://127.0.0.1:62788//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////"
+                    },
+                    "ms": 2
+                }
+            },
+            "errors": []
+        },
+        "php": {
+            "twin": "php",
+            "provider": "github",
+            "versions": {
+                "particle-academy/fancy-git-github": "dev-main",
+                "particle-academy/fancy-git": "v0.4.1"
+            },
+            "results": {
+                "identify-ghes": {
+                    "outcome": "ok",
+                    "value": {
+                        "baseUrl": "https://127.0.0.1:62788/api/v3",
+                        "name": "app",
+                        "owner": "octo",
+                        "provider": "github"
+                    },
+                    "ms": 29
+                },
+                "repository": {
+                    "outcome": "ok",
+                    "value": {
+                        "defaultBranch": "main",
+                        "description": "The lab's fake repository",
+                        "id": "1296269",
+                        "name": "app",
+                        "owner": "octo",
+                        "private": false,
+                        "provider": "github",
+                        "webUrl": "https://ghes.example.test/octo/app"
+                    },
+                    "ms": 19
+                },
+                "get-review": {
+                    "outcome": "ok",
+                    "value": {
+                        "author": "mona",
+                        "body": "What it does.",
+                        "createdAt": "2026-11-01T10:00:00Z",
+                        "id": "1007",
+                        "mergeable": true,
+                        "number": 7,
+                        "sourceBranch": "feature-x",
+                        "state": "open",
+                        "targetBranch": "main",
+                        "title": "Add the thing",
+                        "updatedAt": "2026-11-02T10:00:00Z",
+                        "webUrl": "https://ghes.example.test/octo/app/pull/7"
+                    },
+                    "ms": 6
+                },
+                "create-review": {
+                    "outcome": "ok",
+                    "value": {
+                        "author": "mona",
+                        "id": "1007",
+                        "number": 7,
+                        "sourceBranch": "feature-x",
+                        "state": "open",
+                        "targetBranch": "main",
+                        "title": "Add the thing",
+                        "webUrl": "https://ghes.example.test/octo/app/pull/7"
+                    },
+                    "ms": 6
+                },
+                "compare": {
+                    "outcome": "ok",
+                    "value": {
+                        "aheadBy": 1,
+                        "behindBy": 0,
+                        "commits": [
+                            {
+                                "authorEmail": "mona@example.test",
+                                "authorName": "Mona Lisa",
+                                "authoredAt": "2026-11-01T09:00:00Z",
+                                "id": "4c3f9b1a6d2e8f7051c9a3b2d4e6f8091a2b3c4d",
+                                "parents": [
+                                    "0f1e2d3c4b5a69788796a5b4c3d2e1f00f1e2d3c"
+                                ],
+                                "shortId": "4c3f9b1",
+                                "subject": "Add the thing"
+                            }
+                        ],
+                        "patchUrl": "https://ghes.example.test/octo/app/compare/main...feature-x.diff"
+                    },
+                    "ms": 5
+                },
+                "checks": {
+                    "outcome": "error",
+                    "error": {
+                        "code": null,
+                        "status": null,
+                        "class": "Github\\Exception\\InvalidArgumentException",
+                        "message": "Undefined api instance called: \"check\""
+                    },
+                    "ms": 2
+                },
+                "create-issue": {
+                    "outcome": "ok",
+                    "value": {
+                        "assignees": [
+                            "hubot"
+                        ],
+                        "author": "mona",
+                        "createdAt": "2026-11-03T10:00:00Z",
+                        "id": "2011",
+                        "labels": [
+                            "bug"
+                        ],
+                        "number": 11,
+                        "state": "open",
+                        "title": "It broke",
+                        "updatedAt": "2026-11-03T11:00:00Z",
+                        "webUrl": "https://ghes.example.test/octo/app/issues/11"
+                    },
+                    "ms": 6
+                },
+                "reviews-walk": {
+                    "outcome": "ok",
+                    "value": {
+                        "items": [
+                            {
+                                "author": "mona",
+                                "id": "1001",
+                                "number": 1,
+                                "sourceBranch": "feature-1",
+                                "state": "open",
+                                "targetBranch": "main",
+                                "title": "PR 1",
+                                "webUrl": "https://ghes.example.test/octo/app/pull/1"
+                            },
+                            {
+                                "author": "hubot",
+                                "id": "1002",
+                                "number": 2,
+                                "sourceBranch": "feature-2",
+                                "state": "draft",
+                                "targetBranch": "main",
+                                "title": "PR 2",
+                                "webUrl": "https://ghes.example.test/octo/app/pull/2"
+                            }
+                        ],
+                        "pages": [
+                            {
+                                "count": 2
+                            }
+                        ]
+                    },
+                    "ms": 6
+                },
+                "issues-walk": {
+                    "outcome": "ok",
+                    "value": {
+                        "items": [
+                            {
+                                "assignees": [
+                                    "hubot"
+                                ],
+                                "author": "mona",
+                                "createdAt": "2026-11-03T10:00:00Z",
+                                "id": "2011",
+                                "labels": [
+                                    "bug"
+                                ],
+                                "number": 11,
+                                "state": "open",
+                                "title": "It broke",
+                                "updatedAt": "2026-11-03T11:00:00Z",
+                                "webUrl": "https://ghes.example.test/octo/app/issues/11"
+                            }
+                        ],
+                        "pages": [
+                            {
+                                "count": 1
+                            }
+                        ]
+                    },
+                    "ms": 4
+                },
+                "link-100k": {
+                    "outcome": "ok",
+                    "value": {
+                        "items": [
+                            {
+                                "author": "mona",
+                                "id": "1001",
+                                "number": 1,
+                                "sourceBranch": "feature-1",
+                                "state": "open",
+                                "targetBranch": "main",
+                                "title": "PR 1",
+                                "webUrl": "https://ghes.example.test/octo/app/pull/1"
+                            },
+                            {
+                                "author": "hubot",
+                                "id": "1002",
+                                "number": 2,
+                                "sourceBranch": "feature-2",
+                                "state": "draft",
+                                "targetBranch": "main",
+                                "title": "PR 2",
+                                "webUrl": "https://ghes.example.test/octo/app/pull/2"
+                            }
+                        ],
+                        "pages": [
+                            {
+                                "count": 2
+                            }
+                        ]
+                    },
+                    "ms": 5
+                },
+                "link-over-cap": {
+                    "outcome": "ok",
+                    "value": {
+                        "items": [
+                            {
+                                "author": "mona",
+                                "id": "1001",
+                                "number": 1,
+                                "sourceBranch": "feature-1",
+                                "state": "open",
+                                "targetBranch": "main",
+                                "title": "PR 1",
+                                "webUrl": "https://ghes.example.test/octo/app/pull/1"
+                            },
+                            {
+                                "author": "hubot",
+                                "id": "1002",
+                                "number": 2,
+                                "sourceBranch": "feature-2",
+                                "state": "draft",
+                                "targetBranch": "main",
+                                "title": "PR 2",
+                                "webUrl": "https://ghes.example.test/octo/app/pull/2"
+                            }
+                        ],
+                        "pages": [
+                            {
+                                "count": 2
+                            }
+                        ]
+                    },
+                    "ms": 4
+                },
+                "error-401": {
+                    "outcome": "error",
+                    "error": {
+                        "code": null,
+                        "status": null,
+                        "class": "Github\\Exception\\RuntimeException",
+                        "message": "Bad credentials"
+                    },
+                    "ms": 7
+                },
+                "error-403": {
+                    "outcome": "error",
+                    "error": {
+                        "code": null,
+                        "status": null,
+                        "class": "Github\\Exception\\RuntimeException",
+                        "message": "Resource not accessible by integration"
+                    },
+                    "ms": 5
+                },
+                "error-404": {
+                    "outcome": "error",
+                    "error": {
+                        "code": null,
+                        "status": null,
+                        "class": "Github\\Exception\\RuntimeException",
+                        "message": "Not Found"
+                    },
+                    "ms": 4
+                },
+                "error-422": {
+                    "outcome": "error",
+                    "error": {
+                        "code": null,
+                        "status": null,
+                        "class": "Github\\Exception\\MissingArgumentException",
+                        "message": "One or more of required (\"issue\", \"body\") parameters is missing!"
+                    },
+                    "ms": 1
+                },
+                "rate-limit-long": {
+                    "outcome": "error",
+                    "error": {
+                        "code": null,
+                        "status": null,
+                        "class": "Github\\Exception\\ApiLimitExceedException",
+                        "message": "You have reached GitHub hourly limit! Actual limit is: 0"
+                    },
+                    "ms": 4
+                },
+                "get-503-once": {
+                    "outcome": "error",
+                    "error": {
+                        "code": null,
+                        "status": null,
+                        "class": "Github\\Exception\\RuntimeException",
+                        "message": "Service Unavailable"
+                    },
+                    "ms": 4
+                },
+                "post-502": {
+                    "outcome": "error",
+                    "error": {
+                        "code": null,
+                        "status": null,
+                        "class": "Github\\Exception\\RuntimeException",
+                        "message": "Bad Gateway"
+                    },
+                    "ms": 4
+                },
+                "baseurl-trailing-slashes": {
+                    "outcome": "ok",
+                    "value": {
+                        "defaultBranch": "main",
+                        "description": "The lab's fake repository",
+                        "id": "1296269",
+                        "name": "app",
+                        "owner": "octo",
+                        "private": false,
+                        "provider": "github",
+                        "webUrl": "https://ghes.example.test/octo/app"
+                    },
+                    "ms": 5
+                },
+                "baseurl-slash-run": {
+                    "outcome": "error",
+                    "error": {
+                        "code": null,
+                        "status": null,
+                        "class": "Github\\Exception\\RuntimeException",
+                        "message": "Not Found"
+                    },
+                    "ms": 4
+                }
+            },
+            "errors": []
+        }
+    },
+    "requests": [
+        {
+            "kind": "request",
+            "twin": "js",
+            "provider": "github",
+            "scenario": "repository",
+            "method": "GET",
+            "path": "/api/v3/repos/octo/app",
+            "query": [],
+            "path_bytes": 22,
+            "auth": "authorization",
+            "body_bytes": 0,
+            "outside": false,
+            "route": 0,
+            "status": 200
+        },
+        {
+            "kind": "request",
+            "twin": "js",
+            "provider": "github",
+            "scenario": "get-review",
+            "method": "GET",
+            "path": "/api/v3/repos/octo/app/pulls/7",
+            "query": [],
+            "path_bytes": 30,
+            "auth": "authorization",
+            "body_bytes": 0,
+            "outside": false,
+            "route": 0,
+            "status": 200
+        },
+        {
+            "kind": "request",
+            "twin": "js",
+            "provider": "github",
+            "scenario": "create-review",
+            "method": "POST",
+            "path": "/api/v3/repos/octo/app/pulls",
+            "query": [],
+            "path_bytes": 28,
+            "auth": "authorization",
+            "body_bytes": 95,
+            "outside": false,
+            "route": 0,
+            "status": 201
+        },
+        {
+            "kind": "request",
+            "twin": "js",
+            "provider": "github",
+            "scenario": "compare",
+            "method": "GET",
+            "path": "/api/v3/repos/octo/app/compare/main...feature-x",
+            "query": [],
+            "path_bytes": 47,
+            "auth": "authorization",
+            "body_bytes": 0,
+            "outside": false,
+            "route": 0,
+            "status": 200
+        },
+        {
+            "kind": "request",
+            "twin": "js",
+            "provider": "github",
+            "scenario": "checks",
+            "method": "GET",
+            "path": "/api/v3/repos/octo/app/commits/4c3f9b1a6d2e8f7051c9a3b2d4e6f8091a2b3c4d/check-runs",
+            "query": [],
+            "path_bytes": 82,
+            "auth": "authorization",
+            "body_bytes": 0,
+            "outside": false,
+            "route": 0,
+            "status": 200
+        },
+        {
+            "kind": "request",
+            "twin": "js",
+            "provider": "github",
+            "scenario": "checks",
+            "method": "GET",
+            "path": "/api/v3/repos/octo/app/commits/4c3f9b1a6d2e8f7051c9a3b2d4e6f8091a2b3c4d/status",
+            "query": [],
+            "path_bytes": 78,
+            "auth": "authorization",
+            "body_bytes": 0,
+            "outside": false,
+            "route": 1,
+            "status": 200
+        },
+        {
+            "kind": "request",
+            "twin": "js",
+            "provider": "github",
+            "scenario": "create-issue",
+            "method": "POST",
+            "path": "/api/v3/repos/octo/app/issues",
+            "query": [],
+            "path_bytes": 29,
+            "auth": "authorization",
+            "body_bytes": 75,
+            "outside": false,
+            "route": 0,
+            "status": 201
+        },
+        {
+            "kind": "request",
+            "twin": "js",
+            "provider": "github",
+            "scenario": "reviews-walk",
+            "method": "GET",
+            "path": "/api/v3/repos/octo/app/pulls",
+            "query": {
+                "state": "all",
+                "page": "1",
+                "per_page": "2"
+            },
+            "path_bytes": 28,
+            "auth": "authorization",
+            "body_bytes": 0,
+            "outside": false,
+            "route": 0,
+            "status": 200
+        },
+        {
+            "kind": "request",
+            "twin": "js",
+            "provider": "github",
+            "scenario": "reviews-walk",
+            "method": "GET",
+            "path": "/api/v3/repos/octo/app/pulls",
+            "query": {
+                "state": "all",
+                "page": "2",
+                "per_page": "2"
+            },
+            "path_bytes": 28,
+            "auth": "authorization",
+            "body_bytes": 0,
+            "outside": false,
+            "route": 1,
+            "status": 200
+        },
+        {
+            "kind": "request",
+            "twin": "js",
+            "provider": "github",
+            "scenario": "reviews-walk",
+            "method": "GET",
+            "path": "/api/v3/repos/octo/app/pulls",
+            "query": {
+                "state": "all",
+                "page": "3",
+                "per_page": "2"
+            },
+            "path_bytes": 28,
+            "auth": "authorization",
+            "body_bytes": 0,
+            "outside": false,
+            "route": 2,
+            "status": 200
+        },
+        {
+            "kind": "request",
+            "twin": "js",
+            "provider": "github",
+            "scenario": "issues-walk",
+            "method": "GET",
+            "path": "/api/v3/repos/octo/app/issues",
+            "query": {
+                "state": "open",
+                "page": "1",
+                "per_page": "2"
+            },
+            "path_bytes": 29,
+            "auth": "authorization",
+            "body_bytes": 0,
+            "outside": false,
+            "route": 0,
+            "status": 200
+        },
+        {
+            "kind": "request",
+            "twin": "js",
+            "provider": "github",
+            "scenario": "issues-walk",
+            "method": "GET",
+            "path": "/api/v3/repos/octo/app/issues",
+            "query": {
+                "state": "open",
+                "page": "2",
+                "per_page": "2"
+            },
+            "path_bytes": 29,
+            "auth": "authorization",
+            "body_bytes": 0,
+            "outside": false,
+            "route": 1,
+            "status": 200
+        },
+        {
+            "kind": "request",
+            "twin": "js",
+            "provider": "github",
+            "scenario": "link-100k",
+            "method": "GET",
+            "path": "/api/v3/repos/octo/app/pulls",
+            "query": {
+                "state": "all",
+                "page": "1",
+                "per_page": "2"
+            },
+            "path_bytes": 28,
+            "auth": "authorization",
+            "body_bytes": 0,
+            "outside": false,
+            "route": 0,
+            "status": 200
+        },
+        {
+            "kind": "request",
+            "twin": "js",
+            "provider": "github",
+            "scenario": "link-over-cap",
+            "method": "GET",
+            "path": "/api/v3/repos/octo/app/pulls",
+            "query": {
+                "state": "all",
+                "page": "1",
+                "per_page": "2"
+            },
+            "path_bytes": 28,
+            "auth": "authorization",
+            "body_bytes": 0,
+            "outside": false,
+            "route": 0,
+            "status": 200
+        },
+        {
+            "kind": "request",
+            "twin": "js",
+            "provider": "github",
+            "scenario": "error-401",
+            "method": "GET",
+            "path": "/api/v3/repos/octo/app",
+            "query": [],
+            "path_bytes": 22,
+            "auth": "authorization",
+            "body_bytes": 0,
+            "outside": false,
+            "route": 0,
+            "status": 401
+        },
+        {
+            "kind": "request",
+            "twin": "js",
+            "provider": "github",
+            "scenario": "error-403",
+            "method": "GET",
+            "path": "/api/v3/repos/octo/app",
+            "query": [],
+            "path_bytes": 22,
+            "auth": "authorization",
+            "body_bytes": 0,
+            "outside": false,
+            "route": 0,
+            "status": 403
+        },
+        {
+            "kind": "request",
+            "twin": "js",
+            "provider": "github",
+            "scenario": "error-404",
+            "method": "GET",
+            "path": "/api/v3/repos/octo/app/pulls/999",
+            "query": [],
+            "path_bytes": 32,
+            "auth": "authorization",
+            "body_bytes": 0,
+            "outside": false,
+            "route": 0,
+            "status": 404
+        },
+        {
+            "kind": "request",
+            "twin": "js",
+            "provider": "github",
+            "scenario": "error-422",
+            "method": "POST",
+            "path": "/api/v3/repos/octo/app/pulls",
+            "query": [],
+            "path_bytes": 28,
+            "auth": "authorization",
+            "body_bytes": 58,
+            "outside": false,
+            "route": 0,
+            "status": 422
+        },
+        {
+            "kind": "request",
+            "twin": "js",
+            "provider": "github",
+            "scenario": "rate-limit-long",
+            "method": "GET",
+            "path": "/api/v3/repos/octo/app",
+            "query": [],
+            "path_bytes": 22,
+            "auth": "authorization",
+            "body_bytes": 0,
+            "outside": false,
+            "route": 0,
+            "status": 429
+        },
+        {
+            "kind": "request",
+            "twin": "js",
+            "provider": "github",
+            "scenario": "get-503-once",
+            "method": "GET",
+            "path": "/api/v3/repos/octo/app",
+            "query": [],
+            "path_bytes": 22,
+            "auth": "authorization",
+            "body_bytes": 0,
+            "outside": false,
+            "route": 0,
+            "status": 503
+        },
+        {
+            "kind": "request",
+            "twin": "js",
+            "provider": "github",
+            "scenario": "get-503-once",
+            "method": "GET",
+            "path": "/api/v3/repos/octo/app",
+            "query": [],
+            "path_bytes": 22,
+            "auth": "authorization",
+            "body_bytes": 0,
+            "outside": false,
+            "route": 1,
+            "status": 200
+        },
+        {
+            "kind": "request",
+            "twin": "js",
+            "provider": "github",
+            "scenario": "post-502",
+            "method": "POST",
+            "path": "/api/v3/repos/octo/app/pulls",
+            "query": [],
+            "path_bytes": 28,
+            "auth": "authorization",
+            "body_bytes": 95,
+            "outside": false,
+            "route": 0,
+            "status": 502
+        },
+        {
+            "kind": "request",
+            "twin": "js",
+            "provider": "github",
+            "scenario": "baseurl-trailing-slashes",
+            "method": "GET",
+            "path": "/api/v3/repos/octo/app",
+            "query": [],
+            "path_bytes": 22,
+            "auth": "authorization",
+            "body_bytes": 0,
+            "outside": false,
+            "route": 0,
+            "status": 200
+        },
+        {
+            "kind": "request",
+            "twin": "js",
+            "provider": "github",
+            "scenario": "baseurl-slash-run",
+            "method": "GET",
+            "path": "/repos/octo/app",
+            "query": [],
+            "path_bytes": 15,
+            "auth": "authorization",
+            "body_bytes": 0,
+            "outside": true,
+            "route": null,
+            "status": 404
+        },
+        {
+            "kind": "request",
+            "twin": "php",
+            "provider": "github",
+            "scenario": "repository",
+            "method": "GET",
+            "path": "/api/v3/repos/octo/app",
+            "query": [],
+            "path_bytes": 22,
+            "auth": "authorization",
+            "body_bytes": 0,
+            "outside": false,
+            "route": 0,
+            "status": 200
+        },
+        {
+            "kind": "request",
+            "twin": "php",
+            "provider": "github",
+            "scenario": "get-review",
+            "method": "GET",
+            "path": "/api/v3/repos/octo/app/pulls/7",
+            "query": [],
+            "path_bytes": 30,
+            "auth": "authorization",
+            "body_bytes": 0,
+            "outside": false,
+            "route": 0,
+            "status": 200
+        },
+        {
+            "kind": "request",
+            "twin": "php",
+            "provider": "github",
+            "scenario": "create-review",
+            "method": "POST",
+            "path": "/api/v3/repos/octo/app/pulls",
+            "query": [],
+            "path_bytes": 28,
+            "auth": "authorization",
+            "body_bytes": 95,
+            "outside": false,
+            "route": 0,
+            "status": 201
+        },
+        {
+            "kind": "request",
+            "twin": "php",
+            "provider": "github",
+            "scenario": "compare",
+            "method": "GET",
+            "path": "/api/v3/repos/octo/app/compare/main...feature-x",
+            "query": [],
+            "path_bytes": 47,
+            "auth": "authorization",
+            "body_bytes": 0,
+            "outside": false,
+            "route": 0,
+            "status": 200
+        },
+        {
+            "kind": "request",
+            "twin": "php",
+            "provider": "github",
+            "scenario": "create-issue",
+            "method": "POST",
+            "path": "/api/v3/repos/octo/app/issues",
+            "query": [],
+            "path_bytes": 29,
+            "auth": "authorization",
+            "body_bytes": 75,
+            "outside": false,
+            "route": 0,
+            "status": 201
+        },
+        {
+            "kind": "request",
+            "twin": "php",
+            "provider": "github",
+            "scenario": "reviews-walk",
+            "method": "GET",
+            "path": "/api/v3/repos/octo/app/pulls",
+            "query": {
+                "state": "all",
+                "per_page": "2"
+            },
+            "path_bytes": 28,
+            "auth": "authorization",
+            "body_bytes": 0,
+            "outside": false,
+            "route": 0,
+            "status": 200
+        },
+        {
+            "kind": "request",
+            "twin": "php",
+            "provider": "github",
+            "scenario": "issues-walk",
+            "method": "GET",
+            "path": "/api/v3/repos/octo/app/issues",
+            "query": {
+                "page": "1",
+                "state": "open",
+                "per_page": "2"
+            },
+            "path_bytes": 29,
+            "auth": "authorization",
+            "body_bytes": 0,
+            "outside": false,
+            "route": 0,
+            "status": 200
+        },
+        {
+            "kind": "request",
+            "twin": "php",
+            "provider": "github",
+            "scenario": "link-100k",
+            "method": "GET",
+            "path": "/api/v3/repos/octo/app/pulls",
+            "query": {
+                "state": "all",
+                "per_page": "2"
+            },
+            "path_bytes": 28,
+            "auth": "authorization",
+            "body_bytes": 0,
+            "outside": false,
+            "route": 0,
+            "status": 200
+        },
+        {
+            "kind": "request",
+            "twin": "php",
+            "provider": "github",
+            "scenario": "link-over-cap",
+            "method": "GET",
+            "path": "/api/v3/repos/octo/app/pulls",
+            "query": {
+                "state": "all",
+                "per_page": "2"
+            },
+            "path_bytes": 28,
+            "auth": "authorization",
+            "body_bytes": 0,
+            "outside": false,
+            "route": 0,
+            "status": 200
+        },
+        {
+            "kind": "request",
+            "twin": "php",
+            "provider": "github",
+            "scenario": "error-401",
+            "method": "GET",
+            "path": "/api/v3/repos/octo/app",
+            "query": [],
+            "path_bytes": 22,
+            "auth": "authorization",
+            "body_bytes": 0,
+            "outside": false,
+            "route": 0,
+            "status": 401
+        },
+        {
+            "kind": "request",
+            "twin": "php",
+            "provider": "github",
+            "scenario": "error-403",
+            "method": "GET",
+            "path": "/api/v3/repos/octo/app",
+            "query": [],
+            "path_bytes": 22,
+            "auth": "authorization",
+            "body_bytes": 0,
+            "outside": false,
+            "route": 0,
+            "status": 403
+        },
+        {
+            "kind": "request",
+            "twin": "php",
+            "provider": "github",
+            "scenario": "error-404",
+            "method": "GET",
+            "path": "/api/v3/repos/octo/app/pulls/999",
+            "query": [],
+            "path_bytes": 32,
+            "auth": "authorization",
+            "body_bytes": 0,
+            "outside": false,
+            "route": 0,
+            "status": 404
+        },
+        {
+            "kind": "request",
+            "twin": "php",
+            "provider": "github",
+            "scenario": "rate-limit-long",
+            "method": "GET",
+            "path": "/api/v3/repos/octo/app",
+            "query": [],
+            "path_bytes": 22,
+            "auth": "authorization",
+            "body_bytes": 0,
+            "outside": false,
+            "route": 0,
+            "status": 429
+        },
+        {
+            "kind": "request",
+            "twin": "php",
+            "provider": "github",
+            "scenario": "get-503-once",
+            "method": "GET",
+            "path": "/api/v3/repos/octo/app",
+            "query": [],
+            "path_bytes": 22,
+            "auth": "authorization",
+            "body_bytes": 0,
+            "outside": false,
+            "route": 0,
+            "status": 503
+        },
+        {
+            "kind": "request",
+            "twin": "php",
+            "provider": "github",
+            "scenario": "post-502",
+            "method": "POST",
+            "path": "/api/v3/repos/octo/app/pulls",
+            "query": [],
+            "path_bytes": 28,
+            "auth": "authorization",
+            "body_bytes": 95,
+            "outside": false,
+            "route": 0,
+            "status": 502
+        },
+        {
+            "kind": "request",
+            "twin": "php",
+            "provider": "github",
+            "scenario": "baseurl-trailing-slashes",
+            "method": "GET",
+            "path": "/api/v3/repos/octo/app",
+            "query": [],
+            "path_bytes": 22,
+            "auth": "authorization",
+            "body_bytes": 0,
+            "outside": false,
+            "route": 0,
+            "status": 200
+        },
+        {
+            "kind": "request",
+            "twin": "php",
+            "provider": "github",
+            "scenario": "baseurl-slash-run",
+            "method": "GET",
+            "path": "/api/v3/repos/octo/app",
+            "query": [],
+            "path_bytes": 22,
+            "auth": "authorization",
+            "body_bytes": 0,
+            "outside": false,
+            "route": null,
+            "status": 404
+        }
+    ],
+    "errors": []
+}

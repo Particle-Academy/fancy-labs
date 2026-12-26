@@ -1,0 +1,200 @@
+{
+    "schema": "flabs.inertia-server.v1",
+    "origin": "http:\/\/127.0.0.1:59840",
+    "browser": [],
+    "http": {
+        "first": {
+            "status": 200,
+            "headers": {
+                "content-type": "text\/html; charset=utf-8",
+                "vary": "X-Inertia"
+            },
+            "body": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>Protocol <&> fixture<\/title><script type=\"module\" src=\"\/assets\/app.js\"><\/script><\/head><body><div id=\"app\" data-page='{\"component\": \"Home\", \"props\": {\"title\": \"Start\", \"unsafe\": \"&lt;\/script&gt;&lt;script data-lab-page&gt;globalThis.__page_injected=1&lt;\/script&gt;&amp;&apos;\\\"\"}, \"url\": \"\/\", \"version\": \"build-one\"}'><\/div><\/body><\/html>",
+            "data": null,
+            "page": {
+                "component": "Home",
+                "props": {
+                    "title": "Start",
+                    "unsafe": "<\/script><script data-lab-page>globalThis.__page_injected=1<\/script>&'\""
+                },
+                "url": "\/",
+                "version": "build-one"
+            },
+            "page_source": "{\"component\": \"Home\", \"props\": {\"title\": \"Start\", \"unsafe\": \"<\/script><script data-lab-page>globalThis.__page_injected=1<\/script>&'\\\"\"}, \"url\": \"\/\", \"version\": \"build-one\"}"
+        },
+        "visit": {
+            "status": 200,
+            "headers": {
+                "content-type": "application\/json; charset=utf-8",
+                "x-inertia": "true",
+                "vary": "X-Inertia"
+            },
+            "body": "{\"component\": \"Users\", \"props\": {\"title\": \"Users\", \"counter\": 1, \"omitted\": \"not requested\"}, \"url\": \"\/users\", \"version\": \"build-one\"}",
+            "data": {
+                "component": "Users",
+                "props": {
+                    "title": "Users",
+                    "counter": 1,
+                    "omitted": "not requested"
+                },
+                "url": "\/users",
+                "version": "build-one"
+            },
+            "page": null,
+            "page_source": null
+        },
+        "partial": {
+            "status": 200,
+            "headers": {
+                "content-type": "application\/json; charset=utf-8",
+                "x-inertia": "true",
+                "vary": "X-Inertia"
+            },
+            "body": "{\"component\": \"Users\", \"props\": {\"counter\": 2}, \"url\": \"\/users\", \"version\": \"build-one\"}",
+            "data": {
+                "component": "Users",
+                "props": {
+                    "counter": 2
+                },
+                "url": "\/users",
+                "version": "build-one"
+            },
+            "page": null,
+            "page_source": null
+        },
+        "plain_partial": {
+            "status": 200,
+            "headers": {
+                "content-type": "text\/html; charset=utf-8",
+                "vary": "X-Inertia"
+            },
+            "body": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>Protocol <&> fixture<\/title><script type=\"module\" src=\"\/assets\/app.js\"><\/script><\/head><body><div id=\"app\" data-page='{\"component\": \"Users\", \"props\": {\"counter\": 3}, \"url\": \"\/users\", \"version\": \"build-one\"}'><\/div><\/body><\/html>",
+            "data": null,
+            "page": {
+                "component": "Users",
+                "props": {
+                    "counter": 3
+                },
+                "url": "\/users",
+                "version": "build-one"
+            },
+            "page_source": "{\"component\": \"Users\", \"props\": {\"counter\": 3}, \"url\": \"\/users\", \"version\": \"build-one\"}"
+        },
+        "form": {
+            "status": 599,
+            "headers": [],
+            "body": "",
+            "data": null,
+            "page": null,
+            "page_source": null
+        },
+        "redirects": {
+            "PUT": {
+                "status": 302,
+                "location": "\/users"
+            },
+            "DELETE": {
+                "status": 302,
+                "location": "\/users"
+            }
+        },
+        "stale": {
+            "status": 409,
+            "headers": {
+                "vary": "X-Inertia"
+            },
+            "body": "",
+            "data": null,
+            "page": null,
+            "page_source": null,
+            "handler_delta": 0
+        },
+        "back": {
+            "same": {
+                "status": 599,
+                "referer": "http:\/\/127.0.0.1:59840\/form?x=1"
+            },
+            "foreign": {
+                "status": 599,
+                "referer": "https:\/\/elsewhere.invalid\/form"
+            },
+            "port": {
+                "status": 599,
+                "referer": "http:\/\/127.0.0.1:59841\/form?x=1"
+            }
+        },
+        "location": [
+            {
+                "id": "external",
+                "status": 409,
+                "location": "https:\/\/example.invalid\/guide"
+            },
+            {
+                "id": "relative",
+                "status": 409,
+                "location": "\/users"
+            },
+            {
+                "id": "script",
+                "status": 409,
+                "location": "javascript:alert(1)"
+            },
+            {
+                "id": "data",
+                "status": 409,
+                "location": "data:text\/html,example"
+            },
+            {
+                "id": "vbs",
+                "status": 409,
+                "location": "vbscript:example"
+            }
+        ],
+        "plain_location": [
+            {
+                "id": "external",
+                "status": 302,
+                "location": "https:\/\/example.invalid\/guide"
+            },
+            {
+                "id": "relative",
+                "status": 302,
+                "location": "\/users"
+            },
+            {
+                "id": "script",
+                "status": 302,
+                "location": "javascript:alert(1)"
+            },
+            {
+                "id": "data",
+                "status": 302,
+                "location": "data:text\/html,example"
+            },
+            {
+                "id": "vbs",
+                "status": 302,
+                "location": "vbscript:example"
+            }
+        ]
+    },
+    "http_complete": false,
+    "http_errors": [
+        "TypeError: fetch failed"
+    ],
+    "console_errors": [],
+    "console_events": [],
+    "page_errors": [],
+    "errors": [
+        "TypeError: fetch failed"
+    ],
+    "driver_exit": 1,
+    "host_exit": 0,
+    "port_closed": true,
+    "host_errors": [
+        "TypeError",
+        "TypeError",
+        "TypeError",
+        "TypeError"
+    ]
+}

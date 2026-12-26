@@ -1,0 +1,20 @@
+{
+  "about": "Consumer authentication and business actions over real HTTP, with independent full artisan verification and SQL maintenance controls. Only synthetic fixture people are erased.",
+  "steps": {
+    "auth-events": [],
+    "tenant-isolation": [],
+    "read-policy": [],
+    "verification": ["verify-tamper"],
+    "tamper-detection": [],
+    "erasure": ["erase-restore"],
+    "erasure-restoration": [],
+    "pruning": ["prune"]
+  },
+  "visible": {"path": "/__lab/audit-log", "contains": "lab-audit-log-owned-database"},
+  "env": {"SESSION_DRIVER": "file"},
+  "inproc_env": {"APP_ENV": "testing"},
+  "live": {
+    "accounts": {"tenant-a": "alice.audit@example.test", "tenant-b": "bob.audit@example.test"},
+    "password": "fixture-password-only"
+  }
+}

@@ -1,0 +1,12 @@
+{
+    "name": "flabs-judging-sidecar",
+    "private": true,
+    "type": "module",
+    "description": "The judging gates' HTML validator. html-validate is approved for this sidecar only (see NOTICE).",
+    "dependencies": {
+        "html-validate": "11.21.0"
+    },
+    "engines": {
+        "node": ">=22"
+    }
+}

@@ -1,0 +1,318 @@
+{
+  "version": 1,
+  "brief": {
+    "slug": "app-launch-site-images-v1",
+    "digest": "9efff9fc462b99cae546a97613fdf9e18ab6a8aaba727e88bcbbd48529dac0d2"
+  },
+  "assetSetVersion": 1,
+  "assets": [
+    {
+      "handle": "hero",
+      "role": "hero",
+      "alt": "Blank phone beside a cleaning cloth and household brush.",
+      "synthetic": true,
+      "master": {
+        "file": "a30e8554bdba30137cef5348c33be812afffd3ae67816889c113b78226fed461.png",
+        "sha256": "a30e8554bdba30137cef5348c33be812afffd3ae67816889c113b78226fed461",
+        "bytes": 1883015,
+        "mime": "image/png",
+        "width": 1536,
+        "height": 1024
+      },
+      "variants": [
+        {
+          "file": "ba22a0c2c46bae04ab481b01921df26f1ee4dddcdcc5cf35ef75c2bc5e8dfe04.webp",
+          "sha256": "ba22a0c2c46bae04ab481b01921df26f1ee4dddcdcc5cf35ef75c2bc5e8dfe04",
+          "bytes": 12984,
+          "mime": "image/webp",
+          "width": 480,
+          "height": 320
+        },
+        {
+          "file": "84f7838e91269b7ee25d2030870657fd388ae8bc67e67480be8f1767f737ce95.webp",
+          "sha256": "84f7838e91269b7ee25d2030870657fd388ae8bc67e67480be8f1767f737ce95",
+          "bytes": 38514,
+          "mime": "image/webp",
+          "width": 960,
+          "height": 640
+        },
+        {
+          "file": "4e1d9b5b16e7cb2f6dd381ddfbf247595205819bc205c2edbca7f98113630614.webp",
+          "sha256": "4e1d9b5b16e7cb2f6dd381ddfbf247595205819bc205c2edbca7f98113630614",
+          "bytes": 69544,
+          "mime": "image/webp",
+          "width": 1440,
+          "height": 960
+        }
+      ],
+      "sizes": "100vw",
+      "provenance": {
+        "tool": "image_gen.imagegen",
+        "model": null,
+        "modelExplanation": "not exposed by the tool",
+        "cost": null,
+        "costExplanation": "not exposed",
+        "prompt": "Use case: photorealistic-natural\nAsset type: website hero; synthetic illustration, not documentary evidence\nPrimary request: One generic unbranded phone with a fully blank screen beside a folded cleaning cloth and a small plain household brush; no app interface.\nStyle and mood: clear friendly household-organisation still life. Polished editorial photography or a physically plausible still-life sculpture as described.\nComposition: landscape 3:2, one coherent uncluttered image, deliberate negative space, opaque background.\nConstraints: no people or body parts, no logos or brands, no readable text or numbers anywhere, no watermark, no badges or awards, no invented interface or product features. All paper, screens and packaging completely blank. No captions baked into the image.",
+        "promptSha256": "32e8d7531c783489f0d177800a6c2d6b6a0bae513b88d006d8c7587bcdf427f4",
+        "sourceFactIds": [
+          "app-launch-site:hero"
+        ],
+        "sourceFacts": [
+          "a household's shared chores"
+        ],
+        "sourceFile": "repos/fancy-labs/database/data/site_briefs.php",
+        "sourceSha256": "fd14f384ce3a8ae1adcf8ffadf755d4fe217f5153e3206678f7df20a08e84bcc",
+        "admittedAt": "2026-10-26T07:02:32.549Z",
+        "responseRecordedAt": "2026-10-26T07:03:42.829Z",
+        "nativeOutputFile": "exec-f8adfd00-cd69-4fdd-b4f0-ed6e44e4b090.png",
+        "nativeOutputMetadataSha256": "e5a5d52fbd2013ed079eb7a0ac5b10af3018b89187ebae789493db0d159ea70d",
+        "nativeOutputKeys": [
+          "image_url",
+          "output_hint"
+        ],
+        "callId": "website-images-initial-v1:app-launch-site-01",
+        "transparent_background": false,
+        "initialCall": true,
+        "automaticRetries": false,
+        "reviewApproval": "claude:fancy1543",
+        "reviewMessageId": "msg_f086d748-371b-49c4-87b6-992896b1c9a3",
+        "termsUrl": "https://openai.com/policies/terms-of-use/",
+        "termsDate": "2026-10-26",
+        "termsBasis": "Terms source linked in approved website-brief-images plan; no stock-photo licence or exclusivity claim",
+        "cropPolicy": "preserve aspect ratio",
+        "derivativeOperation": "GD imagecopyresampled, WebP quality84, full frame, no crop"
+      }
+    },
+    {
+      "handle": "chores",
+      "role": "supporting",
+      "alt": "Cleaning cloth, dustpan and brush neatly arranged.",
+      "synthetic": true,
+      "master": {
+        "file": "eac004e3ae1f51bfe8df058adb7e5b8184bdfbe44931a534960b38ee0e284981.png",
+        "sha256": "eac004e3ae1f51bfe8df058adb7e5b8184bdfbe44931a534960b38ee0e284981",
+        "bytes": 2100217,
+        "mime": "image/png",
+        "width": 1536,
+        "height": 1024
+      },
+      "variants": [
+        {
+          "file": "7909786411566c006093ce990a6c8d9b29e5356c3f66548041687b83fbc986d0.webp",
+          "sha256": "7909786411566c006093ce990a6c8d9b29e5356c3f66548041687b83fbc986d0",
+          "bytes": 13708,
+          "mime": "image/webp",
+          "width": 480,
+          "height": 320
+        },
+        {
+          "file": "32d85cb8a42df3976b772e4a474f2fc3796bbaf75bdc3cc2ebc5e09033d525a6.webp",
+          "sha256": "32d85cb8a42df3976b772e4a474f2fc3796bbaf75bdc3cc2ebc5e09033d525a6",
+          "bytes": 43962,
+          "mime": "image/webp",
+          "width": 960,
+          "height": 640
+        },
+        {
+          "file": "dc885fd990171b398aaeb67be67f6e2c0694c99f9399f769ace2e8fa5d7b6dca.webp",
+          "sha256": "dc885fd990171b398aaeb67be67f6e2c0694c99f9399f769ace2e8fa5d7b6dca",
+          "bytes": 82888,
+          "mime": "image/webp",
+          "width": 1440,
+          "height": 960
+        }
+      ],
+      "sizes": "100vw",
+      "provenance": {
+        "tool": "image_gen.imagegen",
+        "model": null,
+        "modelExplanation": "not exposed by the tool",
+        "cost": null,
+        "costExplanation": "not exposed",
+        "prompt": "Use case: photorealistic-natural\nAsset type: supporting website image; synthetic illustration, not documentary evidence\nPrimary request: A carefully arranged household cleaning still life with a folded cloth, plain dustpan and simple brush, no labels or brands.\nStyle and mood: clear friendly household-organisation still life. Polished editorial photography or a physically plausible still-life sculpture as described.\nComposition: landscape 3:2, one coherent uncluttered image, deliberate negative space, opaque background.\nConstraints: no people or body parts, no logos or brands, no readable text or numbers anywhere, no watermark, no badges or awards, no invented interface or product features. All paper, screens and packaging completely blank. No captions baked into the image.",
+        "promptSha256": "1d3f51aff8afd88fe63c15be97c7b1b9952bf3cb7f944e04bb04ab7d7d3a82ec",
+        "sourceFactIds": [
+          "app-launch-site:chores"
+        ],
+        "sourceFacts": [
+          "chores rotate automatically"
+        ],
+        "sourceFile": "repos/fancy-labs/database/data/site_briefs.php",
+        "sourceSha256": "fd14f384ce3a8ae1adcf8ffadf755d4fe217f5153e3206678f7df20a08e84bcc",
+        "admittedAt": "2026-10-26T07:02:32.578Z",
+        "responseRecordedAt": "2026-10-26T07:03:42.829Z",
+        "nativeOutputFile": "exec-9c108169-aedd-4b74-ae31-2aece8198fea.png",
+        "nativeOutputMetadataSha256": "66c7ee3b3df5f19481449339e37315bda31f7d16c893b0ef98d290b0b0817b44",
+        "nativeOutputKeys": [
+          "image_url",
+          "output_hint"
+        ],
+        "callId": "website-images-initial-v1:app-launch-site-02",
+        "transparent_background": false,
+        "initialCall": true,
+        "automaticRetries": false,
+        "reviewApproval": "claude:fancy1543",
+        "reviewMessageId": "msg_f086d748-371b-49c4-87b6-992896b1c9a3",
+        "termsUrl": "https://openai.com/policies/terms-of-use/",
+        "termsDate": "2026-10-26",
+        "termsBasis": "Terms source linked in approved website-brief-images plan; no stock-photo licence or exclusivity claim",
+        "cropPolicy": "preserve aspect ratio",
+        "derivativeOperation": "GD imagecopyresampled, WebP quality84, full frame, no crop"
+      }
+    },
+    {
+      "handle": "rotation",
+      "role": "supporting",
+      "alt": "Blank paper cards arranged around a folded cleaning cloth.",
+      "synthetic": true,
+      "master": {
+        "file": "5e8f8e7775a42a4b0eb62f3d9378769d41c4b7b3714ab52b7ce9002bfc5d9f97.png",
+        "sha256": "5e8f8e7775a42a4b0eb62f3d9378769d41c4b7b3714ab52b7ce9002bfc5d9f97",
+        "bytes": 2209138,
+        "mime": "image/png",
+        "width": 1536,
+        "height": 1024
+      },
+      "variants": [
+        {
+          "file": "07323626bfa8435680f45c16a66053aa0c3673e79d6b7d6f1a2e83df0291da62.webp",
+          "sha256": "07323626bfa8435680f45c16a66053aa0c3673e79d6b7d6f1a2e83df0291da62",
+          "bytes": 10856,
+          "mime": "image/webp",
+          "width": 480,
+          "height": 320
+        },
+        {
+          "file": "cdc457a6df6635e74475d61d7fca37518424da5151391848203b0218674bbfb8.webp",
+          "sha256": "cdc457a6df6635e74475d61d7fca37518424da5151391848203b0218674bbfb8",
+          "bytes": 33616,
+          "mime": "image/webp",
+          "width": 960,
+          "height": 640
+        },
+        {
+          "file": "c315dec6c628b0638513631d2329391068819d779477c980d4ba788044fc4dbc.webp",
+          "sha256": "c315dec6c628b0638513631d2329391068819d779477c980d4ba788044fc4dbc",
+          "bytes": 61180,
+          "mime": "image/webp",
+          "width": 1440,
+          "height": 960
+        }
+      ],
+      "sizes": "100vw",
+      "provenance": {
+        "tool": "image_gen.imagegen",
+        "model": null,
+        "modelExplanation": "not exposed by the tool",
+        "cost": null,
+        "costExplanation": "not exposed",
+        "prompt": "Use case: photorealistic-natural\nAsset type: supporting website image; synthetic illustration, not documentary evidence\nPrimary request: An abstract circular arrangement of seven entirely blank paper cards around a folded household cleaning cloth; no dates, marks, lettering or UI.\nStyle and mood: clear friendly household-organisation still life. Polished editorial photography or a physically plausible still-life sculpture as described.\nComposition: landscape 3:2, one coherent uncluttered image, deliberate negative space, opaque background.\nConstraints: no people or body parts, no logos or brands, no readable text or numbers anywhere, no watermark, no badges or awards, no invented interface or product features. All paper, screens and packaging completely blank. No captions baked into the image.",
+        "promptSha256": "0e383d353c6c0d26e68bd7635135f2d948f5a158db06cfb708ce68f45a120015",
+        "sourceFactIds": [
+          "app-launch-site:rotation"
+        ],
+        "sourceFacts": [
+          "a weekly summary shows who did what"
+        ],
+        "sourceFile": "repos/fancy-labs/database/data/site_briefs.php",
+        "sourceSha256": "fd14f384ce3a8ae1adcf8ffadf755d4fe217f5153e3206678f7df20a08e84bcc",
+        "admittedAt": "2026-10-26T07:02:32.608Z",
+        "responseRecordedAt": "2026-10-26T07:03:42.829Z",
+        "nativeOutputFile": "exec-7f1e0b0d-2b1d-40d8-8c59-852d6b687b24.png",
+        "nativeOutputMetadataSha256": "40ade4c01f13730d50c86c4dbc2cb113eaba5ce1f7ab5e23bcf692d0103eaa2f",
+        "nativeOutputKeys": [
+          "image_url",
+          "output_hint"
+        ],
+        "callId": "website-images-initial-v1:app-launch-site-03",
+        "transparent_background": false,
+        "initialCall": true,
+        "automaticRetries": false,
+        "reviewApproval": "claude:fancy1543",
+        "reviewMessageId": "msg_f086d748-371b-49c4-87b6-992896b1c9a3",
+        "termsUrl": "https://openai.com/policies/terms-of-use/",
+        "termsDate": "2026-10-26",
+        "termsBasis": "Terms source linked in approved website-brief-images plan; no stock-photo licence or exclusivity claim",
+        "cropPolicy": "preserve aspect ratio",
+        "derivativeOperation": "GD imagecopyresampled, WebP quality84, full frame, no crop"
+      }
+    },
+    {
+      "handle": "shared",
+      "role": "supporting",
+      "alt": "Two blank phones beside a folded cleaning cloth.",
+      "synthetic": true,
+      "master": {
+        "file": "8b0ac6e9311fb8f5feeef87208909ed4fada8891d6c905823119c5c6839b92c8.png",
+        "sha256": "8b0ac6e9311fb8f5feeef87208909ed4fada8891d6c905823119c5c6839b92c8",
+        "bytes": 2075114,
+        "mime": "image/png",
+        "width": 1536,
+        "height": 1024
+      },
+      "variants": [
+        {
+          "file": "cc31abbf20a23a4f9de6bf61a4947d13c16247605506b01a47dae1a2b9a61a99.webp",
+          "sha256": "cc31abbf20a23a4f9de6bf61a4947d13c16247605506b01a47dae1a2b9a61a99",
+          "bytes": 20854,
+          "mime": "image/webp",
+          "width": 480,
+          "height": 320
+        },
+        {
+          "file": "c15b373f3c22a5f82f6885ae2936a08b44774edda2e21ec8abe7b83a430bae05.webp",
+          "sha256": "c15b373f3c22a5f82f6885ae2936a08b44774edda2e21ec8abe7b83a430bae05",
+          "bytes": 62018,
+          "mime": "image/webp",
+          "width": 960,
+          "height": 640
+        },
+        {
+          "file": "022862fdb5eb6a00298613a4f41c564b9fbe6c4f93249cff4c4959997651cdf5.webp",
+          "sha256": "022862fdb5eb6a00298613a4f41c564b9fbe6c4f93249cff4c4959997651cdf5",
+          "bytes": 108250,
+          "mime": "image/webp",
+          "width": 1440,
+          "height": 960
+        }
+      ],
+      "sizes": "100vw",
+      "provenance": {
+        "tool": "image_gen.imagegen",
+        "model": null,
+        "modelExplanation": "not exposed by the tool",
+        "cost": null,
+        "costExplanation": "not exposed",
+        "prompt": "Use case: photorealistic-natural\nAsset type: supporting website image; synthetic illustration, not documentary evidence\nPrimary request: Two generic blank-screen unbranded phones beside a folded cleaning cloth on a simple domestic tabletop; no people, no invented app screenshot.\nStyle and mood: clear friendly household-organisation still life. Polished editorial photography or a physically plausible still-life sculpture as described.\nComposition: landscape 3:2, one coherent uncluttered image, deliberate negative space, opaque background.\nConstraints: no people or body parts, no logos or brands, no readable text or numbers anywhere, no watermark, no badges or awards, no invented interface or product features. All paper, screens and packaging completely blank. No captions baked into the image.",
+        "promptSha256": "b225a0be661ab3ef54de66f99f5e009572b54abea203ce78cb4639fe89a2981e",
+        "sourceFactIds": [
+          "app-launch-site:shared"
+        ],
+        "sourceFacts": [
+          "everyone sees what is due today"
+        ],
+        "sourceFile": "repos/fancy-labs/database/data/site_briefs.php",
+        "sourceSha256": "fd14f384ce3a8ae1adcf8ffadf755d4fe217f5153e3206678f7df20a08e84bcc",
+        "admittedAt": "2026-10-26T07:02:32.637Z",
+        "responseRecordedAt": "2026-10-26T07:03:42.829Z",
+        "nativeOutputFile": "exec-3d1cd390-0eda-48cf-bb30-f362cd89e1b4.png",
+        "nativeOutputMetadataSha256": "4f8d9ee95b00ad28c8d699e04e2ae7c55386995409e88624e0d86e220bb2764c",
+        "nativeOutputKeys": [
+          "image_url",
+          "output_hint"
+        ],
+        "callId": "website-images-initial-v1:app-launch-site-04",
+        "transparent_background": false,
+        "initialCall": true,
+        "automaticRetries": false,
+        "reviewApproval": "claude:fancy1543",
+        "reviewMessageId": "msg_f086d748-371b-49c4-87b6-992896b1c9a3",
+        "termsUrl": "https://openai.com/policies/terms-of-use/",
+        "termsDate": "2026-10-26",
+        "termsBasis": "Terms source linked in approved website-brief-images plan; no stock-photo licence or exclusivity claim",
+        "cropPolicy": "preserve aspect ratio",
+        "derivativeOperation": "GD imagecopyresampled, WebP quality84, full frame, no crop"
+      }
+    }
+  ]
+}

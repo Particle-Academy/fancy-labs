@@ -1,0 +1,42 @@
+{
+    "about": "The laravel-courses benchmark's script: which in-process scenario belongs to which step, and the fixture's constants. Read by App\\Lab\\LaravelHost (the runner and LaravelCoursesChecks), lanes/laravel-host/laravel-courses/drive.php (in-process), live.php (over HTTP) and the host's LiveServeSeeder. Committed, never written by a run. Expectations are written in LaravelCoursesChecks by hand, from laravel-courses' README, AGENTS.md and CHANGELOG; every percentage is worked out by hand from the fixture's shape.",
+    "source": {
+        "repo": "laravel-courses",
+        "note": "Hand-written from what laravel-courses promises a consumer: authoring denied unless the host's rule allows, self-enrolment only in free things, the learner is the authenticated user, progress counts every test at course, module and lesson level, scoring by question type with attempts and passing score, in-person hours instead of lessons, certificates only for complete enrollments and publicly verifiable, and a test's answer key kept from the learners taking it."
+    },
+    "steps": {
+        "authoring": ["author-default-denies", "author-non-admin", "author-admin"],
+        "self-enrolment": ["enrol-free", "enrol-priced", "enrol-paid-existing", "enrol-priced-curriculum"],
+        "learner-identity": ["identity-anonymous", "identity-foreign", "identity-own"],
+        "progress": ["progress-stages", "progress-out-of-scope"],
+        "scoring": ["scoring-attempts", "scoring-short-answer"],
+        "in-person": ["inperson-lessons-ignored", "inperson-attendance", "hybrid-average"],
+        "certificates": ["cert-flow"],
+        "answer-key": ["answers-anonymous", "answers-attempt", "answers-admin"],
+        "catalogue": []
+    },
+    "env": {
+        "SESSION_DRIVER": "file"
+    },
+    "inproc_env": {
+        "APP_ENV": "testing"
+    },
+    "visible": {
+        "path": "/api/courses/courses/lab-live-published-course",
+        "contains": "lab-live-published-course"
+    },
+    "live": {
+        "admin_email": "course.admin@example.test",
+        "learner_email": "learner@example.test",
+        "victim_email": "victim@example.test",
+        "password": "lab-password-1",
+        "published_slug": "lab-live-published-course",
+        "published_title": "Live Safety Basics",
+        "draft_slug": "lab-live-draft-course",
+        "priced_slug": "lab-live-priced-course",
+        "test_slug": "lab-live-quiz",
+        "verification_code": "LABVERIFY0000001",
+        "unknown_slug": "no-such-course-anywhere",
+        "anonymous_course_slug": "lab-live-anonymous-course"
+    }
+}

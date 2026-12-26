@@ -1,0 +1,33 @@
+{
+    "about": "The laravel-jobs benchmark's script: which scenario belongs to which step, and the fixture's constants. Read by App\\Lab\\LaravelJobs (the runner and the checks), lanes/laravel-jobs/drive.php (in-process) and lanes/laravel-jobs/drive.mjs (over HTTP). Committed, never written by a run. Expectations are written in LaravelJobsChecks, by hand, from laravel-jobs-reference's tests; nothing is captured from a run and replayed as the expectation.",
+    "source": {
+        "repo": "laravel-jobs-reference",
+        "commit": "19fcb8c",
+        "note": "Each in-process scenario is one of that repo's Pest tests (tests/Feature), each live one is one of its vitest cases (tests/js/jobs-client-routes.test.ts), except listener-isolation's uncaught-listener case, which is new: the reference had no check that discriminates defect 3."
+    },
+    "steps": {
+        "publish-gate": ["gate-narrowed-pending", "gate-narrowed-approved", "gate-loaded", "gate-app-default", "gate-unknown-column"],
+        "candidate-identity": ["identity-query", "identity-header", "identity-secrets", "identity-withdraw", "identity-own"],
+        "events-wire": ["events-notify", "events-registered"],
+        "listener-isolation": ["isolation-dead-mail", "isolation-orphan", "isolation-uncaught"],
+        "resume-access": ["resume-persists", "resume-not-public", "resume-disk-routed", "resume-candidate", "resume-employer", "resume-stranger", "resume-missing-id", "resume-guest", "resume-none"]
+    },
+    "secrets": {
+        "resume_path": "resumes/victim-cv.pdf",
+        "contact_email": "victim@example.test",
+        "contact_phone": "555-0100",
+        "cover_letter": "Please hire me."
+    },
+    "uncaught_listener_message": "lab: a listener that does not catch",
+    "live": {
+        "published_slug": "live-serve-security-officer",
+        "published_title": "Security Officer",
+        "draft_slug": "live-serve-draft-never-public",
+        "unknown_slug": "no-such-posting-anywhere",
+        "canary_path": "a-route-that-does-not-exist",
+        "client_methods": [
+            "listMyApplications", "apply", "withdraw", "listEmployerPostings", "createPosting", "updatePosting",
+            "deletePosting", "publishPosting", "unpublishPosting", "closePosting", "listEmployerApplications", "setApplicationStatus"
+        ]
+    }
+}

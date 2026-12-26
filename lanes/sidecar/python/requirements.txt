@@ -1,0 +1,13 @@
+# The `sidecar-auth` benchmark's Python sidecar (lanes/sidecar/python/sidecar.py).
+#
+# FastAPI and Starlette are the frameworks fancy-service-token (Python) exists to
+# integrate with: the framework carve-out in the envelope's RULES.md (owner,
+# 2026-10-06). They are runtime dependencies of this lab FIXTURE only, never of
+# the lab itself. Their own transitive dependencies (pydantic, anyio, ...) come
+# with them; see README.md, "The sidecar-auth benchmark".
+#
+# No ASGI server is listed: sidecar.py carries its own, because it is also the
+# instrument that counts body bytes. fancy-service-token itself is NOT pinned
+# here: it is installed as a candidate (`lab:install-candidate`).
+fastapi==0.162.5
+starlette==1.10.0

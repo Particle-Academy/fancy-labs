@@ -1,0 +1,1333 @@
+{
+    "sabotage": "gitlab-js-old-regex",
+    "provider": "gitlab",
+    "origin": "https://127.0.0.1:53124",
+    "twins": {
+        "js": {
+            "twin": "js",
+            "provider": "gitlab",
+            "versions": {
+                "@particle-academy/fancy-git-gitlab": "0.3.1",
+                "@particle-academy/fancy-git": "0.3.3"
+            },
+            "results": {
+                "identify-ssh": {
+                    "outcome": "ok",
+                    "value": {
+                        "baseUrl": "https://127.0.0.1:53124/gitlab",
+                        "name": "app",
+                        "owner": "group/sub",
+                        "provider": "gitlab"
+                    },
+                    "ms": 1
+                },
+                "identify-https-root": {
+                    "outcome": "ok",
+                    "value": {
+                        "baseUrl": "https://127.0.0.1:53124/gitlab",
+                        "name": "app",
+                        "owner": "group/sub",
+                        "provider": "gitlab"
+                    },
+                    "ms": 0
+                },
+                "repository": {
+                    "outcome": "ok",
+                    "value": {
+                        "baseUrl": "https://127.0.0.1:53124/gitlab",
+                        "defaultBranch": "main",
+                        "description": "The lab's fake project",
+                        "id": "42",
+                        "name": "app",
+                        "owner": "group/sub",
+                        "private": true,
+                        "provider": "gitlab",
+                        "webUrl": "https://gitlab.example.test/group/sub/app"
+                    },
+                    "ms": 14
+                },
+                "get-review": {
+                    "outcome": "ok",
+                    "value": {
+                        "author": "mona",
+                        "body": "What it does.",
+                        "createdAt": "2026-11-01T10:00:00Z",
+                        "id": "5007",
+                        "mergeable": true,
+                        "number": 7,
+                        "sourceBranch": "feature-x",
+                        "state": "open",
+                        "targetBranch": "main",
+                        "title": "Add the thing",
+                        "updatedAt": "2026-11-02T10:00:00Z",
+                        "webUrl": "https://gitlab.example.test/group/sub/app/-/merge_requests/7"
+                    },
+                    "ms": 3
+                },
+                "create-review": {
+                    "outcome": "ok",
+                    "value": {
+                        "author": "mona",
+                        "id": "5007",
+                        "number": 7,
+                        "sourceBranch": "feature-x",
+                        "state": "open",
+                        "targetBranch": "main",
+                        "title": "Add the thing",
+                        "webUrl": "https://gitlab.example.test/group/sub/app/-/merge_requests/7"
+                    },
+                    "ms": 4
+                },
+                "compare": {
+                    "outcome": "ok",
+                    "value": {
+                        "aheadBy": 1,
+                        "behindBy": 0,
+                        "commits": [
+                            {
+                                "authorEmail": "mona@example.test",
+                                "authorName": "Mona Lisa",
+                                "authoredAt": "2026-11-01T09:00:00Z",
+                                "id": "4c3f9b1a6d2e8f7051c9a3b2d4e6f8091a2b3c4d",
+                                "parents": [
+                                    "0f1e2d3c4b5a69788796a5b4c3d2e1f00f1e2d3c"
+                                ],
+                                "shortId": "4c3f9b1a",
+                                "subject": "Add the thing"
+                            }
+                        ]
+                    },
+                    "ms": 3
+                },
+                "reviews-walk": {
+                    "outcome": "ok",
+                    "value": {
+                        "items": [
+                            {
+                                "author": "mona",
+                                "id": "5001",
+                                "number": 1,
+                                "sourceBranch": "feature-1",
+                                "state": "open",
+                                "targetBranch": "main",
+                                "title": "MR 1",
+                                "webUrl": "https://gitlab.example.test/group/sub/app/-/merge_requests/1"
+                            },
+                            {
+                                "author": "hubot",
+                                "id": "5002",
+                                "number": 2,
+                                "sourceBranch": "feature-2",
+                                "state": "draft",
+                                "targetBranch": "main",
+                                "title": "Draft: MR 2",
+                                "webUrl": "https://gitlab.example.test/group/sub/app/-/merge_requests/2"
+                            },
+                            {
+                                "author": "mona",
+                                "id": "5003",
+                                "number": 3,
+                                "sourceBranch": "feature-3",
+                                "state": "merged",
+                                "targetBranch": "main",
+                                "title": "MR 3",
+                                "webUrl": "https://gitlab.example.test/group/sub/app/-/merge_requests/3"
+                            },
+                            {
+                                "author": "mona",
+                                "id": "5004",
+                                "number": 4,
+                                "sourceBranch": "feature-4",
+                                "state": "closed",
+                                "targetBranch": "release",
+                                "title": "MR 4",
+                                "webUrl": "https://gitlab.example.test/group/sub/app/-/merge_requests/4"
+                            },
+                            {
+                                "author": "hubot",
+                                "id": "5005",
+                                "number": 5,
+                                "sourceBranch": "feature-5",
+                                "state": "open",
+                                "targetBranch": "main",
+                                "title": "MR 5",
+                                "webUrl": "https://gitlab.example.test/group/sub/app/-/merge_requests/5"
+                            },
+                            {
+                                "author": "mona",
+                                "id": "5006",
+                                "number": 6,
+                                "sourceBranch": "feature-6",
+                                "state": "closed",
+                                "targetBranch": "main",
+                                "title": "MR 6",
+                                "webUrl": "https://gitlab.example.test/group/sub/app/-/merge_requests/6"
+                            }
+                        ],
+                        "pages": [
+                            {
+                                "count": 2,
+                                "nextCursor": "2"
+                            },
+                            {
+                                "count": 2,
+                                "nextCursor": "3"
+                            },
+                            {
+                                "count": 2
+                            }
+                        ]
+                    },
+                    "ms": 8
+                },
+                "checks-keyset": {
+                    "outcome": "ok",
+                    "value": [
+                        {
+                            "completedAt": "2026-11-01T09:05:00Z",
+                            "id": "301",
+                            "name": "Pipeline #301",
+                            "startedAt": "2026-11-01T09:01:00Z",
+                            "state": "passed",
+                            "webUrl": "https://gitlab.example.test/group/sub/app/-/pipelines/301"
+                        },
+                        {
+                            "completedAt": "2026-11-01T09:07:00Z",
+                            "id": "302",
+                            "name": "Pipeline #302",
+                            "startedAt": "2026-11-01T09:06:00Z",
+                            "state": "running",
+                            "webUrl": "https://gitlab.example.test/group/sub/app/-/pipelines/302"
+                        },
+                        {
+                            "completedAt": "2026-11-01T09:09:00Z",
+                            "id": "303",
+                            "name": "Pipeline #303",
+                            "startedAt": "2026-11-01T09:08:00Z",
+                            "state": "cancelled",
+                            "webUrl": "https://gitlab.example.test/group/sub/app/-/pipelines/303"
+                        }
+                    ],
+                    "ms": 3
+                },
+                "link-100k": {
+                    "outcome": "ok",
+                    "value": [
+                        {
+                            "completedAt": "2026-11-01T09:05:00Z",
+                            "id": "301",
+                            "name": "Pipeline #301",
+                            "startedAt": "2026-11-01T09:01:00Z",
+                            "state": "passed",
+                            "webUrl": "https://gitlab.example.test/group/sub/app/-/pipelines/301"
+                        },
+                        {
+                            "completedAt": "2026-11-01T09:07:00Z",
+                            "id": "302",
+                            "name": "Pipeline #302",
+                            "startedAt": "2026-11-01T09:06:00Z",
+                            "state": "running",
+                            "webUrl": "https://gitlab.example.test/group/sub/app/-/pipelines/302"
+                        }
+                    ],
+                    "ms": 5603
+                },
+                "link-over-cap": {
+                    "outcome": "ok",
+                    "value": [
+                        {
+                            "completedAt": "2026-11-01T09:05:00Z",
+                            "id": "301",
+                            "name": "Pipeline #301",
+                            "startedAt": "2026-11-01T09:01:00Z",
+                            "state": "passed",
+                            "webUrl": "https://gitlab.example.test/group/sub/app/-/pipelines/301"
+                        },
+                        {
+                            "completedAt": "2026-11-01T09:07:00Z",
+                            "id": "302",
+                            "name": "Pipeline #302",
+                            "startedAt": "2026-11-01T09:06:00Z",
+                            "state": "running",
+                            "webUrl": "https://gitlab.example.test/group/sub/app/-/pipelines/302"
+                        },
+                        {
+                            "completedAt": "2026-11-01T09:09:00Z",
+                            "id": "303",
+                            "name": "Pipeline #303",
+                            "startedAt": "2026-11-01T09:08:00Z",
+                            "state": "cancelled",
+                            "webUrl": "https://gitlab.example.test/group/sub/app/-/pipelines/303"
+                        }
+                    ],
+                    "ms": 5
+                },
+                "error-401": {
+                    "outcome": "error",
+                    "error": {
+                        "code": "auth",
+                        "status": 401,
+                        "class": "GitError",
+                        "message": "GitLab answered GET projects/group%2Fsub%2Fapp with 401: 401 Unauthorized"
+                    },
+                    "ms": 2
+                },
+                "error-403": {
+                    "outcome": "error",
+                    "error": {
+                        "code": "auth",
+                        "status": 403,
+                        "class": "GitError",
+                        "message": "GitLab answered GET projects/group%2Fsub%2Fapp with 403: 403 Forbidden"
+                    },
+                    "ms": 1
+                },
+                "error-404": {
+                    "outcome": "error",
+                    "error": {
+                        "code": "not_found",
+                        "status": 404,
+                        "class": "GitError",
+                        "message": "GitLab answered GET projects/group%2Fsub%2Fapp/merge_requests/999 with 404: 404 Not found"
+                    },
+                    "ms": 1
+                },
+                "error-422": {
+                    "outcome": "error",
+                    "error": {
+                        "code": "invalid_argument",
+                        "status": 422,
+                        "class": "GitError",
+                        "message": "GitLab answered POST projects/group%2Fsub%2Fapp/merge_requests with 422: Another open merge request already exists for this source branch: !7"
+                    },
+                    "ms": 1
+                },
+                "rate-limit-long": {
+                    "outcome": "error",
+                    "error": {
+                        "code": "rate_limited",
+                        "status": 429,
+                        "class": "GitError",
+                        "message": "GitLab answered GET projects/group%2Fsub%2Fapp with 429: Retry later. Retry after 120 seconds."
+                    },
+                    "ms": 1
+                },
+                "get-503-once": {
+                    "outcome": "error",
+                    "error": {
+                        "code": "unknown",
+                        "status": 503,
+                        "class": "GitError",
+                        "message": "GitLab answered GET projects/group%2Fsub%2Fapp with 503: 503 Service Unavailable"
+                    },
+                    "ms": 1
+                },
+                "post-502": {
+                    "outcome": "error",
+                    "error": {
+                        "code": "unknown",
+                        "status": 502,
+                        "class": "GitError",
+                        "message": "GitLab answered POST projects/group%2Fsub%2Fapp/merge_requests with 502: 502 Bad Gateway"
+                    },
+                    "ms": 1
+                },
+                "baseurl-trailing-slashes": {
+                    "outcome": "ok",
+                    "value": {
+                        "baseUrl": "https://127.0.0.1:53124/gitlab",
+                        "defaultBranch": "main",
+                        "description": "The lab's fake project",
+                        "id": "42",
+                        "name": "app",
+                        "owner": "group/sub",
+                        "private": true,
+                        "provider": "gitlab",
+                        "webUrl": "https://gitlab.example.test/group/sub/app"
+                    },
+                    "ms": 3
+                },
+                "baseurl-slash-run": {
+                    "outcome": "error",
+                    "error": {
+                        "code": "invalid_argument",
+                        "status": null,
+                        "class": "GitError",
+                        "message": "The GitLab base URL path may only be a relative URL root made of plain segments, such as /gitlab."
+                    },
+                    "ms": 0
+                }
+            },
+            "errors": []
+        },
+        "php": {
+            "twin": "php",
+            "provider": "gitlab",
+            "versions": {
+                "particle-academy/fancy-git-gitlab": "dev-main",
+                "particle-academy/fancy-git": "v0.4.1"
+            },
+            "results": {
+                "identify-ssh": {
+                    "outcome": "ok",
+                    "value": {
+                        "baseUrl": "https://127.0.0.1:53124/gitlab",
+                        "name": "app",
+                        "owner": "group/sub",
+                        "provider": "gitlab"
+                    },
+                    "ms": 13
+                },
+                "identify-https-root": {
+                    "outcome": "ok",
+                    "value": {
+                        "baseUrl": "https://127.0.0.1:53124/gitlab",
+                        "name": "app",
+                        "owner": "group/sub",
+                        "provider": "gitlab"
+                    },
+                    "ms": 0
+                },
+                "repository": {
+                    "outcome": "ok",
+                    "value": {
+                        "defaultBranch": "main",
+                        "description": "The lab's fake project",
+                        "id": "42",
+                        "name": "app",
+                        "owner": "group/sub",
+                        "private": true,
+                        "provider": "gitlab",
+                        "webUrl": "https://gitlab.example.test/group/sub/app"
+                    },
+                    "ms": 14
+                },
+                "get-review": {
+                    "outcome": "ok",
+                    "value": {
+                        "author": "mona",
+                        "body": "What it does.",
+                        "createdAt": "2026-11-01T10:00:00Z",
+                        "id": "5007",
+                        "mergeable": true,
+                        "number": 7,
+                        "sourceBranch": "feature-x",
+                        "state": "open",
+                        "targetBranch": "main",
+                        "title": "Add the thing",
+                        "updatedAt": "2026-11-02T10:00:00Z",
+                        "webUrl": "https://gitlab.example.test/group/sub/app/-/merge_requests/7"
+                    },
+                    "ms": 5
+                },
+                "create-review": {
+                    "outcome": "ok",
+                    "value": {
+                        "author": "mona",
+                        "id": "5007",
+                        "number": 7,
+                        "sourceBranch": "feature-x",
+                        "state": "open",
+                        "targetBranch": "main",
+                        "title": "Add the thing",
+                        "webUrl": "https://gitlab.example.test/group/sub/app/-/merge_requests/7"
+                    },
+                    "ms": 4
+                },
+                "compare": {
+                    "outcome": "ok",
+                    "value": {
+                        "aheadBy": 1,
+                        "behindBy": 0,
+                        "commits": [
+                            {
+                                "authorEmail": "mona@example.test",
+                                "authorName": "Mona Lisa",
+                                "authoredAt": "2026-11-01T09:00:00Z",
+                                "id": "4c3f9b1a6d2e8f7051c9a3b2d4e6f8091a2b3c4d",
+                                "parents": [
+                                    "0f1e2d3c4b5a69788796a5b4c3d2e1f00f1e2d3c"
+                                ],
+                                "shortId": "4c3f9b1a",
+                                "subject": "Add the thing"
+                            }
+                        ]
+                    },
+                    "ms": 4
+                },
+                "reviews-walk": {
+                    "outcome": "ok",
+                    "value": {
+                        "items": [
+                            {
+                                "author": "mona",
+                                "id": "5001",
+                                "number": 1,
+                                "sourceBranch": "feature-1",
+                                "state": "open",
+                                "targetBranch": "main",
+                                "title": "MR 1",
+                                "webUrl": "https://gitlab.example.test/group/sub/app/-/merge_requests/1"
+                            },
+                            {
+                                "author": "hubot",
+                                "id": "5002",
+                                "number": 2,
+                                "sourceBranch": "feature-2",
+                                "state": "draft",
+                                "targetBranch": "main",
+                                "title": "Draft: MR 2",
+                                "webUrl": "https://gitlab.example.test/group/sub/app/-/merge_requests/2"
+                            },
+                            {
+                                "author": "mona",
+                                "id": "5003",
+                                "number": 3,
+                                "sourceBranch": "feature-3",
+                                "state": "merged",
+                                "targetBranch": "main",
+                                "title": "MR 3",
+                                "webUrl": "https://gitlab.example.test/group/sub/app/-/merge_requests/3"
+                            },
+                            {
+                                "author": "mona",
+                                "id": "5004",
+                                "number": 4,
+                                "sourceBranch": "feature-4",
+                                "state": "closed",
+                                "targetBranch": "release",
+                                "title": "MR 4",
+                                "webUrl": "https://gitlab.example.test/group/sub/app/-/merge_requests/4"
+                            },
+                            {
+                                "author": "hubot",
+                                "id": "5005",
+                                "number": 5,
+                                "sourceBranch": "feature-5",
+                                "state": "open",
+                                "targetBranch": "main",
+                                "title": "MR 5",
+                                "webUrl": "https://gitlab.example.test/group/sub/app/-/merge_requests/5"
+                            },
+                            {
+                                "author": "mona",
+                                "id": "5006",
+                                "number": 6,
+                                "sourceBranch": "feature-6",
+                                "state": "closed",
+                                "targetBranch": "main",
+                                "title": "MR 6",
+                                "webUrl": "https://gitlab.example.test/group/sub/app/-/merge_requests/6"
+                            }
+                        ],
+                        "pages": [
+                            {
+                                "count": 2,
+                                "nextCursor": "2"
+                            },
+                            {
+                                "count": 2,
+                                "nextCursor": "3"
+                            },
+                            {
+                                "count": 2
+                            }
+                        ]
+                    },
+                    "ms": 6
+                },
+                "checks-keyset": {
+                    "outcome": "ok",
+                    "value": [
+                        {
+                            "completedAt": "2026-11-01T09:05:00Z",
+                            "id": "301",
+                            "name": "Pipeline #301",
+                            "startedAt": "2026-11-01T09:01:00Z",
+                            "state": "passed",
+                            "webUrl": "https://gitlab.example.test/group/sub/app/-/pipelines/301"
+                        },
+                        {
+                            "completedAt": "2026-11-01T09:07:00Z",
+                            "id": "302",
+                            "name": "Pipeline #302",
+                            "startedAt": "2026-11-01T09:06:00Z",
+                            "state": "running",
+                            "webUrl": "https://gitlab.example.test/group/sub/app/-/pipelines/302"
+                        },
+                        {
+                            "completedAt": "2026-11-01T09:09:00Z",
+                            "id": "303",
+                            "name": "Pipeline #303",
+                            "startedAt": "2026-11-01T09:08:00Z",
+                            "state": "cancelled",
+                            "webUrl": "https://gitlab.example.test/group/sub/app/-/pipelines/303"
+                        }
+                    ],
+                    "ms": 5
+                },
+                "link-100k": {
+                    "outcome": "error",
+                    "error": {
+                        "code": "unknown",
+                        "status": 200,
+                        "class": "FancyGit\\Error\\GitException",
+                        "message": "GitLab sent a pagination Link header longer than 8192 characters. It was not parsed, and the list was not returned, because it may be incomplete."
+                    },
+                    "ms": 6
+                },
+                "link-over-cap": {
+                    "outcome": "error",
+                    "error": {
+                        "code": "unknown",
+                        "status": 200,
+                        "class": "FancyGit\\Error\\GitException",
+                        "message": "GitLab sent a pagination Link header longer than 8192 characters. It was not parsed, and the list was not returned, because it may be incomplete."
+                    },
+                    "ms": 6
+                },
+                "error-401": {
+                    "outcome": "error",
+                    "error": {
+                        "code": "auth",
+                        "status": 401,
+                        "class": "FancyGit\\Error\\GitException",
+                        "message": "GitLab answered GET projects/group%2Fsub%2Fapp with 401: 401 Unauthorized"
+                    },
+                    "ms": 4
+                },
+                "error-403": {
+                    "outcome": "error",
+                    "error": {
+                        "code": "auth",
+                        "status": 403,
+                        "class": "FancyGit\\Error\\GitException",
+                        "message": "GitLab answered GET projects/group%2Fsub%2Fapp with 403: 403 Forbidden"
+                    },
+                    "ms": 4
+                },
+                "error-404": {
+                    "outcome": "error",
+                    "error": {
+                        "code": "not_found",
+                        "status": 404,
+                        "class": "FancyGit\\Error\\GitException",
+                        "message": "GitLab answered GET projects/group%2Fsub%2Fapp/merge_requests/999 with 404: 404 Not found"
+                    },
+                    "ms": 6
+                },
+                "error-422": {
+                    "outcome": "error",
+                    "error": {
+                        "code": "invalid_argument",
+                        "status": 422,
+                        "class": "FancyGit\\Error\\GitException",
+                        "message": "GitLab answered POST projects/group%2Fsub%2Fapp/merge_requests with 422: Another open merge request already exists for this source branch: !7"
+                    },
+                    "ms": 6
+                },
+                "rate-limit-long": {
+                    "outcome": "error",
+                    "error": {
+                        "code": "rate_limited",
+                        "status": 429,
+                        "class": "FancyGit\\Error\\GitException",
+                        "message": "GitLab answered GET projects/group%2Fsub%2Fapp with 429: Retry later. Retry after 120 seconds."
+                    },
+                    "ms": 6
+                },
+                "get-503-once": {
+                    "outcome": "error",
+                    "error": {
+                        "code": "unknown",
+                        "status": 503,
+                        "class": "FancyGit\\Error\\GitException",
+                        "message": "GitLab answered GET projects/group%2Fsub%2Fapp with 503: 503 Service Unavailable"
+                    },
+                    "ms": 4
+                },
+                "post-502": {
+                    "outcome": "error",
+                    "error": {
+                        "code": "unknown",
+                        "status": 502,
+                        "class": "FancyGit\\Error\\GitException",
+                        "message": "GitLab answered POST projects/group%2Fsub%2Fapp/merge_requests with 502: 502 Bad Gateway"
+                    },
+                    "ms": 4
+                },
+                "baseurl-trailing-slashes": {
+                    "outcome": "ok",
+                    "value": {
+                        "defaultBranch": "main",
+                        "description": "The lab's fake project",
+                        "id": "42",
+                        "name": "app",
+                        "owner": "group/sub",
+                        "private": true,
+                        "provider": "gitlab",
+                        "webUrl": "https://gitlab.example.test/group/sub/app"
+                    },
+                    "ms": 6
+                },
+                "baseurl-slash-run": {
+                    "outcome": "error",
+                    "error": {
+                        "code": "invalid_argument",
+                        "status": null,
+                        "class": "FancyGit\\Error\\GitException",
+                        "message": "The GitLab base URL path may only be a relative URL root made of plain segments, such as /gitlab."
+                    },
+                    "ms": 0
+                }
+            },
+            "errors": []
+        }
+    },
+    "requests": [
+        {
+            "kind": "request",
+            "twin": "js",
+            "provider": "gitlab",
+            "scenario": "repository",
+            "method": "GET",
+            "path": "/gitlab/api/v4/projects/group%2Fsub%2Fapp",
+            "query": [],
+            "path_bytes": 41,
+            "auth": "private-token",
+            "body_bytes": 0,
+            "outside": false,
+            "route": 0,
+            "status": 200
+        },
+        {
+            "kind": "request",
+            "twin": "js",
+            "provider": "gitlab",
+            "scenario": "get-review",
+            "method": "GET",
+            "path": "/gitlab/api/v4/projects/group%2Fsub%2Fapp/merge_requests/7",
+            "query": [],
+            "path_bytes": 58,
+            "auth": "private-token",
+            "body_bytes": 0,
+            "outside": false,
+            "route": 0,
+            "status": 200
+        },
+        {
+            "kind": "request",
+            "twin": "js",
+            "provider": "gitlab",
+            "scenario": "create-review",
+            "method": "POST",
+            "path": "/gitlab/api/v4/projects/group%2Fsub%2Fapp/merge_requests",
+            "query": [],
+            "path_bytes": 56,
+            "auth": "private-token",
+            "body_bytes": 106,
+            "outside": false,
+            "route": 0,
+            "status": 201
+        },
+        {
+            "kind": "request",
+            "twin": "js",
+            "provider": "gitlab",
+            "scenario": "compare",
+            "method": "GET",
+            "path": "/gitlab/api/v4/projects/group%2Fsub%2Fapp/repository/compare",
+            "query": {
+                "from": "main",
+                "to": "feature-x",
+                "straight": "false"
+            },
+            "path_bytes": 60,
+            "auth": "private-token",
+            "body_bytes": 0,
+            "outside": false,
+            "route": 0,
+            "status": 200
+        },
+        {
+            "kind": "request",
+            "twin": "js",
+            "provider": "gitlab",
+            "scenario": "reviews-walk",
+            "method": "GET",
+            "path": "/gitlab/api/v4/projects/group%2Fsub%2Fapp/merge_requests",
+            "query": {
+                "per_page": "2"
+            },
+            "path_bytes": 56,
+            "auth": "private-token",
+            "body_bytes": 0,
+            "outside": false,
+            "route": 0,
+            "status": 200
+        },
+        {
+            "kind": "request",
+            "twin": "js",
+            "provider": "gitlab",
+            "scenario": "reviews-walk",
+            "method": "GET",
+            "path": "/gitlab/api/v4/projects/group%2Fsub%2Fapp/merge_requests",
+            "query": {
+                "per_page": "2",
+                "page": "2"
+            },
+            "path_bytes": 56,
+            "auth": "private-token",
+            "body_bytes": 0,
+            "outside": false,
+            "route": 1,
+            "status": 200
+        },
+        {
+            "kind": "request",
+            "twin": "js",
+            "provider": "gitlab",
+            "scenario": "reviews-walk",
+            "method": "GET",
+            "path": "/gitlab/api/v4/projects/group%2Fsub%2Fapp/merge_requests",
+            "query": {
+                "per_page": "2",
+                "page": "3"
+            },
+            "path_bytes": 56,
+            "auth": "private-token",
+            "body_bytes": 0,
+            "outside": false,
+            "route": 2,
+            "status": 200
+        },
+        {
+            "kind": "request",
+            "twin": "js",
+            "provider": "gitlab",
+            "scenario": "checks-keyset",
+            "method": "GET",
+            "path": "/gitlab/api/v4/projects/group%2Fsub%2Fapp/pipelines",
+            "query": {
+                "sha": "4c3f9b1a6d2e8f7051c9a3b2d4e6f8091a2b3c4d",
+                "per_page": "100"
+            },
+            "path_bytes": 51,
+            "auth": "private-token",
+            "body_bytes": 0,
+            "outside": false,
+            "route": 0,
+            "status": 200
+        },
+        {
+            "kind": "request",
+            "twin": "js",
+            "provider": "gitlab",
+            "scenario": "checks-keyset",
+            "method": "GET",
+            "path": "/gitlab/api/v4/projects/group%2Fsub%2Fapp/pipelines",
+            "query": {
+                "sha": "4c3f9b1a6d2e8f7051c9a3b2d4e6f8091a2b3c4d",
+                "per_page": "100",
+                "page": "2"
+            },
+            "path_bytes": 51,
+            "auth": "private-token",
+            "body_bytes": 0,
+            "outside": false,
+            "route": 1,
+            "status": 200
+        },
+        {
+            "kind": "request",
+            "twin": "js",
+            "provider": "gitlab",
+            "scenario": "link-100k",
+            "method": "GET",
+            "path": "/gitlab/api/v4/projects/group%2Fsub%2Fapp/pipelines",
+            "query": {
+                "sha": "4c3f9b1a6d2e8f7051c9a3b2d4e6f8091a2b3c4d",
+                "per_page": "100"
+            },
+            "path_bytes": 51,
+            "auth": "private-token",
+            "body_bytes": 0,
+            "outside": false,
+            "route": 0,
+            "status": 200
+        },
+        {
+            "kind": "request",
+            "twin": "js",
+            "provider": "gitlab",
+            "scenario": "link-over-cap",
+            "method": "GET",
+            "path": "/gitlab/api/v4/projects/group%2Fsub%2Fapp/pipelines",
+            "query": {
+                "sha": "4c3f9b1a6d2e8f7051c9a3b2d4e6f8091a2b3c4d",
+                "per_page": "100"
+            },
+            "path_bytes": 51,
+            "auth": "private-token",
+            "body_bytes": 0,
+            "outside": false,
+            "route": 0,
+            "status": 200
+        },
+        {
+            "kind": "request",
+            "twin": "js",
+            "provider": "gitlab",
+            "scenario": "link-over-cap",
+            "method": "GET",
+            "path": "/gitlab/api/v4/projects/group%2Fsub%2Fapp/pipelines",
+            "query": {
+                "sha": "4c3f9b1a6d2e8f7051c9a3b2d4e6f8091a2b3c4d",
+                "per_page": "100",
+                "page": "2",
+                "pad": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+            },
+            "path_bytes": 51,
+            "auth": "private-token",
+            "body_bytes": 0,
+            "outside": false,
+            "route": 1,
+            "status": 200
+        },
+        {
+            "kind": "request",
+            "twin": "js",
+            "provider": "gitlab",
+            "scenario": "error-401",
+            "method": "GET",
+            "path": "/gitlab/api/v4/projects/group%2Fsub%2Fapp",
+            "query": [],
+            "path_bytes": 41,
+            "auth": "private-token",
+            "body_bytes": 0,
+            "outside": false,
+            "route": 0,
+            "status": 401
+        },
+        {
+            "kind": "request",
+            "twin": "js",
+            "provider": "gitlab",
+            "scenario": "error-403",
+            "method": "GET",
+            "path": "/gitlab/api/v4/projects/group%2Fsub%2Fapp",
+            "query": [],
+            "path_bytes": 41,
+            "auth": "private-token",
+            "body_bytes": 0,
+            "outside": false,
+            "route": 0,
+            "status": 403
+        },
+        {
+            "kind": "request",
+            "twin": "js",
+            "provider": "gitlab",
+            "scenario": "error-404",
+            "method": "GET",
+            "path": "/gitlab/api/v4/projects/group%2Fsub%2Fapp/merge_requests/999",
+            "query": [],
+            "path_bytes": 60,
+            "auth": "private-token",
+            "body_bytes": 0,
+            "outside": false,
+            "route": 0,
+            "status": 404
+        },
+        {
+            "kind": "request",
+            "twin": "js",
+            "provider": "gitlab",
+            "scenario": "error-422",
+            "method": "POST",
+            "path": "/gitlab/api/v4/projects/group%2Fsub%2Fapp/merge_requests",
+            "query": [],
+            "path_bytes": 56,
+            "auth": "private-token",
+            "body_bytes": 76,
+            "outside": false,
+            "route": 0,
+            "status": 422
+        },
+        {
+            "kind": "request",
+            "twin": "js",
+            "provider": "gitlab",
+            "scenario": "rate-limit-long",
+            "method": "GET",
+            "path": "/gitlab/api/v4/projects/group%2Fsub%2Fapp",
+            "query": [],
+            "path_bytes": 41,
+            "auth": "private-token",
+            "body_bytes": 0,
+            "outside": false,
+            "route": 0,
+            "status": 429
+        },
+        {
+            "kind": "request",
+            "twin": "js",
+            "provider": "gitlab",
+            "scenario": "get-503-once",
+            "method": "GET",
+            "path": "/gitlab/api/v4/projects/group%2Fsub%2Fapp",
+            "query": [],
+            "path_bytes": 41,
+            "auth": "private-token",
+            "body_bytes": 0,
+            "outside": false,
+            "route": 0,
+            "status": 503
+        },
+        {
+            "kind": "request",
+            "twin": "js",
+            "provider": "gitlab",
+            "scenario": "post-502",
+            "method": "POST",
+            "path": "/gitlab/api/v4/projects/group%2Fsub%2Fapp/merge_requests",
+            "query": [],
+            "path_bytes": 56,
+            "auth": "private-token",
+            "body_bytes": 106,
+            "outside": false,
+            "route": 0,
+            "status": 502
+        },
+        {
+            "kind": "request",
+            "twin": "js",
+            "provider": "gitlab",
+            "scenario": "baseurl-trailing-slashes",
+            "method": "GET",
+            "path": "/gitlab/api/v4/projects/group%2Fsub%2Fapp",
+            "query": [],
+            "path_bytes": 41,
+            "auth": "private-token",
+            "body_bytes": 0,
+            "outside": false,
+            "route": 0,
+            "status": 200
+        },
+        {
+            "kind": "request",
+            "twin": "php",
+            "provider": "gitlab",
+            "scenario": "repository",
+            "method": "GET",
+            "path": "/gitlab/api/v4/projects/group%2Fsub%2Fapp",
+            "query": [],
+            "path_bytes": 41,
+            "auth": "private-token",
+            "body_bytes": 0,
+            "outside": false,
+            "route": 0,
+            "status": 200
+        },
+        {
+            "kind": "request",
+            "twin": "php",
+            "provider": "gitlab",
+            "scenario": "get-review",
+            "method": "GET",
+            "path": "/gitlab/api/v4/projects/group%2Fsub%2Fapp/merge_requests/7",
+            "query": [],
+            "path_bytes": 58,
+            "auth": "private-token",
+            "body_bytes": 0,
+            "outside": false,
+            "route": 0,
+            "status": 200
+        },
+        {
+            "kind": "request",
+            "twin": "php",
+            "provider": "gitlab",
+            "scenario": "create-review",
+            "method": "POST",
+            "path": "/gitlab/api/v4/projects/group%2Fsub%2Fapp/merge_requests",
+            "query": [],
+            "path_bytes": 56,
+            "auth": "private-token",
+            "body_bytes": 106,
+            "outside": false,
+            "route": 0,
+            "status": 201
+        },
+        {
+            "kind": "request",
+            "twin": "php",
+            "provider": "gitlab",
+            "scenario": "compare",
+            "method": "GET",
+            "path": "/gitlab/api/v4/projects/group%2Fsub%2Fapp/repository/compare",
+            "query": {
+                "from": "main",
+                "to": "feature-x",
+                "straight": "false"
+            },
+            "path_bytes": 60,
+            "auth": "private-token",
+            "body_bytes": 0,
+            "outside": false,
+            "route": 0,
+            "status": 200
+        },
+        {
+            "kind": "request",
+            "twin": "php",
+            "provider": "gitlab",
+            "scenario": "reviews-walk",
+            "method": "GET",
+            "path": "/gitlab/api/v4/projects/group%2Fsub%2Fapp/merge_requests",
+            "query": {
+                "state": "opened",
+                "per_page": "2"
+            },
+            "path_bytes": 56,
+            "auth": "private-token",
+            "body_bytes": 0,
+            "outside": false,
+            "route": 0,
+            "status": 200
+        },
+        {
+            "kind": "request",
+            "twin": "php",
+            "provider": "gitlab",
+            "scenario": "reviews-walk",
+            "method": "GET",
+            "path": "/gitlab/api/v4/projects/group%2Fsub%2Fapp/merge_requests",
+            "query": {
+                "state": "opened",
+                "per_page": "2",
+                "page": "2"
+            },
+            "path_bytes": 56,
+            "auth": "private-token",
+            "body_bytes": 0,
+            "outside": false,
+            "route": 1,
+            "status": 200
+        },
+        {
+            "kind": "request",
+            "twin": "php",
+            "provider": "gitlab",
+            "scenario": "reviews-walk",
+            "method": "GET",
+            "path": "/gitlab/api/v4/projects/group%2Fsub%2Fapp/merge_requests",
+            "query": {
+                "state": "opened",
+                "per_page": "2",
+                "page": "3"
+            },
+            "path_bytes": 56,
+            "auth": "private-token",
+            "body_bytes": 0,
+            "outside": false,
+            "route": 2,
+            "status": 200
+        },
+        {
+            "kind": "request",
+            "twin": "php",
+            "provider": "gitlab",
+            "scenario": "checks-keyset",
+            "method": "GET",
+            "path": "/gitlab/api/v4/projects/group%2Fsub%2Fapp/pipelines",
+            "query": {
+                "sha": "4c3f9b1a6d2e8f7051c9a3b2d4e6f8091a2b3c4d",
+                "per_page": "100"
+            },
+            "path_bytes": 51,
+            "auth": "private-token",
+            "body_bytes": 0,
+            "outside": false,
+            "route": 0,
+            "status": 200
+        },
+        {
+            "kind": "request",
+            "twin": "php",
+            "provider": "gitlab",
+            "scenario": "checks-keyset",
+            "method": "GET",
+            "path": "/gitlab/api/v4/projects/group%2Fsub%2Fapp/pipelines",
+            "query": {
+                "sha": "4c3f9b1a6d2e8f7051c9a3b2d4e6f8091a2b3c4d",
+                "per_page": "100",
+                "page": "2"
+            },
+            "path_bytes": 51,
+            "auth": "private-token",
+            "body_bytes": 0,
+            "outside": false,
+            "route": 1,
+            "status": 200
+        },
+        {
+            "kind": "request",
+            "twin": "php",
+            "provider": "gitlab",
+            "scenario": "link-100k",
+            "method": "GET",
+            "path": "/gitlab/api/v4/projects/group%2Fsub%2Fapp/pipelines",
+            "query": {
+                "sha": "4c3f9b1a6d2e8f7051c9a3b2d4e6f8091a2b3c4d",
+                "per_page": "100"
+            },
+            "path_bytes": 51,
+            "auth": "private-token",
+            "body_bytes": 0,
+            "outside": false,
+            "route": 0,
+            "status": 200
+        },
+        {
+            "kind": "request",
+            "twin": "php",
+            "provider": "gitlab",
+            "scenario": "link-over-cap",
+            "method": "GET",
+            "path": "/gitlab/api/v4/projects/group%2Fsub%2Fapp/pipelines",
+            "query": {
+                "sha": "4c3f9b1a6d2e8f7051c9a3b2d4e6f8091a2b3c4d",
+                "per_page": "100"
+            },
+            "path_bytes": 51,
+            "auth": "private-token",
+            "body_bytes": 0,
+            "outside": false,
+            "route": 0,
+            "status": 200
+        },
+        {
+            "kind": "request",
+            "twin": "php",
+            "provider": "gitlab",
+            "scenario": "error-401",
+            "method": "GET",
+            "path": "/gitlab/api/v4/projects/group%2Fsub%2Fapp",
+            "query": [],
+            "path_bytes": 41,
+            "auth": "private-token",
+            "body_bytes": 0,
+            "outside": false,
+            "route": 0,
+            "status": 401
+        },
+        {
+            "kind": "request",
+            "twin": "php",
+            "provider": "gitlab",
+            "scenario": "error-403",
+            "method": "GET",
+            "path": "/gitlab/api/v4/projects/group%2Fsub%2Fapp",
+            "query": [],
+            "path_bytes": 41,
+            "auth": "private-token",
+            "body_bytes": 0,
+            "outside": false,
+            "route": 0,
+            "status": 403
+        },
+        {
+            "kind": "request",
+            "twin": "php",
+            "provider": "gitlab",
+            "scenario": "error-404",
+            "method": "GET",
+            "path": "/gitlab/api/v4/projects/group%2Fsub%2Fapp/merge_requests/999",
+            "query": [],
+            "path_bytes": 60,
+            "auth": "private-token",
+            "body_bytes": 0,
+            "outside": false,
+            "route": 0,
+            "status": 404
+        },
+        {
+            "kind": "request",
+            "twin": "php",
+            "provider": "gitlab",
+            "scenario": "error-422",
+            "method": "POST",
+            "path": "/gitlab/api/v4/projects/group%2Fsub%2Fapp/merge_requests",
+            "query": [],
+            "path_bytes": 56,
+            "auth": "private-token",
+            "body_bytes": 76,
+            "outside": false,
+            "route": 0,
+            "status": 422
+        },
+        {
+            "kind": "request",
+            "twin": "php",
+            "provider": "gitlab",
+            "scenario": "rate-limit-long",
+            "method": "GET",
+            "path": "/gitlab/api/v4/projects/group%2Fsub%2Fapp",
+            "query": [],
+            "path_bytes": 41,
+            "auth": "private-token",
+            "body_bytes": 0,
+            "outside": false,
+            "route": 0,
+            "status": 429
+        },
+        {
+            "kind": "request",
+            "twin": "php",
+            "provider": "gitlab",
+            "scenario": "get-503-once",
+            "method": "GET",
+            "path": "/gitlab/api/v4/projects/group%2Fsub%2Fapp",
+            "query": [],
+            "path_bytes": 41,
+            "auth": "private-token",
+            "body_bytes": 0,
+            "outside": false,
+            "route": 0,
+            "status": 503
+        },
+        {
+            "kind": "request",
+            "twin": "php",
+            "provider": "gitlab",
+            "scenario": "post-502",
+            "method": "POST",
+            "path": "/gitlab/api/v4/projects/group%2Fsub%2Fapp/merge_requests",
+            "query": [],
+            "path_bytes": 56,
+            "auth": "private-token",
+            "body_bytes": 106,
+            "outside": false,
+            "route": 0,
+            "status": 502
+        },
+        {
+            "kind": "request",
+            "twin": "php",
+            "provider": "gitlab",
+            "scenario": "baseurl-trailing-slashes",
+            "method": "GET",
+            "path": "/gitlab/api/v4/projects/group%2Fsub%2Fapp",
+            "query": [],
+            "path_bytes": 41,
+            "auth": "private-token",
+            "body_bytes": 0,
+            "outside": false,
+            "route": 0,
+            "status": 200
+        }
+    ],
+    "errors": []
+}

@@ -1,0 +1,1548 @@
+{
+  "about": "A capability upper bound derived from runtime/peer first-party manifests. It never earns coverage or a pass. New requirements outside a measured runner contract refuse until reviewed; dev dependencies are excluded. The actual lane still must record the exact executed commit.",
+  "packages": {
+    "agent-flo": {
+      "names": [
+        {
+          "ecosystem": "packagist",
+          "name": "particle-academy/agent-flo"
+        }
+      ],
+      "dependencies": [
+        "fancy-flow-mcp",
+        "fancy-flow-php",
+        "prism",
+        "prism-harness"
+      ]
+    },
+    "agent-integrations": {
+      "names": [
+        {
+          "ecosystem": "npm",
+          "name": "@particle-academy/agent-integrations"
+        }
+      ],
+      "dependencies": [
+        "fancy-artboard",
+        "fancy-auto-common",
+        "fancy-catalog-js",
+        "fancy-cf-relay",
+        "fancy-doc-commons",
+        "fancy-echarts",
+        "fancy-features-js",
+        "fancy-flow",
+        "fancy-sheets",
+        "fancy-slides",
+        "fancy-template-ui",
+        "fancy-whiteboard"
+      ]
+    },
+    "change-council": {
+      "names": [
+        {
+          "ecosystem": "packagist",
+          "name": "particle-academy/change-council"
+        }
+      ],
+      "dependencies": []
+    },
+    "charlotte": {
+      "names": [
+        {
+          "ecosystem": "packagist",
+          "name": "particle-academy/charlotte"
+        }
+      ],
+      "dependencies": [
+        "fancy-cms",
+        "prism",
+        "prism-harness"
+      ]
+    },
+    "classroom": {
+      "names": [
+        {
+          "ecosystem": "npm",
+          "name": "@particle-academy/classroom"
+        }
+      ],
+      "dependencies": [
+        "react-fancy"
+      ]
+    },
+    "dark-slide": {
+      "names": [
+        {
+          "ecosystem": "packagist",
+          "name": "particle-academy/dark-slide"
+        }
+      ],
+      "dependencies": []
+    },
+    "dark-slide-js": {
+      "names": [
+        {
+          "ecosystem": "npm",
+          "name": "@particle-academy/dark-slide"
+        }
+      ],
+      "dependencies": []
+    },
+    "dark-slide-py": {
+      "names": [
+        {
+          "ecosystem": "pypi",
+          "name": "fancy-dark-slide"
+        }
+      ],
+      "dependencies": []
+    },
+    "docs-mcp": {
+      "names": [
+        {
+          "ecosystem": "npm",
+          "name": "@particle-academy/docs-mcp"
+        }
+      ],
+      "dependencies": []
+    },
+    "fancy-3d": {
+      "names": [
+        {
+          "ecosystem": "npm",
+          "name": "@particle-academy/fancy-3d"
+        }
+      ],
+      "dependencies": [
+        "react-fancy"
+      ]
+    },
+    "fancy-3d-babylon": {
+      "names": [
+        {
+          "ecosystem": "npm",
+          "name": "@particle-academy/fancy-3d-babylon"
+        }
+      ],
+      "dependencies": [
+        "fancy-3d",
+        "react-fancy"
+      ]
+    },
+    "fancy-3d-three": {
+      "names": [
+        {
+          "ecosystem": "npm",
+          "name": "@particle-academy/fancy-3d-three"
+        }
+      ],
+      "dependencies": [
+        "fancy-3d",
+        "react-fancy"
+      ]
+    },
+    "fancy-app-update": {
+      "names": [
+        {
+          "ecosystem": "npm",
+          "name": "@particle-academy/fancy-app-update"
+        }
+      ],
+      "dependencies": [
+        "react-fancy"
+      ]
+    },
+    "fancy-artboard": {
+      "names": [
+        {
+          "ecosystem": "npm",
+          "name": "@particle-academy/fancy-artboard"
+        }
+      ],
+      "dependencies": [
+        "fancy-screens",
+        "react-fancy"
+      ]
+    },
+    "fancy-audit-log": {
+      "names": [
+        {
+          "ecosystem": "packagist",
+          "name": "particle-academy/fancy-audit-log"
+        }
+      ],
+      "dependencies": [
+        "fancy-hash-chain"
+      ]
+    },
+    "fancy-hash-chain": {
+      "names": [
+        {
+          "ecosystem": "packagist",
+          "name": "particle-academy/fancy-hash-chain"
+        }
+      ],
+      "dependencies": []
+    },
+    "fancy-auto-common": {
+      "names": [
+        {
+          "ecosystem": "npm",
+          "name": "@particle-academy/fancy-auto-common"
+        }
+      ],
+      "dependencies": []
+    },
+    "fancy-brand-icons": {
+      "names": [
+        {
+          "ecosystem": "npm",
+          "name": "@particle-academy/fancy-brand-icons"
+        }
+      ],
+      "dependencies": [
+        "react-fancy"
+      ]
+    },
+    "fancy-captcha": {
+      "names": [
+        {
+          "ecosystem": "packagist",
+          "name": "particle-academy/fancy-captcha"
+        }
+      ],
+      "dependencies": []
+    },
+    "fancy-captcha-ui": {
+      "names": [
+        {
+          "ecosystem": "npm",
+          "name": "@particle-academy/fancy-captcha-ui"
+        }
+      ],
+      "dependencies": [
+        "react-fancy"
+      ]
+    },
+    "fancy-catalog-js": {
+      "names": [
+        {
+          "ecosystem": "npm",
+          "name": "@particle-academy/fancy-catalog"
+        }
+      ],
+      "dependencies": [
+        "fancy-features-js"
+      ]
+    },
+    "fancy-cf-relay": {
+      "names": [
+        {
+          "ecosystem": "npm",
+          "name": "@particle-academy/fancy-cf-relay"
+        }
+      ],
+      "dependencies": []
+    },
+    "fancy-chat-js": {
+      "names": [
+        {
+          "ecosystem": "npm",
+          "name": "@particle-academy/fancy-chat-js"
+        }
+      ],
+      "dependencies": []
+    },
+    "fancy-chat-php": {
+      "names": [
+        {
+          "ecosystem": "packagist",
+          "name": "particle-academy/fancy-chat-php"
+        }
+      ],
+      "dependencies": [
+        "prism",
+        "prism-harness"
+      ]
+    },
+    "fancy-chat-prism-php": {
+      "names": [
+        {
+          "ecosystem": "packagist",
+          "name": "particle-academy/fancy-chat-prism-php"
+        }
+      ],
+      "dependencies": [
+        "fancy-chat-php",
+        "prism-harness"
+      ]
+    },
+    "fancy-chat-ui": {
+      "names": [
+        {
+          "ecosystem": "npm",
+          "name": "@particle-academy/fancy-chat-ui"
+        }
+      ],
+      "dependencies": [
+        "fancy-chat-js",
+        "fancy-echarts",
+        "react-fancy"
+      ]
+    },
+    "fancy-cms": {
+      "names": [
+        {
+          "ecosystem": "packagist",
+          "name": "particle-academy/fancy-cms"
+        }
+      ],
+      "dependencies": []
+    },
+    "fancy-cms-ui": {
+      "names": [
+        {
+          "ecosystem": "npm",
+          "name": "@particle-academy/fancy-cms-ui"
+        }
+      ],
+      "dependencies": [
+        "fancy-doc-commons",
+        "react-fancy"
+      ]
+    },
+    "fancy-code": {
+      "names": [
+        {
+          "ecosystem": "npm",
+          "name": "@particle-academy/fancy-code"
+        }
+      ],
+      "dependencies": [
+        "fancy-file-commons",
+        "react-fancy"
+      ]
+    },
+    "fancy-compliance": {
+      "names": [
+        {
+          "ecosystem": "packagist",
+          "name": "particle-academy/fancy-compliance"
+        }
+      ],
+      "dependencies": []
+    },
+    "fancy-compliance-ui": {
+      "names": [
+        {
+          "ecosystem": "npm",
+          "name": "@particle-academy/fancy-compliance-ui"
+        }
+      ],
+      "dependencies": [
+        "react-fancy"
+      ]
+    },
+    "fancy-conformance": {
+      "names": [
+        {
+          "ecosystem": "npm",
+          "name": "@particle-academy/fancy-conformance"
+        },
+        {
+          "ecosystem": "packagist",
+          "name": "particle-academy/fancy-conformance"
+        }
+      ],
+      "dependencies": []
+    },
+    "fancy-connector-core": {
+      "names": [
+        {
+          "ecosystem": "npm",
+          "name": "@particle-academy/fancy-connector-core"
+        },
+        {
+          "ecosystem": "packagist",
+          "name": "particle-academy/fancy-connector-core"
+        }
+      ],
+      "dependencies": []
+    },
+    "fancy-cowork-js": {
+      "names": [
+        {
+          "ecosystem": "npm",
+          "name": "@particle-academy/fancy-cowork"
+        }
+      ],
+      "dependencies": []
+    },
+    "fancy-cowork-php": {
+      "names": [
+        {
+          "ecosystem": "packagist",
+          "name": "particle-academy/fancy-cowork"
+        }
+      ],
+      "dependencies": []
+    },
+    "fancy-cowork-py": {
+      "names": [
+        {
+          "ecosystem": "pypi",
+          "name": "fancy-cowork"
+        }
+      ],
+      "dependencies": []
+    },
+    "fancy-devtools": {
+      "names": [
+        {
+          "ecosystem": "npm",
+          "name": "@particle-academy/fancy-devtools"
+        }
+      ],
+      "dependencies": [
+        "react-fancy"
+      ]
+    },
+    "fancy-diff": {
+      "names": [
+        {
+          "ecosystem": "npm",
+          "name": "@particle-academy/fancy-diff"
+        }
+      ],
+      "dependencies": [
+        "fancy-auto-common",
+        "fancy-file-commons",
+        "react-fancy"
+      ]
+    },
+    "fancy-doc-commons": {
+      "names": [
+        {
+          "ecosystem": "npm",
+          "name": "@particle-academy/fancy-doc-commons"
+        }
+      ],
+      "dependencies": []
+    },
+    "fancy-docs": {
+      "names": [
+        {
+          "ecosystem": "npm",
+          "name": "@particle-academy/fancy-docs"
+        }
+      ],
+      "dependencies": [
+        "fancy-echarts",
+        "react-fancy"
+      ]
+    },
+    "fancy-echarts": {
+      "names": [
+        {
+          "ecosystem": "npm",
+          "name": "@particle-academy/fancy-echarts"
+        }
+      ],
+      "dependencies": []
+    },
+    "fancy-expr": {
+      "names": [
+        {
+          "ecosystem": "npm",
+          "name": "@particle-academy/fancy-expr"
+        },
+        {
+          "ecosystem": "packagist",
+          "name": "particle-academy/fancy-expr"
+        }
+      ],
+      "dependencies": []
+    },
+    "fancy-features-js": {
+      "names": [
+        {
+          "ecosystem": "npm",
+          "name": "@particle-academy/fancy-features"
+        }
+      ],
+      "dependencies": []
+    },
+    "fancy-file-commons": {
+      "names": [
+        {
+          "ecosystem": "npm",
+          "name": "@particle-academy/fancy-file-commons"
+        }
+      ],
+      "dependencies": []
+    },
+    "fancy-flow": {
+      "names": [
+        {
+          "ecosystem": "npm",
+          "name": "@particle-academy/fancy-flow"
+        }
+      ],
+      "dependencies": [
+        "fancy-auto-common",
+        "fancy-cms-ui",
+        "fancy-screens",
+        "react-fancy"
+      ]
+    },
+    "fancy-flow-mcp": {
+      "names": [
+        {
+          "ecosystem": "packagist",
+          "name": "particle-academy/fancy-flow-mcp"
+        }
+      ],
+      "dependencies": [
+        "fancy-flow-php"
+      ]
+    },
+    "fancy-flow-mcp-js": {
+      "names": [
+        {
+          "ecosystem": "npm",
+          "name": "@particle-academy/fancy-flow-mcp-js"
+        }
+      ],
+      "dependencies": [
+        "agent-integrations",
+        "fancy-flow"
+      ]
+    },
+    "fancy-flow-php": {
+      "names": [
+        {
+          "ecosystem": "packagist",
+          "name": "particle-academy/fancy-flow-php"
+        }
+      ],
+      "dependencies": []
+    },
+    "fancy-flow-py": {
+      "names": [
+        {
+          "ecosystem": "pypi",
+          "name": "fancy-flow"
+        }
+      ],
+      "dependencies": []
+    },
+    "fancy-flow-rs": {
+      "names": [
+        {
+          "ecosystem": "crates",
+          "name": "fancy-flow"
+        }
+      ],
+      "dependencies": [
+        "fancy-json-rs"
+      ]
+    },
+    "fancy-formula": {
+      "names": [
+        {
+          "ecosystem": "npm",
+          "name": "@particle-academy/fancy-formula"
+        },
+        {
+          "ecosystem": "packagist",
+          "name": "particle-academy/fancy-formula"
+        }
+      ],
+      "dependencies": []
+    },
+    "fancy-fun-lab-js": {
+      "names": [
+        {
+          "ecosystem": "npm",
+          "name": "@particle-academy/fancy-fun-lab"
+        }
+      ],
+      "dependencies": []
+    },
+    "fancy-fun-lab-py": {
+      "names": [
+        {
+          "ecosystem": "pypi",
+          "name": "fancy-fun-lab"
+        }
+      ],
+      "dependencies": []
+    },
+    "fancy-fun-lab-ui": {
+      "names": [
+        {
+          "ecosystem": "npm",
+          "name": "@particle-academy/fancy-fun-lab-ui"
+        }
+      ],
+      "dependencies": [
+        "react-fancy"
+      ]
+    },
+    "fancy-git-bitbucket-js": {
+      "names": [
+        {
+          "ecosystem": "npm",
+          "name": "@particle-academy/fancy-git-bitbucket"
+        }
+      ],
+      "dependencies": [
+        "fancy-git-js"
+      ]
+    },
+    "fancy-git-bitbucket-php": {
+      "names": [
+        {
+          "ecosystem": "packagist",
+          "name": "particle-academy/fancy-git-bitbucket"
+        }
+      ],
+      "dependencies": [
+        "fancy-git-php"
+      ]
+    },
+    "fancy-git-github-js": {
+      "names": [
+        {
+          "ecosystem": "npm",
+          "name": "@particle-academy/fancy-git-github"
+        }
+      ],
+      "dependencies": [
+        "fancy-git-js"
+      ]
+    },
+    "fancy-git-github-php": {
+      "names": [
+        {
+          "ecosystem": "packagist",
+          "name": "particle-academy/fancy-git-github"
+        }
+      ],
+      "dependencies": [
+        "fancy-git-php"
+      ]
+    },
+    "fancy-git-gitlab-js": {
+      "names": [
+        {
+          "ecosystem": "npm",
+          "name": "@particle-academy/fancy-git-gitlab"
+        }
+      ],
+      "dependencies": [
+        "fancy-git-js"
+      ]
+    },
+    "fancy-git-gitlab-php": {
+      "names": [
+        {
+          "ecosystem": "packagist",
+          "name": "particle-academy/fancy-git-gitlab"
+        }
+      ],
+      "dependencies": [
+        "fancy-git-php"
+      ]
+    },
+    "fancy-git-js": {
+      "names": [
+        {
+          "ecosystem": "npm",
+          "name": "@particle-academy/fancy-git"
+        }
+      ],
+      "dependencies": []
+    },
+    "fancy-git-php": {
+      "names": [
+        {
+          "ecosystem": "packagist",
+          "name": "particle-academy/fancy-git"
+        }
+      ],
+      "dependencies": []
+    },
+    "fancy-git-py": {
+      "names": [
+        {
+          "ecosystem": "pypi",
+          "name": "fancy-git"
+        }
+      ],
+      "dependencies": []
+    },
+    "fancy-git-ui": {
+      "names": [
+        {
+          "ecosystem": "npm",
+          "name": "@particle-academy/fancy-git-ui"
+        }
+      ],
+      "dependencies": [
+        "fancy-file-commons",
+        "fancy-git-js",
+        "react-fancy"
+      ]
+    },
+    "fancy-graph": {
+      "names": [
+        {
+          "ecosystem": "npm",
+          "name": "@particle-academy/fancy-graph"
+        }
+      ],
+      "dependencies": [
+        "fancy-3d",
+        "fancy-3d-three",
+        "react-fancy"
+      ]
+    },
+    "fancy-grid": {
+      "names": [
+        {
+          "ecosystem": "npm",
+          "name": "@particle-academy/fancy-grid"
+        }
+      ],
+      "dependencies": [
+        "react-fancy"
+      ]
+    },
+    "fancy-heuristics": {
+      "names": [
+        {
+          "ecosystem": "packagist",
+          "name": "particle-academy/fancy-heuristics"
+        }
+      ],
+      "dependencies": []
+    },
+    "fancy-heuristics-js": {
+      "names": [
+        {
+          "ecosystem": "npm",
+          "name": "@particle-academy/fancy-heuristics-js"
+        }
+      ],
+      "dependencies": [
+        "fancy-auto-common"
+      ]
+    },
+    "fancy-http-errors": {
+      "names": [
+        {
+          "ecosystem": "npm",
+          "name": "@particle-academy/fancy-http-errors"
+        }
+      ],
+      "dependencies": []
+    },
+    "fancy-http-guard": {
+      "names": [
+        {
+          "ecosystem": "packagist",
+          "name": "particle-academy/fancy-http-guard"
+        }
+      ],
+      "dependencies": []
+    },
+    "fancy-http-guard-py": {
+      "names": [
+        {
+          "ecosystem": "pypi",
+          "name": "fancy-http-guard"
+        }
+      ],
+      "dependencies": []
+    },
+    "fancy-i18n": {
+      "names": [
+        {
+          "ecosystem": "npm",
+          "name": "@particle-academy/fancy-i18n"
+        }
+      ],
+      "dependencies": []
+    },
+    "fancy-inertia": {
+      "names": [
+        {
+          "ecosystem": "npm",
+          "name": "@particle-academy/fancy-inertia"
+        }
+      ],
+      "dependencies": [
+        "fancy-app-update",
+        "fancy-echarts",
+        "fancy-pwa",
+        "fancy-screens",
+        "fancy-whats-new",
+        "react-fancy"
+      ]
+    },
+    "fancy-inertia-server": {
+      "names": [
+        {
+          "ecosystem": "pypi",
+          "name": "fancy-inertia-server"
+        }
+      ],
+      "dependencies": []
+    },
+    "fancy-inertia-server-js": {
+      "names": [
+        {
+          "ecosystem": "npm",
+          "name": "@particle-academy/fancy-inertia-server"
+        }
+      ],
+      "dependencies": []
+    },
+    "fancy-json-rs": {
+      "names": [
+        {
+          "ecosystem": "crates",
+          "name": "fancy-json"
+        }
+      ],
+      "dependencies": []
+    },
+    "fancy-labs": {
+      "names": [
+        {
+          "ecosystem": "packagist",
+          "name": "particle-academy/fancy-labs"
+        }
+      ],
+      "dependencies": [
+        "change-council",
+        "charlotte",
+        "dark-slide",
+        "fancy-chat-php",
+        "fancy-cms",
+        "fancy-flow-mcp",
+        "fancy-flow-php",
+        "fancy-live",
+        "fancy-passkeys-php",
+        "holy-sheet",
+        "last-word",
+        "prism",
+        "prism-browser",
+        "prism-harness",
+        "prism-mcp"
+      ]
+    },
+    "fancy-live": {
+      "names": [
+        {
+          "ecosystem": "packagist",
+          "name": "particle-academy/fancy-live"
+        }
+      ],
+      "dependencies": []
+    },
+    "fancy-map": {
+      "names": [
+        {
+          "ecosystem": "npm",
+          "name": "@particle-academy/fancy-map"
+        }
+      ],
+      "dependencies": []
+    },
+    "fancy-mlm-js": {
+      "names": [
+        {
+          "ecosystem": "npm",
+          "name": "@particle-academy/fancy-mlm"
+        }
+      ],
+      "dependencies": []
+    },
+    "fancy-mlm-php": {
+      "names": [
+        {
+          "ecosystem": "packagist",
+          "name": "particle-academy/fancy-mlm"
+        }
+      ],
+      "dependencies": []
+    },
+    "fancy-mlm-py": {
+      "names": [
+        {
+          "ecosystem": "pypi",
+          "name": "fancy-mlm"
+        }
+      ],
+      "dependencies": []
+    },
+    "fancy-mlm-ui": {
+      "names": [
+        {
+          "ecosystem": "npm",
+          "name": "@particle-academy/fancy-mlm-ui"
+        }
+      ],
+      "dependencies": [
+        "react-fancy"
+      ]
+    },
+    "fancy-motion": {
+      "names": [
+        {
+          "ecosystem": "npm",
+          "name": "@particle-academy/fancy-motion"
+        }
+      ],
+      "dependencies": []
+    },
+    "fancy-passkeys-js": {
+      "names": [
+        {
+          "ecosystem": "npm",
+          "name": "@particle-academy/fancy-passkeys"
+        }
+      ],
+      "dependencies": []
+    },
+    "fancy-passkeys-php": {
+      "names": [
+        {
+          "ecosystem": "packagist",
+          "name": "particle-academy/fancy-passkeys"
+        }
+      ],
+      "dependencies": []
+    },
+    "fancy-passkeys-py": {
+      "names": [
+        {
+          "ecosystem": "pypi",
+          "name": "fancy-passkeys"
+        }
+      ],
+      "dependencies": []
+    },
+    "fancy-passkeys-ui": {
+      "names": [
+        {
+          "ecosystem": "npm",
+          "name": "@particle-academy/fancy-passkeys-ui"
+        }
+      ],
+      "dependencies": [
+        "react-fancy"
+      ]
+    },
+    "fancy-pixel": {
+      "names": [
+        {
+          "ecosystem": "npm",
+          "name": "@particle-academy/fancy-pixel"
+        }
+      ],
+      "dependencies": [
+        "fancy-heuristics-js"
+      ]
+    },
+    "fancy-pty": {
+      "names": [
+        {
+          "ecosystem": "npm",
+          "name": "@particle-academy/fancy-pty"
+        }
+      ],
+      "dependencies": []
+    },
+    "fancy-pwa": {
+      "names": [
+        {
+          "ecosystem": "npm",
+          "name": "@particle-academy/fancy-pwa"
+        }
+      ],
+      "dependencies": [
+        "fancy-app-update",
+        "fancy-auto-common",
+        "react-fancy"
+      ]
+    },
+    "fancy-qr": {
+      "names": [
+        {
+          "ecosystem": "packagist",
+          "name": "particle-academy/fancy-qr"
+        }
+      ],
+      "dependencies": []
+    },
+    "fancy-query": {
+      "names": [
+        {
+          "ecosystem": "npm",
+          "name": "@particle-academy/fancy-query"
+        }
+      ],
+      "dependencies": []
+    },
+    "fancy-raster": {
+      "names": [
+        {
+          "ecosystem": "npm",
+          "name": "@particle-academy/fancy-raster"
+        }
+      ],
+      "dependencies": []
+    },
+    "fancy-schema": {
+      "names": [
+        {
+          "ecosystem": "npm",
+          "name": "@particle-academy/fancy-schema"
+        }
+      ],
+      "dependencies": []
+    },
+    "fancy-schema-php": {
+      "names": [
+        {
+          "ecosystem": "packagist",
+          "name": "particle-academy/fancy-schema"
+        }
+      ],
+      "dependencies": []
+    },
+    "fancy-screens": {
+      "names": [
+        {
+          "ecosystem": "npm",
+          "name": "@particle-academy/fancy-screens"
+        }
+      ],
+      "dependencies": [
+        "fancy-doc-commons",
+        "react-fancy"
+      ]
+    },
+    "fancy-seo": {
+      "names": [
+        {
+          "ecosystem": "packagist",
+          "name": "particle-academy/fancy-seo"
+        }
+      ],
+      "dependencies": []
+    },
+    "fancy-seo-js": {
+      "names": [
+        {
+          "ecosystem": "npm",
+          "name": "@particle-academy/fancy-seo"
+        }
+      ],
+      "dependencies": []
+    },
+    "fancy-service-token": {
+      "names": [
+        {
+          "ecosystem": "packagist",
+          "name": "particle-academy/fancy-service-token"
+        }
+      ],
+      "dependencies": []
+    },
+    "fancy-service-token-js": {
+      "names": [
+        {
+          "ecosystem": "npm",
+          "name": "@particle-academy/fancy-service-token"
+        }
+      ],
+      "dependencies": []
+    },
+    "fancy-service-token-py": {
+      "names": [
+        {
+          "ecosystem": "pypi",
+          "name": "fancy-service-token"
+        }
+      ],
+      "dependencies": []
+    },
+    "fancy-sheets": {
+      "names": [
+        {
+          "ecosystem": "npm",
+          "name": "@particle-academy/fancy-sheets"
+        }
+      ],
+      "dependencies": [
+        "react-fancy"
+      ]
+    },
+    "fancy-sign-php": {
+      "names": [
+        {
+          "ecosystem": "packagist",
+          "name": "particle-academy/fancy-sign"
+        }
+      ],
+      "dependencies": [
+        "fine-print"
+      ]
+    },
+    "fancy-sign-ui": {
+      "names": [
+        {
+          "ecosystem": "npm",
+          "name": "@particle-academy/fancy-sign-ui"
+        }
+      ],
+      "dependencies": [
+        "fancy-template-ui",
+        "react-fancy"
+      ]
+    },
+    "fancy-slides": {
+      "names": [
+        {
+          "ecosystem": "npm",
+          "name": "@particle-academy/fancy-slides"
+        }
+      ],
+      "dependencies": [
+        "fancy-code",
+        "fancy-echarts",
+        "react-fancy"
+      ]
+    },
+    "fancy-sockets": {
+      "names": [
+        {
+          "ecosystem": "npm",
+          "name": "@particle-academy/fancy-sockets"
+        }
+      ],
+      "dependencies": [
+        "fancy-ws"
+      ]
+    },
+    "fancy-starter-kit": {
+      "names": [
+        {
+          "ecosystem": "packagist",
+          "name": "particle-academy/fancy-starter-kit"
+        }
+      ],
+      "dependencies": []
+    },
+    "fancy-template": {
+      "names": [
+        {
+          "ecosystem": "npm",
+          "name": "@particle-academy/fancy-template"
+        },
+        {
+          "ecosystem": "packagist",
+          "name": "particle-academy/fancy-template"
+        }
+      ],
+      "dependencies": [
+        "fancy-expr"
+      ]
+    },
+    "fancy-template-ui": {
+      "names": [
+        {
+          "ecosystem": "npm",
+          "name": "@particle-academy/fancy-template-ui"
+        }
+      ],
+      "dependencies": [
+        "fancy-doc-commons",
+        "fancy-template",
+        "react-fancy"
+      ]
+    },
+    "fancy-term": {
+      "names": [
+        {
+          "ecosystem": "npm",
+          "name": "@particle-academy/fancy-term"
+        }
+      ],
+      "dependencies": []
+    },
+    "fancy-term-host": {
+      "names": [
+        {
+          "ecosystem": "npm",
+          "name": "@particle-academy/fancy-term-host"
+        }
+      ],
+      "dependencies": [
+        "fancy-pty"
+      ]
+    },
+    "fancy-trading-js": {
+      "names": [
+        {
+          "ecosystem": "npm",
+          "name": "@particle-academy/fancy-trading"
+        }
+      ],
+      "dependencies": []
+    },
+    "fancy-trading-ui": {
+      "names": [
+        {
+          "ecosystem": "npm",
+          "name": "@particle-academy/fancy-trading-ui"
+        }
+      ],
+      "dependencies": [
+        "fancy-auto-common",
+        "fancy-trading-js",
+        "react-fancy"
+      ]
+    },
+    "fancy-tui": {
+      "names": [
+        {
+          "ecosystem": "npm",
+          "name": "@particle-academy/fancy-tui"
+        }
+      ],
+      "dependencies": []
+    },
+    "fancy-ui-cli": {
+      "names": [
+        {
+          "ecosystem": "npm",
+          "name": "fancy-cli"
+        }
+      ],
+      "dependencies": []
+    },
+    "fancy-walkthrough": {
+      "names": [
+        {
+          "ecosystem": "npm",
+          "name": "@particle-academy/fancy-walkthrough"
+        }
+      ],
+      "dependencies": [
+        "react-fancy"
+      ]
+    },
+    "fancy-whats-new": {
+      "names": [
+        {
+          "ecosystem": "npm",
+          "name": "@particle-academy/fancy-whats-new"
+        }
+      ],
+      "dependencies": [
+        "fancy-app-update",
+        "react-fancy"
+      ]
+    },
+    "fancy-whiteboard": {
+      "names": [
+        {
+          "ecosystem": "npm",
+          "name": "@particle-academy/fancy-whiteboard"
+        }
+      ],
+      "dependencies": [
+        "react-fancy"
+      ]
+    },
+    "fancy-ws": {
+      "names": [
+        {
+          "ecosystem": "npm",
+          "name": "@particle-academy/fancy-ws"
+        }
+      ],
+      "dependencies": []
+    },
+    "fancy-x-files": {
+      "names": [
+        {
+          "ecosystem": "packagist",
+          "name": "particle-academy/fancy-x-files"
+        }
+      ],
+      "dependencies": []
+    },
+    "fancy-x-files-js": {
+      "names": [
+        {
+          "ecosystem": "npm",
+          "name": "@particle-academy/fancy-x-files"
+        }
+      ],
+      "dependencies": []
+    },
+    "fancy-x-files-py": {
+      "names": [
+        {
+          "ecosystem": "pypi",
+          "name": "fancy-x-files"
+        }
+      ],
+      "dependencies": []
+    },
+    "fancy-x-files-ui": {
+      "names": [
+        {
+          "ecosystem": "npm",
+          "name": "@particle-academy/fancy-x-files-ui"
+        }
+      ],
+      "dependencies": [
+        "react-fancy"
+      ]
+    },
+    "fine-print": {
+      "names": [
+        {
+          "ecosystem": "packagist",
+          "name": "particle-academy/fine-print"
+        }
+      ],
+      "dependencies": []
+    },
+    "fine-print-js": {
+      "names": [
+        {
+          "ecosystem": "npm",
+          "name": "@particle-academy/fine-print"
+        }
+      ],
+      "dependencies": []
+    },
+    "holy-sheet": {
+      "names": [
+        {
+          "ecosystem": "packagist",
+          "name": "particle-academy/holy-sheet"
+        }
+      ],
+      "dependencies": []
+    },
+    "holy-sheet-js": {
+      "names": [
+        {
+          "ecosystem": "npm",
+          "name": "@particle-academy/holy-sheet"
+        }
+      ],
+      "dependencies": []
+    },
+    "holy-sheet-py": {
+      "names": [
+        {
+          "ecosystem": "pypi",
+          "name": "fancy-holy-sheet"
+        }
+      ],
+      "dependencies": []
+    },
+    "job-board": {
+      "names": [
+        {
+          "ecosystem": "npm",
+          "name": "@particle-academy/job-board"
+        }
+      ],
+      "dependencies": [
+        "react-fancy"
+      ]
+    },
+    "laravel-catalog": {
+      "names": [
+        {
+          "ecosystem": "packagist",
+          "name": "particle-academy/laravel-catalog"
+        }
+      ],
+      "dependencies": [
+        "laravel-feature-management-system"
+      ]
+    },
+    "laravel-courses": {
+      "names": [
+        {
+          "ecosystem": "packagist",
+          "name": "particle-academy/laravel-courses"
+        }
+      ],
+      "dependencies": [
+        "fancy-template",
+        "fine-print"
+      ]
+    },
+    "laravel-feature-management-system": {
+      "names": [
+        {
+          "ecosystem": "packagist",
+          "name": "particle-academy/laravel-fms"
+        }
+      ],
+      "dependencies": []
+    },
+    "laravel-fun-lab": {
+      "names": [
+        {
+          "ecosystem": "packagist",
+          "name": "particle-academy/laravel-fun-lab"
+        }
+      ],
+      "dependencies": []
+    },
+    "laravel-jobs": {
+      "names": [
+        {
+          "ecosystem": "packagist",
+          "name": "particle-academy/laravel-jobs"
+        }
+      ],
+      "dependencies": []
+    },
+    "last-word": {
+      "names": [
+        {
+          "ecosystem": "packagist",
+          "name": "particle-academy/last-word"
+        }
+      ],
+      "dependencies": []
+    },
+    "last-word-js": {
+      "names": [
+        {
+          "ecosystem": "npm",
+          "name": "@particle-academy/last-word"
+        }
+      ],
+      "dependencies": []
+    },
+    "last-word-py": {
+      "names": [
+        {
+          "ecosystem": "pypi",
+          "name": "fancy-last-word"
+        }
+      ],
+      "dependencies": []
+    },
+    "last-word-ui": {
+      "names": [
+        {
+          "ecosystem": "npm",
+          "name": "@particle-academy/last-word-ui"
+        }
+      ],
+      "dependencies": [
+        "fancy-echarts",
+        "react-fancy"
+      ]
+    },
+    "prism": {
+      "names": [
+        {
+          "ecosystem": "packagist",
+          "name": "particle-academy/prism"
+        }
+      ],
+      "dependencies": []
+    },
+    "prism-browser": {
+      "names": [
+        {
+          "ecosystem": "packagist",
+          "name": "particle-academy/prism-browser"
+        }
+      ],
+      "dependencies": [
+        "prism"
+      ]
+    },
+    "prism-graph": {
+      "names": [
+        {
+          "ecosystem": "packagist",
+          "name": "particle-academy/prism-graph"
+        }
+      ],
+      "dependencies": []
+    },
+    "prism-harness": {
+      "names": [
+        {
+          "ecosystem": "packagist",
+          "name": "particle-academy/prism-harness"
+        }
+      ],
+      "dependencies": [
+        "prism"
+      ]
+    },
+    "prism-mcp": {
+      "names": [
+        {
+          "ecosystem": "packagist",
+          "name": "particle-academy/prism-mcp"
+        }
+      ],
+      "dependencies": [
+        "prism"
+      ]
+    },
+    "react-fancy": {
+      "names": [
+        {
+          "ecosystem": "npm",
+          "name": "@particle-academy/react-fancy"
+        }
+      ],
+      "dependencies": [
+        "fancy-file-commons"
+      ]
+    },
+    "teachers-aid": {
+      "names": [
+        {
+          "ecosystem": "packagist",
+          "name": "particle-academy/teachers-aid"
+        }
+      ],
+      "dependencies": []
+    },
+    "teachers-aid-ui": {
+      "names": [
+        {
+          "ecosystem": "npm",
+          "name": "@particle-academy/teachers-aid-ui"
+        }
+      ],
+      "dependencies": [
+        "react-fancy"
+      ]
+    }
+  }
+}

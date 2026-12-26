@@ -1,0 +1,170 @@
+{
+    "at": "2026-11-20T19:10:29+00:00",
+    "verified": true,
+    "status": "PROPOSED fingerprints; explicit reapproval required before any policy activation or deploy",
+    "schema": "flabs.canonical-json.v1",
+    "offlineOnly": true,
+    "actualOriginalStoredRows": true,
+    "temporaryDatabase": "SQLite :memory: discarded on exit",
+    "liveQueries": 0,
+    "liveWrites": 0,
+    "rawPayloadsEmitted": false,
+    "rawPayloadsInRepo": false,
+    "sourceEventsUnchanged": true,
+    "originalRegistrySha256": "ee97ec0d32748d42745141bfc00c1074ae69cc59183ee388f25e5fb83b3cc6da",
+    "captureReceiptSha256": "de7911dc2fbb1de054103e25dc98f8b5b914cbcd10573fe6532075f13e563395",
+    "cases": [
+        {
+            "event": "python-setup-1378",
+            "column": "report",
+            "hashes": {
+                "directPostgresJson": "2bb7ad6fc94cdd965bddf8c07fab955f1aaaeb365d24a9b36eba0dbd34400b9d",
+                "postgresJsonb": "2bb7ad6fc94cdd965bddf8c07fab955f1aaaeb365d24a9b36eba0dbd34400b9d",
+                "phpDecodedValue": "2bb7ad6fc94cdd965bddf8c07fab955f1aaaeb365d24a9b36eba0dbd34400b9d",
+                "sqliteOriginal": "2bb7ad6fc94cdd965bddf8c07fab955f1aaaeb365d24a9b36eba0dbd34400b9d",
+                "sqliteJsonb": "2bb7ad6fc94cdd965bddf8c07fab955f1aaaeb365d24a9b36eba0dbd34400b9d",
+                "sqlitePhpCopy": "2bb7ad6fc94cdd965bddf8c07fab955f1aaaeb365d24a9b36eba0dbd34400b9d"
+            },
+            "allTransportsEqual": true,
+            "changedContentRefused": true
+        },
+        {
+            "event": "python-setup-1378",
+            "column": "used",
+            "hashes": {
+                "directPostgresJson": "5430856fb48d5cef1a02dc9fafa4a392dafa616b69d8200e94f2056da845628a",
+                "postgresJsonb": "5430856fb48d5cef1a02dc9fafa4a392dafa616b69d8200e94f2056da845628a",
+                "phpDecodedValue": "5430856fb48d5cef1a02dc9fafa4a392dafa616b69d8200e94f2056da845628a",
+                "sqliteOriginal": "5430856fb48d5cef1a02dc9fafa4a392dafa616b69d8200e94f2056da845628a",
+                "sqliteJsonb": "5430856fb48d5cef1a02dc9fafa4a392dafa616b69d8200e94f2056da845628a",
+                "sqlitePhpCopy": "5430856fb48d5cef1a02dc9fafa4a392dafa616b69d8200e94f2056da845628a"
+            },
+            "allTransportsEqual": true,
+            "changedContentRefused": true
+        },
+        {
+            "event": "python-setup-1405",
+            "column": "report",
+            "hashes": {
+                "directPostgresJson": "3eff037388af4e6cbf4358c3d78483492cbcd0e10389aa5dccdbba15a426f3a5",
+                "postgresJsonb": "3eff037388af4e6cbf4358c3d78483492cbcd0e10389aa5dccdbba15a426f3a5",
+                "phpDecodedValue": "3eff037388af4e6cbf4358c3d78483492cbcd0e10389aa5dccdbba15a426f3a5",
+                "sqliteOriginal": "3eff037388af4e6cbf4358c3d78483492cbcd0e10389aa5dccdbba15a426f3a5",
+                "sqliteJsonb": "3eff037388af4e6cbf4358c3d78483492cbcd0e10389aa5dccdbba15a426f3a5",
+                "sqlitePhpCopy": "3eff037388af4e6cbf4358c3d78483492cbcd0e10389aa5dccdbba15a426f3a5"
+            },
+            "allTransportsEqual": true,
+            "changedContentRefused": true
+        },
+        {
+            "event": "python-setup-1405",
+            "column": "used",
+            "hashes": {
+                "directPostgresJson": "59292706e20df3d5101a333c4b6da028cf1cd6657d27976a1339f1c0cd96403a",
+                "postgresJsonb": "59292706e20df3d5101a333c4b6da028cf1cd6657d27976a1339f1c0cd96403a",
+                "phpDecodedValue": "59292706e20df3d5101a333c4b6da028cf1cd6657d27976a1339f1c0cd96403a",
+                "sqliteOriginal": "59292706e20df3d5101a333c4b6da028cf1cd6657d27976a1339f1c0cd96403a",
+                "sqliteJsonb": "59292706e20df3d5101a333c4b6da028cf1cd6657d27976a1339f1c0cd96403a",
+                "sqlitePhpCopy": "59292706e20df3d5101a333c4b6da028cf1cd6657d27976a1339f1c0cd96403a"
+            },
+            "allTransportsEqual": true,
+            "changedContentRefused": true
+        },
+        {
+            "event": "python-setup-1551",
+            "column": "report",
+            "hashes": {
+                "directPostgresJson": "5a127bb459037a713a08b922665276734cae8692d3e8991cef8ed8f0ff14fd30",
+                "postgresJsonb": "5a127bb459037a713a08b922665276734cae8692d3e8991cef8ed8f0ff14fd30",
+                "phpDecodedValue": "5a127bb459037a713a08b922665276734cae8692d3e8991cef8ed8f0ff14fd30",
+                "sqliteOriginal": "5a127bb459037a713a08b922665276734cae8692d3e8991cef8ed8f0ff14fd30",
+                "sqliteJsonb": "5a127bb459037a713a08b922665276734cae8692d3e8991cef8ed8f0ff14fd30",
+                "sqlitePhpCopy": "5a127bb459037a713a08b922665276734cae8692d3e8991cef8ed8f0ff14fd30"
+            },
+            "allTransportsEqual": true,
+            "changedContentRefused": true
+        },
+        {
+            "event": "python-setup-1551",
+            "column": "used",
+            "hashes": {
+                "directPostgresJson": "5430856fb48d5cef1a02dc9fafa4a392dafa616b69d8200e94f2056da845628a",
+                "postgresJsonb": "5430856fb48d5cef1a02dc9fafa4a392dafa616b69d8200e94f2056da845628a",
+                "phpDecodedValue": "5430856fb48d5cef1a02dc9fafa4a392dafa616b69d8200e94f2056da845628a",
+                "sqliteOriginal": "5430856fb48d5cef1a02dc9fafa4a392dafa616b69d8200e94f2056da845628a",
+                "sqliteJsonb": "5430856fb48d5cef1a02dc9fafa4a392dafa616b69d8200e94f2056da845628a",
+                "sqlitePhpCopy": "5430856fb48d5cef1a02dc9fafa4a392dafa616b69d8200e94f2056da845628a"
+            },
+            "allTransportsEqual": true,
+            "changedContentRefused": true
+        }
+    ],
+    "proposedBindings": [
+        {
+            "event": "python-setup-1378",
+            "lane_id": 1378,
+            "run_id": 1109,
+            "test_id": 99,
+            "revision": 1,
+            "digest": "9484b8cab2e586d37ac1d4136c78139074e104863a338b41356a4695a1e16c6b",
+            "sourceEventCanonicalSha256": "4f0fa06a9e7f3dee25e51a0c82739f164ef50f82faa27a87d443d181508939f6",
+            "packageTupleCanonicalSha256": "626852478168ddd53f90ebe808453219bba1f7cbcfb50eb29592d126249b17f3",
+            "originalArtifactSha256": "d7aea3e3f143c00cbf2a3bffd6eb91214792c2d1b4a30e79201cfcb81f43067f",
+            "legacyEvidenceSha256": "43e97d705e0b4260e6b60473ca30f10a94a5b4d3c2083cb686a30e4b0dd91d56",
+            "report": {
+                "oldApprovedExportFingerprint": "216cbf16aa985a8534583fae6d6857d7203f9c3559ca756655f8ecf610a62028",
+                "originalColumnCompactFingerprint": "6392c0766eed38fd06e25af5dcc00e7b9610557204f4702836838e2fbdd677b1",
+                "canonicalFingerprint": "2bb7ad6fc94cdd965bddf8c07fab955f1aaaeb365d24a9b36eba0dbd34400b9d"
+            },
+            "used": {
+                "oldApprovedExportFingerprint": "2d50686ed7ee47a62f5b0735ebc5a2f62bec07deaba5eaf4e8af71b33ea4e42f",
+                "originalColumnCompactFingerprint": "bb1df81001990c040647cffb2a52f14841d18e0cfe4f828d3fef059cfc7cc12d",
+                "canonicalFingerprint": "5430856fb48d5cef1a02dc9fafa4a392dafa616b69d8200e94f2056da845628a"
+            }
+        },
+        {
+            "event": "python-setup-1405",
+            "lane_id": 1405,
+            "run_id": 1136,
+            "test_id": 99,
+            "revision": 1,
+            "digest": "9484b8cab2e586d37ac1d4136c78139074e104863a338b41356a4695a1e16c6b",
+            "sourceEventCanonicalSha256": "c1cfbfa83e162601cceeea581acfaa731ac81e045048b0b1013ca73ce4f41d02",
+            "packageTupleCanonicalSha256": "f5bbe2ec458cb69b393b51690d2bfbf074eef4cc2432700284dc55fdab591378",
+            "originalArtifactSha256": "ec1f3823aed7b2d64a8327d4e910e6a2fe6d2accbf8f4f9c914d0ff5646ceeaf",
+            "legacyEvidenceSha256": "43e97d705e0b4260e6b60473ca30f10a94a5b4d3c2083cb686a30e4b0dd91d56",
+            "report": {
+                "oldApprovedExportFingerprint": "1087473f885feaec9bc3280ad2a9d11881e06f12452492ef5c8438fc15fe417c",
+                "originalColumnCompactFingerprint": "6bc35a4d2ba3ca2a7c49e74cd9aaba66a9654dfb810d337dc010e17330ad68fd",
+                "canonicalFingerprint": "3eff037388af4e6cbf4358c3d78483492cbcd0e10389aa5dccdbba15a426f3a5"
+            },
+            "used": {
+                "oldApprovedExportFingerprint": "f32ff7bb775782a285096b183a1caa9e9fc68c74518e95e463fe75835ead23bd",
+                "originalColumnCompactFingerprint": "ecad64415ccbcf5615b9dbe033fb1011804662f98dff09ec9c43d52c776dc5fd",
+                "canonicalFingerprint": "59292706e20df3d5101a333c4b6da028cf1cd6657d27976a1339f1c0cd96403a"
+            }
+        },
+        {
+            "event": "python-setup-1551",
+            "lane_id": 1551,
+            "run_id": 1268,
+            "test_id": 99,
+            "revision": 1,
+            "digest": "9484b8cab2e586d37ac1d4136c78139074e104863a338b41356a4695a1e16c6b",
+            "sourceEventCanonicalSha256": "810483069f9eddb8ca831a4f0f185c91a2ff5abaf81ff6e2494db853431443d5",
+            "packageTupleCanonicalSha256": "626852478168ddd53f90ebe808453219bba1f7cbcfb50eb29592d126249b17f3",
+            "originalArtifactSha256": "c70478bee010e2515798eadac3c8a5c872ba5273741f0c4432e17fcc4ee17ac6",
+            "legacyEvidenceSha256": "43e97d705e0b4260e6b60473ca30f10a94a5b4d3c2083cb686a30e4b0dd91d56",
+            "report": {
+                "oldApprovedExportFingerprint": "2101e9a4934579cfa5f67eb99e248a51d4f5d2977ffe544bb5ceb6f99a5037de",
+                "originalColumnCompactFingerprint": "3d9ab2a2b590f658b5d4036e8b0cacae9285c95bde011eeaabc47524db8920e9",
+                "canonicalFingerprint": "5a127bb459037a713a08b922665276734cae8692d3e8991cef8ed8f0ff14fd30"
+            },
+            "used": {
+                "oldApprovedExportFingerprint": "2d50686ed7ee47a62f5b0735ebc5a2f62bec07deaba5eaf4e8af71b33ea4e42f",
+                "originalColumnCompactFingerprint": "bb1df81001990c040647cffb2a52f14841d18e0cfe4f828d3fef059cfc7cc12d",
+                "canonicalFingerprint": "5430856fb48d5cef1a02dc9fafa4a392dafa616b69d8200e94f2056da845628a"
+            }
+        }
+    ]
+}

@@ -1,0 +1,39 @@
+{
+    "about": "The fancy-mlm benchmark's script: which in-process scenario belongs to which step, and the fixture's constants. Read by App\\Lab\\LaravelHost (the runner and FancyMlmChecks), lanes/laravel-host/fancy-mlm/drive.php (in-process), live.php (over HTTP) and the host's LiveServeSeeder. Committed, never written by a run. Expectations are written in FancyMlmChecks by hand: every commission amount is computed there from the plan (base x levelFactor x tierMultiplier), never taken from the package.",
+    "source": {
+        "repo": "fancy-mlm-php",
+        "note": "Hand-written from what fancy-mlm promises a Laravel consumer (README, AGENTS.md, config/mlm.php): rewards that climb the configured tree with per-level decay, tier multipliers and compression into the host's own ledger; referral scans that attribute a signup across the sign-in that migrates the session; a sponsor that is permanent in the facade, the model and the database; audited, default-deny corrections; no IP or user agent stored; and a retention that may not undercut the attribution window."
+    },
+    "steps": {
+        "commission-math": ["math-unilevel", "math-compression", "math-no-compression", "math-binary", "math-matrix", "math-no-base"],
+        "attribution": ["attr-window", "attr-revoked", "attr-self"],
+        "sponsor-permanence": ["perm-facade", "perm-model", "perm-trigger", "perm-self-cycle"],
+        "corrections": ["corr-default-deny", "corr-non-admin", "corr-admin", "corr-rollback", "corr-validation", "corr-append-only"],
+        "privacy": ["privacy-hash-keyed"],
+        "retention": ["retention-refuses", "retention-prunes"]
+    },
+    "plan": {
+        "levelFactors": [1.0, 0.5, 0.25],
+        "tiers": {"default": 1.0, "silver": 1.25, "gold": 1.5},
+        "base": 100
+    },
+    "env": {
+        "SESSION_DRIVER": "file",
+        "MLM_SESSION_HASH_KEY": "lab-mlm-session-hash-key-4d1e",
+        "LAB_MLM_ADMIN_EMAIL": "support-lead@example.test"
+    },
+    "inproc_env": {
+        "APP_ENV": "testing"
+    },
+    "visible": {
+        "path": "/lab-mlm/fixture",
+        "contains": "lab-mlm-sponsor-alpha"
+    },
+    "live": {
+        "scope": "lab-campaign",
+        "password": "Lab-password-123!",
+        "user_agent": "LabPrivacyCanary/7.3 (fancy-mlm lane)",
+        "forwarded_for": "203.0.113.77",
+        "unknown_code": "zzzzzzzzzzzzzzzz"
+    }
+}

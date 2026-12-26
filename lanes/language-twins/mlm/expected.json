@@ -1,0 +1,617 @@
+{
+  "family": "mlm",
+  "runtimes": [
+    "php",
+    "node",
+    "python"
+  ],
+  "cases": [
+    {
+      "id": "three-levels",
+      "what": "gold at level 1 earns 150, silver at level 2 62.5, default at level 3 25, and level 4 nothing",
+      "source": "README example: 100 x 1 x 1.5, 100 x 0.5 x 1.25, 100 x 0.25 x 1",
+      "expect": {
+        "ok": {
+          "rewards": [
+            {
+              "recipient": "s1",
+              "level": 1,
+              "base": 100,
+              "factor": 1,
+              "tier": "gold",
+              "multiplier": 1.5,
+              "amount": 150
+            },
+            {
+              "recipient": "s2",
+              "level": 2,
+              "base": 100,
+              "factor": 0.5,
+              "tier": "silver",
+              "multiplier": 1.25,
+              "amount": 62.5
+            },
+            {
+              "recipient": "s3",
+              "level": 3,
+              "base": 100,
+              "factor": 0.25,
+              "tier": "default",
+              "multiplier": 1,
+              "amount": 25
+            }
+          ],
+          "paid": 3
+        }
+      }
+    },
+    {
+      "id": "compressed",
+      "what": "with compression an inactive member is skipped and the next one takes that level",
+      "source": "README, \"Rewards\": 640 x 0.5 = 320, 640 x 0.25 = 160",
+      "expect": {
+        "ok": {
+          "rewards": [
+            {
+              "recipient": "b",
+              "level": 1,
+              "base": 640,
+              "factor": 0.5,
+              "tier": "default",
+              "multiplier": 1,
+              "amount": 320
+            },
+            {
+              "recipient": "c",
+              "level": 2,
+              "base": 640,
+              "factor": 0.25,
+              "tier": "default",
+              "multiplier": 1,
+              "amount": 160
+            }
+          ],
+          "paid": 2
+        }
+      }
+    },
+    {
+      "id": "uncompressed",
+      "what": "without compression an inactive member ends the climb",
+      "source": "README, \"Rewards\"",
+      "expect": {
+        "ok": {
+          "rewards": [
+            {
+              "recipient": "a",
+              "level": 1,
+              "base": 640,
+              "factor": 0.5,
+              "tier": "default",
+              "multiplier": 1,
+              "amount": 320
+            }
+          ],
+          "paid": 1
+        }
+      }
+    },
+    {
+      "id": "unilevel-tree",
+      "what": "a unilevel plan climbs the sponsors",
+      "source": "README tree table",
+      "expect": {
+        "ok": {
+          "rewards": [
+            {
+              "recipient": "s",
+              "level": 1,
+              "base": 8,
+              "factor": 1,
+              "tier": "default",
+              "multiplier": 1,
+              "amount": 8
+            }
+          ],
+          "paid": 1
+        }
+      }
+    },
+    {
+      "id": "binary-tree",
+      "what": "a binary plan climbs the placements, and the sponsor where there is none",
+      "source": "README tree table",
+      "expect": {
+        "ok": {
+          "rewards": [
+            {
+              "recipient": "p",
+              "level": 1,
+              "base": 8,
+              "factor": 1,
+              "tier": "default",
+              "multiplier": 1,
+              "amount": 8
+            },
+            {
+              "recipient": "q",
+              "level": 2,
+              "base": 8,
+              "factor": 0.5,
+              "tier": "default",
+              "multiplier": 1,
+              "amount": 4
+            }
+          ],
+          "paid": 2
+        }
+      }
+    },
+    {
+      "id": "matrix-tree",
+      "what": "so does a matrix plan",
+      "source": "README tree table",
+      "expect": {
+        "ok": {
+          "rewards": [
+            {
+              "recipient": "p",
+              "level": 1,
+              "base": 8,
+              "factor": 1,
+              "tier": "default",
+              "multiplier": 1,
+              "amount": 8
+            },
+            {
+              "recipient": "q",
+              "level": 2,
+              "base": 8,
+              "factor": 0.5,
+              "tier": "default",
+              "multiplier": 1,
+              "amount": 4
+            }
+          ],
+          "paid": 2
+        }
+      }
+    },
+    {
+      "id": "looped",
+      "what": "a loop in the data ends the climb instead of paying forever",
+      "source": "README, \"Rewards\"",
+      "expect": {
+        "ok": {
+          "rewards": [
+            {
+              "recipient": "a",
+              "level": 1,
+              "base": 8,
+              "factor": 1,
+              "tier": "default",
+              "multiplier": 1,
+              "amount": 8
+            },
+            {
+              "recipient": "b",
+              "level": 2,
+              "base": 8,
+              "factor": 1,
+              "tier": "default",
+              "multiplier": 1,
+              "amount": 8
+            }
+          ],
+          "paid": 2
+        }
+      }
+    },
+    {
+      "id": "named-tiers",
+      "what": "tiers written as objects, and a member whose tier the plan does not list",
+      "source": "AGENTS.md: a tier is a number or an object with a multiplier and a label; defaultTier covers the rest",
+      "expect": {
+        "ok": {
+          "rewards": [
+            {
+              "recipient": "a",
+              "level": 1,
+              "base": 10,
+              "factor": 1,
+              "tier": "gold",
+              "multiplier": 3,
+              "amount": 30
+            },
+            {
+              "recipient": "b",
+              "level": 2,
+              "base": 10,
+              "factor": 1,
+              "tier": "platinum",
+              "multiplier": 2,
+              "amount": 20
+            }
+          ],
+          "paid": 2
+        }
+      }
+    },
+    {
+      "id": "nothing-to-pay",
+      "what": "a zero sale pays nobody",
+      "source": "the engine documents that it pays only a positive amount",
+      "expect": {
+        "ok": {
+          "rewards": [],
+          "paid": 0
+        }
+      }
+    },
+    {
+      "id": "stranger",
+      "what": "a sale by somebody the repository does not know pays nobody",
+      "source": "MemberRepository: find() answers none",
+      "expect": {
+        "ok": {
+          "rewards": [],
+          "paid": 0
+        }
+      }
+    },
+    {
+      "id": "money",
+      "what": "whole cents, half away from zero, so a payment and its clawback cancel exactly",
+      "source": "README; 0.49999999999999994 is below a half and 1.005 x 100 is 100.49999999999999 as a double",
+      "expect": {
+        "ok": [
+          3,
+          -3,
+          1,
+          -1,
+          2,
+          0,
+          0,
+          200,
+          4503599627370496,
+          100
+        ]
+      }
+    },
+    {
+      "id": "money-from-a-sale",
+      "what": "10%, 5% and 2.5% of 19.99, in cents",
+      "source": "199.9, 99.95 and 49.975, each to the nearest cent",
+      "expect": {
+        "ok": [
+          200,
+          100,
+          50
+        ]
+      }
+    },
+    {
+      "id": "money-infinite",
+      "what": "an amount that overflowed is refused, not written to a ledger",
+      "source": "AGENTS.md, traps",
+      "expect": {
+        "error": "does not fit"
+      }
+    },
+    {
+      "id": "money-huge",
+      "what": "an amount past 64 bits",
+      "source": "AGENTS.md of each package",
+      "why": "PHP and Python document refusing an amount past 64 bits; Node documents refusing only NaN and infinity",
+      "each": {
+        "php": {
+          "error": "does not fit"
+        },
+        "node": {
+          "ok": [
+            100000000000000000000
+          ]
+        },
+        "python": {
+          "error": "does not fit"
+        }
+      }
+    },
+    {
+      "id": "first-touch",
+      "what": "the first introduction wins, once; refreshes are not counted; the next scan is tried when the first cannot be used",
+      "source": "README, \"Referral codes, scans and attribution\"",
+      "expect": {
+        "ok": [
+          "recorded",
+          "duplicate",
+          "recorded",
+          "recorded",
+          "unknown_code",
+          "recorded",
+          {
+            "attributed": true,
+            "reason": "attributed",
+            "sponsor": "1",
+            "code": "aaaaaaaaaaaa",
+            "scope": "region-7:team-12"
+          },
+          {
+            "attributed": true,
+            "reason": "already_attributed",
+            "sponsor": "1",
+            "code": "aaaaaaaaaaaa",
+            "scope": "region-7:team-12"
+          },
+          {
+            "attributed": false,
+            "reason": "no_scan",
+            "sponsor": null,
+            "code": null,
+            "scope": null
+          },
+          {
+            "attributed": false,
+            "reason": "self_referral",
+            "sponsor": null,
+            "code": null,
+            "scope": null
+          },
+          {
+            "attributed": true,
+            "reason": "attributed",
+            "sponsor": "2",
+            "code": "bbbbbbbbbbbb",
+            "scope": "spring"
+          },
+          {
+            "attributed": false,
+            "reason": "cycle",
+            "sponsor": null,
+            "code": null,
+            "scope": null
+          },
+          [
+            {
+              "key": "aaaaaaaaaaaa",
+              "scans": 3,
+              "sessions": 2,
+              "signups": 1,
+              "rate": 0.5
+            },
+            {
+              "key": "bbbbbbbbbbbb",
+              "scans": 1,
+              "sessions": 1,
+              "signups": 1,
+              "rate": 1
+            }
+          ],
+          [
+            {
+              "key": "2",
+              "scans": 1,
+              "sessions": 1,
+              "signups": 1,
+              "rate": 1
+            }
+          ],
+          [
+            {
+              "key": "region-7:team-12",
+              "scans": 1,
+              "sessions": 1,
+              "signups": 0,
+              "rate": 0
+            },
+            {
+              "key": "spring",
+              "scans": 1,
+              "sessions": 1,
+              "signups": 0,
+              "rate": 0
+            }
+          ],
+          {
+            "error": "InvalidInput groupBy"
+          }
+        ]
+      }
+    },
+    {
+      "id": "last-touch",
+      "what": "last touch when the policy says so, and only inside its window",
+      "source": "README, \"Referral codes, scans and attribution\"",
+      "expect": {
+        "ok": [
+          "recorded",
+          "recorded",
+          {
+            "attributed": true,
+            "reason": "attributed",
+            "sponsor": "2",
+            "code": "bbbbbbbbbbbb",
+            "scope": "b"
+          },
+          {
+            "attributed": false,
+            "reason": "no_scan",
+            "sponsor": null,
+            "code": null,
+            "scope": null
+          },
+          {
+            "error": "InvalidInput retention"
+          },
+          1,
+          [
+            {
+              "key": "bbbbbbbbbbbb",
+              "scans": 1,
+              "sessions": 1,
+              "signups": 1,
+              "rate": 1
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "id": "dead-codes",
+      "what": "a code that expired or was revoked between the scan and the signup attributes nothing",
+      "source": "README, \"Referral codes, scans and attribution\"",
+      "expect": {
+        "ok": [
+          "recorded",
+          "code_inactive",
+          {
+            "attributed": false,
+            "reason": "code_inactive",
+            "sponsor": null,
+            "code": null,
+            "scope": null
+          },
+          "recorded",
+          true,
+          "code_inactive",
+          {
+            "attributed": false,
+            "reason": "code_inactive",
+            "sponsor": null,
+            "code": null,
+            "scope": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "permanent-sponsor",
+      "what": "a sponsor is set once: changes, self-referral, cycles and strangers are refused",
+      "source": "README, \"Referral codes, scans and attribution\"",
+      "expect": {
+        "ok": [
+          null,
+          null,
+          {
+            "error": "SponsorImmutable"
+          },
+          {
+            "error": "SelfReferral"
+          },
+          {
+            "error": "SponsorCycle"
+          },
+          {
+            "error": "UnknownMember"
+          },
+          "1",
+          null
+        ]
+      }
+    },
+    {
+      "id": "corrected-sponsor",
+      "what": "the one audited way to change a sponsor, and everything it still refuses",
+      "source": "README, \"Correcting a sponsor\"; 501 é are 1002 UTF-8 bytes",
+      "expect": {
+        "ok": [
+          {
+            "member": "2",
+            "from": "1",
+            "to": "4",
+            "reason": "Ticket 4411: wrong link",
+            "actor": "admin-7",
+            "at": 1772701200
+          },
+          "4",
+          {
+            "error": "InvalidInput toSponsorId"
+          },
+          {
+            "error": "SelfReferral"
+          },
+          {
+            "error": "SponsorCycle"
+          },
+          {
+            "error": "InvalidInput memberId"
+          },
+          {
+            "error": "UnknownMember"
+          },
+          {
+            "error": "InvalidInput reason"
+          },
+          {
+            "error": "InvalidInput reason"
+          },
+          {
+            "error": "InvalidInput actorId"
+          },
+          1,
+          "4"
+        ]
+      }
+    },
+    {
+      "id": "correction-default-deny",
+      "what": "with no authorizer every correction is refused, and nothing is written",
+      "source": "README: without an authorizer every correction is refused",
+      "expect": {
+        "ok": [
+          {
+            "error": "CorrectionUnauthorized"
+          },
+          "1",
+          0
+        ]
+      }
+    },
+    {
+      "id": "correction-strict-true",
+      "what": "an authorizer that answers 1 instead of true does not authorize",
+      "source": "README: only exactly true authorizes",
+      "expect": {
+        "ok": [
+          {
+            "error": "CorrectionUnauthorized"
+          },
+          "1"
+        ]
+      }
+    },
+    {
+      "id": "issued-codes",
+      "what": "issued codes are 16 characters of the documented alphabet, unique, and carry their scope",
+      "source": "README; the scope encodes each part as RFC 3986 percent-encoding and joins them with a colon",
+      "expect": {
+        "ok": {
+          "unique": 200,
+          "shape": true,
+          "scopes": [
+            "region%3A7:it%27s%20%28new%29%2A%21:%C3%A9%2F~"
+          ],
+          "status": [
+            "active"
+          ]
+        }
+      }
+    },
+    {
+      "id": "session-hash",
+      "what": "the visitor id is stored only as a keyed hash",
+      "source": "README: HMAC-SHA256; computed here with OpenSSL",
+      "expect": {
+        "ok": "be2ed77f04557b2fd869ced3148c5e24f895d9dfa855b75c4aa64719466a0c10"
+      }
+    },
+    {
+      "id": "session-hash-unkeyed",
+      "what": "hashes are never unkeyed",
+      "source": "README",
+      "expect": {
+        "error": "InvalidInput key"
+      }
+    }
+  ]
+}

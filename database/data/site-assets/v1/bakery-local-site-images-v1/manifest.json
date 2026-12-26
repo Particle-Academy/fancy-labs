@@ -1,0 +1,318 @@
+{
+  "version": 1,
+  "brief": {
+    "slug": "bakery-local-site-images-v1",
+    "digest": "918c3f21c6a82b6264e9be90c7ac6d0d4f60dca02946afb4cd4bf2906c1f056b"
+  },
+  "assetSetVersion": 1,
+  "assets": [
+    {
+      "handle": "hero",
+      "role": "hero",
+      "alt": "Sourdough loaf on a wooden board in soft daylight.",
+      "synthetic": true,
+      "master": {
+        "file": "8e6cdf04185e73b99dab34026d17af853aaa1fce9d84846b0e9072959cc053f5.png",
+        "sha256": "8e6cdf04185e73b99dab34026d17af853aaa1fce9d84846b0e9072959cc053f5",
+        "bytes": 2758062,
+        "mime": "image/png",
+        "width": 1536,
+        "height": 1024
+      },
+      "variants": [
+        {
+          "file": "93c9fff3772eecaefc627eb20439302aada2f7e9f66be193ffbf6b23600dcd77.webp",
+          "sha256": "93c9fff3772eecaefc627eb20439302aada2f7e9f66be193ffbf6b23600dcd77",
+          "bytes": 32188,
+          "mime": "image/webp",
+          "width": 480,
+          "height": 320
+        },
+        {
+          "file": "737a63772cdbf6cc6dadfa5a1bc019e151b1357db6156180d0e608b74adb7956.webp",
+          "sha256": "737a63772cdbf6cc6dadfa5a1bc019e151b1357db6156180d0e608b74adb7956",
+          "bytes": 108226,
+          "mime": "image/webp",
+          "width": 960,
+          "height": 640
+        },
+        {
+          "file": "1a0f1abcdafe50eed4f7e11f419a8f1eab3e140c9eb8e2a7b0f08ac4a0ef7b66.webp",
+          "sha256": "1a0f1abcdafe50eed4f7e11f419a8f1eab3e140c9eb8e2a7b0f08ac4a0ef7b66",
+          "bytes": 202090,
+          "mime": "image/webp",
+          "width": 1440,
+          "height": 960
+        }
+      ],
+      "sizes": "100vw",
+      "provenance": {
+        "tool": "image_gen.imagegen",
+        "model": null,
+        "modelExplanation": "not exposed by the tool",
+        "cost": null,
+        "costExplanation": "not exposed",
+        "prompt": "Use case: photorealistic-natural\nAsset type: website hero; synthetic illustration, not documentary evidence\nPrimary request: A rustic sourdough loaf on a plain wooden bread board, flour texture, soft morning light; an isolated illustrative bread still life.\nStyle and mood: warm, hand-made, natural daylight. Polished editorial photography or a physically plausible still-life sculpture as described.\nComposition: landscape 3:2, one coherent uncluttered image, deliberate negative space, opaque background.\nConstraints: no people or body parts, no logos or brands, no readable text or numbers anywhere, no watermark, no badges or awards, no invented interface or product features. All paper, screens and packaging completely blank. No captions baked into the image.",
+        "promptSha256": "980d28daeb535ec00094de8ae1504e11d51b4a16bbaf4864dcf7127818e07e2f",
+        "sourceFactIds": [
+          "bakery-local-site:hero"
+        ],
+        "sourceFacts": [
+          "sourdough (baked daily)"
+        ],
+        "sourceFile": "repos/fancy-labs/database/data/site_briefs.php",
+        "sourceSha256": "fd14f384ce3a8ae1adcf8ffadf755d4fe217f5153e3206678f7df20a08e84bcc",
+        "admittedAt": "2026-10-26T06:56:54.011Z",
+        "responseRecordedAt": "2026-10-26T06:58:07.659Z",
+        "nativeOutputFile": "exec-9244997d-2bf5-4dd4-a261-38f03d7bc605.png",
+        "nativeOutputMetadataSha256": "79cc62c8bfc0a6215bc3120fe1abf5e8646aef92cbcce4808201cdc70386d44b",
+        "nativeOutputKeys": [
+          "image_url",
+          "output_hint"
+        ],
+        "callId": "website-images-initial-v1:bakery-local-site-01",
+        "transparent_background": false,
+        "initialCall": true,
+        "automaticRetries": false,
+        "reviewApproval": "claude:fancy1543",
+        "reviewMessageId": "msg_f086d748-371b-49c4-87b6-992896b1c9a3",
+        "termsUrl": "https://openai.com/policies/terms-of-use/",
+        "termsDate": "2026-10-26",
+        "termsBasis": "Terms source linked in approved website-brief-images plan; no stock-photo licence or exclusivity claim",
+        "cropPolicy": "preserve aspect ratio",
+        "derivativeOperation": "GD imagecopyresampled, WebP quality84, full frame, no crop"
+      }
+    },
+    {
+      "handle": "sourdough",
+      "role": "supporting",
+      "alt": "Sliced sourdough with a golden crust and open crumb.",
+      "synthetic": true,
+      "master": {
+        "file": "6761873ad01d7b111698dba5cf5d1ee87f1823939abcec3b106739b064f0a66e.png",
+        "sha256": "6761873ad01d7b111698dba5cf5d1ee87f1823939abcec3b106739b064f0a66e",
+        "bytes": 2883505,
+        "mime": "image/png",
+        "width": 1536,
+        "height": 1024
+      },
+      "variants": [
+        {
+          "file": "2744471ac05f978e8002a7aad4569d6e892493a7c0feed4112f0549fbc204df3.webp",
+          "sha256": "2744471ac05f978e8002a7aad4569d6e892493a7c0feed4112f0549fbc204df3",
+          "bytes": 39920,
+          "mime": "image/webp",
+          "width": 480,
+          "height": 320
+        },
+        {
+          "file": "8c3670644467bb5914ac32c6da88ffa2a103aa9bffc32d232c930acfc12879a0.webp",
+          "sha256": "8c3670644467bb5914ac32c6da88ffa2a103aa9bffc32d232c930acfc12879a0",
+          "bytes": 128242,
+          "mime": "image/webp",
+          "width": 960,
+          "height": 640
+        },
+        {
+          "file": "40dc0b22a32d15d8f255a77dafa076c6af19c77f681faee56e3b423faaecf9e5.webp",
+          "sha256": "40dc0b22a32d15d8f255a77dafa076c6af19c77f681faee56e3b423faaecf9e5",
+          "bytes": 231374,
+          "mime": "image/webp",
+          "width": 1440,
+          "height": 960
+        }
+      ],
+      "sizes": "100vw",
+      "provenance": {
+        "tool": "image_gen.imagegen",
+        "model": null,
+        "modelExplanation": "not exposed by the tool",
+        "cost": null,
+        "costExplanation": "not exposed",
+        "prompt": "Use case: photorealistic-natural\nAsset type: supporting website image; synthetic illustration, not documentary evidence\nPrimary request: Close detail of a sliced sourdough loaf showing the golden crust and open crumb on a plain board.\nStyle and mood: warm, hand-made, natural daylight. Polished editorial photography or a physically plausible still-life sculpture as described.\nComposition: landscape 3:2, one coherent uncluttered image, deliberate negative space, opaque background.\nConstraints: no people or body parts, no logos or brands, no readable text or numbers anywhere, no watermark, no badges or awards, no invented interface or product features. All paper, screens and packaging completely blank. No captions baked into the image.",
+        "promptSha256": "6998a80436befac38914f833b35a90e554c491749b5a6b63486c15e4a0c105cd",
+        "sourceFactIds": [
+          "bakery-local-site:sourdough"
+        ],
+        "sourceFacts": [
+          "sourdough"
+        ],
+        "sourceFile": "repos/fancy-labs/database/data/site_briefs.php",
+        "sourceSha256": "fd14f384ce3a8ae1adcf8ffadf755d4fe217f5153e3206678f7df20a08e84bcc",
+        "admittedAt": "2026-10-26T06:56:54.015Z",
+        "responseRecordedAt": "2026-10-26T06:58:07.659Z",
+        "nativeOutputFile": "exec-46eb9c02-ae76-4478-9cbb-1fb5b7d22c63.png",
+        "nativeOutputMetadataSha256": "7ba6c773651e2dcaa61c791bae5658d1eb451152c4b56c5275c34643aa0d770b",
+        "nativeOutputKeys": [
+          "image_url",
+          "output_hint"
+        ],
+        "callId": "website-images-initial-v1:bakery-local-site-02",
+        "transparent_background": false,
+        "initialCall": true,
+        "automaticRetries": false,
+        "reviewApproval": "claude:fancy1543",
+        "reviewMessageId": "msg_f086d748-371b-49c4-87b6-992896b1c9a3",
+        "termsUrl": "https://openai.com/policies/terms-of-use/",
+        "termsDate": "2026-10-26",
+        "termsBasis": "Terms source linked in approved website-brief-images plan; no stock-photo licence or exclusivity claim",
+        "cropPolicy": "preserve aspect ratio",
+        "derivativeOperation": "GD imagecopyresampled, WebP quality84, full frame, no crop"
+      }
+    },
+    {
+      "handle": "buns",
+      "role": "supporting",
+      "alt": "Cardamom buns arranged on plain parchment.",
+      "synthetic": true,
+      "master": {
+        "file": "1d5cc74328908f5f261e3f5ed9f492dbe3fcd20262ac04529def5d699a4b2cba.png",
+        "sha256": "1d5cc74328908f5f261e3f5ed9f492dbe3fcd20262ac04529def5d699a4b2cba",
+        "bytes": 2781517,
+        "mime": "image/png",
+        "width": 1536,
+        "height": 1024
+      },
+      "variants": [
+        {
+          "file": "68e06d2a6da0d2e5385e721e422f125606a411370969324c99e854f0628f438d.webp",
+          "sha256": "68e06d2a6da0d2e5385e721e422f125606a411370969324c99e854f0628f438d",
+          "bytes": 44628,
+          "mime": "image/webp",
+          "width": 480,
+          "height": 320
+        },
+        {
+          "file": "25977d48b0a105ffa465a144651e3a9105b2d9376e57a29d050e4210d7b379ba.webp",
+          "sha256": "25977d48b0a105ffa465a144651e3a9105b2d9376e57a29d050e4210d7b379ba",
+          "bytes": 129774,
+          "mime": "image/webp",
+          "width": 960,
+          "height": 640
+        },
+        {
+          "file": "34ff3f33981e4b18978b85ca1aa8478d08c7816e439c9df017b635cf0e7e59a2.webp",
+          "sha256": "34ff3f33981e4b18978b85ca1aa8478d08c7816e439c9df017b635cf0e7e59a2",
+          "bytes": 226098,
+          "mime": "image/webp",
+          "width": 1440,
+          "height": 960
+        }
+      ],
+      "sizes": "100vw",
+      "provenance": {
+        "tool": "image_gen.imagegen",
+        "model": null,
+        "modelExplanation": "not exposed by the tool",
+        "cost": null,
+        "costExplanation": "not exposed",
+        "prompt": "Use case: photorealistic-natural\nAsset type: supporting website image; synthetic illustration, not documentary evidence\nPrimary request: Several hand-shaped cardamom buns on plain parchment, close editorial food photography.\nStyle and mood: warm, hand-made, natural daylight. Polished editorial photography or a physically plausible still-life sculpture as described.\nComposition: landscape 3:2, one coherent uncluttered image, deliberate negative space, opaque background.\nConstraints: no people or body parts, no logos or brands, no readable text or numbers anywhere, no watermark, no badges or awards, no invented interface or product features. All paper, screens and packaging completely blank. No captions baked into the image.",
+        "promptSha256": "833ba9985955a6fd2d6c526b12eccdbb5b1c0cc0404c5cdeeb5e89f17472d16c",
+        "sourceFactIds": [
+          "bakery-local-site:buns"
+        ],
+        "sourceFacts": [
+          "cardamom buns"
+        ],
+        "sourceFile": "repos/fancy-labs/database/data/site_briefs.php",
+        "sourceSha256": "fd14f384ce3a8ae1adcf8ffadf755d4fe217f5153e3206678f7df20a08e84bcc",
+        "admittedAt": "2026-10-26T06:56:54.019Z",
+        "responseRecordedAt": "2026-10-26T06:58:07.659Z",
+        "nativeOutputFile": "exec-ee53f3f6-6134-4ab5-80e6-6b74d94761a2.png",
+        "nativeOutputMetadataSha256": "92a4f2a9b4c1fbb0bc234c592e31b93e5fd78451d9354ea9b65a937c73182585",
+        "nativeOutputKeys": [
+          "image_url",
+          "output_hint"
+        ],
+        "callId": "website-images-initial-v1:bakery-local-site-03",
+        "transparent_background": false,
+        "initialCall": true,
+        "automaticRetries": false,
+        "reviewApproval": "claude:fancy1543",
+        "reviewMessageId": "msg_f086d748-371b-49c4-87b6-992896b1c9a3",
+        "termsUrl": "https://openai.com/policies/terms-of-use/",
+        "termsDate": "2026-10-26",
+        "termsBasis": "Terms source linked in approved website-brief-images plan; no stock-photo licence or exclusivity claim",
+        "cropPolicy": "preserve aspect ratio",
+        "derivativeOperation": "GD imagecopyresampled, WebP quality84, full frame, no crop"
+      }
+    },
+    {
+      "handle": "galette",
+      "role": "supporting",
+      "alt": "Rustic fruit galette with folded pastry edges.",
+      "synthetic": true,
+      "master": {
+        "file": "e60151b2a09668e3be94778cd81083c465e5eb411c7331f9158699dcb3526ade.png",
+        "sha256": "e60151b2a09668e3be94778cd81083c465e5eb411c7331f9158699dcb3526ade",
+        "bytes": 2922653,
+        "mime": "image/png",
+        "width": 1536,
+        "height": 1024
+      },
+      "variants": [
+        {
+          "file": "08467b8b77088981c0e67bb2c0001dbac1fc4c3f26a3f4a67f72b93ed4164063.webp",
+          "sha256": "08467b8b77088981c0e67bb2c0001dbac1fc4c3f26a3f4a67f72b93ed4164063",
+          "bytes": 39502,
+          "mime": "image/webp",
+          "width": 480,
+          "height": 320
+        },
+        {
+          "file": "9ae65eec80a68a895488a8ea6b86362083200d41126b6215db9531e8020bb867.webp",
+          "sha256": "9ae65eec80a68a895488a8ea6b86362083200d41126b6215db9531e8020bb867",
+          "bytes": 123388,
+          "mime": "image/webp",
+          "width": 960,
+          "height": 640
+        },
+        {
+          "file": "470dcf224422e94be95eaaf2925d7b2e0e091daf0aa7f652e0dd0628bad3b5da.webp",
+          "sha256": "470dcf224422e94be95eaaf2925d7b2e0e091daf0aa7f652e0dd0628bad3b5da",
+          "bytes": 213372,
+          "mime": "image/webp",
+          "width": 1440,
+          "height": 960
+        }
+      ],
+      "sizes": "100vw",
+      "provenance": {
+        "tool": "image_gen.imagegen",
+        "model": null,
+        "modelExplanation": "not exposed by the tool",
+        "cost": null,
+        "costExplanation": "not exposed",
+        "prompt": "Use case: photorealistic-natural\nAsset type: supporting website image; synthetic illustration, not documentary evidence\nPrimary request: One rustic seasonal fruit galette on plain baking parchment, visible folded pastry edges, warm hand-made food photograph.\nStyle and mood: warm, hand-made, natural daylight. Polished editorial photography or a physically plausible still-life sculpture as described.\nComposition: landscape 3:2, one coherent uncluttered image, deliberate negative space, opaque background.\nConstraints: no people or body parts, no logos or brands, no readable text or numbers anywhere, no watermark, no badges or awards, no invented interface or product features. All paper, screens and packaging completely blank. No captions baked into the image.",
+        "promptSha256": "434b74b2da0779eb17ae6b9e7b7798801a653ae4c928b1808305a728de2edecd",
+        "sourceFactIds": [
+          "bakery-local-site:galette"
+        ],
+        "sourceFacts": [
+          "seasonal fruit galette"
+        ],
+        "sourceFile": "repos/fancy-labs/database/data/site_briefs.php",
+        "sourceSha256": "fd14f384ce3a8ae1adcf8ffadf755d4fe217f5153e3206678f7df20a08e84bcc",
+        "admittedAt": "2026-10-26T06:56:54.023Z",
+        "responseRecordedAt": "2026-10-26T06:58:07.659Z",
+        "nativeOutputFile": "exec-524ddc23-ce6f-4e33-aa99-f1866845b19d.png",
+        "nativeOutputMetadataSha256": "e67460e1ecb10842b65159cb7b8a50bd2f534028b01040ce747e360856ec77d5",
+        "nativeOutputKeys": [
+          "image_url",
+          "output_hint"
+        ],
+        "callId": "website-images-initial-v1:bakery-local-site-04",
+        "transparent_background": false,
+        "initialCall": true,
+        "automaticRetries": false,
+        "reviewApproval": "claude:fancy1543",
+        "reviewMessageId": "msg_f086d748-371b-49c4-87b6-992896b1c9a3",
+        "termsUrl": "https://openai.com/policies/terms-of-use/",
+        "termsDate": "2026-10-26",
+        "termsBasis": "Terms source linked in approved website-brief-images plan; no stock-photo licence or exclusivity claim",
+        "cropPolicy": "preserve aspect ratio",
+        "derivativeOperation": "GD imagecopyresampled, WebP quality84, full frame, no crop"
+      }
+    }
+  ]
+}

@@ -1,0 +1,318 @@
+{
+  "version": 1,
+  "brief": {
+    "slug": "restaurant-menu-site-images-v1",
+    "digest": "0caa36081b2a5d529cad1762ca6cc8a1ed11e17881a05e1ded168f125867ab2f"
+  },
+  "assetSetVersion": 1,
+  "assets": [
+    {
+      "handle": "hero",
+      "role": "hero",
+      "alt": "Saffron chicken kabab served with rice.",
+      "synthetic": true,
+      "master": {
+        "file": "fec116a765d53b1d23d7fc758085264c14fa59ad76c958e543f291197f88533a.png",
+        "sha256": "fec116a765d53b1d23d7fc758085264c14fa59ad76c958e543f291197f88533a",
+        "bytes": 2444389,
+        "mime": "image/png",
+        "width": 1536,
+        "height": 1024
+      },
+      "variants": [
+        {
+          "file": "a0d7f8f00ef2305a4693f66a4623b62d84a32b9cadaac275146c53530f041ac1.webp",
+          "sha256": "a0d7f8f00ef2305a4693f66a4623b62d84a32b9cadaac275146c53530f041ac1",
+          "bytes": 33864,
+          "mime": "image/webp",
+          "width": 480,
+          "height": 320
+        },
+        {
+          "file": "65930d95760a0cb21caf2cb18e336f1c06af69182e25f121e7901c586a40bdea.webp",
+          "sha256": "65930d95760a0cb21caf2cb18e336f1c06af69182e25f121e7901c586a40bdea",
+          "bytes": 101686,
+          "mime": "image/webp",
+          "width": 960,
+          "height": 640
+        },
+        {
+          "file": "2092feeccebe35d4fcd7fe7e440bbc45db8afd038da77cb256325742f4bd7f62.webp",
+          "sha256": "2092feeccebe35d4fcd7fe7e440bbc45db8afd038da77cb256325742f4bd7f62",
+          "bytes": 174730,
+          "mime": "image/webp",
+          "width": 1440,
+          "height": 960
+        }
+      ],
+      "sizes": "100vw",
+      "provenance": {
+        "tool": "image_gen.imagegen",
+        "model": null,
+        "modelExplanation": "not exposed by the tool",
+        "cost": null,
+        "costExplanation": "not exposed",
+        "prompt": "Use case: photorealistic-natural\nAsset type: website hero; synthetic illustration, not documentary evidence\nPrimary request: A plate of saffron chicken kabab with rice, close editorial food photograph on a plain tabletop; no extra menu items or branded tableware.\nStyle and mood: warm editorial Persian food photography. Polished editorial photography or a physically plausible still-life sculpture as described.\nComposition: landscape 3:2, one coherent uncluttered image, deliberate negative space, opaque background.\nConstraints: no people or body parts, no logos or brands, no readable text or numbers anywhere, no watermark, no badges or awards, no invented interface or product features. All paper, screens and packaging completely blank. No captions baked into the image.",
+        "promptSha256": "4b8f3154a42d0131eb4bc614bb72a8bb5fe819909d35cac60830368c1cb2a1d8",
+        "sourceFactIds": [
+          "restaurant-menu-site:hero"
+        ],
+        "sourceFacts": [
+          "Joojeh kabab (saffron chicken, rice)"
+        ],
+        "sourceFile": "repos/fancy-labs/database/data/site_briefs.php",
+        "sourceSha256": "fd14f384ce3a8ae1adcf8ffadf755d4fe217f5153e3206678f7df20a08e84bcc",
+        "admittedAt": "2026-10-26T07:04:13.082Z",
+        "responseRecordedAt": "2026-10-26T07:07:07.464Z",
+        "nativeOutputFile": "exec-eed2fadb-6780-4f68-9124-3ebb7b706ec4.png",
+        "nativeOutputMetadataSha256": "863369b825e66973c2c61f5a4f58dae7e642716a27185d1ea0d8ac38796fe1d9",
+        "nativeOutputKeys": [
+          "image_url",
+          "output_hint"
+        ],
+        "callId": "website-images-initial-v1:restaurant-menu-site-01",
+        "transparent_background": false,
+        "initialCall": true,
+        "automaticRetries": false,
+        "reviewApproval": "claude:fancy1543",
+        "reviewMessageId": "msg_f086d748-371b-49c4-87b6-992896b1c9a3",
+        "termsUrl": "https://openai.com/policies/terms-of-use/",
+        "termsDate": "2026-10-26",
+        "termsBasis": "Terms source linked in approved website-brief-images plan; no stock-photo licence or exclusivity claim",
+        "cropPolicy": "preserve aspect ratio",
+        "derivativeOperation": "GD imagecopyresampled, WebP quality84, full frame, no crop"
+      }
+    },
+    {
+      "handle": "aubergine",
+      "role": "supporting",
+      "alt": "Smoky aubergine in a bowl with a light whey topping.",
+      "synthetic": true,
+      "master": {
+        "file": "27db699997060425f3dec6f962b123bb64d23917ce1ba0a9ce156ecba45bb188.png",
+        "sha256": "27db699997060425f3dec6f962b123bb64d23917ce1ba0a9ce156ecba45bb188",
+        "bytes": 2479107,
+        "mime": "image/png",
+        "width": 1536,
+        "height": 1024
+      },
+      "variants": [
+        {
+          "file": "8d8efe5eb78d9fb7ebd5e4369daa2855f8aee0e7349d89314f07d7994be693e4.webp",
+          "sha256": "8d8efe5eb78d9fb7ebd5e4369daa2855f8aee0e7349d89314f07d7994be693e4",
+          "bytes": 30362,
+          "mime": "image/webp",
+          "width": 480,
+          "height": 320
+        },
+        {
+          "file": "a1ef346a6567a38e023977b59fffe40f5b365d20af181bce8ae25f5e15aa482f.webp",
+          "sha256": "a1ef346a6567a38e023977b59fffe40f5b365d20af181bce8ae25f5e15aa482f",
+          "bytes": 87328,
+          "mime": "image/webp",
+          "width": 960,
+          "height": 640
+        },
+        {
+          "file": "366f1968e3395b1c30cf58b9c02a6dab2257713dd64ae2bf40e110019b2b98d7.webp",
+          "sha256": "366f1968e3395b1c30cf58b9c02a6dab2257713dd64ae2bf40e110019b2b98d7",
+          "bytes": 153700,
+          "mime": "image/webp",
+          "width": 1440,
+          "height": 960
+        }
+      ],
+      "sizes": "100vw",
+      "provenance": {
+        "tool": "image_gen.imagegen",
+        "model": null,
+        "modelExplanation": "not exposed by the tool",
+        "cost": null,
+        "costExplanation": "not exposed",
+        "prompt": "Use case: photorealistic-natural\nAsset type: supporting website image; synthetic illustration, not documentary evidence\nPrimary request: A small bowl of smoky aubergine with a light whey topping, carefully styled simple Persian starter, plain tabletop.\nStyle and mood: warm editorial Persian food photography. Polished editorial photography or a physically plausible still-life sculpture as described.\nComposition: landscape 3:2, one coherent uncluttered image, deliberate negative space, opaque background.\nConstraints: no people or body parts, no logos or brands, no readable text or numbers anywhere, no watermark, no badges or awards, no invented interface or product features. All paper, screens and packaging completely blank. No captions baked into the image.",
+        "promptSha256": "cda58f38a20cc3b4788c4a8046de0e96798123a846426c2608bdbd88742de73d",
+        "sourceFactIds": [
+          "restaurant-menu-site:aubergine"
+        ],
+        "sourceFacts": [
+          "Kashk-e bademjan (smoky aubergine, whey)"
+        ],
+        "sourceFile": "repos/fancy-labs/database/data/site_briefs.php",
+        "sourceSha256": "fd14f384ce3a8ae1adcf8ffadf755d4fe217f5153e3206678f7df20a08e84bcc",
+        "admittedAt": "2026-10-26T07:04:13.095Z",
+        "responseRecordedAt": "2026-10-26T07:07:07.464Z",
+        "nativeOutputFile": "exec-7cea6aca-3da3-4c92-a16f-ff2774e13910.png",
+        "nativeOutputMetadataSha256": "756ccf45b9c92b2bb8cc6b017619082179c608942334da233e4b644f438da815",
+        "nativeOutputKeys": [
+          "image_url",
+          "output_hint"
+        ],
+        "callId": "website-images-initial-v1:restaurant-menu-site-02",
+        "transparent_background": false,
+        "initialCall": true,
+        "automaticRetries": false,
+        "reviewApproval": "claude:fancy1543",
+        "reviewMessageId": "msg_f086d748-371b-49c4-87b6-992896b1c9a3",
+        "termsUrl": "https://openai.com/policies/terms-of-use/",
+        "termsDate": "2026-10-26",
+        "termsBasis": "Terms source linked in approved website-brief-images plan; no stock-photo licence or exclusivity claim",
+        "cropPolicy": "preserve aspect ratio",
+        "derivativeOperation": "GD imagecopyresampled, WebP quality84, full frame, no crop"
+      }
+    },
+    {
+      "handle": "yoghurt",
+      "role": "supporting",
+      "alt": "Yoghurt with cucumber and mint in a plain bowl.",
+      "synthetic": true,
+      "master": {
+        "file": "4640c40ad90c3e74d95dd0257cd0da2b934fd1640f57d3739dc0d469b5b8ffb9.png",
+        "sha256": "4640c40ad90c3e74d95dd0257cd0da2b934fd1640f57d3739dc0d469b5b8ffb9",
+        "bytes": 2528915,
+        "mime": "image/png",
+        "width": 1536,
+        "height": 1024
+      },
+      "variants": [
+        {
+          "file": "200f6f663bc0fdbaa9f13007e201c91ee5d621304bfe5d46ea6d7f071ba854fd.webp",
+          "sha256": "200f6f663bc0fdbaa9f13007e201c91ee5d621304bfe5d46ea6d7f071ba854fd",
+          "bytes": 31288,
+          "mime": "image/webp",
+          "width": 480,
+          "height": 320
+        },
+        {
+          "file": "3a8650d71c933f18f4906f7ee30678093cff2c4cb68792228f54a255f64c916d.webp",
+          "sha256": "3a8650d71c933f18f4906f7ee30678093cff2c4cb68792228f54a255f64c916d",
+          "bytes": 91064,
+          "mime": "image/webp",
+          "width": 960,
+          "height": 640
+        },
+        {
+          "file": "688b2069323a3dceb4fa22c8b030f023a327b8341663b7083e0057f2c440b397.webp",
+          "sha256": "688b2069323a3dceb4fa22c8b030f023a327b8341663b7083e0057f2c440b397",
+          "bytes": 157286,
+          "mime": "image/webp",
+          "width": 1440,
+          "height": 960
+        }
+      ],
+      "sizes": "100vw",
+      "provenance": {
+        "tool": "image_gen.imagegen",
+        "model": null,
+        "modelExplanation": "not exposed by the tool",
+        "cost": null,
+        "costExplanation": "not exposed",
+        "prompt": "Use case: photorealistic-natural\nAsset type: supporting website image; synthetic illustration, not documentary evidence\nPrimary request: A small bowl of yoghurt with cucumber and mint, close natural food photograph with plain unbranded tableware.\nStyle and mood: warm editorial Persian food photography. Polished editorial photography or a physically plausible still-life sculpture as described.\nComposition: landscape 3:2, one coherent uncluttered image, deliberate negative space, opaque background.\nConstraints: no people or body parts, no logos or brands, no readable text or numbers anywhere, no watermark, no badges or awards, no invented interface or product features. All paper, screens and packaging completely blank. No captions baked into the image.",
+        "promptSha256": "7a2218a8014ec1ed01fc5a0718a41f2968e8b538a52c0382baca9b2dcc1bdd39",
+        "sourceFactIds": [
+          "restaurant-menu-site:yoghurt"
+        ],
+        "sourceFacts": [
+          "Mast-o khiar (yoghurt, cucumber, mint)"
+        ],
+        "sourceFile": "repos/fancy-labs/database/data/site_briefs.php",
+        "sourceSha256": "fd14f384ce3a8ae1adcf8ffadf755d4fe217f5153e3206678f7df20a08e84bcc",
+        "admittedAt": "2026-10-26T07:04:13.102Z",
+        "responseRecordedAt": "2026-10-26T07:07:07.464Z",
+        "nativeOutputFile": "exec-8745e066-1280-4c1e-a927-a44d2cc2296f.png",
+        "nativeOutputMetadataSha256": "5937dce29f831f0583a0705ae6a136b8baa5430104e01261e9afb646c790c29f",
+        "nativeOutputKeys": [
+          "image_url",
+          "output_hint"
+        ],
+        "callId": "website-images-initial-v1:restaurant-menu-site-03",
+        "transparent_background": false,
+        "initialCall": true,
+        "automaticRetries": false,
+        "reviewApproval": "claude:fancy1543",
+        "reviewMessageId": "msg_f086d748-371b-49c4-87b6-992896b1c9a3",
+        "termsUrl": "https://openai.com/policies/terms-of-use/",
+        "termsDate": "2026-10-26",
+        "termsBasis": "Terms source linked in approved website-brief-images plan; no stock-photo licence or exclusivity claim",
+        "cropPolicy": "preserve aspect ratio",
+        "derivativeOperation": "GD imagecopyresampled, WebP quality84, full frame, no crop"
+      }
+    },
+    {
+      "handle": "dessert",
+      "role": "supporting",
+      "alt": "Softly golden saffron and rosewater ice cream in a bowl.",
+      "synthetic": true,
+      "master": {
+        "file": "4720f8f4becc47b57c676a2dc8d2b60a4dfb00c13ba865188f7f90c5e7d73962.png",
+        "sha256": "4720f8f4becc47b57c676a2dc8d2b60a4dfb00c13ba865188f7f90c5e7d73962",
+        "bytes": 2177166,
+        "mime": "image/png",
+        "width": 1536,
+        "height": 1024
+      },
+      "variants": [
+        {
+          "file": "e5a01926c56aaa6da2ab7572ea8bc4e097e129f96e10b20002bac6449d6f1952.webp",
+          "sha256": "e5a01926c56aaa6da2ab7572ea8bc4e097e129f96e10b20002bac6449d6f1952",
+          "bytes": 18628,
+          "mime": "image/webp",
+          "width": 480,
+          "height": 320
+        },
+        {
+          "file": "4a77ccaf0a98a2db3ff66c542bc971f32485cddb5ff8c69e4c8f3f49b5a0380d.webp",
+          "sha256": "4a77ccaf0a98a2db3ff66c542bc971f32485cddb5ff8c69e4c8f3f49b5a0380d",
+          "bytes": 59560,
+          "mime": "image/webp",
+          "width": 960,
+          "height": 640
+        },
+        {
+          "file": "56cb95b9c2040e3babfd754efd127f8189ff9c7a4c4b64fb7b86ca8e859cadd8.webp",
+          "sha256": "56cb95b9c2040e3babfd754efd127f8189ff9c7a4c4b64fb7b86ca8e859cadd8",
+          "bytes": 107828,
+          "mime": "image/webp",
+          "width": 1440,
+          "height": 960
+        }
+      ],
+      "sizes": "100vw",
+      "provenance": {
+        "tool": "image_gen.imagegen",
+        "model": null,
+        "modelExplanation": "not exposed by the tool",
+        "cost": null,
+        "costExplanation": "not exposed",
+        "prompt": "Use case: photorealistic-natural\nAsset type: supporting website image; synthetic illustration, not documentary evidence\nPrimary request: A small bowl of softly golden saffron and rosewater ice cream, simple unbranded serving, no decorative text or extra dish.\nStyle and mood: warm editorial Persian food photography. Polished editorial photography or a physically plausible still-life sculpture as described.\nComposition: landscape 3:2, one coherent uncluttered image, deliberate negative space, opaque background.\nConstraints: no people or body parts, no logos or brands, no readable text or numbers anywhere, no watermark, no badges or awards, no invented interface or product features. All paper, screens and packaging completely blank. No captions baked into the image.",
+        "promptSha256": "7f9ef40318f976eefd51c77dc6c37ebca3f5d16451f91a5f1248b23a0f1b79b3",
+        "sourceFactIds": [
+          "restaurant-menu-site:dessert"
+        ],
+        "sourceFacts": [
+          "Saffron and rosewater ice cream"
+        ],
+        "sourceFile": "repos/fancy-labs/database/data/site_briefs.php",
+        "sourceSha256": "fd14f384ce3a8ae1adcf8ffadf755d4fe217f5153e3206678f7df20a08e84bcc",
+        "admittedAt": "2026-10-26T07:04:13.107Z",
+        "responseRecordedAt": "2026-10-26T07:07:07.464Z",
+        "nativeOutputFile": "exec-f7c3aa7e-a2fc-4bb5-b443-c86c902216a1.png",
+        "nativeOutputMetadataSha256": "00464378460736f7e74a5fb1be2d6ef7754e7e3245eccbeae9d07e68e9c057e9",
+        "nativeOutputKeys": [
+          "image_url",
+          "output_hint"
+        ],
+        "callId": "website-images-initial-v1:restaurant-menu-site-04",
+        "transparent_background": false,
+        "initialCall": true,
+        "automaticRetries": false,
+        "reviewApproval": "claude:fancy1543",
+        "reviewMessageId": "msg_f086d748-371b-49c4-87b6-992896b1c9a3",
+        "termsUrl": "https://openai.com/policies/terms-of-use/",
+        "termsDate": "2026-10-26",
+        "termsBasis": "Terms source linked in approved website-brief-images plan; no stock-photo licence or exclusivity claim",
+        "cropPolicy": "preserve aspect ratio",
+        "derivativeOperation": "GD imagecopyresampled, WebP quality84, full frame, no crop"
+      }
+    }
+  ]
+}

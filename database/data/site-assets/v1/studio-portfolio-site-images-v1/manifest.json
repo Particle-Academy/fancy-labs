@@ -1,0 +1,318 @@
+{
+  "version": 1,
+  "brief": {
+    "slug": "studio-portfolio-site-images-v1",
+    "digest": "ce470702d44878533d5151a78854fec72e24f49d0cc80652ea9b69624870a471"
+  },
+  "assetSetVersion": 1,
+  "assets": [
+    {
+      "handle": "hero",
+      "role": "hero",
+      "alt": "Blank poster paper, folded carton and blank laptop.",
+      "synthetic": true,
+      "master": {
+        "file": "62c867ae737ce66d45670a1841d76c5cc25276a4e31dff1c35fa7b1f7ec4c5aa.png",
+        "sha256": "62c867ae737ce66d45670a1841d76c5cc25276a4e31dff1c35fa7b1f7ec4c5aa",
+        "bytes": 1760238,
+        "mime": "image/png",
+        "width": 1536,
+        "height": 1024
+      },
+      "variants": [
+        {
+          "file": "90baab404ea71930cc4428f1a97ede001e773370fd5312fb43d0d5625da143f0.webp",
+          "sha256": "90baab404ea71930cc4428f1a97ede001e773370fd5312fb43d0d5625da143f0",
+          "bytes": 5374,
+          "mime": "image/webp",
+          "width": 480,
+          "height": 320
+        },
+        {
+          "file": "e9c24ce41e4779555414fb5469697c1dc5c32b8ccce36b00f2d8dd77098dd04d.webp",
+          "sha256": "e9c24ce41e4779555414fb5469697c1dc5c32b8ccce36b00f2d8dd77098dd04d",
+          "bytes": 14370,
+          "mime": "image/webp",
+          "width": 960,
+          "height": 640
+        },
+        {
+          "file": "118c28fea55649754ffc7f191e4dd96eb895e55354087b561df2f08f39799561.webp",
+          "sha256": "118c28fea55649754ffc7f191e4dd96eb895e55354087b561df2f08f39799561",
+          "bytes": 26184,
+          "mime": "image/webp",
+          "width": 1440,
+          "height": 960
+        }
+      ],
+      "sizes": "100vw",
+      "provenance": {
+        "tool": "image_gen.imagegen",
+        "model": null,
+        "modelExplanation": "not exposed by the tool",
+        "cost": null,
+        "costExplanation": "not exposed",
+        "prompt": "Use case: photorealistic-natural\nAsset type: website hero; synthetic illustration, not documentary evidence\nPrimary request: An unbranded graphic-design material study: completely blank poster paper, a plain folded carton and a blank-screen laptop, generous whitespace; no fictional logos or actual client work.\nStyle and mood: confident editorial material studies, generous whitespace. Polished editorial photography or a physically plausible still-life sculpture as described.\nComposition: landscape 3:2, one coherent uncluttered image, deliberate negative space, opaque background.\nConstraints: no people or body parts, no logos or brands, no readable text or numbers anywhere, no watermark, no badges or awards, no invented interface or product features. All paper, screens and packaging completely blank. No captions baked into the image.",
+        "promptSha256": "f0674b015f37fce35645c349a6f756a9064011943d0f943dbf5000148a576156",
+        "sourceFactIds": [
+          "studio-portfolio-site:hero"
+        ],
+        "sourceFacts": [
+          "brand identity, websites, packaging"
+        ],
+        "sourceFile": "repos/fancy-labs/database/data/site_briefs.php",
+        "sourceSha256": "fd14f384ce3a8ae1adcf8ffadf755d4fe217f5153e3206678f7df20a08e84bcc",
+        "admittedAt": "2026-10-26T07:07:38.388Z",
+        "responseRecordedAt": "2026-10-26T07:09:04.592Z",
+        "nativeOutputFile": "exec-bf86a68a-5782-46f0-80f1-780bcfeb30df.png",
+        "nativeOutputMetadataSha256": "7d03f4fbaa2444e16687a8eaf29354d9aec70e94355310ff42ad11c7d1daaa98",
+        "nativeOutputKeys": [
+          "image_url",
+          "output_hint"
+        ],
+        "callId": "website-images-initial-v1:studio-portfolio-site-01",
+        "transparent_background": false,
+        "initialCall": true,
+        "automaticRetries": false,
+        "reviewApproval": "claude:fancy1543",
+        "reviewMessageId": "msg_f086d748-371b-49c4-87b6-992896b1c9a3",
+        "termsUrl": "https://openai.com/policies/terms-of-use/",
+        "termsDate": "2026-10-26",
+        "termsBasis": "Terms source linked in approved website-brief-images plan; no stock-photo licence or exclusivity claim",
+        "cropPolicy": "preserve aspect ratio",
+        "derivativeOperation": "GD imagecopyresampled, WebP quality84, full frame, no crop"
+      }
+    },
+    {
+      "handle": "orchard",
+      "role": "supporting",
+      "alt": "Plain packaging beside a laptop with a blank screen.",
+      "synthetic": true,
+      "master": {
+        "file": "d28e897de7b23a55a991ffbff616da82e8fe686b41119ee903ddded35411b547.png",
+        "sha256": "d28e897de7b23a55a991ffbff616da82e8fe686b41119ee903ddded35411b547",
+        "bytes": 1674933,
+        "mime": "image/png",
+        "width": 1536,
+        "height": 1024
+      },
+      "variants": [
+        {
+          "file": "6e253781fee7d0c808110e22a5cd50aee452eb4883434dcaf675350eb2e34d3e.webp",
+          "sha256": "6e253781fee7d0c808110e22a5cd50aee452eb4883434dcaf675350eb2e34d3e",
+          "bytes": 6124,
+          "mime": "image/webp",
+          "width": 480,
+          "height": 320
+        },
+        {
+          "file": "6907d1520ccd05aad83080741ed67b4b90e51f0a667653d9bc0d7bafcf8958ed.webp",
+          "sha256": "6907d1520ccd05aad83080741ed67b4b90e51f0a667653d9bc0d7bafcf8958ed",
+          "bytes": 15790,
+          "mime": "image/webp",
+          "width": 960,
+          "height": 640
+        },
+        {
+          "file": "031164ed9bdc4b058d55a022a846f1f077fa3b52742fa2fa4c80189c705ace0d.webp",
+          "sha256": "031164ed9bdc4b058d55a022a846f1f077fa3b52742fa2fa4c80189c705ace0d",
+          "bytes": 27160,
+          "mime": "image/webp",
+          "width": 1440,
+          "height": 960
+        }
+      ],
+      "sizes": "100vw",
+      "provenance": {
+        "tool": "image_gen.imagegen",
+        "model": null,
+        "modelExplanation": "not exposed by the tool",
+        "cost": null,
+        "costExplanation": "not exposed",
+        "prompt": "Use case: photorealistic-natural\nAsset type: supporting website image; synthetic illustration, not documentary evidence\nPrimary request: An abstract unbranded e-commerce and identity material study: blank rectangular packaging and a laptop with an entirely blank screen; not a finished client design.\nStyle and mood: confident editorial material studies, generous whitespace. Polished editorial photography or a physically plausible still-life sculpture as described.\nComposition: landscape 3:2, one coherent uncluttered image, deliberate negative space, opaque background.\nConstraints: no people or body parts, no logos or brands, no readable text or numbers anywhere, no watermark, no badges or awards, no invented interface or product features. All paper, screens and packaging completely blank. No captions baked into the image.",
+        "promptSha256": "c59ce949734d42bc90ffe5e7d1230d290803b52a7b33d876401b4ab5d52a7dd4",
+        "sourceFactIds": [
+          "studio-portfolio-site:orchard"
+        ],
+        "sourceFacts": [
+          "Orchard Supply Co. -- rebrand and e-commerce site"
+        ],
+        "sourceFile": "repos/fancy-labs/database/data/site_briefs.php",
+        "sourceSha256": "fd14f384ce3a8ae1adcf8ffadf755d4fe217f5153e3206678f7df20a08e84bcc",
+        "admittedAt": "2026-10-26T07:07:38.394Z",
+        "responseRecordedAt": "2026-10-26T07:09:04.592Z",
+        "nativeOutputFile": "exec-fb87cfe8-f145-462b-972e-07cf61d8d326.png",
+        "nativeOutputMetadataSha256": "f791f0c1fdd4406b941bf431c194d0b0017af6af52c1c2ad0fce08fb5b633772",
+        "nativeOutputKeys": [
+          "image_url",
+          "output_hint"
+        ],
+        "callId": "website-images-initial-v1:studio-portfolio-site-02",
+        "transparent_background": false,
+        "initialCall": true,
+        "automaticRetries": false,
+        "reviewApproval": "claude:fancy1543",
+        "reviewMessageId": "msg_f086d748-371b-49c4-87b6-992896b1c9a3",
+        "termsUrl": "https://openai.com/policies/terms-of-use/",
+        "termsDate": "2026-10-26",
+        "termsBasis": "Terms source linked in approved website-brief-images plan; no stock-photo licence or exclusivity claim",
+        "cropPolicy": "preserve aspect ratio",
+        "derivativeOperation": "GD imagecopyresampled, WebP quality84, full frame, no crop"
+      }
+    },
+    {
+      "handle": "lantern",
+      "role": "supporting",
+      "alt": "Layered blank poster sheets against a plain background.",
+      "synthetic": true,
+      "master": {
+        "file": "b9debf3245f04cca253303ffa87359335de4755be7750f50ca87b787be146e63.png",
+        "sha256": "b9debf3245f04cca253303ffa87359335de4755be7750f50ca87b787be146e63",
+        "bytes": 1711763,
+        "mime": "image/png",
+        "width": 1536,
+        "height": 1024
+      },
+      "variants": [
+        {
+          "file": "fd57ec0bf56bbf5a0865493dfd52c3a7e28409c25b7337603adc63dec715f40d.webp",
+          "sha256": "fd57ec0bf56bbf5a0865493dfd52c3a7e28409c25b7337603adc63dec715f40d",
+          "bytes": 4922,
+          "mime": "image/webp",
+          "width": 480,
+          "height": 320
+        },
+        {
+          "file": "a100eb6626e85c01c94311f9a981a866959cec24a73c71cc65e366f7f35aaf29.webp",
+          "sha256": "a100eb6626e85c01c94311f9a981a866959cec24a73c71cc65e366f7f35aaf29",
+          "bytes": 11934,
+          "mime": "image/webp",
+          "width": 960,
+          "height": 640
+        },
+        {
+          "file": "3dccb253bbb928ddecb55ec9f84399882eef741e221e42e8766abaaa53464393.webp",
+          "sha256": "3dccb253bbb928ddecb55ec9f84399882eef741e221e42e8766abaaa53464393",
+          "bytes": 20094,
+          "mime": "image/webp",
+          "width": 1440,
+          "height": 960
+        }
+      ],
+      "sizes": "100vw",
+      "provenance": {
+        "tool": "image_gen.imagegen",
+        "model": null,
+        "modelExplanation": "not exposed by the tool",
+        "cost": null,
+        "costExplanation": "not exposed",
+        "prompt": "Use case: photorealistic-natural\nAsset type: supporting website image; synthetic illustration, not documentary evidence\nPrimary request: A sculptural editorial study of several entirely blank poster sheets layered and gently curved against a plain background; no theatre scene or invented poster design.\nStyle and mood: confident editorial material studies, generous whitespace. Polished editorial photography or a physically plausible still-life sculpture as described.\nComposition: landscape 3:2, one coherent uncluttered image, deliberate negative space, opaque background.\nConstraints: no people or body parts, no logos or brands, no readable text or numbers anywhere, no watermark, no badges or awards, no invented interface or product features. All paper, screens and packaging completely blank. No captions baked into the image.",
+        "promptSha256": "a0461a83f26d4ccdece6626c63920219390c9788318f40c6f4c8279169acb431",
+        "sourceFactIds": [
+          "studio-portfolio-site:lantern"
+        ],
+        "sourceFacts": [
+          "The Lantern Theatre -- season identity and posters"
+        ],
+        "sourceFile": "repos/fancy-labs/database/data/site_briefs.php",
+        "sourceSha256": "fd14f384ce3a8ae1adcf8ffadf755d4fe217f5153e3206678f7df20a08e84bcc",
+        "admittedAt": "2026-10-26T07:07:38.399Z",
+        "responseRecordedAt": "2026-10-26T07:09:04.592Z",
+        "nativeOutputFile": "exec-abc333a9-3bf5-40bf-baff-dfce1fc7769f.png",
+        "nativeOutputMetadataSha256": "5ece2f14e4755a677990d18befc33c62a770ffe41b9fee18370057a9f9e1c50e",
+        "nativeOutputKeys": [
+          "image_url",
+          "output_hint"
+        ],
+        "callId": "website-images-initial-v1:studio-portfolio-site-03",
+        "transparent_background": false,
+        "initialCall": true,
+        "automaticRetries": false,
+        "reviewApproval": "claude:fancy1543",
+        "reviewMessageId": "msg_f086d748-371b-49c4-87b6-992896b1c9a3",
+        "termsUrl": "https://openai.com/policies/terms-of-use/",
+        "termsDate": "2026-10-26",
+        "termsBasis": "Terms source linked in approved website-brief-images plan; no stock-photo licence or exclusivity claim",
+        "cropPolicy": "preserve aspect ratio",
+        "derivativeOperation": "GD imagecopyresampled, WebP quality84, full frame, no crop"
+      }
+    },
+    {
+      "handle": "kiln",
+      "role": "supporting",
+      "alt": "Plain coffee pouch beside a blank menu board.",
+      "synthetic": true,
+      "master": {
+        "file": "8d4d8c1d714698cde8d82594e42d807d7165d13f6d1a6e203746383a5f38232c.png",
+        "sha256": "8d4d8c1d714698cde8d82594e42d807d7165d13f6d1a6e203746383a5f38232c",
+        "bytes": 2004973,
+        "mime": "image/png",
+        "width": 1536,
+        "height": 1024
+      },
+      "variants": [
+        {
+          "file": "0e8708562e5a96707b3cc0ad7ec938c0e161338760e23ba424ee727368af8cd7.webp",
+          "sha256": "0e8708562e5a96707b3cc0ad7ec938c0e161338760e23ba424ee727368af8cd7",
+          "bytes": 11026,
+          "mime": "image/webp",
+          "width": 480,
+          "height": 320
+        },
+        {
+          "file": "62bb7a27d796abb10a12957b827356c39009c036ebfa2531d1cbeabf0ffd9e2c.webp",
+          "sha256": "62bb7a27d796abb10a12957b827356c39009c036ebfa2531d1cbeabf0ffd9e2c",
+          "bytes": 31074,
+          "mime": "image/webp",
+          "width": 960,
+          "height": 640
+        },
+        {
+          "file": "93b1079f42b08df2f1e4cff1e9d6a2530306901ec6b0fbfd4e2a7f07491381cf.webp",
+          "sha256": "93b1079f42b08df2f1e4cff1e9d6a2530306901ec6b0fbfd4e2a7f07491381cf",
+          "bytes": 58302,
+          "mime": "image/webp",
+          "width": 1440,
+          "height": 960
+        }
+      ],
+      "sizes": "100vw",
+      "provenance": {
+        "tool": "image_gen.imagegen",
+        "model": null,
+        "modelExplanation": "not exposed by the tool",
+        "cost": null,
+        "costExplanation": "not exposed",
+        "prompt": "Use case: photorealistic-natural\nAsset type: supporting website image; synthetic illustration, not documentary evidence\nPrimary request: One unbranded plain coffee pouch beside a completely blank freestanding menu board, generous whitespace, no printed marks or claimed real design.\nStyle and mood: confident editorial material studies, generous whitespace. Polished editorial photography or a physically plausible still-life sculpture as described.\nComposition: landscape 3:2, one coherent uncluttered image, deliberate negative space, opaque background.\nConstraints: no people or body parts, no logos or brands, no readable text or numbers anywhere, no watermark, no badges or awards, no invented interface or product features. All paper, screens and packaging completely blank. No captions baked into the image.",
+        "promptSha256": "806117fa24f148248291a55982c778f66cd48f1e95145162fb06b5b68ae27578",
+        "sourceFactIds": [
+          "studio-portfolio-site:kiln"
+        ],
+        "sourceFacts": [
+          "Kiln Coffee -- packaging and menu boards"
+        ],
+        "sourceFile": "repos/fancy-labs/database/data/site_briefs.php",
+        "sourceSha256": "fd14f384ce3a8ae1adcf8ffadf755d4fe217f5153e3206678f7df20a08e84bcc",
+        "admittedAt": "2026-10-26T07:07:38.406Z",
+        "responseRecordedAt": "2026-10-26T07:09:04.592Z",
+        "nativeOutputFile": "exec-7486c47a-633e-4c89-b11d-16ef93984078.png",
+        "nativeOutputMetadataSha256": "e3bd7678a8578702c823055e389f8d1757f8b66f133e95f92eaaf77747d2422c",
+        "nativeOutputKeys": [
+          "image_url",
+          "output_hint"
+        ],
+        "callId": "website-images-initial-v1:studio-portfolio-site-04",
+        "transparent_background": false,
+        "initialCall": true,
+        "automaticRetries": false,
+        "reviewApproval": "claude:fancy1543",
+        "reviewMessageId": "msg_f086d748-371b-49c4-87b6-992896b1c9a3",
+        "termsUrl": "https://openai.com/policies/terms-of-use/",
+        "termsDate": "2026-10-26",
+        "termsBasis": "Terms source linked in approved website-brief-images plan; no stock-photo licence or exclusivity claim",
+        "cropPolicy": "preserve aspect ratio",
+        "derivativeOperation": "GD imagecopyresampled, WebP quality84, full frame, no crop"
+      }
+    }
+  ]
+}

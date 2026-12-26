@@ -1,0 +1,517 @@
+{
+  "family": "seo",
+  "cases": [
+    {
+      "id": "head-plain",
+      "op": "page",
+      "args": {
+        "site": {
+          "siteName": "Example",
+          "siteUrl": "https://example.com"
+        },
+        "path": "/"
+      }
+    },
+    {
+      "id": "head-hostile",
+      "op": "page",
+      "args": {
+        "site": {
+          "siteName": "Bits & \"Bobs\"",
+          "siteUrl": "https://example.com"
+        },
+        "route": "packages.show",
+        "uri": "/packages/{name}",
+        "path": "/packages/x%22%3E%3Cb%3E?utm_source=1",
+        "params": {
+          "name": "x\"><b>"
+        },
+        "nonce": "r4nd\"om",
+        "llmsTxt": true,
+        "routes": {
+          "packages.show": {
+            "title": "{name} — docs",
+            "image": "/og/a.png?x=1&y=2",
+            "imageAlt": "Card \"1\"",
+            "imageWidth": 1200,
+            "imageHeight": 630,
+            "imageType": "image/png",
+            "jsonLd": [
+              {
+                "@context": "https://schema.org",
+                "@type": "Thing",
+                "name": "</script><script>alert(1)</script>",
+                "<!--": "a b"
+              }
+            ]
+          }
+        },
+        "seo": {
+          "description": "It's </title><svg onload=alert(1)>",
+          "keywords": [
+            "a",
+            "b & c"
+          ],
+          "type": "article",
+          "locale": "pt_BR",
+          "twitterCard": "summary",
+          "twitterSite": "@example",
+          "themeColor": "#0af"
+        }
+      }
+    },
+    {
+      "id": "head-bytes",
+      "op": "page-html",
+      "args": {
+        "route": "packages.show",
+        "uri": "/packages/{name}",
+        "path": "/packages/x%22%3E%3Cb%3E?utm_source=1",
+        "params": {
+          "name": "x\"><b>"
+        },
+        "nonce": "r4nd\"om",
+        "llmsTxt": true,
+        "site": {
+          "siteName": "Bits & \"Bobs\"",
+          "siteUrl": "https://example.com"
+        },
+        "routes": {
+          "packages.show": {
+            "title": "{name} — docs",
+            "image": "/og/a.png?x=1&y=2",
+            "imageAlt": "Card \"1\"",
+            "imageWidth": 1200,
+            "imageHeight": 630,
+            "imageType": "image/png",
+            "jsonLd": [
+              {
+                "@context": "https://schema.org",
+                "@type": "Thing",
+                "name": "</script><script>alert(1)</script>",
+                "<!--": "a b"
+              }
+            ]
+          }
+        },
+        "seo": {
+          "description": "It's </title><svg onload=alert(1)>",
+          "keywords": [
+            "a",
+            "b & c"
+          ],
+          "type": "article",
+          "locale": "pt_BR",
+          "twitterCard": "summary",
+          "twitterSite": "@example",
+          "themeColor": "#0af"
+        }
+      }
+    },
+    {
+      "id": "head-layers",
+      "op": "page",
+      "args": {
+        "site": {
+          "siteName": "Example",
+          "siteUrl": "https://example.com"
+        },
+        "path": "/post",
+        "route": "post",
+        "uri": "/post",
+        "defaults": {
+          "title": "default",
+          "description": "default",
+          "locale": "en_GB",
+          "jsonLd": [
+            {
+              "@context": "https://schema.org",
+              "@type": "WebSite",
+              "name": "A"
+            }
+          ]
+        },
+        "routes": {
+          "post": {
+            "title": "route",
+            "description": "route",
+            "jsonLd": [
+              {
+                "@context": "https://schema.org",
+                "@type": "Article",
+                "name": "B"
+              }
+            ]
+          },
+          "other": {
+            "title": "never"
+          }
+        },
+        "seo": {
+          "title": "page",
+          "description": null,
+          "jsonLd": [
+            {
+              "@context": "https://schema.org",
+              "@type": "Thing",
+              "name": "C"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "head-noindex",
+      "op": "page",
+      "args": {
+        "site": {
+          "siteName": "Example",
+          "siteUrl": "https://example.com"
+        },
+        "path": "/admin/users",
+        "route": "admin.users",
+        "uri": "/admin/users",
+        "noindexRoutes": [
+          "admin.*"
+        ],
+        "seo": {
+          "title": "Users"
+        }
+      }
+    },
+    {
+      "id": "head-infinite",
+      "op": "page",
+      "args": {
+        "site": {
+          "siteName": "Example",
+          "siteUrl": "https://example.com"
+        },
+        "path": "/n",
+        "infinite": true,
+        "seo": {
+          "jsonLd": [
+            {
+              "@context": "https://schema.org",
+              "@type": "Thing",
+              "name": "kept"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "ld-website",
+      "op": "node",
+      "args": {
+        "builder": "website",
+        "input": {
+          "name": "Example",
+          "url": "https://example.com/",
+          "description": "D",
+          "searchUrlTemplate": "https://example.com/search?q={search_term_string}"
+        }
+      }
+    },
+    {
+      "id": "ld-organization",
+      "op": "node",
+      "args": {
+        "builder": "organization",
+        "input": {
+          "name": "Example",
+          "url": "https://example.com/",
+          "logo": "https://example.com/l.png",
+          "sameAs": [
+            "https://social.example.com/x"
+          ]
+        }
+      }
+    },
+    {
+      "id": "ld-app",
+      "op": "node",
+      "args": {
+        "builder": "softwareApplication",
+        "input": {
+          "name": "App",
+          "url": "https://example.com/app",
+          "price": "0",
+          "applicationCategory": "DeveloperApplication"
+        }
+      }
+    },
+    {
+      "id": "ld-source",
+      "op": "node",
+      "args": {
+        "builder": "softwareSourceCode",
+        "input": {
+          "name": "Lib",
+          "url": "https://example.com/lib",
+          "codeRepository": "https://git.example.com/lib",
+          "license": "MIT"
+        }
+      }
+    },
+    {
+      "id": "ld-article",
+      "op": "node",
+      "args": {
+        "builder": "article",
+        "input": {
+          "headline": "H",
+          "url": "https://example.com/a",
+          "datePublished": "2026-01-02",
+          "authorName": "Ada"
+        }
+      }
+    },
+    {
+      "id": "ld-breadcrumbs",
+      "op": "node",
+      "args": {
+        "builder": "breadcrumbList",
+        "input": [
+          {
+            "name": "Home",
+            "url": "https://example.com/"
+          },
+          {
+            "name": "Docs",
+            "url": "https://example.com/docs"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ld-faq",
+      "op": "node",
+      "args": {
+        "builder": "faqPage",
+        "input": [
+          {
+            "question": "Q?",
+            "answer": "A."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ld-howto",
+      "op": "node",
+      "args": {
+        "builder": "howTo",
+        "input": {
+          "name": "Tea",
+          "steps": [
+            {
+              "name": "Boil",
+              "text": "Boil water."
+            },
+            {
+              "name": "Pour",
+              "text": "Pour it.",
+              "url": "https://example.com/#pour"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "ld-collection",
+      "op": "node",
+      "args": {
+        "builder": "collectionPage",
+        "input": {
+          "name": "All",
+          "url": "https://example.com/all"
+        }
+      }
+    },
+    {
+      "id": "sitemap",
+      "op": "get",
+      "args": {
+        "site": {
+          "siteName": "Example",
+          "siteUrl": "https://example.com"
+        },
+        "disallow": [
+          "/admin"
+        ],
+        "urls": [
+          [
+            "/",
+            {
+              "priority": "1.0",
+              "changefreq": "daily"
+            }
+          ],
+          [
+            "/admin"
+          ],
+          [
+            "/admin/users"
+          ],
+          [
+            "/administrator"
+          ],
+          [
+            "/a?b=1&c=<2>",
+            {
+              "lastmod": "2026-01-02"
+            }
+          ],
+          [
+            "https://docs.example.com/x"
+          ],
+          [
+            "/evil",
+            {
+              "lastmod": "</lastmod><loc>https://evil.example/"
+            }
+          ]
+        ],
+        "paths": [
+          "/sitemap.xml"
+        ]
+      }
+    },
+    {
+      "id": "markdown",
+      "op": "get",
+      "args": {
+        "site": {
+          "siteName": "Example",
+          "siteUrl": "https://example.com"
+        },
+        "markdown": {
+          "/docs/intro": "# Intro\n",
+          "/docs/a b": "# Spaced\n",
+          "/": "# Front\n"
+        },
+        "paths": [
+          "/docs/intro.md",
+          "/docs/a%20b.md",
+          "/docs/none.md",
+          "/docs/intro",
+          "/.md"
+        ]
+      }
+    },
+    {
+      "id": "not-its-files",
+      "op": "get",
+      "args": {
+        "site": {
+          "siteName": "Example",
+          "siteUrl": "https://example.com"
+        },
+        "statusOnly": true,
+        "paths": [
+          "/robots.txt"
+        ]
+      }
+    },
+    {
+      "id": "sitemap-returned",
+      "op": "sitemap-returned",
+      "args": {
+        "site": {
+          "siteName": "Example",
+          "siteUrl": "https://example.com"
+        }
+      }
+    },
+    {
+      "id": "lint",
+      "op": "lint",
+      "args": {
+        "site": {
+          "siteName": "Example",
+          "siteUrl": "https://example.com"
+        },
+        "pages": [
+          {
+            "route": "home",
+            "uri": "/",
+            "seo": {
+              "title": "Example: the home page",
+              "description": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+            }
+          },
+          {
+            "route": "about",
+            "uri": "/about",
+            "seo": {
+              "title": "Short",
+              "jsonLd": [
+                {
+                  "@context": "https://schema.org",
+                  "name": "no type"
+                }
+              ]
+            }
+          },
+          {
+            "route": "long",
+            "uri": "/long",
+            "seo": {
+              "title": "日日日日日日日日日日日日日日日日日日日日日日日日日日日日日日日日日日日日日日日日日日日日日日日日日日日日日日日日日日日日日",
+              "description": "ééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé",
+              "canonical": "/long"
+            }
+          },
+          {
+            "route": "one",
+            "uri": "/one",
+            "seo": {
+              "title": "Both \"share\" <this> title",
+              "description": "yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy"
+            }
+          },
+          {
+            "route": "two",
+            "uri": "/two",
+            "seo": {
+              "title": "Both \"share\" <this> title",
+              "description": "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz"
+            }
+          },
+          {
+            "route": "admin.home",
+            "uri": "/admin",
+            "seo": {
+              "title": ""
+            }
+          }
+        ],
+        "noindexRoutes": [
+          "admin.*"
+        ]
+      }
+    },
+    {
+      "id": "lint-strict",
+      "op": "lint",
+      "args": {
+        "site": {
+          "siteName": "Example",
+          "siteUrl": "https://example.com"
+        },
+        "pages": [
+          {
+            "route": "home",
+            "uri": "/",
+            "seo": {
+              "title": "Example: the home page",
+              "description": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+            }
+          }
+        ],
+        "noindexRoutes": []
+      }
+    }
+  ]
+}

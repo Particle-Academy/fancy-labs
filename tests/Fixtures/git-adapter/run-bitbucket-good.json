@@ -1,0 +1,1047 @@
+{
+    "sabotage": "none",
+    "provider": "bitbucket",
+    "origin": "https://127.0.0.1:53043",
+    "twins": {
+        "js": {
+            "twin": "js",
+            "provider": "bitbucket",
+            "versions": {
+                "@particle-academy/fancy-git-bitbucket": "0.2.0",
+                "@particle-academy/fancy-git": "0.3.3"
+            },
+            "results": {
+                "identify-cloud": {
+                    "outcome": "ok",
+                    "value": {
+                        "name": "app",
+                        "owner": "team",
+                        "provider": "bitbucket"
+                    },
+                    "ms": 0
+                },
+                "repository": {
+                    "outcome": "ok",
+                    "value": {
+                        "defaultBranch": "main",
+                        "description": "The lab's fake repository",
+                        "id": "{8a1b2c3d-0000-4000-8000-00000000b17b}",
+                        "name": "app",
+                        "owner": "team",
+                        "private": true,
+                        "provider": "bitbucket",
+                        "webUrl": "https://bitbucket.example.test/team/app"
+                    },
+                    "ms": 11
+                },
+                "get-review": {
+                    "outcome": "ok",
+                    "value": {
+                        "author": "Mona Lisa",
+                        "body": "What it does.",
+                        "createdAt": "2026-11-01T10:00:00+00:00",
+                        "id": "7",
+                        "number": 7,
+                        "sourceBranch": "feature-x",
+                        "state": "open",
+                        "targetBranch": "main",
+                        "title": "Add the thing",
+                        "updatedAt": "2026-11-02T10:00:00+00:00",
+                        "webUrl": "https://bitbucket.example.test/team/app/pull-requests/7"
+                    },
+                    "ms": 2
+                },
+                "create-review": {
+                    "outcome": "ok",
+                    "value": {
+                        "author": "Mona Lisa",
+                        "id": "7",
+                        "number": 7,
+                        "sourceBranch": "feature-x",
+                        "state": "open",
+                        "targetBranch": "main",
+                        "title": "Add the thing",
+                        "webUrl": "https://bitbucket.example.test/team/app/pull-requests/7"
+                    },
+                    "ms": 1
+                },
+                "compare": {
+                    "outcome": "ok",
+                    "value": {
+                        "aheadBy": 1,
+                        "behindBy": 0,
+                        "commits": [
+                            {
+                                "authorEmail": "",
+                                "authorName": "Mona Lisa <mona@example.test>",
+                                "authoredAt": "2026-11-01T09:00:00+00:00",
+                                "id": "4c3f9b1a6d2e8f7051c9a3b2d4e6f8091a2b3c4d",
+                                "parents": [
+                                    "0f1e2d3c4b5a69788796a5b4c3d2e1f00f1e2d3c"
+                                ],
+                                "shortId": "4c3f9b1",
+                                "subject": "Add the thing"
+                            }
+                        ]
+                    },
+                    "ms": 1
+                },
+                "checks": {
+                    "outcome": "ok",
+                    "value": [
+                        {
+                            "completedAt": "2026-11-01T09:05:00+00:00",
+                            "id": "build",
+                            "name": "Build",
+                            "startedAt": "2026-11-01T09:01:00+00:00",
+                            "state": "passed",
+                            "webUrl": "https://ci.example.test/build/1"
+                        },
+                        {
+                            "completedAt": "2026-11-01T09:02:00+00:00",
+                            "id": "lint",
+                            "name": "Lint",
+                            "startedAt": "2026-11-01T09:01:00+00:00",
+                            "state": "failed",
+                            "webUrl": "https://ci.example.test/lint/1"
+                        }
+                    ],
+                    "ms": 1
+                },
+                "reviews-walk": {
+                    "outcome": "ok",
+                    "value": {
+                        "items": [
+                            {
+                                "author": "Mona Lisa",
+                                "id": "1",
+                                "number": 1,
+                                "sourceBranch": "feature-1",
+                                "state": "open",
+                                "targetBranch": "main",
+                                "title": "PR 1",
+                                "webUrl": "https://bitbucket.example.test/team/app/pull-requests/1"
+                            },
+                            {
+                                "author": "Hubot",
+                                "id": "2",
+                                "number": 2,
+                                "sourceBranch": "feature-2",
+                                "state": "open",
+                                "targetBranch": "main",
+                                "title": "PR 2",
+                                "webUrl": "https://bitbucket.example.test/team/app/pull-requests/2"
+                            },
+                            {
+                                "author": "Mona Lisa",
+                                "id": "3",
+                                "number": 3,
+                                "sourceBranch": "feature-3",
+                                "state": "open",
+                                "targetBranch": "main",
+                                "title": "PR 3",
+                                "webUrl": "https://bitbucket.example.test/team/app/pull-requests/3"
+                            },
+                            {
+                                "author": "Mona Lisa",
+                                "id": "4",
+                                "number": 4,
+                                "sourceBranch": "feature-4",
+                                "state": "open",
+                                "targetBranch": "release",
+                                "title": "PR 4",
+                                "webUrl": "https://bitbucket.example.test/team/app/pull-requests/4"
+                            },
+                            {
+                                "author": "Hubot",
+                                "id": "5",
+                                "number": 5,
+                                "sourceBranch": "feature-5",
+                                "state": "open",
+                                "targetBranch": "main",
+                                "title": "PR 5",
+                                "webUrl": "https://bitbucket.example.test/team/app/pull-requests/5"
+                            },
+                            {
+                                "author": "Mona Lisa",
+                                "id": "6",
+                                "number": 6,
+                                "sourceBranch": "feature-6",
+                                "state": "open",
+                                "targetBranch": "main",
+                                "title": "PR 6",
+                                "webUrl": "https://bitbucket.example.test/team/app/pull-requests/6"
+                            }
+                        ],
+                        "pages": [
+                            {
+                                "count": 2,
+                                "nextCursor": "2"
+                            },
+                            {
+                                "count": 2,
+                                "nextCursor": "3"
+                            },
+                            {
+                                "count": 2
+                            }
+                        ]
+                    },
+                    "ms": 7
+                },
+                "error-401": {
+                    "outcome": "error",
+                    "error": {
+                        "code": null,
+                        "status": null,
+                        "class": "Error",
+                        "message": "Bitbucket API request failed (401)."
+                    },
+                    "ms": 1
+                },
+                "error-403": {
+                    "outcome": "error",
+                    "error": {
+                        "code": null,
+                        "status": null,
+                        "class": "Error",
+                        "message": "Bitbucket API request failed (403)."
+                    },
+                    "ms": 1
+                },
+                "error-404": {
+                    "outcome": "error",
+                    "error": {
+                        "code": null,
+                        "status": null,
+                        "class": "Error",
+                        "message": "Bitbucket API request failed (404)."
+                    },
+                    "ms": 1
+                },
+                "error-422": {
+                    "outcome": "error",
+                    "error": {
+                        "code": null,
+                        "status": null,
+                        "class": "Error",
+                        "message": "Bitbucket API request failed (422)."
+                    },
+                    "ms": 1
+                },
+                "rate-limit-long": {
+                    "outcome": "error",
+                    "error": {
+                        "code": null,
+                        "status": null,
+                        "class": "Error",
+                        "message": "Bitbucket API request failed (429)."
+                    },
+                    "ms": 1
+                },
+                "get-503-once": {
+                    "outcome": "error",
+                    "error": {
+                        "code": null,
+                        "status": null,
+                        "class": "Error",
+                        "message": "Bitbucket API request failed (503)."
+                    },
+                    "ms": 1
+                },
+                "post-502": {
+                    "outcome": "error",
+                    "error": {
+                        "code": null,
+                        "status": null,
+                        "class": "Error",
+                        "message": "Bitbucket API request failed (502)."
+                    },
+                    "ms": 1
+                },
+                "baseurl-trailing-slashes": {
+                    "outcome": "error",
+                    "error": {
+                        "code": null,
+                        "status": null,
+                        "class": "Error",
+                        "message": "Bitbucket API request failed (404)."
+                    },
+                    "ms": 1
+                },
+                "baseurl-slash-run": {
+                    "outcome": "error",
+                    "error": {
+                        "code": null,
+                        "status": null,
+                        "class": "Error",
+                        "message": "Bitbucket API request failed (404)."
+                    },
+                    "ms": 1
+                }
+            },
+            "errors": []
+        },
+        "php": {
+            "twin": "php",
+            "provider": "bitbucket",
+            "versions": {
+                "particle-academy/fancy-git-bitbucket": "dev-main",
+                "particle-academy/fancy-git": "v0.4.1"
+            },
+            "results": {
+                "identify-cloud": {
+                    "outcome": "ok",
+                    "value": {
+                        "name": "app",
+                        "owner": "team",
+                        "provider": "bitbucket"
+                    },
+                    "ms": 12
+                },
+                "repository": {
+                    "outcome": "ok",
+                    "value": {
+                        "defaultBranch": "main",
+                        "description": "The lab's fake repository",
+                        "id": "{8a1b2c3d-0000-4000-8000-00000000b17b}",
+                        "name": "app",
+                        "owner": "team",
+                        "private": true,
+                        "provider": "bitbucket",
+                        "webUrl": "https://bitbucket.example.test/team/app"
+                    },
+                    "ms": 18
+                },
+                "get-review": {
+                    "outcome": "ok",
+                    "value": {
+                        "author": "Mona Lisa",
+                        "body": "What it does.",
+                        "createdAt": "2026-11-01T10:00:00+00:00",
+                        "id": "7",
+                        "number": 7,
+                        "sourceBranch": "feature-x",
+                        "state": "open",
+                        "targetBranch": "main",
+                        "title": "Add the thing",
+                        "updatedAt": "2026-11-02T10:00:00+00:00",
+                        "webUrl": "https://bitbucket.example.test/team/app/pull-requests/7"
+                    },
+                    "ms": 4
+                },
+                "create-review": {
+                    "outcome": "ok",
+                    "value": {
+                        "author": "Mona Lisa",
+                        "id": "7",
+                        "number": 7,
+                        "sourceBranch": "feature-x",
+                        "state": "open",
+                        "targetBranch": "main",
+                        "title": "Add the thing",
+                        "webUrl": "https://bitbucket.example.test/team/app/pull-requests/7"
+                    },
+                    "ms": 4
+                },
+                "compare": {
+                    "outcome": "ok",
+                    "value": {
+                        "aheadBy": 1,
+                        "behindBy": 0,
+                        "commits": [
+                            {
+                                "authorEmail": "",
+                                "authorName": "Mona Lisa <mona@example.test>",
+                                "authoredAt": "2026-11-01T09:00:00+00:00",
+                                "id": "4c3f9b1a6d2e8f7051c9a3b2d4e6f8091a2b3c4d",
+                                "parents": [
+                                    "0f1e2d3c4b5a69788796a5b4c3d2e1f00f1e2d3c"
+                                ],
+                                "shortId": "4c3f9b1",
+                                "subject": "Add the thing"
+                            }
+                        ]
+                    },
+                    "ms": 4
+                },
+                "checks": {
+                    "outcome": "ok",
+                    "value": [
+                        {
+                            "completedAt": "2026-11-01T09:05:00+00:00",
+                            "id": "build",
+                            "name": "Build",
+                            "startedAt": "2026-11-01T09:01:00+00:00",
+                            "state": "passed",
+                            "webUrl": "https://ci.example.test/build/1"
+                        },
+                        {
+                            "completedAt": "2026-11-01T09:02:00+00:00",
+                            "id": "lint",
+                            "name": "Lint",
+                            "startedAt": "2026-11-01T09:01:00+00:00",
+                            "state": "failed",
+                            "webUrl": "https://ci.example.test/lint/1"
+                        }
+                    ],
+                    "ms": 5
+                },
+                "reviews-walk": {
+                    "outcome": "ok",
+                    "value": {
+                        "items": [
+                            {
+                                "author": "Mona Lisa",
+                                "id": "1",
+                                "number": 1,
+                                "sourceBranch": "feature-1",
+                                "state": "open",
+                                "targetBranch": "main",
+                                "title": "PR 1",
+                                "webUrl": "https://bitbucket.example.test/team/app/pull-requests/1"
+                            },
+                            {
+                                "author": "Hubot",
+                                "id": "2",
+                                "number": 2,
+                                "sourceBranch": "feature-2",
+                                "state": "open",
+                                "targetBranch": "main",
+                                "title": "PR 2",
+                                "webUrl": "https://bitbucket.example.test/team/app/pull-requests/2"
+                            }
+                        ],
+                        "pages": [
+                            {
+                                "count": 2,
+                                "nextCursor": "state=OPEN&page=2&pagelen=2"
+                            },
+                            {
+                                "count": 0
+                            }
+                        ]
+                    },
+                    "ms": 4
+                },
+                "error-401": {
+                    "outcome": "error",
+                    "error": {
+                        "code": null,
+                        "status": null,
+                        "class": "GuzzleHttp\\Exception\\ClientException",
+                        "message": "Client error: `GET https://127.0.0.1:53043/2.0/repositories/team/app` resulted in a `401 Unauthorized` response:\n{\"type\":\"error\",\"error\":{\"message\":\"Unauthorized\"}}\n"
+                    },
+                    "ms": 7
+                },
+                "error-403": {
+                    "outcome": "error",
+                    "error": {
+                        "code": null,
+                        "status": null,
+                        "class": "GuzzleHttp\\Exception\\ClientException",
+                        "message": "Client error: `GET https://127.0.0.1:53043/2.0/repositories/team/app` resulted in a `403 Forbidden` response:\n{\"type\":\"error\",\"error\":{\"message\":\"Your credentials lack one or more required privilege scopes.\"}}\n"
+                    },
+                    "ms": 4
+                },
+                "error-404": {
+                    "outcome": "error",
+                    "error": {
+                        "code": null,
+                        "status": null,
+                        "class": "GuzzleHttp\\Exception\\ClientException",
+                        "message": "Client error: `GET https://127.0.0.1:53043/2.0/repositories/team/app/pullrequests/999` resulted in a `404 Not Found` response:\n{\"type\":\"error\",\"error\":{\"message\":\"Not found\"}}\n"
+                    },
+                    "ms": 4
+                },
+                "error-422": {
+                    "outcome": "error",
+                    "error": {
+                        "code": null,
+                        "status": null,
+                        "class": "GuzzleHttp\\Exception\\ClientException",
+                        "message": "Client error: `POST https://127.0.0.1:53043/2.0/repositories/team/app/pullrequests` resulted in a `422 Unprocessable Entity` response:\n{\"type\":\"error\",\"error\":{\"message\":\"There are no changes to be pulled\",\"fields\":{\"source\":[\"There are no changes to be p (truncated...)\n"
+                    },
+                    "ms": 4
+                },
+                "rate-limit-long": {
+                    "outcome": "error",
+                    "error": {
+                        "code": null,
+                        "status": null,
+                        "class": "GuzzleHttp\\Exception\\ClientException",
+                        "message": "Client error: `GET https://127.0.0.1:53043/2.0/repositories/team/app` resulted in a `429 Too Many Requests` response:\n{\"type\":\"error\",\"error\":{\"message\":\"Rate limit for this resource has been exceeded\"}}\n"
+                    },
+                    "ms": 4
+                },
+                "get-503-once": {
+                    "outcome": "error",
+                    "error": {
+                        "code": null,
+                        "status": null,
+                        "class": "GuzzleHttp\\Exception\\ServerException",
+                        "message": "Server error: `GET https://127.0.0.1:53043/2.0/repositories/team/app` resulted in a `503 Service Unavailable` response:\n{\"type\":\"error\",\"error\":{\"message\":\"Service Unavailable\"}}\n"
+                    },
+                    "ms": 4
+                },
+                "post-502": {
+                    "outcome": "error",
+                    "error": {
+                        "code": null,
+                        "status": null,
+                        "class": "GuzzleHttp\\Exception\\ServerException",
+                        "message": "Server error: `POST https://127.0.0.1:53043/2.0/repositories/team/app/pullrequests` resulted in a `502 Bad Gateway` response:\n{\"type\":\"error\",\"error\":{\"message\":\"Bad Gateway\"}}\n"
+                    },
+                    "ms": 4
+                },
+                "baseurl-trailing-slashes": {
+                    "outcome": "ok",
+                    "value": {
+                        "defaultBranch": "main",
+                        "description": "The lab's fake repository",
+                        "id": "{8a1b2c3d-0000-4000-8000-00000000b17b}",
+                        "name": "app",
+                        "owner": "team",
+                        "private": true,
+                        "provider": "bitbucket",
+                        "webUrl": "https://bitbucket.example.test/team/app"
+                    },
+                    "ms": 4
+                },
+                "baseurl-slash-run": {
+                    "outcome": "error",
+                    "error": {
+                        "code": null,
+                        "status": null,
+                        "class": "GuzzleHttp\\Exception\\ClientException",
+                        "message": "Client error: `GET https://127.0.0.1:53043//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////"
+                    },
+                    "ms": 5
+                }
+            },
+            "errors": []
+        }
+    },
+    "requests": [
+        {
+            "kind": "request",
+            "twin": "js",
+            "provider": "bitbucket",
+            "scenario": "repository",
+            "method": "GET",
+            "path": "/2.0/repositories/team/app",
+            "query": [],
+            "path_bytes": 26,
+            "auth": "authorization",
+            "body_bytes": 0,
+            "outside": false,
+            "route": 0,
+            "status": 200
+        },
+        {
+            "kind": "request",
+            "twin": "js",
+            "provider": "bitbucket",
+            "scenario": "get-review",
+            "method": "GET",
+            "path": "/2.0/repositories/team/app/pullrequests/7",
+            "query": [],
+            "path_bytes": 41,
+            "auth": "authorization",
+            "body_bytes": 0,
+            "outside": false,
+            "route": 0,
+            "status": 200
+        },
+        {
+            "kind": "request",
+            "twin": "js",
+            "provider": "bitbucket",
+            "scenario": "create-review",
+            "method": "POST",
+            "path": "/2.0/repositories/team/app/pullrequests",
+            "query": [],
+            "path_bytes": 39,
+            "auth": "authorization",
+            "body_bytes": 137,
+            "outside": false,
+            "route": 0,
+            "status": 201
+        },
+        {
+            "kind": "request",
+            "twin": "js",
+            "provider": "bitbucket",
+            "scenario": "compare",
+            "method": "GET",
+            "path": "/2.0/repositories/team/app/commits/feature-x",
+            "query": {
+                "exclude": "main"
+            },
+            "path_bytes": 44,
+            "auth": "authorization",
+            "body_bytes": 0,
+            "outside": false,
+            "route": 0,
+            "status": 200
+        },
+        {
+            "kind": "request",
+            "twin": "js",
+            "provider": "bitbucket",
+            "scenario": "checks",
+            "method": "GET",
+            "path": "/2.0/repositories/team/app/commit/4c3f9b1a6d2e8f7051c9a3b2d4e6f8091a2b3c4d/statuses",
+            "query": [],
+            "path_bytes": 83,
+            "auth": "authorization",
+            "body_bytes": 0,
+            "outside": false,
+            "route": 0,
+            "status": 200
+        },
+        {
+            "kind": "request",
+            "twin": "js",
+            "provider": "bitbucket",
+            "scenario": "reviews-walk",
+            "method": "GET",
+            "path": "/2.0/repositories/team/app/pullrequests",
+            "query": {
+                "state": "OPEN",
+                "page": "1",
+                "pagelen": "2"
+            },
+            "path_bytes": 39,
+            "auth": "authorization",
+            "body_bytes": 0,
+            "outside": false,
+            "route": 0,
+            "status": 200
+        },
+        {
+            "kind": "request",
+            "twin": "js",
+            "provider": "bitbucket",
+            "scenario": "reviews-walk",
+            "method": "GET",
+            "path": "/2.0/repositories/team/app/pullrequests",
+            "query": {
+                "state": "OPEN",
+                "page": "2",
+                "pagelen": "2"
+            },
+            "path_bytes": 39,
+            "auth": "authorization",
+            "body_bytes": 0,
+            "outside": false,
+            "route": 1,
+            "status": 200
+        },
+        {
+            "kind": "request",
+            "twin": "js",
+            "provider": "bitbucket",
+            "scenario": "reviews-walk",
+            "method": "GET",
+            "path": "/2.0/repositories/team/app/pullrequests",
+            "query": {
+                "state": "OPEN",
+                "page": "3",
+                "pagelen": "2"
+            },
+            "path_bytes": 39,
+            "auth": "authorization",
+            "body_bytes": 0,
+            "outside": false,
+            "route": 2,
+            "status": 200
+        },
+        {
+            "kind": "request",
+            "twin": "js",
+            "provider": "bitbucket",
+            "scenario": "error-401",
+            "method": "GET",
+            "path": "/2.0/repositories/team/app",
+            "query": [],
+            "path_bytes": 26,
+            "auth": "authorization",
+            "body_bytes": 0,
+            "outside": false,
+            "route": 0,
+            "status": 401
+        },
+        {
+            "kind": "request",
+            "twin": "js",
+            "provider": "bitbucket",
+            "scenario": "error-403",
+            "method": "GET",
+            "path": "/2.0/repositories/team/app",
+            "query": [],
+            "path_bytes": 26,
+            "auth": "authorization",
+            "body_bytes": 0,
+            "outside": false,
+            "route": 0,
+            "status": 403
+        },
+        {
+            "kind": "request",
+            "twin": "js",
+            "provider": "bitbucket",
+            "scenario": "error-404",
+            "method": "GET",
+            "path": "/2.0/repositories/team/app/pullrequests/999",
+            "query": [],
+            "path_bytes": 43,
+            "auth": "authorization",
+            "body_bytes": 0,
+            "outside": false,
+            "route": 0,
+            "status": 404
+        },
+        {
+            "kind": "request",
+            "twin": "js",
+            "provider": "bitbucket",
+            "scenario": "error-422",
+            "method": "POST",
+            "path": "/2.0/repositories/team/app/pullrequests",
+            "query": [],
+            "path_bytes": 39,
+            "auth": "authorization",
+            "body_bytes": 107,
+            "outside": false,
+            "route": 0,
+            "status": 422
+        },
+        {
+            "kind": "request",
+            "twin": "js",
+            "provider": "bitbucket",
+            "scenario": "rate-limit-long",
+            "method": "GET",
+            "path": "/2.0/repositories/team/app",
+            "query": [],
+            "path_bytes": 26,
+            "auth": "authorization",
+            "body_bytes": 0,
+            "outside": false,
+            "route": 0,
+            "status": 429
+        },
+        {
+            "kind": "request",
+            "twin": "js",
+            "provider": "bitbucket",
+            "scenario": "get-503-once",
+            "method": "GET",
+            "path": "/2.0/repositories/team/app",
+            "query": [],
+            "path_bytes": 26,
+            "auth": "authorization",
+            "body_bytes": 0,
+            "outside": false,
+            "route": 0,
+            "status": 503
+        },
+        {
+            "kind": "request",
+            "twin": "js",
+            "provider": "bitbucket",
+            "scenario": "post-502",
+            "method": "POST",
+            "path": "/2.0/repositories/team/app/pullrequests",
+            "query": [],
+            "path_bytes": 39,
+            "auth": "authorization",
+            "body_bytes": 137,
+            "outside": false,
+            "route": 0,
+            "status": 502
+        },
+        {
+            "kind": "request",
+            "twin": "js",
+            "provider": "bitbucket",
+            "scenario": "baseurl-trailing-slashes",
+            "method": "GET",
+            "path": "/2.0////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////",
+            "query": [],
+            "path_bytes": 100025,
+            "auth": "authorization",
+            "body_bytes": 0,
+            "outside": false,
+            "route": null,
+            "status": 404
+        },
+        {
+            "kind": "request",
+            "twin": "js",
+            "provider": "bitbucket",
+            "scenario": "baseurl-slash-run",
+            "method": "GET",
+            "path": "/repositories/team/app",
+            "query": [],
+            "path_bytes": 22,
+            "auth": "authorization",
+            "body_bytes": 0,
+            "outside": true,
+            "route": null,
+            "status": 404
+        },
+        {
+            "kind": "request",
+            "twin": "php",
+            "provider": "bitbucket",
+            "scenario": "repository",
+            "method": "GET",
+            "path": "/2.0/repositories/team/app",
+            "query": [],
+            "path_bytes": 26,
+            "auth": "authorization",
+            "body_bytes": 0,
+            "outside": false,
+            "route": 0,
+            "status": 200
+        },
+        {
+            "kind": "request",
+            "twin": "php",
+            "provider": "bitbucket",
+            "scenario": "get-review",
+            "method": "GET",
+            "path": "/2.0/repositories/team/app/pullrequests/7",
+            "query": [],
+            "path_bytes": 41,
+            "auth": "authorization",
+            "body_bytes": 0,
+            "outside": false,
+            "route": 0,
+            "status": 200
+        },
+        {
+            "kind": "request",
+            "twin": "php",
+            "provider": "bitbucket",
+            "scenario": "create-review",
+            "method": "POST",
+            "path": "/2.0/repositories/team/app/pullrequests",
+            "query": [],
+            "path_bytes": 39,
+            "auth": "authorization",
+            "body_bytes": 137,
+            "outside": false,
+            "route": 0,
+            "status": 201
+        },
+        {
+            "kind": "request",
+            "twin": "php",
+            "provider": "bitbucket",
+            "scenario": "compare",
+            "method": "GET",
+            "path": "/2.0/repositories/team/app/commits/feature-x",
+            "query": {
+                "exclude": "main"
+            },
+            "path_bytes": 44,
+            "auth": "authorization",
+            "body_bytes": 0,
+            "outside": false,
+            "route": 0,
+            "status": 200
+        },
+        {
+            "kind": "request",
+            "twin": "php",
+            "provider": "bitbucket",
+            "scenario": "checks",
+            "method": "GET",
+            "path": "/2.0/repositories/team/app/commit/4c3f9b1a6d2e8f7051c9a3b2d4e6f8091a2b3c4d/statuses",
+            "query": [],
+            "path_bytes": 83,
+            "auth": "authorization",
+            "body_bytes": 0,
+            "outside": false,
+            "route": 0,
+            "status": 200
+        },
+        {
+            "kind": "request",
+            "twin": "php",
+            "provider": "bitbucket",
+            "scenario": "reviews-walk",
+            "method": "GET",
+            "path": "/2.0/repositories/team/app/pullrequests",
+            "query": {
+                "state": "OPEN",
+                "page": "1",
+                "pagelen": "2"
+            },
+            "path_bytes": 39,
+            "auth": "authorization",
+            "body_bytes": 0,
+            "outside": false,
+            "route": 0,
+            "status": 200
+        },
+        {
+            "kind": "request",
+            "twin": "php",
+            "provider": "bitbucket",
+            "scenario": "reviews-walk",
+            "method": "GET",
+            "path": "/2.0/repositories/team/app/pullrequests",
+            "query": {
+                "state": "OPEN",
+                "page": "state=OPEN&page=2&pagelen=2",
+                "pagelen": "2"
+            },
+            "path_bytes": 39,
+            "auth": "authorization",
+            "body_bytes": 0,
+            "outside": false,
+            "route": 3,
+            "status": 200
+        },
+        {
+            "kind": "request",
+            "twin": "php",
+            "provider": "bitbucket",
+            "scenario": "error-401",
+            "method": "GET",
+            "path": "/2.0/repositories/team/app",
+            "query": [],
+            "path_bytes": 26,
+            "auth": "authorization",
+            "body_bytes": 0,
+            "outside": false,
+            "route": 0,
+            "status": 401
+        },
+        {
+            "kind": "request",
+            "twin": "php",
+            "provider": "bitbucket",
+            "scenario": "error-403",
+            "method": "GET",
+            "path": "/2.0/repositories/team/app",
+            "query": [],
+            "path_bytes": 26,
+            "auth": "authorization",
+            "body_bytes": 0,
+            "outside": false,
+            "route": 0,
+            "status": 403
+        },
+        {
+            "kind": "request",
+            "twin": "php",
+            "provider": "bitbucket",
+            "scenario": "error-404",
+            "method": "GET",
+            "path": "/2.0/repositories/team/app/pullrequests/999",
+            "query": [],
+            "path_bytes": 43,
+            "auth": "authorization",
+            "body_bytes": 0,
+            "outside": false,
+            "route": 0,
+            "status": 404
+        },
+        {
+            "kind": "request",
+            "twin": "php",
+            "provider": "bitbucket",
+            "scenario": "error-422",
+            "method": "POST",
+            "path": "/2.0/repositories/team/app/pullrequests",
+            "query": [],
+            "path_bytes": 39,
+            "auth": "authorization",
+            "body_bytes": 126,
+            "outside": false,
+            "route": 0,
+            "status": 422
+        },
+        {
+            "kind": "request",
+            "twin": "php",
+            "provider": "bitbucket",
+            "scenario": "rate-limit-long",
+            "method": "GET",
+            "path": "/2.0/repositories/team/app",
+            "query": [],
+            "path_bytes": 26,
+            "auth": "authorization",
+            "body_bytes": 0,
+            "outside": false,
+            "route": 0,
+            "status": 429
+        },
+        {
+            "kind": "request",
+            "twin": "php",
+            "provider": "bitbucket",
+            "scenario": "get-503-once",
+            "method": "GET",
+            "path": "/2.0/repositories/team/app",
+            "query": [],
+            "path_bytes": 26,
+            "auth": "authorization",
+            "body_bytes": 0,
+            "outside": false,
+            "route": 0,
+            "status": 503
+        },
+        {
+            "kind": "request",
+            "twin": "php",
+            "provider": "bitbucket",
+            "scenario": "post-502",
+            "method": "POST",
+            "path": "/2.0/repositories/team/app/pullrequests",
+            "query": [],
+            "path_bytes": 39,
+            "auth": "authorization",
+            "body_bytes": 137,
+            "outside": false,
+            "route": 0,
+            "status": 502
+        },
+        {
+            "kind": "request",
+            "twin": "php",
+            "provider": "bitbucket",
+            "scenario": "baseurl-trailing-slashes",
+            "method": "GET",
+            "path": "/2.0/repositories/team/app",
+            "query": [],
+            "path_bytes": 26,
+            "auth": "authorization",
+            "body_bytes": 0,
+            "outside": false,
+            "route": 0,
+            "status": 200
+        },
+        {
+            "kind": "request",
+            "twin": "php",
+            "provider": "bitbucket",
+            "scenario": "baseurl-slash-run",
+            "method": "GET",
+            "path": "/repositories/team/app",
+            "query": [],
+            "path_bytes": 22,
+            "auth": "authorization",
+            "body_bytes": 0,
+            "outside": true,
+            "route": null,
+            "status": 404
+        }
+    ],
+    "errors": []
+}

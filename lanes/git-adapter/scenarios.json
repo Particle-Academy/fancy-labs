@@ -1,0 +1,504 @@
+{
+ "about": "The git-adapter benchmark's scenarios (App\\Lab\\GitAdapter). Each provider's twins (TypeScript and PHP) are driven through the same scenarios against the lab's own fake provider server (lanes/git-adapter/fake-provider.mjs), which answers each scenario from its `routes` only. Every `expect` is written by hand from the provider's REST shape and the fancy-git contract (fancy-git-js src/types.ts, fancy-git-php src/Provider), never captured from an adapter. Placeholders: {origin} is the fake server's https origin, {base} the base URL the twins are given, {api} the API root under it. A value {\"repeat\": s, \"count\": n} is s repeated n times; a list of parts is concatenated. Committed, read by the runner, the server and both drivers; never written by a run.",
+ "version": 2,
+ "bound_ms": 1500,
+ "max_walk_pages": 6,
+ "token": "lab-fake-token-not-a-credential-0000",
+ "error_codes": {
+  "401": "auth",
+  "403": "auth",
+  "404": "not_found",
+  "422": "invalid_argument",
+  "429": "rate_limited",
+  "5xx": "unknown"
+ },
+ "error_codes_note": "Default bare-status responses. Provider-specific rate-limit evidence overrides the bare 403 classification in the explicit scenarios below.",
+ "providers": {
+  "github": {
+   "label": "GitHub Enterprise Server (an Octokit-style /api/v3 base URL)",
+   "base_path": "/api/v3",
+   "api_prefix": "/api/v3",
+   "ref": {"provider": "github", "owner": "octo", "name": "app", "baseUrl": "{base}"},
+   "scenarios": [
+    {
+     "id": "identify-ghes", "check": "base-url-routing", "op": "identify",
+     "args": {"remote": {"name": "origin", "fetchUrl": "git@127.0.0.1:octo/app.git"}},
+     "routes": [],
+     "expect": {"result": {"provider": "github", "owner": "octo", "name": "app", "baseUrl": "{base}"}, "requests": {}}
+    },
+    {
+     "id": "repository", "check": "verdicts", "op": "repository",
+     "routes": [{"method": "GET", "path": "/repos/octo/app", "status": 200, "body": {"$ref": "repo"}}],
+     "expect": {"result": {"$ref": "repository"}, "requests": {"GET": 1}}
+    },
+    {
+     "id": "get-review", "check": "verdicts", "op": "getReview", "args": {"number": 7},
+     "routes": [{"method": "GET", "path": "/repos/octo/app/pulls/7", "status": 200, "body": {"$ref": "pr7"}}],
+     "expect": {"result": {"id": "1007", "number": 7, "title": "Add the thing", "state": "open", "webUrl": "https://ghes.example.test/octo/app/pull/7", "sourceBranch": "feature-x", "targetBranch": "main", "author": "mona", "body": "What it does.", "mergeable": true, "createdAt": "2026-11-01T10:00:00Z", "updatedAt": "2026-11-02T10:00:00Z"}, "requests": {"GET": 1}}
+    },
+    {
+     "id": "create-review", "check": "verdicts", "op": "createReview",
+     "args": {"input": {"title": "Add the thing", "body": "What it does.", "sourceBranch": "feature-x", "targetBranch": "main", "draft": false}},
+     "routes": [{"method": "POST", "path": "/repos/octo/app/pulls", "status": 201, "body": {"$ref": "pr7"}}],
+     "expect": {"result": {"id": "1007", "number": 7, "title": "Add the thing", "state": "open", "webUrl": "https://ghes.example.test/octo/app/pull/7", "sourceBranch": "feature-x", "targetBranch": "main", "author": "mona"}, "requests": {"POST": 1}}
+    },
+    {
+     "id": "compare", "check": "verdicts", "op": "compare", "args": {"base": "main", "head": "feature-x"},
+     "routes": [{"method": "GET", "path": "/repos/octo/app/compare/main...feature-x", "status": 200, "body": {"ahead_by": 1, "behind_by": 0, "html_url": "https://ghes.example.test/octo/app/compare/main...feature-x", "commits": [{"sha": "4c3f9b1a6d2e8f7051c9a3b2d4e6f8091a2b3c4d", "parents": [{"sha": "0f1e2d3c4b5a69788796a5b4c3d2e1f00f1e2d3c"}], "author": {"login": "mona"}, "commit": {"author": {"name": "Mona Lisa", "email": "mona@example.test", "date": "2026-11-01T09:00:00Z"}, "message": "Add the thing\n\nThe longer story."}}]}}],
+     "expect": {"result": {"aheadBy": 1, "behindBy": 0, "patchUrl": "https://ghes.example.test/octo/app/compare/main...feature-x.diff", "commits": [{"id": "4c3f9b1a6d2e8f7051c9a3b2d4e6f8091a2b3c4d", "shortId": "4c3f9b1", "parents": ["0f1e2d3c4b5a69788796a5b4c3d2e1f00f1e2d3c"], "authorName": "Mona Lisa", "authorEmail": "mona@example.test", "authoredAt": "2026-11-01T09:00:00Z", "subject": "Add the thing"}]}, "requests": {"GET": 1}}
+    },
+    {
+     "id": "checks", "check": "verdicts", "op": "checks", "args": {"revision": "4c3f9b1a6d2e8f7051c9a3b2d4e6f8091a2b3c4d"},
+     "why": "A GitHub commit carries both check runs and commit statuses; a check summary that drops either one reports a red commit as green.",
+     "routes": [
+      {"method": "GET", "path": "/repos/octo/app/commits/4c3f9b1a6d2e8f7051c9a3b2d4e6f8091a2b3c4d/check-runs", "status": 200, "body": {"total_count": 1, "check_runs": [{"id": 11, "name": "build", "status": "completed", "conclusion": "success", "html_url": "https://ghes.example.test/octo/app/runs/11", "started_at": "2026-11-01T09:01:00Z", "completed_at": "2026-11-01T09:05:00Z"}]}},
+      {"method": "GET", "path": "/repos/octo/app/commits/4c3f9b1a6d2e8f7051c9a3b2d4e6f8091a2b3c4d/status", "status": 200, "body": {"state": "failure", "statuses": [{"id": 21, "context": "ci/lint", "state": "failure", "target_url": "https://ci.example.test/lint/21"}]}}
+     ],
+     "expect": {"result": [
+      {"id": "11", "name": "build", "state": "passed", "webUrl": "https://ghes.example.test/octo/app/runs/11", "startedAt": "2026-11-01T09:01:00Z", "completedAt": "2026-11-01T09:05:00Z"},
+      {"id": "21", "name": "ci/lint", "state": "failed", "webUrl": "https://ci.example.test/lint/21"}
+     ]}
+    },
+    {
+     "id": "create-issue", "check": "verdicts", "op": "createIssue",
+     "args": {"input": {"title": "It broke", "body": "Steps.", "labels": ["bug"], "assignees": ["hubot"]}},
+     "routes": [{"method": "POST", "path": "/repos/octo/app/issues", "status": 201, "body": {"$ref": "issue11"}}],
+     "expect": {"result": {"$ref": "issue11-mapped"}, "requests": {"POST": 1}}
+    },
+    {
+     "id": "reviews-walk", "check": "pagination-completeness", "op": "walkReviews", "args": {"limit": 2},
+     "why": "Three pages by Link header; the third is EXACTLY full and its Link has no rel=next, so a client that guesses from the page length asks for a fourth page that does not exist.",
+     "routes": [
+      {"method": "GET", "path": "/repos/octo/app/pulls", "query": {"page": "1"}, "status": 200, "headers": {"link": "<{api}/repos/octo/app/pulls?state=all&page=2&per_page=2>; rel=\"next\", <{api}/repos/octo/app/pulls?state=all&page=3&per_page=2>; rel=\"last\""}, "body": [{"$ref": "pr1"}, {"$ref": "pr2"}]},
+      {"method": "GET", "path": "/repos/octo/app/pulls", "query": {"page": "2"}, "status": 200, "headers": {"link": "<{api}/repos/octo/app/pulls?state=all&page=1&per_page=2>; rel=\"prev\", <{api}/repos/octo/app/pulls?state=all&page=3&per_page=2>; rel=\"next\", <{api}/repos/octo/app/pulls?state=all&page=3&per_page=2>; rel=\"last\", <{api}/repos/octo/app/pulls?state=all&page=1&per_page=2>; rel=\"first\""}, "body": [{"$ref": "pr3"}, {"$ref": "pr4"}]},
+      {"method": "GET", "path": "/repos/octo/app/pulls", "query": {"page": "3"}, "status": 200, "headers": {"link": "<{api}/repos/octo/app/pulls?state=all&page=2&per_page=2>; rel=\"prev\", <{api}/repos/octo/app/pulls?state=all&page=1&per_page=2>; rel=\"first\""}, "body": [{"$ref": "pr5"}, {"$ref": "pr6"}]},
+      {"method": "GET", "path": "/repos/octo/app/pulls", "status": 200, "body": []}
+     ],
+     "expect": {"walk": {"pages": 3, "items": [{"$ref": "review1"}, {"$ref": "review2"}, {"$ref": "review3"}, {"$ref": "review4"}, {"$ref": "review5"}, {"$ref": "review6"}]}, "requests": {"GET": 3}}
+    },
+    {
+     "id": "issues-walk", "check": "pagination-completeness", "op": "walkIssues", "args": {"limit": 2},
+     "why": "GitHub's issues endpoint returns pull requests too. Page 1 is an issue and a pull request; the walk must follow the Link past it and return only the issues.",
+     "routes": [
+      {"method": "GET", "path": "/repos/octo/app/issues", "query": {"page": "1"}, "status": 200, "headers": {"link": "<{api}/repos/octo/app/issues?state=open&page=2&per_page=2>; rel=\"next\", <{api}/repos/octo/app/issues?state=open&page=2&per_page=2>; rel=\"last\""}, "body": [{"$ref": "issue11"}, {"$ref": "issue12pr"}]},
+      {"method": "GET", "path": "/repos/octo/app/issues", "query": {"page": "2"}, "status": 200, "headers": {"link": "<{api}/repos/octo/app/issues?state=open&page=1&per_page=2>; rel=\"prev\", <{api}/repos/octo/app/issues?state=open&page=1&per_page=2>; rel=\"first\""}, "body": [{"$ref": "issue13"}]},
+      {"method": "GET", "path": "/repos/octo/app/issues", "status": 200, "body": []}
+     ],
+     "expect": {"walk": {"pages": 2, "items": [{"$ref": "issue11-mapped"}, {"$ref": "issue13-mapped"}]}, "requests": {"GET": 2}}
+    },
+    {
+     "id": "link-100k", "check": "no-silent-truncation", "op": "walkReviews", "args": {"limit": 2}, "bounded": true,
+     "why": "A hostile 100,000-byte Link header (100,000 '<' and no '>'), the shape that made the old pattern quadratic. The page it arrives on is full, so there may be more: returning it as the last page is a truncated list that reads as complete.",
+     "routes": [
+      {"method": "GET", "path": "/repos/octo/app/pulls", "query": {"page": "1"}, "status": 200, "headers": {"link": {"repeat": "<", "count": 100000}}, "body": [{"$ref": "pr1"}, {"$ref": "pr2"}]},
+      {"method": "GET", "path": "/repos/octo/app/pulls", "status": 200, "body": [{"$ref": "pr3"}, {"$ref": "pr4"}]}
+     ],
+     "expect": {"error": {}}
+    },
+    {
+     "id": "link-over-cap", "check": "no-silent-truncation", "op": "walkReviews", "args": {"limit": 2}, "bounded": true,
+     "why": "A well-formed Link header with a rel=next, padded past the 8 KB parsing cap. A client that ignores an over-cap header ends the walk on page 1 with no error.",
+     "routes": [
+      {"method": "GET", "path": "/repos/octo/app/pulls", "query": {"page": "1"}, "status": 200, "headers": {"link": ["<{api}/repos/octo/app/pulls?state=all&page=2&per_page=2&pad=", {"repeat": "x", "count": 9000}, ">; rel=\"next\""]}, "body": [{"$ref": "pr1"}, {"$ref": "pr2"}]},
+      {"method": "GET", "path": "/repos/octo/app/pulls", "status": 200, "body": [{"$ref": "pr3"}, {"$ref": "pr4"}]}
+     ],
+     "expect": {"error": {}}
+    },
+    {
+     "id": "error-401", "check": "error-mapping", "op": "repository",
+     "routes": [{"method": "GET", "path": "/repos/octo/app", "status": 401, "body": {"message": "Bad credentials", "documentation_url": "https://docs.github.com/rest"}}],
+     "expect": {"error": {"code": "auth"}, "requests": {"GET": 1}}
+    },
+    {
+     "id": "error-403", "check": "error-mapping", "op": "repository",
+     "why": "A permissions 403 with quota left and no Retry-After: not a rate limit.",
+     "routes": [{"method": "GET", "path": "/repos/octo/app", "status": 403, "headers": {"x-ratelimit-limit": "5000", "x-ratelimit-remaining": "4999"}, "body": {"message": "Resource not accessible by integration"}}],
+     "expect": {"error": {"code": "auth"}, "requests": {"GET": 1}}
+    },
+    {
+     "id": "primary-rate-limit-403", "check": "error-mapping", "op": "repository", "bounded": true,
+     "why": "GitHub's primary limit is also a 403 with remaining quota zero. A reset well beyond the retry budget must surface immediately, not as auth and not after another GET.",
+     "routes": [{"method": "GET", "path": "/repos/octo/app", "status": 403, "headers": {"x-ratelimit-limit": "5000", "x-ratelimit-remaining": "0", "x-ratelimit-reset": "4102444800"}, "body": {"message": "API rate limit exceeded for this test account."}}],
+     "expect": {"error": {"code": "rate_limited"}, "requests": {"GET": 1}}
+    },
+    {
+     "id": "secondary-rate-limit-403", "check": "error-mapping", "op": "repository", "bounded": true,
+     "why": "GitHub's secondary limit can be a 403 while primary quota remains. Retry-After asks for two minutes, beyond the retry budget: surface rate_limited after one GET.",
+     "routes": [{"method": "GET", "path": "/repos/octo/app", "status": 403, "headers": {"x-ratelimit-remaining": "100", "retry-after": "120"}, "body": {"message": "You have exceeded a secondary rate limit."}}],
+     "expect": {"error": {"code": "rate_limited"}, "requests": {"GET": 1}}
+    },
+    {
+     "id": "error-404", "check": "error-mapping", "op": "getReview", "args": {"number": 999},
+     "routes": [{"method": "GET", "path": "/repos/octo/app/pulls/999", "status": 404, "body": {"message": "Not Found"}}],
+     "expect": {"error": {"code": "not_found"}, "requests": {"GET": 1}}
+    },
+    {
+     "id": "error-422", "check": "error-mapping", "op": "createReview",
+     "args": {"input": {"title": "Add the thing", "sourceBranch": "feature-x", "targetBranch": "main"}},
+     "routes": [{"method": "POST", "path": "/repos/octo/app/pulls", "status": 422, "body": {"message": "Validation Failed", "errors": [{"resource": "PullRequest", "code": "custom", "message": "A pull request already exists for octo:feature-x."}]}}],
+     "expect": {"error": {"code": "invalid_argument"}, "requests": {"POST": 1}}
+    },
+    {
+     "id": "rate-limit-long", "check": "retry-semantics", "op": "repository", "bounded": true,
+     "why": "A 429 asking for 120 seconds: longer than any client should sit and wait, so it is surfaced at once as rate_limited.",
+     "routes": [{"method": "GET", "path": "/repos/octo/app", "status": 429, "headers": {"retry-after": "120", "x-ratelimit-remaining": "0"}, "body": {"message": "API rate limit exceeded"}}],
+     "expect": {"error": {"code": "rate_limited"}, "requests": {"GET": 1}}
+    },
+    {
+     "id": "get-503-once", "check": "retry-semantics", "op": "repository",
+     "why": "A transient 503 on a GET. A GET is safe to repeat, so it is retried and the caller sees the repository.",
+     "routes": [
+      {"method": "GET", "path": "/repos/octo/app", "times": 1, "status": 503, "body": {"message": "Service Unavailable"}},
+      {"method": "GET", "path": "/repos/octo/app", "status": 200, "body": {"$ref": "repo"}}
+     ],
+     "expect": {"result": {"$ref": "repository"}, "requests": {"GET": 2}}
+    },
+    {
+     "id": "post-502", "check": "retry-semantics", "op": "createReview",
+     "args": {"input": {"title": "Add the thing", "body": "What it does.", "sourceBranch": "feature-x", "targetBranch": "main", "draft": false}},
+     "why": "A 502 on a POST can arrive after the host already created the pull request, so it is never replayed: a replay would open a second one (this server answers a replay with 201, as a real host would).",
+     "routes": [
+      {"method": "POST", "path": "/repos/octo/app/pulls", "times": 1, "status": 502, "body": {"message": "Bad Gateway"}},
+      {"method": "POST", "path": "/repos/octo/app/pulls", "status": 201, "body": {"$ref": "pr7"}}
+     ],
+     "expect": {"error": {}, "requests": {"POST": 1}}
+    },
+    {
+     "id": "baseurl-trailing-slashes", "check": "base-url-routing", "op": "repository", "bounded": true,
+     "base": ["{base}", {"repeat": "/", "count": 100000}],
+     "why": "The GHES base URL with 100,000 trailing slashes: they are stripped (in linear time) and the request reaches the API root.",
+     "routes": [{"method": "GET", "path": "/repos/octo/app", "status": 200, "body": {"$ref": "repo"}}],
+     "expect": {"result": {"$ref": "repository"}, "requests": {"GET": 1}}
+    },
+    {
+     "id": "baseurl-slash-run", "check": "redos-time-bounds", "op": "repository", "bounded": true,
+     "base": ["{origin}", {"repeat": "/", "count": 100000}, "x"],
+     "why": "100,000 slashes NOT at the end: the input that made a /\\/+$/ strip quadratic. The spec gives no single answer for so malformed a base URL, so only the time bound is judged and it is left out of parity.",
+     "parity": false,
+     "routes": [],
+     "expect": {"any": true}
+    }
+   ],
+   "data": {
+    "repo": {"id": 1296269, "name": "app", "full_name": "octo/app", "html_url": "https://ghes.example.test/octo/app", "default_branch": "main", "private": false, "description": "The lab's fake repository", "owner": {"login": "octo"}},
+    "repository": {"provider": "github", "owner": "octo", "name": "app", "id": "1296269", "webUrl": "https://ghes.example.test/octo/app", "defaultBranch": "main", "private": false, "description": "The lab's fake repository", "baseUrl": "{base}"},
+    "pr7": {"id": 1007, "number": 7, "title": "Add the thing", "state": "open", "draft": false, "merged": false, "mergeable": true, "body": "What it does.", "html_url": "https://ghes.example.test/octo/app/pull/7", "head": {"ref": "feature-x"}, "base": {"ref": "main"}, "user": {"login": "mona"}, "created_at": "2026-11-01T10:00:00Z", "updated_at": "2026-11-02T10:00:00Z"},
+    "pr1": {"id": 1001, "number": 1, "title": "PR 1", "state": "open", "draft": false, "html_url": "https://ghes.example.test/octo/app/pull/1", "head": {"ref": "feature-1"}, "base": {"ref": "main"}, "user": {"login": "mona"}},
+    "pr2": {"id": 1002, "number": 2, "title": "PR 2", "state": "open", "draft": true, "html_url": "https://ghes.example.test/octo/app/pull/2", "head": {"ref": "feature-2"}, "base": {"ref": "main"}, "user": {"login": "hubot"}},
+    "pr3": {"id": 1003, "number": 3, "title": "PR 3", "state": "closed", "draft": false, "html_url": "https://ghes.example.test/octo/app/pull/3", "head": {"ref": "feature-3"}, "base": {"ref": "main"}, "user": {"login": "mona"}},
+    "pr4": {"id": 1004, "number": 4, "title": "PR 4", "state": "open", "draft": false, "html_url": "https://ghes.example.test/octo/app/pull/4", "head": {"ref": "feature-4"}, "base": {"ref": "release"}, "user": {"login": "mona"}},
+    "pr5": {"id": 1005, "number": 5, "title": "PR 5", "state": "open", "draft": false, "html_url": "https://ghes.example.test/octo/app/pull/5", "head": {"ref": "feature-5"}, "base": {"ref": "main"}, "user": {"login": "hubot"}},
+    "pr6": {"id": 1006, "number": 6, "title": "PR 6", "state": "closed", "draft": false, "html_url": "https://ghes.example.test/octo/app/pull/6", "head": {"ref": "feature-6"}, "base": {"ref": "main"}, "user": {"login": "mona"}},
+    "review1": {"id": "1001", "number": 1, "title": "PR 1", "state": "open", "webUrl": "https://ghes.example.test/octo/app/pull/1", "sourceBranch": "feature-1", "targetBranch": "main", "author": "mona"},
+    "review2": {"id": "1002", "number": 2, "title": "PR 2", "state": "draft", "webUrl": "https://ghes.example.test/octo/app/pull/2", "sourceBranch": "feature-2", "targetBranch": "main", "author": "hubot"},
+    "review3": {"id": "1003", "number": 3, "title": "PR 3", "state": "closed", "webUrl": "https://ghes.example.test/octo/app/pull/3", "sourceBranch": "feature-3", "targetBranch": "main", "author": "mona"},
+    "review4": {"id": "1004", "number": 4, "title": "PR 4", "state": "open", "webUrl": "https://ghes.example.test/octo/app/pull/4", "sourceBranch": "feature-4", "targetBranch": "release", "author": "mona"},
+    "review5": {"id": "1005", "number": 5, "title": "PR 5", "state": "open", "webUrl": "https://ghes.example.test/octo/app/pull/5", "sourceBranch": "feature-5", "targetBranch": "main", "author": "hubot"},
+    "review6": {"id": "1006", "number": 6, "title": "PR 6", "state": "closed", "webUrl": "https://ghes.example.test/octo/app/pull/6", "sourceBranch": "feature-6", "targetBranch": "main", "author": "mona"},
+    "issue11": {"id": 2011, "number": 11, "title": "It broke", "state": "open", "html_url": "https://ghes.example.test/octo/app/issues/11", "user": {"login": "mona"}, "labels": [{"name": "bug"}], "assignees": [{"login": "hubot"}], "created_at": "2026-11-03T10:00:00Z", "updated_at": "2026-11-03T11:00:00Z", "comments": 2, "body": "Steps."},
+    "issue12pr": {"id": 2012, "number": 12, "title": "A pull request, listed as an issue", "state": "open", "html_url": "https://ghes.example.test/octo/app/pull/12", "user": {"login": "hubot"}, "labels": [], "assignees": [], "created_at": "2026-11-03T12:00:00Z", "updated_at": "2026-11-03T12:00:00Z", "pull_request": {"url": "https://ghes.example.test/api/v3/repos/octo/app/pulls/12"}},
+    "issue13": {"id": 2013, "number": 13, "title": "Docs typo", "state": "open", "html_url": "https://ghes.example.test/octo/app/issues/13", "user": {"login": "hubot"}, "labels": [{"name": "docs"}, {"name": "good first issue"}], "assignees": [], "created_at": "2026-11-04T10:00:00Z", "updated_at": "2026-11-04T10:30:00Z"},
+    "issue11-mapped": {"id": "2011", "number": 11, "title": "It broke", "state": "open", "webUrl": "https://ghes.example.test/octo/app/issues/11", "author": "mona", "labels": ["bug"], "assignees": ["hubot"], "createdAt": "2026-11-03T10:00:00Z", "updatedAt": "2026-11-03T11:00:00Z"},
+    "issue13-mapped": {"id": "2013", "number": 13, "title": "Docs typo", "state": "open", "webUrl": "https://ghes.example.test/octo/app/issues/13", "author": "hubot", "labels": ["docs", "good first issue"], "assignees": [], "createdAt": "2026-11-04T10:00:00Z", "updatedAt": "2026-11-04T10:30:00Z"}
+   }
+  },
+  "gitlab": {
+   "label": "GitLab Self-Managed under a relative URL root (/gitlab), a project in a nested group",
+   "base_path": "/gitlab",
+   "api_prefix": "/gitlab/api/v4",
+   "ref": {"provider": "gitlab", "owner": "group/sub", "name": "app", "baseUrl": "{base}"},
+   "scenarios": [
+    {
+     "id": "identify-ssh", "check": "base-url-routing", "op": "identify",
+     "args": {"remote": {"name": "origin", "fetchUrl": "git@127.0.0.1:group/sub/app.git"}},
+     "routes": [],
+     "expect": {"result": {"provider": "gitlab", "owner": "group/sub", "name": "app", "baseUrl": "{base}"}, "requests": {}}
+    },
+    {
+     "id": "identify-https-root", "check": "base-url-routing", "op": "identify",
+     "why": "An https remote under a relative URL root carries the root in its path; the root belongs to the instance, not the namespace.",
+     "args": {"remote": {"name": "origin", "fetchUrl": "https://127.0.0.1/gitlab/group/sub/app.git"}},
+     "routes": [],
+     "expect": {"result": {"provider": "gitlab", "owner": "group/sub", "name": "app", "baseUrl": "{base}"}, "requests": {}}
+    },
+    {
+     "id": "repository", "check": "verdicts", "op": "repository",
+     "routes": [{"method": "GET", "path": "/projects/group%2Fsub%2Fapp", "status": 200, "body": {"$ref": "project"}}],
+     "expect": {"result": {"$ref": "repository"}, "requests": {"GET": 1}}
+    },
+    {
+     "id": "get-review", "check": "verdicts", "op": "getReview", "args": {"number": 7},
+     "routes": [{"method": "GET", "path": "/projects/group%2Fsub%2Fapp/merge_requests/7", "status": 200, "body": {"$ref": "mr7"}}],
+     "expect": {"result": {"id": "5007", "number": 7, "title": "Add the thing", "state": "open", "webUrl": "https://gitlab.example.test/group/sub/app/-/merge_requests/7", "sourceBranch": "feature-x", "targetBranch": "main", "author": "mona", "body": "What it does.", "mergeable": true, "createdAt": "2026-11-01T10:00:00Z", "updatedAt": "2026-11-02T10:00:00Z"}, "requests": {"GET": 1}}
+    },
+    {
+     "id": "create-review", "check": "verdicts", "op": "createReview",
+     "args": {"input": {"title": "Add the thing", "body": "What it does.", "sourceBranch": "feature-x", "targetBranch": "main", "draft": false}},
+     "routes": [{"method": "POST", "path": "/projects/group%2Fsub%2Fapp/merge_requests", "status": 201, "body": {"$ref": "mr7"}}],
+     "expect": {"result": {"id": "5007", "number": 7, "title": "Add the thing", "state": "open", "webUrl": "https://gitlab.example.test/group/sub/app/-/merge_requests/7", "sourceBranch": "feature-x", "targetBranch": "main", "author": "mona"}, "requests": {"POST": 1}}
+    },
+    {
+     "id": "compare", "check": "verdicts", "op": "compare", "args": {"base": "main", "head": "feature-x"},
+     "routes": [{"method": "GET", "path": "/projects/group%2Fsub%2Fapp/repository/compare", "status": 200, "body": {"commit": null, "diffs": [], "compare_same_ref": false, "commits": [{"id": "4c3f9b1a6d2e8f7051c9a3b2d4e6f8091a2b3c4d", "short_id": "4c3f9b1a", "parent_ids": ["0f1e2d3c4b5a69788796a5b4c3d2e1f00f1e2d3c"], "title": "Add the thing", "message": "Add the thing\n\nThe longer story.", "author_name": "Mona Lisa", "author_email": "mona@example.test", "authored_date": "2026-11-01T09:00:00Z"}]}}],
+     "expect": {"result": {"aheadBy": 1, "behindBy": 0, "commits": [{"id": "4c3f9b1a6d2e8f7051c9a3b2d4e6f8091a2b3c4d", "shortId": "4c3f9b1a", "parents": ["0f1e2d3c4b5a69788796a5b4c3d2e1f00f1e2d3c"], "authorName": "Mona Lisa", "authorEmail": "mona@example.test", "authoredAt": "2026-11-01T09:00:00Z", "subject": "Add the thing"}]}, "requests": {"GET": 1}}
+    },
+    {
+     "id": "reviews-walk", "check": "pagination-completeness", "op": "walkReviews", "args": {"limit": 2},
+     "why": "Three pages by X-Next-Page; the third is EXACTLY full and its X-Next-Page is empty, so a client that guesses from the page length asks for a fourth page.",
+     "routes": [
+      {"method": "GET", "path": "/projects/group%2Fsub%2Fapp/merge_requests", "query": {"page": "1"}, "status": 200, "headers": {"x-page": "1", "x-per-page": "2", "x-next-page": "2", "x-prev-page": "", "x-total": "6", "x-total-pages": "3"}, "body": [{"$ref": "mr1"}, {"$ref": "mr2"}]},
+      {"method": "GET", "path": "/projects/group%2Fsub%2Fapp/merge_requests", "query": {"page": "2"}, "status": 200, "headers": {"x-page": "2", "x-per-page": "2", "x-next-page": "3", "x-prev-page": "1", "x-total": "6", "x-total-pages": "3"}, "body": [{"$ref": "mr3"}, {"$ref": "mr4"}]},
+      {"method": "GET", "path": "/projects/group%2Fsub%2Fapp/merge_requests", "query": {"page": "3"}, "status": 200, "headers": {"x-page": "3", "x-per-page": "2", "x-next-page": "", "x-prev-page": "2", "x-total": "6", "x-total-pages": "3"}, "body": [{"$ref": "mr5"}, {"$ref": "mr6"}]},
+      {"method": "GET", "path": "/projects/group%2Fsub%2Fapp/merge_requests", "status": 200, "headers": {"x-next-page": ""}, "body": []}
+     ],
+     "expect": {"walk": {"pages": 3, "items": [{"$ref": "review1"}, {"$ref": "review2"}, {"$ref": "review3"}, {"$ref": "review4"}, {"$ref": "review5"}, {"$ref": "review6"}]}, "requests": {"GET": 3}}
+    },
+    {
+     "id": "checks-keyset", "check": "pagination-completeness", "op": "checks", "args": {"revision": "4c3f9b1a6d2e8f7051c9a3b2d4e6f8091a2b3c4d"},
+     "why": "Pipelines walked by a keyset Link: rel=next (no X-Next-Page) to the end, on this instance's own API root.",
+     "routes": [
+      {"method": "GET", "path": "/projects/group%2Fsub%2Fapp/pipelines", "query": {"page": "1"}, "status": 200, "headers": {"link": "<{api}/projects/group%2Fsub%2Fapp/pipelines?sha=4c3f9b1a6d2e8f7051c9a3b2d4e6f8091a2b3c4d&per_page=100&page=2>; rel=\"next\""}, "body": [{"$ref": "pipe1"}, {"$ref": "pipe2"}]},
+      {"method": "GET", "path": "/projects/group%2Fsub%2Fapp/pipelines", "query": {"page": "2"}, "status": 200, "body": [{"$ref": "pipe3"}]},
+      {"method": "GET", "path": "/projects/group%2Fsub%2Fapp/pipelines", "status": 200, "body": []}
+     ],
+     "expect": {"result": [
+      {"id": "301", "name": "Pipeline #301", "state": "passed", "webUrl": "https://gitlab.example.test/group/sub/app/-/pipelines/301", "startedAt": "2026-11-01T09:01:00Z", "completedAt": "2026-11-01T09:05:00Z"},
+      {"id": "302", "name": "Pipeline #302", "state": "running", "webUrl": "https://gitlab.example.test/group/sub/app/-/pipelines/302", "startedAt": "2026-11-01T09:06:00Z", "completedAt": "2026-11-01T09:07:00Z"},
+      {"id": "303", "name": "Pipeline #303", "state": "cancelled", "webUrl": "https://gitlab.example.test/group/sub/app/-/pipelines/303", "startedAt": "2026-11-01T09:08:00Z", "completedAt": "2026-11-01T09:09:00Z"}
+     ], "requests": {"GET": 2}}
+    },
+    {
+     "id": "link-100k", "check": "no-silent-truncation", "op": "checks", "args": {"revision": "4c3f9b1a6d2e8f7051c9a3b2d4e6f8091a2b3c4d"}, "bounded": true,
+     "why": "A hostile 100,000-byte Link header (100,000 '<' and no '>') on a keyset page: refused within the time bound, never returned as the last page.",
+     "routes": [
+      {"method": "GET", "path": "/projects/group%2Fsub%2Fapp/pipelines", "query": {"page": "1"}, "status": 200, "headers": {"link": {"repeat": "<", "count": 100000}}, "body": [{"$ref": "pipe1"}, {"$ref": "pipe2"}]},
+      {"method": "GET", "path": "/projects/group%2Fsub%2Fapp/pipelines", "status": 200, "body": [{"$ref": "pipe3"}]}
+     ],
+     "expect": {"error": {}}
+    },
+    {
+     "id": "link-over-cap", "check": "no-silent-truncation", "op": "checks", "args": {"revision": "4c3f9b1a6d2e8f7051c9a3b2d4e6f8091a2b3c4d"}, "bounded": true,
+     "why": "A well-formed keyset Link with a rel=next, padded past the 8 KB cap: an error, not a list that stops at page 1.",
+     "routes": [
+      {"method": "GET", "path": "/projects/group%2Fsub%2Fapp/pipelines", "query": {"page": "1"}, "status": 200, "headers": {"link": ["<{api}/projects/group%2Fsub%2Fapp/pipelines?sha=4c3f9b1a6d2e8f7051c9a3b2d4e6f8091a2b3c4d&per_page=100&page=2&pad=", {"repeat": "x", "count": 9000}, ">; rel=\"next\""]}, "body": [{"$ref": "pipe1"}, {"$ref": "pipe2"}]},
+      {"method": "GET", "path": "/projects/group%2Fsub%2Fapp/pipelines", "status": 200, "body": [{"$ref": "pipe3"}]}
+     ],
+     "expect": {"error": {}}
+    },
+    {
+     "id": "error-401", "check": "error-mapping", "op": "repository",
+     "routes": [{"method": "GET", "path": "/projects/group%2Fsub%2Fapp", "status": 401, "body": {"message": "401 Unauthorized"}}],
+     "expect": {"error": {"code": "auth"}, "requests": {"GET": 1}}
+    },
+    {
+     "id": "error-403", "check": "error-mapping", "op": "repository",
+     "routes": [{"method": "GET", "path": "/projects/group%2Fsub%2Fapp", "status": 403, "body": {"message": "403 Forbidden"}}],
+     "expect": {"error": {"code": "auth"}, "requests": {"GET": 1}}
+    },
+    {
+     "id": "error-404", "check": "error-mapping", "op": "getReview", "args": {"number": 999},
+     "routes": [{"method": "GET", "path": "/projects/group%2Fsub%2Fapp/merge_requests/999", "status": 404, "body": {"message": "404 Not found"}}],
+     "expect": {"error": {"code": "not_found"}, "requests": {"GET": 1}}
+    },
+    {
+     "id": "error-422", "check": "error-mapping", "op": "createReview",
+     "args": {"input": {"title": "Add the thing", "sourceBranch": "feature-x", "targetBranch": "main"}},
+     "routes": [{"method": "POST", "path": "/projects/group%2Fsub%2Fapp/merge_requests", "status": 422, "body": {"message": ["Another open merge request already exists for this source branch: !7"]}}],
+     "expect": {"error": {"code": "invalid_argument"}, "requests": {"POST": 1}}
+    },
+    {
+     "id": "rate-limit-long", "check": "retry-semantics", "op": "repository", "bounded": true,
+     "why": "A 429 asking for 120 seconds is surfaced at once as rate_limited.",
+     "routes": [{"method": "GET", "path": "/projects/group%2Fsub%2Fapp", "status": 429, "headers": {"retry-after": "120", "ratelimit-remaining": "0"}, "body": {"message": "Retry later"}}],
+     "expect": {"error": {"code": "rate_limited"}, "requests": {"GET": 1}}
+    },
+    {
+     "id": "get-503-once", "check": "retry-semantics", "op": "repository",
+     "why": "A transient 503 on a GET is retried, and the caller sees the project.",
+     "routes": [
+      {"method": "GET", "path": "/projects/group%2Fsub%2Fapp", "times": 1, "status": 503, "body": {"message": "503 Service Unavailable"}},
+      {"method": "GET", "path": "/projects/group%2Fsub%2Fapp", "status": 200, "body": {"$ref": "project"}}
+     ],
+     "expect": {"result": {"$ref": "repository"}, "requests": {"GET": 2}}
+    },
+    {
+     "id": "post-502", "check": "retry-semantics", "op": "createReview",
+     "args": {"input": {"title": "Add the thing", "body": "What it does.", "sourceBranch": "feature-x", "targetBranch": "main", "draft": false}},
+     "why": "A 502 on a POST is never replayed (this server answers a replay with 201, as a real host would).",
+     "routes": [
+      {"method": "POST", "path": "/projects/group%2Fsub%2Fapp/merge_requests", "times": 1, "status": 502, "body": {"message": "502 Bad Gateway"}},
+      {"method": "POST", "path": "/projects/group%2Fsub%2Fapp/merge_requests", "status": 201, "body": {"$ref": "mr7"}}
+     ],
+     "expect": {"error": {}, "requests": {"POST": 1}}
+    },
+    {
+     "id": "baseurl-trailing-slashes", "check": "base-url-routing", "op": "repository", "bounded": true,
+     "base": ["{base}", {"repeat": "/", "count": 100000}],
+     "routes": [{"method": "GET", "path": "/projects/group%2Fsub%2Fapp", "status": 200, "body": {"$ref": "project"}}],
+     "expect": {"result": {"$ref": "repository"}, "requests": {"GET": 1}}
+    },
+    {
+     "id": "baseurl-slash-run", "check": "redos-time-bounds", "op": "repository", "bounded": true,
+     "base": ["{origin}", {"repeat": "/", "count": 100000}, "x"],
+     "why": "100,000 slashes NOT at the end. A GitLab base URL path is plain segments only, so this is refused as invalid_argument, in linear time, before anything is sent.",
+     "routes": [],
+     "expect": {"error": {"code": "invalid_argument"}, "requests": {}}
+    }
+   ],
+   "data": {
+    "project": {"id": 42, "name": "app", "path_with_namespace": "group/sub/app", "web_url": "https://gitlab.example.test/group/sub/app", "default_branch": "main", "visibility": "private", "description": "The lab's fake project"},
+    "repository": {"provider": "gitlab", "owner": "group/sub", "name": "app", "id": "42", "webUrl": "https://gitlab.example.test/group/sub/app", "defaultBranch": "main", "private": true, "description": "The lab's fake project", "baseUrl": "{base}"},
+    "mr7": {"id": 5007, "iid": 7, "title": "Add the thing", "state": "opened", "draft": false, "description": "What it does.", "merge_status": "can_be_merged", "web_url": "https://gitlab.example.test/group/sub/app/-/merge_requests/7", "source_branch": "feature-x", "target_branch": "main", "author": {"username": "mona"}, "created_at": "2026-11-01T10:00:00Z", "updated_at": "2026-11-02T10:00:00Z"},
+    "mr1": {"id": 5001, "iid": 1, "title": "MR 1", "state": "opened", "draft": false, "web_url": "https://gitlab.example.test/group/sub/app/-/merge_requests/1", "source_branch": "feature-1", "target_branch": "main", "author": {"username": "mona"}},
+    "mr2": {"id": 5002, "iid": 2, "title": "Draft: MR 2", "state": "opened", "draft": true, "web_url": "https://gitlab.example.test/group/sub/app/-/merge_requests/2", "source_branch": "feature-2", "target_branch": "main", "author": {"username": "hubot"}},
+    "mr3": {"id": 5003, "iid": 3, "title": "MR 3", "state": "merged", "draft": false, "web_url": "https://gitlab.example.test/group/sub/app/-/merge_requests/3", "source_branch": "feature-3", "target_branch": "main", "author": {"username": "mona"}},
+    "mr4": {"id": 5004, "iid": 4, "title": "MR 4", "state": "closed", "draft": false, "web_url": "https://gitlab.example.test/group/sub/app/-/merge_requests/4", "source_branch": "feature-4", "target_branch": "release", "author": {"username": "mona"}},
+    "mr5": {"id": 5005, "iid": 5, "title": "MR 5", "state": "opened", "draft": false, "web_url": "https://gitlab.example.test/group/sub/app/-/merge_requests/5", "source_branch": "feature-5", "target_branch": "main", "author": {"username": "hubot"}},
+    "mr6": {"id": 5006, "iid": 6, "title": "MR 6", "state": "locked", "draft": false, "web_url": "https://gitlab.example.test/group/sub/app/-/merge_requests/6", "source_branch": "feature-6", "target_branch": "main", "author": {"username": "mona"}},
+    "review1": {"id": "5001", "number": 1, "title": "MR 1", "state": "open", "webUrl": "https://gitlab.example.test/group/sub/app/-/merge_requests/1", "sourceBranch": "feature-1", "targetBranch": "main", "author": "mona"},
+    "review2": {"id": "5002", "number": 2, "title": "Draft: MR 2", "state": "draft", "webUrl": "https://gitlab.example.test/group/sub/app/-/merge_requests/2", "sourceBranch": "feature-2", "targetBranch": "main", "author": "hubot"},
+    "review3": {"id": "5003", "number": 3, "title": "MR 3", "state": "merged", "webUrl": "https://gitlab.example.test/group/sub/app/-/merge_requests/3", "sourceBranch": "feature-3", "targetBranch": "main", "author": "mona"},
+    "review4": {"id": "5004", "number": 4, "title": "MR 4", "state": "closed", "webUrl": "https://gitlab.example.test/group/sub/app/-/merge_requests/4", "sourceBranch": "feature-4", "targetBranch": "release", "author": "mona"},
+    "review5": {"id": "5005", "number": 5, "title": "MR 5", "state": "open", "webUrl": "https://gitlab.example.test/group/sub/app/-/merge_requests/5", "sourceBranch": "feature-5", "targetBranch": "main", "author": "hubot"},
+    "review6": {"id": "5006", "number": 6, "title": "MR 6", "state": "closed", "webUrl": "https://gitlab.example.test/group/sub/app/-/merge_requests/6", "sourceBranch": "feature-6", "targetBranch": "main", "author": "mona"},
+    "pipe1": {"id": 301, "status": "success", "web_url": "https://gitlab.example.test/group/sub/app/-/pipelines/301", "created_at": "2026-11-01T09:01:00Z", "updated_at": "2026-11-01T09:05:00Z"},
+    "pipe2": {"id": 302, "status": "running", "web_url": "https://gitlab.example.test/group/sub/app/-/pipelines/302", "created_at": "2026-11-01T09:06:00Z", "updated_at": "2026-11-01T09:07:00Z"},
+    "pipe3": {"id": 303, "status": "canceled", "web_url": "https://gitlab.example.test/group/sub/app/-/pipelines/303", "created_at": "2026-11-01T09:08:00Z", "updated_at": "2026-11-01T09:09:00Z"}
+   }
+  },
+  "bitbucket": {
+   "label": "Bitbucket Cloud's REST API 2.0 (base URL https://api.bitbucket.org/2.0, here pointed at the lab's server)",
+   "base_path": "/2.0",
+   "api_prefix": "/2.0",
+   "ref": {"provider": "bitbucket", "owner": "team", "name": "app"},
+   "scenarios": [
+    {
+     "id": "identify-cloud", "check": "base-url-routing", "op": "identify",
+     "args": {"remote": {"name": "origin", "fetchUrl": "git@bitbucket.org:team/app.git"}},
+     "routes": [],
+     "expect": {"result": {"provider": "bitbucket", "owner": "team", "name": "app"}, "requests": {}}
+    },
+    {
+     "id": "repository", "check": "verdicts", "op": "repository",
+     "routes": [{"method": "GET", "path": "/repositories/team/app", "status": 200, "body": {"$ref": "repo"}}],
+     "expect": {"result": {"$ref": "repository"}, "requests": {"GET": 1}}
+    },
+    {
+     "id": "get-review", "check": "verdicts", "op": "getReview", "args": {"number": 7},
+     "routes": [{"method": "GET", "path": "/repositories/team/app/pullrequests/7", "status": 200, "body": {"$ref": "pr7"}}],
+     "expect": {"result": {"id": "7", "number": 7, "title": "Add the thing", "state": "open", "webUrl": "https://bitbucket.example.test/team/app/pull-requests/7", "sourceBranch": "feature-x", "targetBranch": "main", "author": "Mona Lisa", "body": "What it does.", "createdAt": "2026-11-01T10:00:00+00:00", "updatedAt": "2026-11-02T10:00:00+00:00"}, "requests": {"GET": 1}}
+    },
+    {
+     "id": "create-review", "check": "verdicts", "op": "createReview",
+     "args": {"input": {"title": "Add the thing", "body": "What it does.", "sourceBranch": "feature-x", "targetBranch": "main", "draft": false}},
+     "routes": [{"method": "POST", "path": "/repositories/team/app/pullrequests", "status": 201, "body": {"$ref": "pr7"}}],
+     "expect": {"result": {"id": "7", "number": 7, "title": "Add the thing", "state": "open", "webUrl": "https://bitbucket.example.test/team/app/pull-requests/7", "sourceBranch": "feature-x", "targetBranch": "main", "author": "Mona Lisa"}, "requests": {"POST": 1}}
+    },
+    {
+     "id": "compare", "check": "verdicts", "op": "compare", "args": {"base": "main", "head": "feature-x"},
+     "routes": [{"method": "GET", "path": "/repositories/team/app/commits/feature-x", "status": 200, "body": {"pagelen": 30, "values": [{"hash": "4c3f9b1a6d2e8f7051c9a3b2d4e6f8091a2b3c4d", "parents": [{"hash": "0f1e2d3c4b5a69788796a5b4c3d2e1f00f1e2d3c"}], "author": {"raw": "Mona Lisa <mona@example.test>"}, "date": "2026-11-01T09:00:00+00:00", "message": "Add the thing\n\nThe longer story."}]}}],
+     "expect": {"result": {"aheadBy": 1, "behindBy": 0, "commits": [{"id": "4c3f9b1a6d2e8f7051c9a3b2d4e6f8091a2b3c4d", "shortId": "4c3f9b1", "parents": ["0f1e2d3c4b5a69788796a5b4c3d2e1f00f1e2d3c"], "authorName": "Mona Lisa <mona@example.test>", "authorEmail": "", "authoredAt": "2026-11-01T09:00:00+00:00", "subject": "Add the thing"}]}, "requests": {"GET": 1}}
+    },
+    {
+     "id": "checks", "check": "verdicts", "op": "checks", "args": {"revision": "4c3f9b1a6d2e8f7051c9a3b2d4e6f8091a2b3c4d"},
+     "routes": [{"method": "GET", "path": "/repositories/team/app/commit/4c3f9b1a6d2e8f7051c9a3b2d4e6f8091a2b3c4d/statuses", "status": 200, "body": {"pagelen": 10, "values": [
+      {"key": "build", "name": "Build", "state": "SUCCESSFUL", "url": "https://ci.example.test/build/1", "created_on": "2026-11-01T09:01:00+00:00", "updated_on": "2026-11-01T09:05:00+00:00"},
+      {"key": "lint", "name": "Lint", "state": "FAILED", "url": "https://ci.example.test/lint/1", "created_on": "2026-11-01T09:01:00+00:00", "updated_on": "2026-11-01T09:02:00+00:00"}
+     ]}}],
+     "expect": {"result": [
+      {"id": "build", "name": "Build", "state": "passed", "webUrl": "https://ci.example.test/build/1", "startedAt": "2026-11-01T09:01:00+00:00", "completedAt": "2026-11-01T09:05:00+00:00"},
+      {"id": "lint", "name": "Lint", "state": "failed", "webUrl": "https://ci.example.test/lint/1", "startedAt": "2026-11-01T09:01:00+00:00", "completedAt": "2026-11-01T09:02:00+00:00"}
+     ], "requests": {"GET": 1}}
+    },
+    {
+     "id": "reviews-walk", "check": "pagination-completeness", "op": "walkReviews", "args": {"limit": 2},
+     "why": "Three pages by the body's `next` URL; the third is EXACTLY full and has no `next`, so a client that guesses from the page length asks for a fourth page.",
+     "routes": [
+      {"method": "GET", "path": "/repositories/team/app/pullrequests", "query": {"page": "1"}, "status": 200, "body": {"pagelen": 2, "page": 1, "size": 6, "next": "{api}/repositories/team/app/pullrequests?state=OPEN&page=2&pagelen=2", "values": [{"$ref": "pr1"}, {"$ref": "pr2"}]}},
+      {"method": "GET", "path": "/repositories/team/app/pullrequests", "query": {"page": "2"}, "status": 200, "body": {"pagelen": 2, "page": 2, "size": 6, "previous": "{api}/repositories/team/app/pullrequests?state=OPEN&page=1&pagelen=2", "next": "{api}/repositories/team/app/pullrequests?state=OPEN&page=3&pagelen=2", "values": [{"$ref": "pr3"}, {"$ref": "pr4"}]}},
+      {"method": "GET", "path": "/repositories/team/app/pullrequests", "query": {"page": "3"}, "status": 200, "body": {"pagelen": 2, "page": 3, "size": 6, "previous": "{api}/repositories/team/app/pullrequests?state=OPEN&page=2&pagelen=2", "values": [{"$ref": "pr5"}, {"$ref": "pr6"}]}},
+      {"method": "GET", "path": "/repositories/team/app/pullrequests", "status": 200, "body": {"pagelen": 2, "size": 6, "values": []}}
+     ],
+     "expect": {"walk": {"pages": 3, "items": [{"$ref": "review1"}, {"$ref": "review2"}, {"$ref": "review3"}, {"$ref": "review4"}, {"$ref": "review5"}, {"$ref": "review6"}]}, "requests": {"GET": 3}}
+    },
+    {
+     "id": "error-401", "check": "error-mapping", "op": "repository",
+     "routes": [{"method": "GET", "path": "/repositories/team/app", "status": 401, "body": {"type": "error", "error": {"message": "Unauthorized"}}}],
+     "expect": {"error": {"code": "auth"}, "requests": {"GET": 1}}
+    },
+    {
+     "id": "error-403", "check": "error-mapping", "op": "repository",
+     "routes": [{"method": "GET", "path": "/repositories/team/app", "status": 403, "body": {"type": "error", "error": {"message": "Your credentials lack one or more required privilege scopes."}}}],
+     "expect": {"error": {"code": "auth"}, "requests": {"GET": 1}}
+    },
+    {
+     "id": "error-404", "check": "error-mapping", "op": "getReview", "args": {"number": 999},
+     "routes": [{"method": "GET", "path": "/repositories/team/app/pullrequests/999", "status": 404, "body": {"type": "error", "error": {"message": "Not found"}}}],
+     "expect": {"error": {"code": "not_found"}, "requests": {"GET": 1}}
+    },
+    {
+     "id": "error-422", "check": "error-mapping", "op": "createReview",
+     "args": {"input": {"title": "Add the thing", "sourceBranch": "feature-x", "targetBranch": "main"}},
+     "routes": [{"method": "POST", "path": "/repositories/team/app/pullrequests", "status": 422, "body": {"type": "error", "error": {"message": "There are no changes to be pulled", "fields": {"source": ["There are no changes to be pulled"]}}}}],
+     "expect": {"error": {"code": "invalid_argument"}, "requests": {"POST": 1}}
+    },
+    {
+     "id": "rate-limit-long", "check": "retry-semantics", "op": "repository", "bounded": true,
+     "why": "A 429 asking for 120 seconds is surfaced at once as rate_limited.",
+     "routes": [{"method": "GET", "path": "/repositories/team/app", "status": 429, "headers": {"retry-after": "120"}, "body": {"type": "error", "error": {"message": "Rate limit for this resource has been exceeded"}}}],
+     "expect": {"error": {"code": "rate_limited"}, "requests": {"GET": 1}}
+    },
+    {
+     "id": "get-503-once", "check": "retry-semantics", "op": "repository",
+     "why": "A transient 503 on a GET is retried, and the caller sees the repository.",
+     "routes": [
+      {"method": "GET", "path": "/repositories/team/app", "times": 1, "status": 503, "body": {"type": "error", "error": {"message": "Service Unavailable"}}},
+      {"method": "GET", "path": "/repositories/team/app", "status": 200, "body": {"$ref": "repo"}}
+     ],
+     "expect": {"result": {"$ref": "repository"}, "requests": {"GET": 2}}
+    },
+    {
+     "id": "post-502", "check": "retry-semantics", "op": "createReview",
+     "args": {"input": {"title": "Add the thing", "body": "What it does.", "sourceBranch": "feature-x", "targetBranch": "main", "draft": false}},
+     "why": "A 502 on a POST is never replayed (this server answers a replay with 201, as a real host would).",
+     "routes": [
+      {"method": "POST", "path": "/repositories/team/app/pullrequests", "times": 1, "status": 502, "body": {"type": "error", "error": {"message": "Bad Gateway"}}},
+      {"method": "POST", "path": "/repositories/team/app/pullrequests", "status": 201, "body": {"$ref": "pr7"}}
+     ],
+     "expect": {"error": {}, "requests": {"POST": 1}}
+    },
+    {
+     "id": "baseurl-trailing-slashes", "check": "base-url-routing", "op": "repository", "bounded": true,
+     "base": ["{base}", {"repeat": "/", "count": 100000}],
+     "routes": [{"method": "GET", "path": "/repositories/team/app", "status": 200, "body": {"$ref": "repo"}}],
+     "expect": {"result": {"$ref": "repository"}, "requests": {"GET": 1}}
+    },
+    {
+     "id": "baseurl-slash-run", "check": "redos-time-bounds", "op": "repository", "bounded": true,
+     "base": ["{origin}", {"repeat": "/", "count": 100000}, "x"],
+     "why": "100,000 slashes NOT at the end. Only the time bound is judged; left out of parity.",
+     "parity": false,
+     "routes": [],
+     "expect": {"any": true}
+    }
+   ],
+   "data": {
+    "repo": {"uuid": "{8a1b2c3d-0000-4000-8000-00000000b17b}", "full_name": "team/app", "links": {"html": {"href": "https://bitbucket.example.test/team/app"}}, "mainbranch": {"name": "main"}, "is_private": true, "description": "The lab's fake repository"},
+    "repository": {"provider": "bitbucket", "owner": "team", "name": "app", "id": "{8a1b2c3d-0000-4000-8000-00000000b17b}", "webUrl": "https://bitbucket.example.test/team/app", "defaultBranch": "main", "private": true, "description": "The lab's fake repository"},
+    "pr7": {"id": 7, "title": "Add the thing", "state": "OPEN", "description": "What it does.", "links": {"html": {"href": "https://bitbucket.example.test/team/app/pull-requests/7"}}, "source": {"branch": {"name": "feature-x"}}, "destination": {"branch": {"name": "main"}}, "author": {"display_name": "Mona Lisa"}, "created_on": "2026-11-01T10:00:00+00:00", "updated_on": "2026-11-02T10:00:00+00:00"},
+    "pr1": {"id": 1, "title": "PR 1", "state": "OPEN", "links": {"html": {"href": "https://bitbucket.example.test/team/app/pull-requests/1"}}, "source": {"branch": {"name": "feature-1"}}, "destination": {"branch": {"name": "main"}}, "author": {"display_name": "Mona Lisa"}},
+    "pr2": {"id": 2, "title": "PR 2", "state": "OPEN", "links": {"html": {"href": "https://bitbucket.example.test/team/app/pull-requests/2"}}, "source": {"branch": {"name": "feature-2"}}, "destination": {"branch": {"name": "main"}}, "author": {"display_name": "Hubot"}},
+    "pr3": {"id": 3, "title": "PR 3", "state": "OPEN", "links": {"html": {"href": "https://bitbucket.example.test/team/app/pull-requests/3"}}, "source": {"branch": {"name": "feature-3"}}, "destination": {"branch": {"name": "main"}}, "author": {"display_name": "Mona Lisa"}},
+    "pr4": {"id": 4, "title": "PR 4", "state": "OPEN", "links": {"html": {"href": "https://bitbucket.example.test/team/app/pull-requests/4"}}, "source": {"branch": {"name": "feature-4"}}, "destination": {"branch": {"name": "release"}}, "author": {"display_name": "Mona Lisa"}},
+    "pr5": {"id": 5, "title": "PR 5", "state": "OPEN", "links": {"html": {"href": "https://bitbucket.example.test/team/app/pull-requests/5"}}, "source": {"branch": {"name": "feature-5"}}, "destination": {"branch": {"name": "main"}}, "author": {"display_name": "Hubot"}},
+    "pr6": {"id": 6, "title": "PR 6", "state": "OPEN", "links": {"html": {"href": "https://bitbucket.example.test/team/app/pull-requests/6"}}, "source": {"branch": {"name": "feature-6"}}, "destination": {"branch": {"name": "main"}}, "author": {"display_name": "Mona Lisa"}},
+    "review1": {"id": "1", "number": 1, "title": "PR 1", "state": "open", "webUrl": "https://bitbucket.example.test/team/app/pull-requests/1", "sourceBranch": "feature-1", "targetBranch": "main", "author": "Mona Lisa"},
+    "review2": {"id": "2", "number": 2, "title": "PR 2", "state": "open", "webUrl": "https://bitbucket.example.test/team/app/pull-requests/2", "sourceBranch": "feature-2", "targetBranch": "main", "author": "Hubot"},
+    "review3": {"id": "3", "number": 3, "title": "PR 3", "state": "open", "webUrl": "https://bitbucket.example.test/team/app/pull-requests/3", "sourceBranch": "feature-3", "targetBranch": "main", "author": "Mona Lisa"},
+    "review4": {"id": "4", "number": 4, "title": "PR 4", "state": "open", "webUrl": "https://bitbucket.example.test/team/app/pull-requests/4", "sourceBranch": "feature-4", "targetBranch": "release", "author": "Mona Lisa"},
+    "review5": {"id": "5", "number": 5, "title": "PR 5", "state": "open", "webUrl": "https://bitbucket.example.test/team/app/pull-requests/5", "sourceBranch": "feature-5", "targetBranch": "main", "author": "Hubot"},
+    "review6": {"id": "6", "number": 6, "title": "PR 6", "state": "open", "webUrl": "https://bitbucket.example.test/team/app/pull-requests/6", "sourceBranch": "feature-6", "targetBranch": "main", "author": "Mona Lisa"}
+   }
+  }
+ }
+}

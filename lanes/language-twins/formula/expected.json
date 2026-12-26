@@ -1,0 +1,443 @@
+{
+  "family": "formula",
+  "runtimes": [
+    "php",
+    "node"
+  ],
+  "cases": [
+    {
+      "id": "quote",
+      "what": "a quote: 120 units fall in the 100-499 break, so 9.75 each; 1170 less 5% is 1111.5",
+      "source": "README example; 120 x 9.75 = 1170, 1170 x 0.95 = 1111.5",
+      "expect": {
+        "ok": {
+          "results": {
+            "unit_price": 9.75,
+            "subtotal": 1170,
+            "total": 1111.5
+          }
+        }
+      }
+    },
+    {
+      "id": "quote-trace",
+      "what": "the trace says why: row 4 (100) was taken and row 5 (500) is the next break",
+      "source": "SPEC.md section 10 and the first example in schema/trace.schema.json; rows count the header",
+      "expect": {
+        "ok": {
+          "formula": "=VLOOKUP(qty, price_breaks, 2, TRUE)",
+          "display": "9.75",
+          "fn": "VLOOKUP",
+          "mode": "approximate",
+          "sorted": true,
+          "bracket": {
+            "from": {
+              "row": 4,
+              "key": 100
+            },
+            "to": {
+              "row": 5,
+              "key": 500
+            }
+          },
+          "returned": {
+            "row": 4,
+            "column": 2,
+            "value": {
+              "t": "number",
+              "v": 9.75
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "price-break-edges",
+      "what": "each side of a break, the last row, and a quantity below the first",
+      "source": "approximate VLOOKUP takes the last key at or below the value; none is #N/A",
+      "expect": {
+        "ok": {
+          "results": {
+            "at_49": 12.5,
+            "at_50": 11,
+            "at_500": 8.4,
+            "at_9000": 8.4,
+            "below": {
+              "error": "#N/A"
+            },
+            "exact_missing": {
+              "error": "#N/A"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "operators",
+      "what": "precedence and associativity as Google Sheets has them, not as Excel or most languages do",
+      "source": "SPEC.md section 3.3, captured from Sheets",
+      "expect": {
+        "ok": {
+          "results": {
+            "neg_pow": 4,
+            "minus_pow": -4,
+            "pow_right": 512,
+            "percent_pow": 1.414214,
+            "percent": 10,
+            "concat_last": {
+              "text": "3x"
+            },
+            "compare_last": true,
+            "division": 7
+          }
+        }
+      }
+    },
+    {
+      "id": "numbers",
+      "what": "rounding decimals, not doubles; MOD takes the divisor's sign",
+      "source": "SPEC.md section 6 and hypotheses H-03, H-04, H-05, H-23, H-29, H-30, H-32; the rest is arithmetic",
+      "expect": {
+        "ok": {
+          "results": {
+            "fifteen_digits": true,
+            "no_snap": false,
+            "raw": 0.30000000000000004,
+            "round_half": 1.01,
+            "round_away": -3,
+            "down": -2.5,
+            "up": 2.1,
+            "nearest": 6,
+            "int_floor": -3,
+            "trunc": -2,
+            "mod_decimal": 0,
+            "mod_neg": 2,
+            "mod_neg_divisor": -2,
+            "ceiling": -2,
+            "floor": {
+              "error": "#NUM!"
+            },
+            "pow_zero": 1,
+            "third": {
+              "text": "0.333333333333333"
+            },
+            "long": {
+              "text": "123456789012345000"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "coercion",
+      "what": "what counts as a number, and what does not",
+      "source": "SPEC.md section 5 and hypotheses H-12, H-13, H-14, H-15, H-19, H-24",
+      "expect": {
+        "ok": {
+          "results": {
+            "literal_args": 4,
+            "array_args": 1,
+            "range_args": 6,
+            "text_is_not_number": false,
+            "text_maths": 10,
+            "currency_text": 6,
+            "words": {
+              "error": "#VALUE!"
+            },
+            "case": true,
+            "accents": true,
+            "emoji": 2,
+            "counted": 2,
+            "counted_all": 4,
+            "order": true
+          }
+        }
+      }
+    },
+    {
+      "id": "error-values",
+      "what": "a spreadsheet error is a value, and the first one wins",
+      "source": "SPEC.md section 2 and hypotheses H-20, H-22",
+      "expect": {
+        "ok": {
+          "results": {
+            "div": {
+              "error": "#DIV/0!"
+            },
+            "na": {
+              "error": "#N/A"
+            },
+            "first": {
+              "error": "#N/A"
+            },
+            "second": {
+              "error": "#DIV/0!"
+            },
+            "root": {
+              "error": "#NUM!"
+            },
+            "caught": {
+              "text": "none"
+            },
+            "ifna_other": {
+              "error": "#DIV/0!"
+            },
+            "index_past": {
+              "error": "#NUM!"
+            },
+            "seen": true,
+            "lazy": 1,
+            "spreads": {
+              "error": "#N/A"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "dates",
+      "what": "serial numbers from 1899-12-30, with no invented 29 February 1900",
+      "source": "SPEC.md section 7: 2026-10-27 is 46322; the others counted from 2024-01-01 = 45292 and 2023-01-01 = 44927",
+      "expect": {
+        "ok": {
+          "results": {
+            "serial": 46322,
+            "no_leap_bug": 61,
+            "short_year": 2019,
+            "month_end": 45351,
+            "eomonth": 44985,
+            "due": 46352,
+            "today": 46322,
+            "now": 46322.375,
+            "year_too_big": {
+              "error": "#NUM!"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "lookups",
+      "what": "conditional totals and lookups over an order table",
+      "source": "counted by hand from the five rows",
+      "expect": {
+        "ok": {
+          "results": {
+            "widget_total": 170,
+            "large": 2,
+            "widget_large": 1,
+            "average": 55,
+            "wild": 2,
+            "value": 1590,
+            "found": 6,
+            "fallback": {
+              "text": "not sold"
+            },
+            "position": 2,
+            "choose": {
+              "text": "b"
+            },
+            "switched": {
+              "text": "three"
+            },
+            "ifs": 2,
+            "let": 15,
+            "rows": 5
+          }
+        }
+      }
+    },
+    {
+      "id": "text-inputs-are-data",
+      "what": "a text input that looks like a formula stays the text it is",
+      "source": "SPEC.md section 11.2",
+      "expect": {
+        "ok": {
+          "results": {
+            "shown": {
+              "text": "=1+1"
+            },
+            "length": 4,
+            "joined": {
+              "text": "=1+1!"
+            },
+            "quote": {
+              "text": "say \"hi\""
+            },
+            "tab": 5
+          }
+        }
+      }
+    },
+    {
+      "id": "check-refusals",
+      "what": "a formula that cannot run is refused before anything runs, each with its own code",
+      "source": "SPEC.md sections 2, 3.4, 9.2 and 11",
+      "expect": {
+        "ok": {
+          "ok": false,
+          "errors": [
+            "a FORMULA_SYNTAX",
+            "b FORMULA_ARITY",
+            "c FORMULA_UNKNOWN_FUNCTION",
+            "d FORMULA_UNKNOWN_NAME",
+            "e FORMULA_NEEDS_CLOCK",
+            "f FORMULA_NEEDS_SEED",
+            "g FORMULA_REFUSED_FUNCTION",
+            "h FORMULA_DYNAMIC_REFERENCE",
+            "i FORMULA_SYNTAX"
+          ]
+        }
+      }
+    },
+    {
+      "id": "circular",
+      "what": "two formulas that read each other are refused, with no result for either",
+      "source": "SPEC.md section 9.2",
+      "expect": {
+        "ok": {
+          "refused": "FORMULA_CHECK_FAILED",
+          "codes": [
+            "FORMULA_CIRCULAR"
+          ]
+        }
+      }
+    },
+    {
+      "id": "parse-position",
+      "what": "the second % is byte 4",
+      "source": "SPEC.md section 3.3: postfix % applies once",
+      "expect": {
+        "error": "FORMULA_SYNTAX@4"
+      }
+    },
+    {
+      "id": "parse-position-in-bytes",
+      "what": "positions are UTF-8 bytes, so é counts twice and | is byte 6",
+      "source": "AGENTS.md, Traps: positions are UTF-8 byte offsets",
+      "expect": {
+        "error": "FORMULA_SYNTAX@6"
+      }
+    },
+    {
+      "id": "parse-normalised",
+      "what": "one canonical spelling, and the names a formula needs without running it",
+      "source": "SPEC.md sections 1 and 3.5",
+      "expect": {
+        "ok": {
+          "normalized": "=VLOOKUP(qty, price_breaks, 2, TRUE)",
+          "names": [
+            "price_breaks",
+            "qty"
+          ],
+          "functions": [
+            "VLOOKUP"
+          ]
+        }
+      }
+    },
+    {
+      "id": "parse-too-long",
+      "what": "one byte over the 8,192-byte limit",
+      "source": "SPEC.md section 12",
+      "expect": {
+        "error": "FORMULA_TOO_LONG@0"
+      }
+    },
+    {
+      "id": "parse-too-deep",
+      "what": "nesting past the depth limit is refused, not a crash",
+      "source": "SPEC.md section 12",
+      "expect": {
+        "error": "FORMULA_TOO_DEEP"
+      }
+    },
+    {
+      "id": "constraints",
+      "what": "every broken input rule is named, and no formula runs",
+      "source": "SPEC.md section 8.2",
+      "expect": {
+        "ok": {
+          "refused": "FORMULA_INPUT_CONSTRAINT",
+          "violations": [
+            "qty integer",
+            "qty min",
+            "region required",
+            "term_years oneOf"
+          ]
+        }
+      }
+    },
+    {
+      "id": "wrong-type",
+      "what": "text is not a number input, whatever it spells",
+      "source": "SPEC.md section 8.1",
+      "expect": {
+        "ok": {
+          "refused": "FORMULA_CHECK_FAILED",
+          "codes": [
+            "FORMULA_INPUT_INVALID"
+          ]
+        }
+      }
+    },
+    {
+      "id": "limit-aborts",
+      "what": "a broken limit aborts the whole run, and a request cannot loosen the host's limit",
+      "source": "SPEC.md sections 2, 8.3 and 12",
+      "expect": {
+        "ok": {
+          "refused": "FORMULA_LIMIT_STEPS",
+          "limit": 5
+        }
+      }
+    },
+    {
+      "id": "function-policy",
+      "what": "a function the host denies is refused by name, in any case",
+      "source": "SPEC.md section 1.1 (FunctionPolicy) and 9.2",
+      "expect": {
+        "ok": {
+          "refused": "FORMULA_CHECK_FAILED",
+          "codes": [
+            "FORMULA_REFUSED_FUNCTION"
+          ]
+        }
+      }
+    },
+    {
+      "id": "provider",
+      "what": "an external function runs only through the host's own provider",
+      "source": "SPEC.md section 11.1; the provider answers 1.25 for GBPUSD and #N/A otherwise",
+      "expect": {
+        "ok": {
+          "results": {
+            "rate": 1.25,
+            "priced": 250,
+            "unknown": {
+              "error": "#N/A"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "fingerprint",
+      "what": "the same request has the same fingerprint in every language",
+      "source": "SPEC.md section 9.1; the documents do not give its exact bytes, so the runtimes are held to each other",
+      "agree": "^sha256:[0-9a-f]{64}$"
+    },
+    {
+      "id": "fingerprint-moves",
+      "what": "repeating a request keeps its fingerprint; changing an input or the clock changes it",
+      "source": "SPEC.md section 9.1",
+      "expect": {
+        "ok": {
+          "repeated": true,
+          "input_changed": false,
+          "clock_added": false
+        }
+      }
+    }
+  ]
+}

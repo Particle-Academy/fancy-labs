@@ -1,0 +1,72 @@
+# flabs — agent guide
+
+**This is not the Fancy Dev Kit Laravel starter kit.** It was scaffolded from it and
+has become its own application: the lab at `flabs.gen`, whose whole surface is
+the thing it exists for. If you want the starter kit it lives in
+[`fancy-starter-kit`](https://github.com/Particle-Academy/fancy-starter-kit).
+
+The stack it inherited from that scaffold, which is still accurate:
+
+- Laravel 13 and PHP 8.4+
+- Inertia 3 with React 19 and TypeScript
+- Tailwind CSS 4 and Vite
+- Fancy Dev Kit (`react-fancy`, `fancy-inertia`, and `fancy-query`)
+- Laravel Fortify, installed but mounting no routes: the lab has no sign-in, and
+  every request acts as the owner (`ActAsTheLabOwner`)
+
+## Build with Fancy Dev Kit
+
+- Prefer components from `@particle-academy/react-fancy` before creating an
+  application-local primitive.
+- Use `Button` or `ButtonColor`; `Action` is retired and remains only as a
+  deprecated compatibility alias.
+- Keep application pages in `resources/js/Pages`, reusable layouts in
+  `resources/js/layouts`, and application-specific components in
+  `resources/js/components`.
+- Use `setupFancyApp` for the browser entry and `createFancyServer` for SSR so
+  both entry points share the same provider tree.
+- Use `fancy-query` for server state and Inertia hydration. Do not duplicate
+  server data into a second application-local cache.
+- Keep Tailwind styling token-driven. Extend the existing Tailwind v4 theme
+  instead of introducing a parallel design system.
+
+## Interactive component contract
+
+Every stateful or interactive surface should be usable by both people and
+agents:
+
+- expose controlled state through `value` and `onChange`;
+- give interactive elements stable IDs or explicit selector props;
+- accept JSON-friendly data rather than requiring dynamic React children;
+- keep mutations observable and suitable for an MCP bridge;
+- stage destructive or prominent changes when human confirmation is useful.
+
+Purely visual components only need a clear, typed authoring API.
+
+## Commands
+
+```bash
+composer run setup
+composer run dev
+composer test
+npm run build
+vendor/bin/pint --dirty
+```
+
+`npm run build` produces both client and SSR bundles. Keep SSR-safe code in
+shared modules and isolate browser-only APIs behind client boundaries.
+
+## Adding Fancy components
+
+Use the registry-backed CLI rather than copying components from package source:
+
+```bash
+npx fancy-cli@latest add <component>
+```
+
+Browse the available packages and components at
+https://ui.particle.academy/packages.
+
+## Maintainer changes
+
+Read [CONTRIBUTING.md](CONTRIBUTING.md) before changing the application.

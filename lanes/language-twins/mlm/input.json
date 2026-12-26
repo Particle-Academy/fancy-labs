@@ -1,0 +1,1001 @@
+{
+  "family": "mlm",
+  "cases": [
+    {
+      "id": "three-levels",
+      "op": "pay",
+      "args": {
+        "plan": {
+          "metric": "referral-bonus",
+          "levelFactors": [
+            1,
+            0.5,
+            0.25
+          ],
+          "tiers": {
+            "default": 1,
+            "silver": 1.25,
+            "gold": 1.5
+          },
+          "compression": true
+        },
+        "members": [
+          {
+            "id": "origin",
+            "sponsorId": "s1"
+          },
+          {
+            "id": "s1",
+            "sponsorId": "s2",
+            "tier": "gold"
+          },
+          {
+            "id": "s2",
+            "sponsorId": "s3",
+            "tier": "silver"
+          },
+          {
+            "id": "s3",
+            "sponsorId": "s4"
+          },
+          {
+            "id": "s4"
+          }
+        ],
+        "origin": "origin",
+        "amount": 100
+      }
+    },
+    {
+      "id": "compressed",
+      "op": "pay",
+      "args": {
+        "plan": {
+          "levelFactors": [
+            0.5,
+            0.25
+          ],
+          "compression": true
+        },
+        "members": [
+          {
+            "id": "origin",
+            "sponsorId": "a"
+          },
+          {
+            "id": "a",
+            "sponsorId": "b",
+            "active": false
+          },
+          {
+            "id": "b",
+            "sponsorId": "c"
+          },
+          {
+            "id": "c"
+          }
+        ],
+        "origin": "origin",
+        "amount": 640
+      }
+    },
+    {
+      "id": "uncompressed",
+      "op": "pay",
+      "args": {
+        "plan": {
+          "levelFactors": [
+            0.5,
+            0.25,
+            0.125
+          ],
+          "compression": false
+        },
+        "members": [
+          {
+            "id": "origin",
+            "sponsorId": "a"
+          },
+          {
+            "id": "a",
+            "sponsorId": "b"
+          },
+          {
+            "id": "b",
+            "sponsorId": "c",
+            "active": false
+          },
+          {
+            "id": "c"
+          }
+        ],
+        "origin": "origin",
+        "amount": 640
+      }
+    },
+    {
+      "id": "unilevel-tree",
+      "op": "pay",
+      "args": {
+        "plan": {
+          "tree": "unilevel",
+          "levelFactors": [
+            1,
+            1
+          ]
+        },
+        "members": [
+          {
+            "id": "origin",
+            "sponsorId": "s",
+            "placementId": "p"
+          },
+          {
+            "id": "s"
+          },
+          {
+            "id": "p"
+          }
+        ],
+        "origin": "origin",
+        "amount": 8
+      }
+    },
+    {
+      "id": "binary-tree",
+      "op": "pay",
+      "args": {
+        "plan": {
+          "tree": "binary",
+          "levelFactors": [
+            1,
+            0.5
+          ]
+        },
+        "members": [
+          {
+            "id": "origin",
+            "sponsorId": "s",
+            "placementId": "p"
+          },
+          {
+            "id": "s"
+          },
+          {
+            "id": "p",
+            "sponsorId": "q"
+          },
+          {
+            "id": "q"
+          }
+        ],
+        "origin": "origin",
+        "amount": 8
+      }
+    },
+    {
+      "id": "matrix-tree",
+      "op": "pay",
+      "args": {
+        "plan": {
+          "tree": "matrix",
+          "width": 3,
+          "levelFactors": [
+            1,
+            0.5
+          ]
+        },
+        "members": [
+          {
+            "id": "origin",
+            "sponsorId": "s",
+            "placementId": "p"
+          },
+          {
+            "id": "s"
+          },
+          {
+            "id": "p",
+            "sponsorId": "q"
+          },
+          {
+            "id": "q"
+          }
+        ],
+        "origin": "origin",
+        "amount": 8
+      }
+    },
+    {
+      "id": "looped",
+      "op": "pay",
+      "args": {
+        "plan": {
+          "levelFactors": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "members": [
+          {
+            "id": "origin",
+            "sponsorId": "a"
+          },
+          {
+            "id": "a",
+            "sponsorId": "b"
+          },
+          {
+            "id": "b",
+            "sponsorId": "a"
+          }
+        ],
+        "origin": "origin",
+        "amount": 8
+      }
+    },
+    {
+      "id": "named-tiers",
+      "op": "pay",
+      "args": {
+        "plan": {
+          "levelFactors": [
+            1,
+            1
+          ],
+          "tiers": {
+            "base": 2,
+            "gold": {
+              "multiplier": 3,
+              "label": "Gold"
+            }
+          },
+          "defaultTier": "base"
+        },
+        "members": [
+          {
+            "id": "origin",
+            "sponsorId": "a"
+          },
+          {
+            "id": "a",
+            "sponsorId": "b",
+            "tier": "gold"
+          },
+          {
+            "id": "b",
+            "tier": "platinum"
+          }
+        ],
+        "origin": "origin",
+        "amount": 10
+      }
+    },
+    {
+      "id": "nothing-to-pay",
+      "op": "pay",
+      "args": {
+        "plan": {
+          "levelFactors": [
+            1
+          ]
+        },
+        "members": [
+          {
+            "id": "origin",
+            "sponsorId": "s1"
+          },
+          {
+            "id": "s1",
+            "sponsorId": "s2",
+            "tier": "gold"
+          },
+          {
+            "id": "s2",
+            "sponsorId": "s3",
+            "tier": "silver"
+          },
+          {
+            "id": "s3",
+            "sponsorId": "s4"
+          },
+          {
+            "id": "s4"
+          }
+        ],
+        "origin": "origin",
+        "amount": 0
+      }
+    },
+    {
+      "id": "stranger",
+      "op": "pay",
+      "args": {
+        "plan": {
+          "levelFactors": [
+            1
+          ]
+        },
+        "members": [
+          {
+            "id": "origin",
+            "sponsorId": "s1"
+          },
+          {
+            "id": "s1",
+            "sponsorId": "s2",
+            "tier": "gold"
+          },
+          {
+            "id": "s2",
+            "sponsorId": "s3",
+            "tier": "silver"
+          },
+          {
+            "id": "s3",
+            "sponsorId": "s4"
+          },
+          {
+            "id": "s4"
+          }
+        ],
+        "origin": "nobody",
+        "amount": 100
+      }
+    },
+    {
+      "id": "money",
+      "op": "whole",
+      "args": {
+        "amounts": [
+          2.5,
+          -2.5,
+          0.5,
+          -0.5,
+          1.5,
+          0.49999999999999994,
+          -0.4,
+          199.9,
+          4503599627370495.5,
+          100.49999999999999
+        ]
+      }
+    },
+    {
+      "id": "money-from-a-sale",
+      "op": "pay-whole",
+      "args": {
+        "plan": {
+          "levelFactors": [
+            0.1,
+            0.05,
+            0.025
+          ]
+        },
+        "members": [
+          {
+            "id": "origin",
+            "sponsorId": "s1"
+          },
+          {
+            "id": "s1",
+            "sponsorId": "s2",
+            "tier": "gold"
+          },
+          {
+            "id": "s2",
+            "sponsorId": "s3",
+            "tier": "silver"
+          },
+          {
+            "id": "s3",
+            "sponsorId": "s4"
+          },
+          {
+            "id": "s4"
+          }
+        ],
+        "origin": "origin",
+        "amount": 1999
+      }
+    },
+    {
+      "id": "money-infinite",
+      "op": "pay-whole",
+      "args": {
+        "plan": {
+          "levelFactors": [
+            10
+          ]
+        },
+        "members": [
+          {
+            "id": "origin",
+            "sponsorId": "s1"
+          },
+          {
+            "id": "s1",
+            "sponsorId": "s2",
+            "tier": "gold"
+          },
+          {
+            "id": "s2",
+            "sponsorId": "s3",
+            "tier": "silver"
+          },
+          {
+            "id": "s3",
+            "sponsorId": "s4"
+          },
+          {
+            "id": "s4"
+          }
+        ],
+        "origin": "origin",
+        "amount": 1e+308
+      }
+    },
+    {
+      "id": "money-huge",
+      "op": "whole",
+      "args": {
+        "amounts": [
+          100000000000000000000
+        ]
+      }
+    },
+    {
+      "id": "first-touch",
+      "op": "programme",
+      "args": {
+        "policy": {},
+        "members": [
+          [
+            "1"
+          ],
+          [
+            "2"
+          ],
+          [
+            "3"
+          ],
+          [
+            "4"
+          ]
+        ],
+        "codes": [
+          {
+            "code": "aaaaaaaaaaaa",
+            "member": "1",
+            "scope": [
+              "region-7",
+              "team-12"
+            ]
+          },
+          {
+            "code": "bbbbbbbbbbbb",
+            "member": "2",
+            "scope": "spring"
+          }
+        ],
+        "steps": [
+          {
+            "do": "scan",
+            "code": "aaaaaaaaaaaa",
+            "visitor": "v1",
+            "at": "2026-03-01T10:00:00Z"
+          },
+          {
+            "do": "scan",
+            "code": "AAAAAAAAAAAA",
+            "visitor": "v1",
+            "at": "2026-03-01T10:10:00Z"
+          },
+          {
+            "do": "scan",
+            "code": "aaaaaaaaaaaa",
+            "visitor": "v1",
+            "at": "2026-03-01T10:31:00Z"
+          },
+          {
+            "do": "scan",
+            "code": "bbbbbbbbbbbb",
+            "visitor": "v1",
+            "at": "2026-03-01T11:00:00Z"
+          },
+          {
+            "do": "scan",
+            "code": "zzzzzzzzzzzz",
+            "visitor": "v1",
+            "at": "2026-03-01T11:00:00Z"
+          },
+          {
+            "do": "scan",
+            "code": "aaaaaaaaaaaa",
+            "visitor": "v2",
+            "at": "2026-03-01T11:00:00Z"
+          },
+          {
+            "do": "signup",
+            "member": "3",
+            "visitor": "v1",
+            "at": "2026-03-02T00:00:00Z"
+          },
+          {
+            "do": "signup",
+            "member": "3",
+            "visitor": "v1",
+            "at": "2026-03-02T01:00:00Z"
+          },
+          {
+            "do": "signup",
+            "member": "4",
+            "visitor": "v9",
+            "at": "2026-03-02T00:00:00Z"
+          },
+          {
+            "do": "signup",
+            "member": "1",
+            "visitor": "v2",
+            "at": "2026-03-02T00:00:00Z"
+          },
+          {
+            "do": "signup",
+            "member": "1",
+            "visitor": "v1",
+            "at": "2026-03-02T00:00:00Z"
+          },
+          {
+            "do": "signup",
+            "member": "2",
+            "visitor": "v2",
+            "at": "2026-03-02T00:00:00Z"
+          },
+          {
+            "do": "stats",
+            "by": "code",
+            "from": "2026-03-01T00:00:00Z",
+            "to": "2026-03-03T00:00:00Z"
+          },
+          {
+            "do": "stats",
+            "by": "member",
+            "from": "2026-03-01T00:00:00Z",
+            "to": "2026-03-03T00:00:00Z",
+            "filter": {
+              "scope": "spring"
+            }
+          },
+          {
+            "do": "stats",
+            "by": "scope",
+            "from": "2026-03-01T11:00:00Z",
+            "to": "2026-03-02T00:00:00Z"
+          },
+          {
+            "do": "stats",
+            "by": "country",
+            "from": "2026-03-01T00:00:00Z",
+            "to": "2026-03-03T00:00:00Z"
+          }
+        ]
+      }
+    },
+    {
+      "id": "last-touch",
+      "op": "programme",
+      "args": {
+        "policy": {
+          "model": "last_touch",
+          "windowSeconds": 3600,
+          "dedupeSeconds": 0
+        },
+        "members": [
+          [
+            "1"
+          ],
+          [
+            "2"
+          ],
+          [
+            "3"
+          ],
+          [
+            "4"
+          ]
+        ],
+        "codes": [
+          {
+            "code": "aaaaaaaaaaaa",
+            "member": "1",
+            "scope": "a"
+          },
+          {
+            "code": "bbbbbbbbbbbb",
+            "member": "2",
+            "scope": "b"
+          }
+        ],
+        "steps": [
+          {
+            "do": "scan",
+            "code": "aaaaaaaaaaaa",
+            "visitor": "v1",
+            "at": "2026-03-01T10:00:00Z"
+          },
+          {
+            "do": "scan",
+            "code": "bbbbbbbbbbbb",
+            "visitor": "v1",
+            "at": "2026-03-01T10:30:00Z"
+          },
+          {
+            "do": "signup",
+            "member": "3",
+            "visitor": "v1",
+            "at": "2026-03-01T10:45:00Z"
+          },
+          {
+            "do": "signup",
+            "member": "4",
+            "visitor": "v1",
+            "at": "2026-03-01T11:31:00Z"
+          },
+          {
+            "do": "prune",
+            "retention": 1800,
+            "now": "2026-03-01T12:15:00Z"
+          },
+          {
+            "do": "prune",
+            "retention": 7200,
+            "now": "2026-03-01T12:15:00Z"
+          },
+          {
+            "do": "stats",
+            "by": "code",
+            "from": "2026-03-01T00:00:00Z",
+            "to": "2026-03-02T00:00:00Z"
+          }
+        ]
+      }
+    },
+    {
+      "id": "dead-codes",
+      "op": "programme",
+      "args": {
+        "policy": {},
+        "members": [
+          [
+            "1"
+          ],
+          [
+            "2"
+          ],
+          [
+            "3"
+          ]
+        ],
+        "codes": [
+          {
+            "code": "aaaaaaaaaaaa",
+            "member": "1",
+            "scope": "a",
+            "expiresAt": "2026-03-01T12:00:00Z"
+          },
+          {
+            "code": "bbbbbbbbbbbb",
+            "member": "1",
+            "scope": "b"
+          }
+        ],
+        "steps": [
+          {
+            "do": "scan",
+            "code": "aaaaaaaaaaaa",
+            "visitor": "v1",
+            "at": "2026-03-01T11:00:00Z"
+          },
+          {
+            "do": "scan",
+            "code": "aaaaaaaaaaaa",
+            "visitor": "v1",
+            "at": "2026-03-01T12:30:00Z"
+          },
+          {
+            "do": "signup",
+            "member": "2",
+            "visitor": "v1",
+            "at": "2026-03-01T13:00:00Z"
+          },
+          {
+            "do": "scan",
+            "code": "bbbbbbbbbbbb",
+            "visitor": "v2",
+            "at": "2026-03-01T11:00:00Z"
+          },
+          {
+            "do": "revoke",
+            "code": "bbbbbbbbbbbb"
+          },
+          {
+            "do": "scan",
+            "code": "bbbbbbbbbbbb",
+            "visitor": "v2",
+            "at": "2026-03-01T12:30:00Z"
+          },
+          {
+            "do": "signup",
+            "member": "3",
+            "visitor": "v2",
+            "at": "2026-03-01T13:00:00Z"
+          }
+        ]
+      }
+    },
+    {
+      "id": "permanent-sponsor",
+      "op": "programme",
+      "args": {
+        "policy": {},
+        "members": [
+          [
+            "1"
+          ],
+          [
+            "2"
+          ],
+          [
+            "3"
+          ]
+        ],
+        "codes": [],
+        "steps": [
+          {
+            "do": "assign",
+            "member": "2",
+            "sponsor": "1"
+          },
+          {
+            "do": "assign",
+            "member": "2",
+            "sponsor": "1"
+          },
+          {
+            "do": "assign",
+            "member": "2",
+            "sponsor": "3"
+          },
+          {
+            "do": "assign",
+            "member": "3",
+            "sponsor": "3"
+          },
+          {
+            "do": "assign",
+            "member": "1",
+            "sponsor": "2"
+          },
+          {
+            "do": "assign",
+            "member": "9",
+            "sponsor": "1"
+          },
+          {
+            "do": "sponsor",
+            "member": "2"
+          },
+          {
+            "do": "sponsor",
+            "member": "1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "corrected-sponsor",
+      "op": "programme",
+      "args": {
+        "policy": {},
+        "clock": "2026-03-05T09:00:00Z",
+        "authorize": true,
+        "members": [
+          [
+            "1"
+          ],
+          [
+            "2",
+            "1"
+          ],
+          [
+            "3",
+            "2"
+          ],
+          [
+            "4"
+          ]
+        ],
+        "codes": [],
+        "steps": [
+          {
+            "do": "correct",
+            "member": "2",
+            "to": "4",
+            "reason": "  Ticket 4411: wrong link \n",
+            "actor": "admin-7"
+          },
+          {
+            "do": "sponsor",
+            "member": "2"
+          },
+          {
+            "do": "correct",
+            "member": "2",
+            "to": "4",
+            "reason": "Ticket 4411",
+            "actor": "admin-7"
+          },
+          {
+            "do": "correct",
+            "member": "2",
+            "to": "2",
+            "reason": "Ticket 4411",
+            "actor": "admin-7"
+          },
+          {
+            "do": "correct",
+            "member": "2",
+            "to": "3",
+            "reason": "Ticket 4411",
+            "actor": "admin-7"
+          },
+          {
+            "do": "correct",
+            "member": "4",
+            "to": "1",
+            "reason": "Ticket 4411",
+            "actor": "admin-7"
+          },
+          {
+            "do": "correct",
+            "member": "2",
+            "to": "9",
+            "reason": "Ticket 4411",
+            "actor": "admin-7"
+          },
+          {
+            "do": "correct",
+            "member": "2",
+            "to": "1",
+            "reason": " \t",
+            "actor": "admin-7"
+          },
+          {
+            "do": "correct",
+            "member": "2",
+            "to": "1",
+            "reason": "ééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé",
+            "actor": "admin-7"
+          },
+          {
+            "do": "correct",
+            "member": "2",
+            "to": "1",
+            "reason": "ok",
+            "actor": ""
+          },
+          {
+            "do": "corrections",
+            "member": "2"
+          },
+          {
+            "do": "sponsor",
+            "member": "2"
+          }
+        ]
+      }
+    },
+    {
+      "id": "correction-default-deny",
+      "op": "programme",
+      "args": {
+        "policy": {},
+        "members": [
+          [
+            "1"
+          ],
+          [
+            "2",
+            "1"
+          ],
+          [
+            "3"
+          ]
+        ],
+        "codes": [],
+        "steps": [
+          {
+            "do": "correct",
+            "member": "2",
+            "to": "3",
+            "reason": "Ticket 4411",
+            "actor": "admin-7"
+          },
+          {
+            "do": "sponsor",
+            "member": "2"
+          },
+          {
+            "do": "corrections",
+            "member": "2"
+          }
+        ]
+      }
+    },
+    {
+      "id": "correction-strict-true",
+      "op": "programme",
+      "args": {
+        "policy": {},
+        "authorize": 1,
+        "members": [
+          [
+            "1"
+          ],
+          [
+            "2",
+            "1"
+          ],
+          [
+            "3"
+          ]
+        ],
+        "codes": [],
+        "steps": [
+          {
+            "do": "correct",
+            "member": "2",
+            "to": "3",
+            "reason": "Ticket 4411",
+            "actor": "admin-7"
+          },
+          {
+            "do": "sponsor",
+            "member": "2"
+          }
+        ]
+      }
+    },
+    {
+      "id": "issued-codes",
+      "op": "issue",
+      "args": {
+        "count": 200,
+        "scope": [
+          "region:7",
+          "it's (new)*!",
+          "é/~"
+        ]
+      }
+    },
+    {
+      "id": "session-hash",
+      "op": "hash",
+      "args": {
+        "key": "a long random secret",
+        "session": "visitor-1 é"
+      }
+    },
+    {
+      "id": "session-hash-unkeyed",
+      "op": "hash",
+      "args": {
+        "key": "",
+        "session": "visitor-1"
+      }
+    }
+  ]
+}

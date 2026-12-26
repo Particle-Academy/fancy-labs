@@ -1,0 +1,453 @@
+{
+  "family": "seo",
+  "runtimes": [
+    "php",
+    "node"
+  ],
+  "cases": [
+    {
+      "id": "head-plain",
+      "what": "a page that says nothing still has a full head",
+      "source": "README (\"title, description, canonical, robots, Open Graph, Twitter, JSON-LD\"), with HTML escaping of & < > \" ' in every value; the title falls back to the site name",
+      "expect": {
+        "ok": [
+          "<title inertia>Example</title>",
+          "<link head-key=\"canonical\" rel=\"canonical\" href=\"https://example.com/\">",
+          "<meta head-key=\"robots\" name=\"robots\" content=\"index, follow, max-image-preview:large\">",
+          "<meta head-key=\"og:type\" property=\"og:type\" content=\"website\">",
+          "<meta head-key=\"og:site_name\" property=\"og:site_name\" content=\"Example\">",
+          "<meta head-key=\"og:title\" property=\"og:title\" content=\"Example\">",
+          "<meta head-key=\"og:url\" property=\"og:url\" content=\"https://example.com/\">",
+          "<meta head-key=\"og:locale\" property=\"og:locale\" content=\"en_US\">",
+          "<meta head-key=\"twitter:card\" name=\"twitter:card\" content=\"summary_large_image\">",
+          "<meta head-key=\"twitter:title\" name=\"twitter:title\" content=\"Example\">"
+        ]
+      }
+    },
+    {
+      "id": "head-hostile",
+      "what": "hostile text in the route parameter, the page values, the JSON-LD and the nonce breaks out of nothing",
+      "source": "README (\"title, description, canonical, robots, Open Graph, Twitter, JSON-LD\"), with HTML escaping of & < > \" ' in every value; JSON-LD writes < and > as \\u003C and \\u003E, and U+2028 as \\u2028",
+      "expect": {
+        "ok": [
+          "<title inertia>x&quot;&gt;&lt;b&gt; — docs</title>",
+          "<meta head-key=\"description\" name=\"description\" content=\"It&#039;s &lt;/title&gt;&lt;svg onload=alert(1)&gt;\">",
+          "<meta head-key=\"keywords\" name=\"keywords\" content=\"a, b &amp; c\">",
+          "<link head-key=\"canonical\" rel=\"canonical\" href=\"https://example.com/packages/x%22%3E%3Cb%3E\">",
+          "<meta head-key=\"robots\" name=\"robots\" content=\"index, follow, max-image-preview:large\">",
+          "<meta name=\"theme-color\" content=\"#0af\">",
+          "<meta head-key=\"og:type\" property=\"og:type\" content=\"article\">",
+          "<meta head-key=\"og:site_name\" property=\"og:site_name\" content=\"Bits &amp; &quot;Bobs&quot;\">",
+          "<meta head-key=\"og:title\" property=\"og:title\" content=\"x&quot;&gt;&lt;b&gt; — docs\">",
+          "<meta head-key=\"og:description\" property=\"og:description\" content=\"It&#039;s &lt;/title&gt;&lt;svg onload=alert(1)&gt;\">",
+          "<meta head-key=\"og:url\" property=\"og:url\" content=\"https://example.com/packages/x%22%3E%3Cb%3E\">",
+          "<meta head-key=\"og:image\" property=\"og:image\" content=\"https://example.com/og/a.png?x=1&amp;y=2\">",
+          "<meta head-key=\"og:image:alt\" property=\"og:image:alt\" content=\"Card &quot;1&quot;\">",
+          "<meta head-key=\"og:image:width\" property=\"og:image:width\" content=\"1200\">",
+          "<meta head-key=\"og:image:height\" property=\"og:image:height\" content=\"630\">",
+          "<meta head-key=\"og:image:type\" property=\"og:image:type\" content=\"image/png\">",
+          "<meta head-key=\"og:locale\" property=\"og:locale\" content=\"pt_BR\">",
+          "<meta head-key=\"twitter:card\" name=\"twitter:card\" content=\"summary\">",
+          "<meta head-key=\"twitter:site\" name=\"twitter:site\" content=\"@example\">",
+          "<meta head-key=\"twitter:title\" name=\"twitter:title\" content=\"x&quot;&gt;&lt;b&gt; — docs\">",
+          "<meta head-key=\"twitter:description\" name=\"twitter:description\" content=\"It&#039;s &lt;/title&gt;&lt;svg onload=alert(1)&gt;\">",
+          "<meta head-key=\"twitter:image\" name=\"twitter:image\" content=\"https://example.com/og/a.png?x=1&amp;y=2\">",
+          "<meta head-key=\"twitter:image:alt\" name=\"twitter:image:alt\" content=\"Card &quot;1&quot;\">",
+          "<link rel=\"alternate\" type=\"text/markdown\" title=\"llms.txt\" href=\"https://example.com/llms.txt\">",
+          "<script type=\"application/ld+json\" nonce=\"r4nd&quot;om\">{\"@context\":\"https://schema.org\",\"@type\":\"Thing\",\"name\":\"\\u003C/script\\u003E\\u003Cscript\\u003Ealert(1)\\u003C/script\\u003E\",\"\\u003C!--\":\"a\\u2028b\"}</script>"
+        ]
+      }
+    },
+    {
+      "id": "head-bytes",
+      "what": "the same page, byte for byte, spacing included",
+      "source": "the JavaScript README promises the same output as the PHP package, byte for byte",
+      "agree": "^<title inertia>[\\s\\S]{1500,}<\\/script>\\s*$"
+    },
+    {
+      "id": "head-layers",
+      "what": "defaults, then the route, then this page; JSON-LD adds up and null clears",
+      "source": "README: \"Layers apply in this order\"; jsonLd accumulates, everything else replaces",
+      "expect": {
+        "ok": [
+          "<title inertia>page</title>",
+          "<link head-key=\"canonical\" rel=\"canonical\" href=\"https://example.com/post\">",
+          "<meta head-key=\"robots\" name=\"robots\" content=\"index, follow, max-image-preview:large\">",
+          "<meta head-key=\"og:type\" property=\"og:type\" content=\"website\">",
+          "<meta head-key=\"og:site_name\" property=\"og:site_name\" content=\"Example\">",
+          "<meta head-key=\"og:title\" property=\"og:title\" content=\"page\">",
+          "<meta head-key=\"og:url\" property=\"og:url\" content=\"https://example.com/post\">",
+          "<meta head-key=\"og:locale\" property=\"og:locale\" content=\"en_GB\">",
+          "<meta head-key=\"twitter:card\" name=\"twitter:card\" content=\"summary_large_image\">",
+          "<meta head-key=\"twitter:title\" name=\"twitter:title\" content=\"page\">",
+          "<script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"WebSite\",\"name\":\"A\"}</script>",
+          "<script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"Article\",\"name\":\"B\"}</script>",
+          "<script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"Thing\",\"name\":\"C\"}</script>"
+        ]
+      }
+    },
+    {
+      "id": "head-noindex",
+      "what": "a noindex route pattern covers its routes",
+      "source": "README: noindexRoutes [\"admin.*\"]",
+      "expect": {
+        "ok": [
+          "<title inertia>Users</title>",
+          "<link head-key=\"canonical\" rel=\"canonical\" href=\"https://example.com/admin/users\">",
+          "<meta head-key=\"robots\" name=\"robots\" content=\"noindex, nofollow\">",
+          "<meta head-key=\"og:type\" property=\"og:type\" content=\"website\">",
+          "<meta head-key=\"og:site_name\" property=\"og:site_name\" content=\"Example\">",
+          "<meta head-key=\"og:title\" property=\"og:title\" content=\"Users\">",
+          "<meta head-key=\"og:url\" property=\"og:url\" content=\"https://example.com/admin/users\">",
+          "<meta head-key=\"og:locale\" property=\"og:locale\" content=\"en_US\">",
+          "<meta head-key=\"twitter:card\" name=\"twitter:card\" content=\"summary_large_image\">",
+          "<meta head-key=\"twitter:title\" name=\"twitter:title\" content=\"Users\">"
+        ]
+      }
+    },
+    {
+      "id": "head-infinite",
+      "what": "a JSON-LD node with no JSON form is left out; the others stay",
+      "source": "the packages document that such a node is dropped, not printed empty",
+      "expect": {
+        "ok": [
+          "<title inertia>Example</title>",
+          "<link head-key=\"canonical\" rel=\"canonical\" href=\"https://example.com/n\">",
+          "<meta head-key=\"robots\" name=\"robots\" content=\"index, follow, max-image-preview:large\">",
+          "<meta head-key=\"og:type\" property=\"og:type\" content=\"website\">",
+          "<meta head-key=\"og:site_name\" property=\"og:site_name\" content=\"Example\">",
+          "<meta head-key=\"og:title\" property=\"og:title\" content=\"Example\">",
+          "<meta head-key=\"og:url\" property=\"og:url\" content=\"https://example.com/n\">",
+          "<meta head-key=\"og:locale\" property=\"og:locale\" content=\"en_US\">",
+          "<meta head-key=\"twitter:card\" name=\"twitter:card\" content=\"summary_large_image\">",
+          "<meta head-key=\"twitter:title\" name=\"twitter:title\" content=\"Example\">",
+          "<script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"Thing\",\"name\":\"kept\"}</script>"
+        ]
+      }
+    },
+    {
+      "id": "ld-website",
+      "what": "website() as schema.org has it",
+      "source": "https://schema.org/WebSite",
+      "expect": {
+        "ok": {
+          "@context": "https://schema.org",
+          "@type": "WebSite",
+          "name": "Example",
+          "url": "https://example.com/",
+          "description": "D",
+          "potentialAction": {
+            "@type": "SearchAction",
+            "target": {
+              "@type": "EntryPoint",
+              "urlTemplate": "https://example.com/search?q={search_term_string}"
+            },
+            "query-input": "required name=search_term_string"
+          }
+        }
+      }
+    },
+    {
+      "id": "ld-organization",
+      "what": "organization() as schema.org has it",
+      "source": "https://schema.org/Organization",
+      "expect": {
+        "ok": {
+          "@context": "https://schema.org",
+          "@type": "Organization",
+          "name": "Example",
+          "url": "https://example.com/",
+          "logo": "https://example.com/l.png",
+          "sameAs": [
+            "https://social.example.com/x"
+          ]
+        }
+      }
+    },
+    {
+      "id": "ld-app",
+      "what": "softwareApplication() as schema.org has it",
+      "source": "https://schema.org/SoftwareApplication",
+      "expect": {
+        "ok": {
+          "@context": "https://schema.org",
+          "@type": "SoftwareApplication",
+          "name": "App",
+          "url": "https://example.com/app",
+          "applicationCategory": "DeveloperApplication",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          }
+        }
+      }
+    },
+    {
+      "id": "ld-source",
+      "what": "softwareSourceCode() as schema.org has it",
+      "source": "https://schema.org/SoftwareSourceCode",
+      "expect": {
+        "ok": {
+          "@context": "https://schema.org",
+          "@type": "SoftwareSourceCode",
+          "name": "Lib",
+          "url": "https://example.com/lib",
+          "codeRepository": "https://git.example.com/lib",
+          "license": "MIT"
+        }
+      }
+    },
+    {
+      "id": "ld-article",
+      "what": "article() as schema.org has it",
+      "source": "https://schema.org/Article",
+      "expect": {
+        "ok": {
+          "@context": "https://schema.org",
+          "@type": "Article",
+          "headline": "H",
+          "url": "https://example.com/a",
+          "datePublished": "2026-01-02",
+          "author": {
+            "@type": "Person",
+            "name": "Ada"
+          }
+        }
+      }
+    },
+    {
+      "id": "ld-breadcrumbs",
+      "what": "breadcrumbList() as schema.org has it",
+      "source": "https://schema.org/BreadcrumbList",
+      "expect": {
+        "ok": {
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://example.com/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Docs",
+              "item": "https://example.com/docs"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "ld-faq",
+      "what": "faqPage() as schema.org has it",
+      "source": "https://schema.org/FAQPage",
+      "expect": {
+        "ok": {
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Q?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "A."
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "ld-howto",
+      "what": "howTo() as schema.org has it",
+      "source": "https://schema.org/HowTo",
+      "expect": {
+        "ok": {
+          "@context": "https://schema.org",
+          "@type": "HowTo",
+          "name": "Tea",
+          "step": [
+            {
+              "@type": "HowToStep",
+              "position": 1,
+              "name": "Boil",
+              "text": "Boil water."
+            },
+            {
+              "@type": "HowToStep",
+              "position": 2,
+              "name": "Pour",
+              "text": "Pour it.",
+              "url": "https://example.com/#pour"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "ld-collection",
+      "what": "collectionPage() as schema.org has it",
+      "source": "https://schema.org/CollectionPage",
+      "expect": {
+        "ok": {
+          "@context": "https://schema.org",
+          "@type": "CollectionPage",
+          "name": "All",
+          "url": "https://example.com/all"
+        }
+      }
+    },
+    {
+      "id": "sitemap",
+      "what": "the sitemap over HTTP: escaped, and never listing a disallowed path or anything below it",
+      "source": "sitemaps.org: & < > must be escaped; README: disallow matches whole path segments",
+      "expect": {
+        "ok": [
+          {
+            "status": 200,
+            "type": "application/xml",
+            "body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n  <url><loc>https://example.com/</loc><changefreq>daily</changefreq><priority>1.0</priority></url>\n  <url><loc>https://example.com/administrator</loc><changefreq>weekly</changefreq><priority>0.5</priority></url>\n  <url><loc>https://example.com/a?b=1&amp;c=&lt;2&gt;</loc><lastmod>2026-01-02</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>\n  <url><loc>https://docs.example.com/x</loc><changefreq>weekly</changefreq><priority>0.5</priority></url>\n  <url><loc>https://example.com/evil</loc><lastmod>&lt;/lastmod&gt;&lt;loc&gt;https://evil.example/</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>\n</urlset>\n"
+          }
+        ]
+      }
+    },
+    {
+      "id": "markdown",
+      "what": "a page as Markdown at its path plus .md, and a 404 where there is none",
+      "source": "README: /{path}.md; null means a page has none",
+      "expect": {
+        "ok": [
+          {
+            "status": 200,
+            "type": "text/markdown",
+            "body": "# Intro\n"
+          },
+          {
+            "status": 200,
+            "type": "text/markdown",
+            "body": "# Spaced\n"
+          },
+          {
+            "status": 404
+          },
+          {
+            "status": 404
+          },
+          {
+            "status": 200,
+            "type": "text/markdown",
+            "body": "# Front\n"
+          }
+        ]
+      }
+    },
+    {
+      "id": "not-its-files",
+      "what": "robots.txt is not this package's in JavaScript",
+      "source": "the JavaScript README, \"robots.txt, llms.txt and the other files\"",
+      "why": "the PHP package serves a simple robots.txt; the JavaScript one leaves the file to fancy-x-files on purpose",
+      "each": {
+        "php": {
+          "ok": [
+            {
+              "status": 200
+            }
+          ]
+        },
+        "node": {
+          "ok": [
+            {
+              "status": 404
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "sitemap-returned",
+      "what": "a provider that returns its list instead of adding it is an error, not an empty sitemap",
+      "source": "README and AGENTS.md, traps",
+      "expect": {
+        "error": "provider returned its URLs"
+      }
+    },
+    {
+      "id": "lint",
+      "what": "the CI check names every fault, and skips noindex pages",
+      "source": "README, \"Check pages in CI\"; lengths count characters, not bytes",
+      "expect": {
+        "ok": {
+          "ok": false,
+          "findings": [
+            [
+              "about",
+              "/about",
+              "warning",
+              "Title is only 5 chars (under 10)"
+            ],
+            [
+              "about",
+              "/about",
+              "warning",
+              "Missing meta description"
+            ],
+            [
+              "about",
+              "/about",
+              "error",
+              "JSON-LD node #0 is missing @context or @type"
+            ],
+            [
+              "long",
+              "/long",
+              "warning",
+              "Title is 61 chars (over 60 — may truncate in SERPs)"
+            ],
+            [
+              "long",
+              "/long",
+              "warning",
+              "Description is 161 chars (over 160)"
+            ],
+            [
+              "long",
+              "/long",
+              "error",
+              "Canonical is not absolute: /long"
+            ],
+            [
+              "one",
+              "",
+              "error",
+              "Duplicate <title> \"Both \"share\" <this> title\" shared by 2 routes"
+            ],
+            [
+              "two",
+              "",
+              "error",
+              "Duplicate <title> \"Both \"share\" <this> title\" shared by 2 routes"
+            ]
+          ],
+          "junit": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<testsuite name=\"fancy-seo\" tests=\"8\" failures=\"4\">\n    <testcase name=\"about Title is only 5 chars (under 10)\"><warning message=\"Title is only 5 chars (under 10)\" /></testcase>\n    <testcase name=\"about Missing meta description\"><warning message=\"Missing meta description\" /></testcase>\n    <testcase name=\"about JSON-LD node #0 is missing @context or @type\"><failure message=\"JSON-LD node #0 is missing @context or @type\" /></testcase>\n    <testcase name=\"long Title is 61 chars (over 60 — may truncate in SERPs)\"><warning message=\"Title is 61 chars (over 60 — may truncate in SERPs)\" /></testcase>\n    <testcase name=\"long Description is 161 chars (over 160)\"><warning message=\"Description is 161 chars (over 160)\" /></testcase>\n    <testcase name=\"long Canonical is not absolute: /long\"><failure message=\"Canonical is not absolute: /long\" /></testcase>\n    <testcase name=\"one Duplicate &lt;title&gt; &quot;Both &quot;share&quot; &lt;this&gt; title&quot; shared by 2 routes\"><failure message=\"Duplicate &lt;title&gt; &quot;Both &quot;share&quot; &lt;this&gt; title&quot; shared by 2 routes\" /></testcase>\n    <testcase name=\"two Duplicate &lt;title&gt; &quot;Both &quot;share&quot; &lt;this&gt; title&quot; shared by 2 routes\"><failure message=\"Duplicate &lt;title&gt; &quot;Both &quot;share&quot; &lt;this&gt; title&quot; shared by 2 routes\" /></testcase>\n</testsuite>"
+        }
+      }
+    },
+    {
+      "id": "lint-strict",
+      "what": "a clean site passes, strictly",
+      "source": "README, \"Check pages in CI\"",
+      "expect": {
+        "ok": {
+          "ok": true,
+          "findings": [],
+          "junit": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<testsuite name=\"fancy-seo\" tests=\"0\" failures=\"0\">\n</testsuite>"
+        }
+      }
+    }
+  ]
+}

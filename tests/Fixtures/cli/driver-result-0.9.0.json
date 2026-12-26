@@ -1,0 +1,754 @@
+{
+ "version": {
+  "exit": 0,
+  "value": "0.9.0",
+  "expected": "0.9.0"
+ },
+ "help": {
+  "exit": 0,
+  "names_kit": false,
+  "first_line": "fancy-cli v0.9.0 — vendor Fancy UI component source from the registry."
+ },
+ "init": {
+  "exit": 0,
+  "config_written": true,
+  "components_dir": "src/components/fancy",
+  "registry_default": "https://ui.particle.academy",
+  "run": {
+   "args": [
+    "init",
+    "--yes"
+   ],
+   "exit": 0,
+   "signal": null,
+   "stdout": "\n✓ Wrote fancy.json (/envelope/repos/fancy-labs/storage/app/cli/apps/manual-old/fancy.json)\n  components → src/components/fancy  alias @/components/fancy\n  registry   → https://ui.particle.academy\n\nNext: npx fancy-cli@latest add card\n",
+   "stderr": "",
+   "ms": 95,
+   "error": null
+  }
+ },
+ "steps": [
+  {
+   "name": "add-simple",
+   "kind": "component",
+   "names": [
+    "skip-link"
+   ],
+   "overwrite": false,
+   "expected": {
+    "items": [
+     "skip-link"
+    ],
+    "written": [
+     "src/components/fancy/skip-link/SkipLink.tsx",
+     "src/components/fancy/skip-link/SkipLink.types.ts",
+     "src/components/fancy/skip-link/index.ts"
+    ],
+    "skipped": [],
+    "dependencies": []
+   },
+   "observed": {
+    "written_count": 3,
+    "written": [
+     "src/components/fancy/skip-link/SkipLink.tsx",
+     "src/components/fancy/skip-link/SkipLink.types.ts",
+     "src/components/fancy/skip-link/index.ts"
+    ],
+    "skipped_count": null,
+    "skipped": [],
+    "install": null,
+    "nothing_new": false,
+    "done": true
+   },
+   "disk": {
+    "missing": [],
+    "differs": [],
+    "changed_skipped": []
+   },
+   "run": {
+    "args": [
+     "add",
+     "skip-link",
+     "--no-install"
+    ],
+    "exit": 0,
+    "signal": null,
+    "stdout": "\nFiles written (3)\n  + src/components/fancy/skip-link/SkipLink.tsx\n  + src/components/fancy/skip-link/SkipLink.types.ts\n  + src/components/fancy/skip-link/index.ts\n\nDone.\n",
+    "stderr": "",
+    "ms": 159,
+    "error": null
+   }
+  },
+  {
+   "name": "add-shared-lib",
+   "kind": "component",
+   "names": [
+    "select"
+   ],
+   "overwrite": false,
+   "expected": {
+    "items": [
+     "field",
+     "portal",
+     "select"
+    ],
+    "written": [
+     "src/components/fancy/field/Field.tsx",
+     "src/components/fancy/field/Field.types.ts",
+     "src/components/fancy/field/index.ts",
+     "src/components/fancy/lib/components/inputs/InputWrapper.tsx",
+     "src/components/fancy/lib/components/inputs/inputs.types.ts",
+     "src/components/fancy/lib/components/inputs/inputs.utils.ts",
+     "src/components/fancy/lib/components/inputs/mode/DisplayValue.tsx",
+     "src/components/fancy/lib/components/inputs/mode/FieldMode.context.ts",
+     "src/components/fancy/lib/components/inputs/mode/useInlineEdit.ts",
+     "src/components/fancy/lib/hooks/use-escape-key.ts",
+     "src/components/fancy/lib/hooks/use-floating-position.ts",
+     "src/components/fancy/lib/hooks/use-outside-click.ts",
+     "src/components/fancy/lib/utils/cn.ts",
+     "src/components/fancy/lib/utils/direction.ts",
+     "src/components/fancy/lib/utils/ime.ts",
+     "src/components/fancy/lib/utils/types.ts",
+     "src/components/fancy/portal/Portal.tsx",
+     "src/components/fancy/portal/index.ts",
+     "src/components/fancy/select/Select.tsx",
+     "src/components/fancy/select/Select.types.ts",
+     "src/components/fancy/select/index.ts"
+    ],
+    "skipped": [],
+    "dependencies": [
+     "tailwind-merge"
+    ]
+   },
+   "observed": {
+    "written_count": 21,
+    "written": [
+     "src/components/fancy/select/Select.tsx",
+     "src/components/fancy/select/Select.types.ts",
+     "src/components/fancy/select/index.ts",
+     "src/components/fancy/lib/utils/cn.ts",
+     "src/components/fancy/lib/utils/ime.ts",
+     "src/components/fancy/lib/components/inputs/InputWrapper.tsx",
+     "src/components/fancy/lib/hooks/use-floating-position.ts",
+     "src/components/fancy/lib/hooks/use-outside-click.ts",
+     "src/components/fancy/lib/hooks/use-escape-key.ts",
+     "src/components/fancy/lib/components/inputs/inputs.utils.ts",
+     "src/components/fancy/lib/components/inputs/mode/FieldMode.context.ts",
+     "src/components/fancy/lib/components/inputs/mode/DisplayValue.tsx",
+     "src/components/fancy/lib/components/inputs/mode/useInlineEdit.ts",
+     "src/components/fancy/lib/components/inputs/inputs.types.ts",
+     "src/components/fancy/lib/utils/types.ts",
+     "src/components/fancy/lib/utils/direction.ts",
+     "src/components/fancy/field/Field.tsx",
+     "src/components/fancy/field/Field.types.ts",
+     "src/components/fancy/field/index.ts",
+     "src/components/fancy/portal/Portal.tsx",
+     "src/components/fancy/portal/index.ts"
+    ],
+    "skipped_count": 4,
+    "skipped": [
+     "src/components/fancy/lib/utils/cn.ts",
+     "src/components/fancy/lib/components/inputs/inputs.utils.ts",
+     "src/components/fancy/lib/utils/types.ts",
+     "src/components/fancy/lib/components/inputs/inputs.types.ts"
+    ],
+    "install": "npm install tailwind-merge",
+    "nothing_new": false,
+    "done": true
+   },
+   "disk": {
+    "missing": [],
+    "differs": [],
+    "changed_skipped": []
+   },
+   "run": {
+    "args": [
+     "add",
+     "select",
+     "--no-install"
+    ],
+    "exit": 0,
+    "signal": null,
+    "stdout": "\nFiles written (21)\n  + src/components/fancy/select/Select.tsx\n  + src/components/fancy/select/Select.types.ts\n  + src/components/fancy/select/index.ts\n  + src/components/fancy/lib/utils/cn.ts\n  + src/components/fancy/lib/utils/ime.ts\n  + src/components/fancy/lib/components/inputs/InputWrapper.tsx\n  + src/components/fancy/lib/hooks/use-floating-position.ts\n  + src/components/fancy/lib/hooks/use-outside-click.ts\n  + src/components/fancy/lib/hooks/use-escape-key.ts\n  + src/components/fancy/lib/components/inputs/inputs.utils.ts\n  + src/components/fancy/lib/components/inputs/mode/FieldMode.context.ts\n  + src/components/fancy/lib/components/inputs/mode/DisplayValue.tsx\n  + src/components/fancy/lib/components/inputs/mode/useInlineEdit.ts\n  + src/components/fancy/lib/components/inputs/inputs.types.ts\n  + src/components/fancy/lib/utils/types.ts\n  + src/components/fancy/lib/utils/direction.ts\n  + src/components/fancy/field/Field.tsx\n  + src/components/fancy/field/Field.types.ts\n  + src/components/fancy/field/index.ts\n  + src/components/fancy/portal/Portal.tsx\n  + src/components/fancy/portal/index.ts\n\nSkipped 4 existing file(s) (pass --overwrite to replace)\n  = src/components/fancy/lib/utils/cn.ts\n  = src/components/fancy/lib/components/inputs/inputs.utils.ts\n  = src/components/fancy/lib/utils/types.ts\n  = src/components/fancy/lib/components/inputs/inputs.types.ts\n\nRegistry dependencies pulled: field, portal\n\nnpm dependencies needed (install skipped — --no-install)\n  run: npm install tailwind-merge\n\nDone.\n",
+    "stderr": "",
+    "ms": 264,
+    "error": null
+   }
+  },
+  {
+   "name": "add-npm-deps",
+   "kind": "component",
+   "names": [
+    "button"
+   ],
+   "overwrite": false,
+   "expected": {
+    "items": [
+     "button",
+     "icon"
+    ],
+    "written": [
+     "src/components/fancy/button/Button.colors.ts",
+     "src/components/fancy/button/Button.tsx",
+     "src/components/fancy/button/Button.types.ts",
+     "src/components/fancy/button/index.ts",
+     "src/components/fancy/icon/Icon.tsx",
+     "src/components/fancy/icon/Icon.types.ts",
+     "src/components/fancy/icon/icon-config.ts",
+     "src/components/fancy/icon/icon-config.types.ts",
+     "src/components/fancy/icon/index.ts",
+     "src/components/fancy/lib/data/emoji-data.ts",
+     "src/components/fancy/lib/data/emoji-utils.ts",
+     "src/components/fancy/lib/utils/sanitize.ts"
+    ],
+    "skipped": [
+     "src/components/fancy/lib/utils/cn.ts",
+     "src/components/fancy/lib/utils/types.ts"
+    ],
+    "dependencies": [
+     "lucide-react",
+     "tailwind-merge"
+    ]
+   },
+   "observed": {
+    "written_count": 12,
+    "written": [
+     "src/components/fancy/button/Button.colors.ts",
+     "src/components/fancy/button/Button.tsx",
+     "src/components/fancy/button/Button.types.ts",
+     "src/components/fancy/button/index.ts",
+     "src/components/fancy/lib/utils/sanitize.ts",
+     "src/components/fancy/lib/data/emoji-utils.ts",
+     "src/components/fancy/lib/data/emoji-data.ts",
+     "src/components/fancy/icon/Icon.tsx",
+     "src/components/fancy/icon/Icon.types.ts",
+     "src/components/fancy/icon/icon-config.ts",
+     "src/components/fancy/icon/icon-config.types.ts",
+     "src/components/fancy/icon/index.ts"
+    ],
+    "skipped_count": 3,
+    "skipped": [
+     "src/components/fancy/lib/utils/types.ts",
+     "src/components/fancy/lib/utils/cn.ts",
+     "src/components/fancy/lib/utils/cn.ts"
+    ],
+    "install": "npm install tailwind-merge lucide-react",
+    "nothing_new": false,
+    "done": true
+   },
+   "disk": {
+    "missing": [],
+    "differs": [],
+    "changed_skipped": []
+   },
+   "run": {
+    "args": [
+     "add",
+     "button",
+     "--no-install"
+    ],
+    "exit": 0,
+    "signal": null,
+    "stdout": "\nFiles written (12)\n  + src/components/fancy/button/Button.colors.ts\n  + src/components/fancy/button/Button.tsx\n  + src/components/fancy/button/Button.types.ts\n  + src/components/fancy/button/index.ts\n  + src/components/fancy/lib/utils/sanitize.ts\n  + src/components/fancy/lib/data/emoji-utils.ts\n  + src/components/fancy/lib/data/emoji-data.ts\n  + src/components/fancy/icon/Icon.tsx\n  + src/components/fancy/icon/Icon.types.ts\n  + src/components/fancy/icon/icon-config.ts\n  + src/components/fancy/icon/icon-config.types.ts\n  + src/components/fancy/icon/index.ts\n\nSkipped 3 existing file(s) (pass --overwrite to replace)\n  = src/components/fancy/lib/utils/types.ts\n  = src/components/fancy/lib/utils/cn.ts\n  = src/components/fancy/lib/utils/cn.ts\n\nRegistry dependencies pulled: icon\n\nnpm dependencies needed (install skipped — --no-install)\n  run: npm install tailwind-merge lucide-react\n\nDone.\n",
+    "stderr": "",
+    "ms": 569,
+    "error": null
+   }
+  },
+  {
+   "name": "add-media-channel",
+   "kind": "component",
+   "names": [
+    "channel-guide"
+   ],
+   "overwrite": false,
+   "expected": {
+    "items": [
+     "badge",
+     "button",
+     "channel-guide",
+     "channel-player",
+     "field",
+     "icon",
+     "live-badge",
+     "media-embed",
+     "now-playing",
+     "portal",
+     "select",
+     "slider",
+     "streaming-audio"
+    ],
+    "written": [
+     "src/components/fancy/badge/Badge.colors.ts",
+     "src/components/fancy/badge/Badge.tsx",
+     "src/components/fancy/badge/Badge.types.ts",
+     "src/components/fancy/badge/index.ts",
+     "src/components/fancy/channel-guide/ChannelGuide.tsx",
+     "src/components/fancy/channel-guide/ChannelGuide.types.ts",
+     "src/components/fancy/channel-guide/index.ts",
+     "src/components/fancy/channel-player/ChannelPlayer.tsx",
+     "src/components/fancy/channel-player/ChannelPlayer.types.ts",
+     "src/components/fancy/channel-player/index.ts",
+     "src/components/fancy/channel-player/media-classes.ts",
+     "src/components/fancy/lib/hooks/use-controllable-state.ts",
+     "src/components/fancy/lib/hooks/use-id.ts",
+     "src/components/fancy/lib/utils/compose-refs.ts",
+     "src/components/fancy/lib/utils/format-media-time.ts",
+     "src/components/fancy/lib/utils/label-template.ts",
+     "src/components/fancy/lib/utils/media-channel.ts",
+     "src/components/fancy/lib/utils/media-sources.ts",
+     "src/components/fancy/lib/utils/media-type.ts",
+     "src/components/fancy/lib/utils/visually-hidden.ts",
+     "src/components/fancy/live-badge/LiveBadge.tsx",
+     "src/components/fancy/live-badge/LiveBadge.types.ts",
+     "src/components/fancy/live-badge/index.ts",
+     "src/components/fancy/media-embed/MediaEmbed.tsx",
+     "src/components/fancy/media-embed/MediaEmbed.types.ts",
+     "src/components/fancy/media-embed/index.ts",
+     "src/components/fancy/now-playing/NowPlaying.tsx",
+     "src/components/fancy/now-playing/NowPlaying.types.ts",
+     "src/components/fancy/now-playing/index.ts",
+     "src/components/fancy/slider/Slider.tsx",
+     "src/components/fancy/slider/Slider.types.ts",
+     "src/components/fancy/slider/index.ts",
+     "src/components/fancy/streaming-audio/StreamingAudio.tsx",
+     "src/components/fancy/streaming-audio/StreamingAudio.types.ts",
+     "src/components/fancy/streaming-audio/index.ts",
+     "src/components/fancy/streaming-audio/station-src.ts"
+    ],
+    "skipped": [
+     "src/components/fancy/button/Button.colors.ts",
+     "src/components/fancy/button/Button.tsx",
+     "src/components/fancy/button/Button.types.ts",
+     "src/components/fancy/button/index.ts",
+     "src/components/fancy/field/Field.tsx",
+     "src/components/fancy/field/Field.types.ts",
+     "src/components/fancy/field/index.ts",
+     "src/components/fancy/icon/Icon.tsx",
+     "src/components/fancy/icon/Icon.types.ts",
+     "src/components/fancy/icon/icon-config.ts",
+     "src/components/fancy/icon/icon-config.types.ts",
+     "src/components/fancy/icon/index.ts",
+     "src/components/fancy/lib/components/inputs/InputWrapper.tsx",
+     "src/components/fancy/lib/components/inputs/inputs.types.ts",
+     "src/components/fancy/lib/components/inputs/inputs.utils.ts",
+     "src/components/fancy/lib/components/inputs/mode/DisplayValue.tsx",
+     "src/components/fancy/lib/components/inputs/mode/FieldMode.context.ts",
+     "src/components/fancy/lib/components/inputs/mode/useInlineEdit.ts",
+     "src/components/fancy/lib/data/emoji-data.ts",
+     "src/components/fancy/lib/data/emoji-utils.ts",
+     "src/components/fancy/lib/hooks/use-escape-key.ts",
+     "src/components/fancy/lib/hooks/use-floating-position.ts",
+     "src/components/fancy/lib/hooks/use-outside-click.ts",
+     "src/components/fancy/lib/utils/cn.ts",
+     "src/components/fancy/lib/utils/direction.ts",
+     "src/components/fancy/lib/utils/ime.ts",
+     "src/components/fancy/lib/utils/sanitize.ts",
+     "src/components/fancy/lib/utils/types.ts",
+     "src/components/fancy/portal/Portal.tsx",
+     "src/components/fancy/portal/index.ts",
+     "src/components/fancy/select/Select.tsx",
+     "src/components/fancy/select/Select.types.ts",
+     "src/components/fancy/select/index.ts"
+    ],
+    "dependencies": [
+     "lucide-react",
+     "tailwind-merge"
+    ]
+   },
+   "observed": {
+    "written_count": 36,
+    "written": [
+     "src/components/fancy/channel-guide/ChannelGuide.tsx",
+     "src/components/fancy/channel-guide/ChannelGuide.types.ts",
+     "src/components/fancy/channel-guide/index.ts",
+     "src/components/fancy/lib/utils/label-template.ts",
+     "src/components/fancy/lib/utils/visually-hidden.ts",
+     "src/components/fancy/lib/utils/media-channel.ts",
+     "src/components/fancy/live-badge/LiveBadge.tsx",
+     "src/components/fancy/live-badge/LiveBadge.types.ts",
+     "src/components/fancy/live-badge/index.ts",
+     "src/components/fancy/badge/Badge.colors.ts",
+     "src/components/fancy/badge/Badge.tsx",
+     "src/components/fancy/badge/Badge.types.ts",
+     "src/components/fancy/badge/index.ts",
+     "src/components/fancy/channel-player/ChannelPlayer.tsx",
+     "src/components/fancy/channel-player/ChannelPlayer.types.ts",
+     "src/components/fancy/channel-player/index.ts",
+     "src/components/fancy/channel-player/media-classes.ts",
+     "src/components/fancy/lib/utils/compose-refs.ts",
+     "src/components/fancy/lib/utils/format-media-time.ts",
+     "src/components/fancy/lib/hooks/use-id.ts",
+     "src/components/fancy/lib/utils/media-sources.ts",
+     "src/components/fancy/lib/utils/media-type.ts",
+     "src/components/fancy/lib/hooks/use-controllable-state.ts",
+     "src/components/fancy/streaming-audio/StreamingAudio.tsx",
+     "src/components/fancy/streaming-audio/StreamingAudio.types.ts",
+     "src/components/fancy/streaming-audio/index.ts",
+     "src/components/fancy/streaming-audio/station-src.ts",
+     "src/components/fancy/slider/Slider.tsx",
+     "src/components/fancy/slider/Slider.types.ts",
+     "src/components/fancy/slider/index.ts",
+     "src/components/fancy/media-embed/MediaEmbed.tsx",
+     "src/components/fancy/media-embed/MediaEmbed.types.ts",
+     "src/components/fancy/media-embed/index.ts",
+     "src/components/fancy/now-playing/NowPlaying.tsx",
+     "src/components/fancy/now-playing/NowPlaying.types.ts",
+     "src/components/fancy/now-playing/index.ts"
+    ],
+    "skipped_count": 97,
+    "skipped": [
+     "src/components/fancy/lib/utils/cn.ts",
+     "src/components/fancy/lib/utils/types.ts",
+     "src/components/fancy/icon/Icon.tsx",
+     "src/components/fancy/icon/Icon.types.ts",
+     "src/components/fancy/icon/icon-config.ts",
+     "src/components/fancy/icon/icon-config.types.ts",
+     "src/components/fancy/icon/index.ts",
+     "src/components/fancy/lib/utils/cn.ts",
+     "src/components/fancy/lib/utils/types.ts",
+     "src/components/fancy/lib/utils/media-channel.ts",
+     "src/components/fancy/lib/utils/cn.ts",
+     "src/components/fancy/lib/utils/types.ts",
+     "src/components/fancy/lib/utils/cn.ts",
+     "src/components/fancy/lib/utils/cn.ts",
+     "src/components/fancy/lib/utils/label-template.ts",
+     "src/components/fancy/lib/utils/visually-hidden.ts",
+     "src/components/fancy/lib/utils/media-channel.ts",
+     "src/components/fancy/lib/utils/sanitize.ts",
+     "src/components/fancy/lib/data/emoji-utils.ts",
+     "src/components/fancy/lib/utils/types.ts",
+     "src/components/fancy/lib/components/inputs/mode/FieldMode.context.ts",
+     "src/components/fancy/lib/components/inputs/mode/DisplayValue.tsx",
+     "src/components/fancy/lib/components/inputs/mode/useInlineEdit.ts",
+     "src/components/fancy/lib/components/inputs/inputs.utils.ts",
+     "src/components/fancy/lib/data/emoji-data.ts",
+     "src/components/fancy/lib/components/inputs/inputs.types.ts",
+     "src/components/fancy/lib/utils/cn.ts",
+     "src/components/fancy/lib/utils/compose-refs.ts",
+     "src/components/fancy/lib/utils/label-template.ts",
+     "src/components/fancy/lib/utils/visually-hidden.ts",
+     "src/components/fancy/lib/hooks/use-id.ts",
+     "src/components/fancy/lib/utils/sanitize.ts",
+     "src/components/fancy/lib/data/emoji-utils.ts",
+     "src/components/fancy/lib/utils/types.ts",
+     "src/components/fancy/lib/utils/ime.ts",
+     "src/components/fancy/lib/components/inputs/InputWrapper.tsx",
+     "src/components/fancy/lib/hooks/use-floating-position.ts",
+     "src/components/fancy/lib/hooks/use-outside-click.ts",
+     "src/components/fancy/lib/hooks/use-escape-key.ts",
+     "src/components/fancy/lib/components/inputs/inputs.utils.ts",
+     "src/components/fancy/lib/components/inputs/mode/FieldMode.context.ts",
+     "src/components/fancy/lib/components/inputs/mode/DisplayValue.tsx",
+     "src/components/fancy/lib/components/inputs/mode/useInlineEdit.ts",
+     "src/components/fancy/lib/components/inputs/inputs.types.ts",
+     "src/components/fancy/lib/hooks/use-controllable-state.ts",
+     "src/components/fancy/lib/data/emoji-data.ts",
+     "src/components/fancy/lib/utils/direction.ts",
+     "src/components/fancy/button/Button.colors.ts",
+     "src/components/fancy/button/Button.tsx",
+     "src/components/fancy/button/Button.types.ts",
+     "src/components/fancy/button/index.ts",
+     "src/components/fancy/lib/utils/types.ts",
+     "src/components/fancy/lib/utils/cn.ts",
+     "src/components/fancy/lib/utils/sanitize.ts",
+     "src/components/fancy/lib/data/emoji-utils.ts",
+     "src/components/fancy/lib/data/emoji-data.ts",
+     "src/components/fancy/select/Select.tsx",
+     "src/components/fancy/select/Select.types.ts",
+     "src/components/fancy/select/index.ts",
+     "src/components/fancy/lib/utils/cn.ts",
+     "src/components/fancy/lib/utils/ime.ts",
+     "src/components/fancy/lib/components/inputs/InputWrapper.tsx",
+     "src/components/fancy/lib/hooks/use-floating-position.ts",
+     "src/components/fancy/lib/hooks/use-outside-click.ts",
+     "src/components/fancy/lib/hooks/use-escape-key.ts",
+     "src/components/fancy/lib/components/inputs/inputs.utils.ts",
+     "src/components/fancy/lib/components/inputs/mode/FieldMode.context.ts",
+     "src/components/fancy/lib/components/inputs/mode/DisplayValue.tsx",
+     "src/components/fancy/lib/components/inputs/mode/useInlineEdit.ts",
+     "src/components/fancy/lib/components/inputs/inputs.types.ts",
+     "src/components/fancy/lib/utils/types.ts",
+     "src/components/fancy/lib/utils/direction.ts",
+     "src/components/fancy/field/Field.tsx",
+     "src/components/fancy/field/Field.types.ts",
+     "src/components/fancy/field/index.ts",
+     "src/components/fancy/lib/utils/cn.ts",
+     "src/components/fancy/lib/components/inputs/inputs.utils.ts",
+     "src/components/fancy/lib/utils/types.ts",
+     "src/components/fancy/lib/components/inputs/inputs.types.ts",
+     "src/components/fancy/portal/Portal.tsx",
+     "src/components/fancy/portal/index.ts",
+     "src/components/fancy/lib/utils/cn.ts",
+     "src/components/fancy/lib/hooks/use-controllable-state.ts",
+     "src/components/fancy/lib/components/inputs/mode/FieldMode.context.ts",
+     "src/components/fancy/lib/components/inputs/mode/DisplayValue.tsx",
+     "src/components/fancy/lib/components/inputs/mode/useInlineEdit.ts",
+     "src/components/fancy/lib/components/inputs/inputs.utils.ts",
+     "src/components/fancy/lib/components/inputs/inputs.types.ts",
+     "src/components/fancy/lib/utils/types.ts",
+     "src/components/fancy/lib/utils/cn.ts",
+     "src/components/fancy/lib/utils/label-template.ts",
+     "src/components/fancy/lib/utils/media-sources.ts",
+     "src/components/fancy/lib/utils/media-channel.ts",
+     "src/components/fancy/lib/utils/media-type.ts",
+     "src/components/fancy/lib/utils/cn.ts",
+     "src/components/fancy/lib/utils/media-channel.ts",
+     "src/components/fancy/lib/utils/types.ts"
+    ],
+    "install": "npm install tailwind-merge lucide-react",
+    "nothing_new": false,
+    "done": true
+   },
+   "disk": {
+    "missing": [],
+    "differs": [],
+    "changed_skipped": []
+   },
+   "run": {
+    "args": [
+     "add",
+     "channel-guide",
+     "--no-install"
+    ],
+    "exit": 0,
+    "signal": null,
+    "stdout": "s/fancy/streaming-audio/StreamingAudio.tsx\n  + src/components/fancy/streaming-audio/StreamingAudio.types.ts\n  + src/components/fancy/streaming-audio/index.ts\n  + src/components/fancy/streaming-audio/station-src.ts\n  + src/components/fancy/slider/Slider.tsx\n  + src/components/fancy/slider/Slider.types.ts\n  + src/components/fancy/slider/index.ts\n  + src/components/fancy/media-embed/MediaEmbed.tsx\n  + src/components/fancy/media-embed/MediaEmbed.types.ts\n  + src/components/fancy/media-embed/index.ts\n  + src/components/fancy/now-playing/NowPlaying.tsx\n  + src/components/fancy/now-playing/NowPlaying.types.ts\n  + src/components/fancy/now-playing/index.ts\n\nSkipped 97 existing file(s) (pass --overwrite to replace)\n  = src/components/fancy/lib/utils/cn.ts\n  = src/components/fancy/lib/utils/types.ts\n  = src/components/fancy/icon/Icon.tsx\n  = src/components/fancy/icon/Icon.types.ts\n  = src/components/fancy/icon/icon-config.ts\n  = src/components/fancy/icon/icon-config.types.ts\n  = src/components/fancy/icon/index.ts\n  = src/components/fancy/lib/utils/cn.ts\n  = src/components/fancy/lib/utils/types.ts\n  = src/components/fancy/lib/utils/media-channel.ts\n  = src/components/fancy/lib/utils/cn.ts\n  = src/components/fancy/lib/utils/types.ts\n  = src/components/fancy/lib/utils/cn.ts\n  = src/components/fancy/lib/utils/cn.ts\n  = src/components/fancy/lib/utils/label-template.ts\n  = src/components/fancy/lib/utils/visually-hidden.ts\n  = src/components/fancy/lib/utils/media-channel.ts\n  = src/components/fancy/lib/utils/sanitize.ts\n  = src/components/fancy/lib/data/emoji-utils.ts\n  = src/components/fancy/lib/utils/types.ts\n  = src/components/fancy/lib/components/inputs/mode/FieldMode.context.ts\n  = src/components/fancy/lib/components/inputs/mode/DisplayValue.tsx\n  = src/components/fancy/lib/components/inputs/mode/useInlineEdit.ts\n  = src/components/fancy/lib/components/inputs/inputs.utils.ts\n  = src/components/fancy/lib/data/emoji-data.ts\n  = src/components/fancy/lib/components/inputs/inputs.types.ts\n  = src/components/fancy/lib/utils/cn.ts\n  = src/components/fancy/lib/utils/compose-refs.ts\n  = src/components/fancy/lib/utils/label-template.ts\n  = src/components/fancy/lib/utils/visually-hidden.ts\n  = src/components/fancy/lib/hooks/use-id.ts\n  = src/components/fancy/lib/utils/sanitize.ts\n  = src/components/fancy/lib/data/emoji-utils.ts\n  = src/components/fancy/lib/utils/types.ts\n  = src/components/fancy/lib/utils/ime.ts\n  = src/components/fancy/lib/components/inputs/InputWrapper.tsx\n  = src/components/fancy/lib/hooks/use-floating-position.ts\n  = src/components/fancy/lib/hooks/use-outside-click.ts\n  = src/components/fancy/lib/hooks/use-escape-key.ts\n  = src/components/fancy/lib/components/inputs/inputs.utils.ts\n  = src/components/fancy/lib/components/inputs/mode/FieldMode.context.ts\n  = src/components/fancy/lib/components/inputs/mode/DisplayValue.tsx\n  = src/components/fancy/lib/components/inputs/mode/useInlineEdit.ts\n  = src/components/fancy/lib/components/inputs/inputs.types.ts\n  = src/components/fancy/lib/hooks/use-controllable-state.ts\n  = src/components/fancy/lib/data/emoji-data.ts\n  = src/components/fancy/lib/utils/direction.ts\n  = src/components/fancy/button/Button.colors.ts\n  = src/components/fancy/button/Button.tsx\n  = src/components/fancy/button/Button.types.ts\n  = src/components/fancy/button/index.ts\n  = src/components/fancy/lib/utils/types.ts\n  = src/components/fancy/lib/utils/cn.ts\n  = src/components/fancy/lib/utils/sanitize.ts\n  = src/components/fancy/lib/data/emoji-utils.ts\n  = src/components/fancy/lib/data/emoji-data.ts\n  = src/components/fancy/select/Select.tsx\n  = src/components/fancy/select/Select.types.ts\n  = src/components/fancy/select/index.ts\n  = src/components/fancy/lib/utils/cn.ts\n  = src/components/fancy/lib/utils/ime.ts\n  = src/components/fancy/lib/components/inputs/InputWrapper.tsx\n  = src/components/fancy/lib/hooks/use-floating-position.ts\n  = src/components/fancy/lib/hooks/use-outside-click.ts\n  = src/components/fancy/lib/hooks/use-escape-key.ts\n  = src/components/fancy/lib/components/inputs/inputs.utils.ts\n  = src/components/fancy/lib/components/inputs/mode/FieldMode.context.ts\n  = src/components/fancy/lib/components/inputs/mode/DisplayValue.tsx\n  = src/components/fancy/lib/components/inputs/mode/useInlineEdit.ts\n  = src/components/fancy/lib/components/inputs/inputs.types.ts\n  = src/components/fancy/lib/utils/types.ts\n  = src/components/fancy/lib/utils/direction.ts\n  = src/components/fancy/field/Field.tsx\n  = src/components/fancy/field/Field.types.ts\n  = src/components/fancy/field/index.ts\n  = src/components/fancy/lib/utils/cn.ts\n  = src/components/fancy/lib/components/inputs/inputs.utils.ts\n  = src/components/fancy/lib/utils/types.ts\n  = src/components/fancy/lib/components/inputs/inputs.types.ts\n  = src/components/fancy/portal/Portal.tsx\n  = src/components/fancy/portal/index.ts\n  = src/components/fancy/lib/utils/cn.ts\n  = src/components/fancy/lib/hooks/use-controllable-state.ts\n  = src/components/fancy/lib/components/inputs/mode/FieldMode.context.ts\n  = src/components/fancy/lib/components/inputs/mode/DisplayValue.tsx\n  = src/components/fancy/lib/components/inputs/mode/useInlineEdit.ts\n  = src/components/fancy/lib/components/inputs/inputs.utils.ts\n  = src/components/fancy/lib/components/inputs/inputs.types.ts\n  = src/components/fancy/lib/utils/types.ts\n  = src/components/fancy/lib/utils/cn.ts\n  = src/components/fancy/lib/utils/label-template.ts\n  = src/components/fancy/lib/utils/media-sources.ts\n  = src/components/fancy/lib/utils/media-channel.ts\n  = src/components/fancy/lib/utils/media-type.ts\n  = src/components/fancy/lib/utils/cn.ts\n  = src/components/fancy/lib/utils/media-channel.ts\n  = src/components/fancy/lib/utils/types.ts\n\nRegistry dependencies pulled: icon, live-badge, badge, channel-player, streaming-audio, button, select, field, portal, slider, media-embed, now-playing\n\nnpm dependencies needed (install skipped — --no-install)\n  run: npm install tailwind-merge lucide-react\n\nDone.\n",
+    "stderr": "",
+    "ms": 201,
+    "error": null
+   }
+  },
+  {
+   "name": "add-flow-node",
+   "kind": "node",
+   "names": [
+    "@particle-academy/ui_effect"
+   ],
+   "expected": {
+    "written": [
+     "src/components/fancy/flow-nodes/ui-effect/js/dom.ts",
+     "src/components/fancy/flow-nodes/ui-effect/js/executor.ts",
+     "src/components/fancy/flow-nodes/ui-effect/js/host.ts",
+     "src/components/fancy/flow-nodes/ui-effect/js/kind.ts",
+     "src/components/fancy/flow-nodes/ui-effect/js/types.ts",
+     "src/components/fancy/flow-nodes/ui-effect/ui/effects.css",
+     "src/components/fancy/flow-nodes/ui-effect/ui/kind.ts"
+    ]
+   },
+   "observed": {
+    "written": [
+     "src/components/fancy/flow-nodes/ui-effect/js/dom.ts",
+     "src/components/fancy/flow-nodes/ui-effect/js/executor.ts",
+     "src/components/fancy/flow-nodes/ui-effect/js/host.ts",
+     "src/components/fancy/flow-nodes/ui-effect/js/kind.ts",
+     "src/components/fancy/flow-nodes/ui-effect/js/types.ts",
+     "src/components/fancy/flow-nodes/ui-effect/ui/effects.css",
+     "src/components/fancy/flow-nodes/ui-effect/ui/kind.ts"
+    ]
+   },
+   "disk": {
+    "missing": [],
+    "differs": [],
+    "php": []
+   },
+   "run": {
+    "args": [
+     "add",
+     "node",
+     "ui_effect",
+     "--backend",
+     "js",
+     "--no-install"
+    ],
+    "exit": 0,
+    "signal": null,
+    "stdout": "\nBackend js\n\n@particle-academy/ui_effect from 127.0.0.1:59036 verified\nAdd, swap or remove a class, set a CSS variable, or flash a style on a live surface — theme a whole page or pulse one card from a workflow.\n\n! Could not tell which runtime this project executes workflows on (no @particle-academy/fancy-flow in package.json, no particle-academy/fancy-flow-php in composer.json). @particle-academy/ui_effect implements ts, php — check that against your setup.\n\nHost capabilities — wire these before the node can run\n  optional  uiEffect\n\nBefore you run it\n  replay    unsafe to replay — durable runs retry, so guard this node or scope its retry policy.\n\nAdded\n  + src/components/fancy/flow-nodes/ui-effect/ui/effects.css\n  + src/components/fancy/flow-nodes/ui-effect/ui/kind.ts\n  + src/components/fancy/flow-nodes/ui-effect/js/dom.ts\n  + src/components/fancy/flow-nodes/ui-effect/js/executor.ts\n  + src/components/fancy/flow-nodes/ui-effect/js/host.ts\n  + src/components/fancy/flow-nodes/ui-effect/js/kind.ts\n  + src/components/fancy/flow-nodes/ui-effect/js/types.ts\n\nRegister it — copied is not installed\n  1. Import the runnable kind (js/kind.ts) — it is the editor surface WITH the executor attached.\n  2. registerNodeKind(<name>RunnableKind) — before the first run, or a graph using it fails on an unknown kind.\n\n  Import from ui/kind.ts only if you want the surface WITHOUT an executor\n  (a PHP-executing host that still renders the editor).\n",
+    "stderr": "",
+    "ms": 160,
+    "error": null
+   }
+  },
+  {
+   "name": "rerun-keeps-edits",
+   "kind": "component",
+   "names": [
+    "skip-link"
+   ],
+   "overwrite": false,
+   "expected": {
+    "items": [
+     "skip-link"
+    ],
+    "written": [],
+    "skipped": [
+     "src/components/fancy/skip-link/SkipLink.tsx",
+     "src/components/fancy/skip-link/SkipLink.types.ts",
+     "src/components/fancy/skip-link/index.ts"
+    ],
+    "dependencies": []
+   },
+   "observed": {
+    "written_count": null,
+    "written": [],
+    "skipped_count": 3,
+    "skipped": [
+     "src/components/fancy/skip-link/SkipLink.tsx",
+     "src/components/fancy/skip-link/SkipLink.types.ts",
+     "src/components/fancy/skip-link/index.ts"
+    ],
+    "install": null,
+    "nothing_new": true,
+    "done": true
+   },
+   "disk": {
+    "missing": [],
+    "differs": [],
+    "changed_skipped": []
+   },
+   "run": {
+    "args": [
+     "add",
+     "skip-link",
+     "--no-install"
+    ],
+    "exit": 0,
+    "signal": null,
+    "stdout": "\n\nSkipped 3 existing file(s) (pass --overwrite to replace)\n  = src/components/fancy/skip-link/SkipLink.tsx\n  = src/components/fancy/skip-link/SkipLink.types.ts\n  = src/components/fancy/skip-link/index.ts\n\nNothing new written — everything was already vendored.\n\nDone.\n",
+    "stderr": "",
+    "ms": 353,
+    "error": null
+   },
+   "edited": {
+    "path": "src/components/fancy/skip-link/SkipLink.tsx",
+    "kept": true
+   }
+  },
+  {
+   "name": "overwrite-restores",
+   "kind": "component",
+   "names": [
+    "skip-link"
+   ],
+   "overwrite": true,
+   "expected": {
+    "items": [
+     "skip-link"
+    ],
+    "written": [
+     "src/components/fancy/skip-link/SkipLink.tsx",
+     "src/components/fancy/skip-link/SkipLink.types.ts",
+     "src/components/fancy/skip-link/index.ts"
+    ],
+    "skipped": [],
+    "dependencies": []
+   },
+   "observed": {
+    "written_count": 3,
+    "written": [
+     "src/components/fancy/skip-link/SkipLink.tsx",
+     "src/components/fancy/skip-link/SkipLink.types.ts",
+     "src/components/fancy/skip-link/index.ts"
+    ],
+    "skipped_count": null,
+    "skipped": [],
+    "install": null,
+    "nothing_new": false,
+    "done": true
+   },
+   "disk": {
+    "missing": [],
+    "differs": [],
+    "changed_skipped": []
+   },
+   "run": {
+    "args": [
+     "add",
+     "skip-link",
+     "--no-install",
+     "--overwrite"
+    ],
+    "exit": 0,
+    "signal": null,
+    "stdout": "\nFiles written (3)\n  + src/components/fancy/skip-link/SkipLink.tsx\n  + src/components/fancy/skip-link/SkipLink.types.ts\n  + src/components/fancy/skip-link/index.ts\n\nDone.\n",
+    "stderr": "",
+    "ms": 123,
+    "error": null
+   },
+   "edited": {
+    "path": "src/components/fancy/skip-link/SkipLink.tsx",
+    "restored": true
+   }
+  },
+  {
+   "name": "unknown-slug-fails-cleanly",
+   "kind": "unknown",
+   "names": [
+    "no-such-component-lab"
+   ],
+   "observed": {
+    "exit": 1,
+    "names_slug": true,
+    "says_not_found": true,
+    "stack_trace": false,
+    "tree_unchanged": true
+   },
+   "run": {
+    "args": [
+     "add",
+     "no-such-component-lab",
+     "--no-install"
+    ],
+    "exit": 1,
+    "signal": null,
+    "stdout": "",
+    "stderr": "Error: Component \"no-such-component-lab\" not found in the registry (http://127.0.0.1:59036/r/no-such-component-lab.json).\n",
+    "ms": 123,
+    "error": null
+   }
+  }
+ ],
+ "build": {
+  "exit": 0,
+  "ms": 913,
+  "error": null,
+  "index_html": true,
+  "assets": [
+   "index-BPJObbIg.js",
+   "lucide-react-Cys9KOXd.js"
+  ],
+  "markers": {
+   "SkipLink": true,
+   "ChannelGuide": true,
+   "@particle-academy/ui_effect": true
+  },
+  "output": ""
+ },
+ "served": [
+  "/r/skip-link.json",
+  "/r/select.json",
+  "/r/field.json",
+  "/r/portal.json",
+  "/r/button.json",
+  "/r/icon.json",
+  "/r/channel-guide.json",
+  "/r/icon.json",
+  "/r/live-badge.json",
+  "/r/badge.json",
+  "/r/channel-player.json",
+  "/r/streaming-audio.json",
+  "/r/button.json",
+  "/r/select.json",
+  "/r/field.json",
+  "/r/portal.json",
+  "/r/slider.json",
+  "/r/media-embed.json",
+  "/r/now-playing.json",
+  "/r/nodes/index.json",
+  "/r/nodes/particle-academy__ui_effect.json",
+  "/r/skip-link.json",
+  "/r/skip-link.json",
+  "/r/no-such-component-lab.json"
+ ],
+ "errors": []
+}

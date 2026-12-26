@@ -1,0 +1,59 @@
+{
+    "version": "dev-main",
+    "reference": "29235aaf49242c70b04abbd340c82cb1527d0fb4",
+    "fine_print": "v0.8.0",
+    "observations": {
+        "inspect-clean": {
+            "ok": false,
+            "issues": [
+                "TEMPLATE_SHAPE /editor",
+                "DIRECTIVE_UNKNOWN /document/blocks/1/$spread"
+            ]
+        },
+        "editor-bounded": {
+            "error": "InvalidArgumentException: Unknown limit `editorBytes`"
+        },
+        "rendered": {
+            "error": "FancyTemplate\\TemplateError [TEMPLATE_SHAPE at /editor]: TEMPLATE_SHAPE at /editor"
+        },
+        "block-order": {
+            "error": "RuntimeException: the template did not render (see `rendered`)"
+        },
+        "headings": {
+            "error": "RuntimeException: the template did not render (see `rendered`)"
+        },
+        "tables": {
+            "error": "RuntimeException: the template did not render (see `rendered`)"
+        },
+        "paragraphs": {
+            "error": "RuntimeException: the template did not render (see `rendered`)"
+        },
+        "editor-untouched": {
+            "rendered": false,
+            "unchanged": true,
+            "in_output": false
+        },
+        "spread-alone": {
+            "error": "FancyTemplate\\TemplateError [DIRECTIVE_UNKNOWN at /document/blocks/1/$spread]: DIRECTIVE_UNKNOWN at /document/blocks/1/$spread"
+        },
+        "control-each": [
+            [
+                "Seats",
+                "5",
+                "$500.00"
+            ],
+            [
+                "Onboarding",
+                "1",
+                "$1,200.00"
+            ]
+        ],
+        "fine-print-accepts": {
+            "error": "RuntimeException: the template did not render (see `rendered`)"
+        },
+        "read-back": {
+            "error": "RuntimeException: the template did not render (see `rendered`)"
+        }
+    },
+    "errors": []
+}
