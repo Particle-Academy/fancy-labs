@@ -49,6 +49,8 @@
 
 ### Fixed
 
+- The Rust flow lane uses the corrected router and subflow runtime, injects the same offline first-route explanation as the other lanes, and compares smart-routing and composed references against PHP instead of retaining their old divergence exceptions.
+
 - Include bounded observation proof and both server-log metadata snapshots when
   a native consumer fails to observe live log draining, without changing its deadline.
 - Decode HTML entities once in the site gates, and recognise script and style

@@ -18,16 +18,16 @@
 //! the PHP side is App\Lab\Lanes\ProcessFlowRuntime. The lab's five kinds are
 //! ported below from app/Flow/Nodes. The box matches LabFlowServiceProvider where
 //! this engine has a seam for it: the echo HTTP client (its default) and the
-//! stored workflows the request carries for `subflow`. Its `llm_router` takes no
-//! client at all — it always takes the first route it can read — so there is
-//! nothing to bind there, and any difference that makes is the engine's.
+//! stored workflows the request carries for `subflow`. The injected router
+//! chooses the first declared route with the same offline explanation as the
+//! other lanes. No model or provider is called.
 
 mod md5;
 
 use std::collections::BTreeSet;
 use std::rc::Rc;
 
-use fancy_flow::capabilities::StaticWorkflowResolver;
+use fancy_flow::capabilities::{LlmClient, LlmRouteChoice, LlmRouteRequest, StaticWorkflowResolver};
 use fancy_flow::nodes::structural::Subflow;
 use fancy_flow::nodes::support::expr;
 use fancy_flow::nodes::support::ExecutorDeps;
@@ -364,6 +364,17 @@ fn register_lab_kinds(kinds: &mut NodeKindRegistry) {
 
 // --------------------------------------------------------------- hermetic box --
 
+struct FirstRoute;
+
+impl LlmClient for FirstRoute {
+    fn choose(&self, request: &LlmRouteRequest) -> Option<LlmRouteChoice> {
+        request.routes.first().map(|route| LlmRouteChoice {
+            port: route.port.clone(),
+            reason: "The lab routes deterministically: the first declared route.".to_string(),
+        })
+    }
+}
+
 fn registry() -> NodeKindRegistry {
     let mut kinds = NodeKindRegistry::new();
     builtin::register(&mut kinds, true);
@@ -372,7 +383,7 @@ fn registry() -> NodeKindRegistry {
 }
 
 fn executors(kinds: &NodeKindRegistry, workflows: Option<&Map>) -> ExecutorRegistry {
-    let deps = ExecutorDeps::default();
+    let deps = Rc::new(ExecutorDeps { router: Rc::new(FirstRoute), ..ExecutorDeps::default() });
     let mut registry = builtin::executors(&deps);
 
     let mut resolver = StaticWorkflowResolver::new();
@@ -383,7 +394,7 @@ fn executors(kinds: &NodeKindRegistry, workflows: Option<&Map>) -> ExecutorRegis
     }
     registry.bind(
         "subflow",
-        Rc::new(Subflow::new(Rc::new(ExecutorDeps::default()), Some(Rc::new(resolver)))),
+        Rc::new(Subflow::new(Rc::clone(&deps), Some(Rc::new(resolver)))),
     );
 
     registry

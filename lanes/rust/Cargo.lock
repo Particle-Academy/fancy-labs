@@ -5,7 +5,7 @@ version = 4
 [[package]]
 name = "fancy-flow"
 version = "0.1.1"
-source = "git+https://github.com/Particle-Academy/fancy-flow-rs?rev=e721ca7c60eb0b7b3c72bd26c9b95c6bde6fac7c#e721ca7c60eb0b7b3c72bd26c9b95c6bde6fac7c"
+source = "git+https://github.com/Particle-Academy/fancy-flow-rs?rev=b28687505621923bb191858688b01297abd2693a#b28687505621923bb191858688b01297abd2693a"
 dependencies = [
  "fancy-json",
 ]

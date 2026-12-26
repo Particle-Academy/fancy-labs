@@ -148,19 +148,7 @@ final class FlowLanesRunTheReferenceGraphsLikePhpTest extends TestCase
         // fix the moment the package was updated.
         'node' => [],
         'python' => [],
-        'rust' => [
-            // fancy-flow-rs src/nodes/ai.rs `LlmRouter`: reads `routes` as a list
-            // of STRINGS, so the `{port, description}` routes PHP, Python and
-            // Node take are dropped and it publishes on `default`. It consults
-            // no LlmClient (reason is always ""), and passes `in` where the
-            // others pass every input.
-            'smart-routing' => 'llm_router drops {port, description} routes and routes to default',
-            // fancy-flow-rs src/nodes/structural.rs `run_child`: the subflow
-            // returns the child's outputs bare where PHP, Python and Node
-            // publish `{__port: "out", value}`, and a node's inputs carry only
-            // its ports (`in`), not the upstream node ids PHP adds (`start`).
-            'composed' => 'subflow publishes bare outputs and passes only port inputs',
-        ],
+        'rust' => [],
     ];
 
     /** @return array<string, array{string}> */
