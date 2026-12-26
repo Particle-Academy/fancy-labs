@@ -1,0 +1,5 @@
+{
+  "peer_dependencies": {
+    "@particle-academy/fancy-flow": ">=0.66.1 <2.0"
+  }
+}

@@ -27,7 +27,7 @@ final class KitRunArtifacts
     {
         $lane = DB::table('lab_lanes')->find($laneId);
         $report = $lane?->report === null ? null : json_decode((string) $lane->report, true);
-        if (! is_array($report) || ! in_array($report['kind'] ?? null, ['pwa-lifecycle', 'devtools-panel', 'heuristics-collector', 'hash-chain', 'kit-site', 'kit-copilot', 'sidecar-auth', 'passkeys', 'cowork', 'agent-chat', 'agent-flo', 'terminal-host', 'terminal-pty', 'cli', 'fun-lab', 'sign', 'template', 'pixel', 'graph', 'map', 'screens', 'http-guard', 'git-adapter', 'laravel-jobs', 'laravel-host', 'connector-forward', 'advisor', 'inertia-server', 'language-twins'], true)) {
+        if (! is_array($report) || ! in_array($report['kind'] ?? null, ['flow-mcp-node', 'pwa-lifecycle', 'devtools-panel', 'heuristics-collector', 'hash-chain', 'kit-site', 'kit-copilot', 'sidecar-auth', 'passkeys', 'cowork', 'agent-chat', 'agent-flo', 'terminal-host', 'terminal-pty', 'cli', 'fun-lab', 'sign', 'template', 'pixel', 'graph', 'map', 'screens', 'http-guard', 'git-adapter', 'laravel-jobs', 'laravel-host', 'connector-forward', 'advisor', 'inertia-server', 'language-twins'], true)) {
             return null;
         }
 

@@ -108,7 +108,7 @@ final readonly class TestSpec
      *
      * @var list<string>
      */
-    public const SITE_KINDS = ['pwa-lifecycle', 'devtools-panel', 'heuristics-collector', 'page', 'site', 'copilot', 'sidecar', 'passkeys', 'cowork', 'agent-chat', 'cli', 'fun-lab', 'sign', 'template', 'pixel', 'graph', 'map', 'screens', 'http-guard', 'git-adapter', 'laravel-jobs', 'laravel-host', 'connector-forward', 'advisor', 'inertia-server', 'language-twins', 'hash-chain', 'agent-flo', 'terminal-host', 'terminal-pty'];
+    public const SITE_KINDS = ['flow-mcp-node', 'pwa-lifecycle', 'devtools-panel', 'heuristics-collector', 'page', 'site', 'copilot', 'sidecar', 'passkeys', 'cowork', 'agent-chat', 'cli', 'fun-lab', 'sign', 'template', 'pixel', 'graph', 'map', 'screens', 'http-guard', 'git-adapter', 'laravel-jobs', 'laravel-host', 'connector-forward', 'advisor', 'inertia-server', 'language-twins', 'hash-chain', 'agent-flo', 'terminal-host', 'terminal-pty'];
 
     /**
      * @param  list<string>  $mustUseKinds

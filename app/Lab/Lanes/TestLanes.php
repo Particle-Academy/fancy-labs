@@ -6,6 +6,7 @@ namespace App\Lab\Lanes;
 
 use App\Lab\AgentFlo\AgentFloBriefs;
 use App\Lab\Devtools\DevtoolsRunner;
+use App\Lab\FlowMcp\FlowMcpRunner;
 use App\Lab\HashChain\HashChainRunner;
 use App\Lab\Heuristics\CollectorRunner;
 use App\Lab\Heuristics\HeuristicsRunner;
@@ -184,6 +185,7 @@ final class TestLanes
             $starter = match ($test['kind'] ?? null) {
                 HashChainRunner::KIND => ['runtime' => 'php', 'builder' => 'reference', 'model' => null, 'reference' => HashChainRunner::REFERENCE],
                 AgentFloBriefs::KIND => ['runtime' => 'php', 'builder' => 'reference', 'model' => null, 'reference' => AgentFloBriefs::REFERENCE],
+                FlowMcpRunner::KIND => ['runtime' => 'php', 'builder' => 'reference', 'model' => null, 'reference' => FlowMcpRunner::REFERENCE],
                 PwaRunner::KIND => ['runtime' => 'php', 'builder' => 'reference', 'model' => null, 'reference' => PwaRunner::REFERENCE],
                 DevtoolsRunner::KIND => ['runtime' => 'php', 'builder' => 'reference', 'model' => null, 'reference' => DevtoolsRunner::REFERENCE],
                 CollectorRunner::KIND => ['runtime' => 'php', 'builder' => 'reference', 'model' => null, 'reference' => CollectorRunner::REFERENCE],

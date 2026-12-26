@@ -118,6 +118,8 @@ final class CliSurfaces
                         'postgres-text/job.json', 'postgres-text/retained-anchor.json', 'postgres-text/*.out', 'postgres-text/*.err',
                         'postgres-json/job.json', 'postgres-json/retained-anchor.json', 'postgres-json/*.out', 'postgres-json/*.err',
                         'postgres-jsonb/job.json', 'postgres-jsonb/retained-anchor.json', 'postgres-jsonb/*.out', 'postgres-jsonb/*.err']],
+                'flow-mcp-node' => ['label' => 'External MCP protocol receipts, native execution and selected artifact identity',
+                    'globs' => ['flow-mcp-*.json', 'flow-mcp-*.log', 'coverage/*.json', 'fixture/package.json', 'fixture/package-lock.json', 'fixture/install.log']],
                 'pwa-lifecycle' => ['label' => 'PWA production builds, service-worker lifecycle and exact selected package bytes',
                     'globs' => ['pwa-*.json', 'pwa-*.log', 'fixture/index.html', 'fixture/src/*.js', 'fixture/vite.config.mjs',
                         'fixture/package.json', 'fixture/package-lock.json', 'fixture/install.log', 'fixture/build-a.log', 'fixture/build-b.log',

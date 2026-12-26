@@ -4,6 +4,9 @@
 
 ### Added
 
+- Zero-paid Node workflow MCP coverage drives the selected packed server over
+  real stdio, checks trigger seeds, graph execution and readback, and refuses
+  commit credit without matching installed bytes and native execution evidence.
 - First public source version of the lab, with current usage and maintainer
   guidance, private deployment configuration and retained measurement contracts.
   Earlier operational notes and change history remain in the private archive.

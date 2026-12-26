@@ -531,6 +531,29 @@ php artisan lab:run cowork-laravel-v2 --review-policy=checks
   of reach of the single-threaded `php -S` host (about 7 requests a second,
   measured), so the default could never be hit.
 
+### Node workflow MCP (`flow-mcp-node`)
+
+`flow-mcp-node-v1` installs the selected packed `fancy-flow-mcp-js` candidate
+into a private plain Node consumer. An external JSON-RPC client starts its real
+stdio entry point, discovers the tools, builds and validates a trigger/transform
+graph, executes it and reads it back through export/import. Correct raw trigger
+fields must reach the transform without warnings; a port-wrapped seed must
+produce the documented warning. Invalid authoring requests and invalid graphs
+must be refused. No model is called, and the server has no network capability.
+
+```bash
+php artisan lab:install-candidate fancy-flow-mcp-js <sha>
+php artisan lab:run flow-mcp-node-v1 --review-policy=checks --no-learnings
+php artisan lab:certify fancy-flow-mcp-js <version> <sha> --plan
+```
+
+The new definition awaits agent approval. The receipt keeps the real wire
+exchanges, server exit and native execution coverage. Exact candidate integrity,
+installed module bytes and execution must agree before commit credit. Runtime
+bounds are configured under `lab.flow_mcp`; its total deadline must leave time
+for server teardown before the outer process timeout. Run receipts are available
+from the lab's normal artifact view.
+
 ### Agent chat (`agent-chat`)
 
 A person and a scripted agent share one chat surface (CC-fancy-0042): a HEADLESS

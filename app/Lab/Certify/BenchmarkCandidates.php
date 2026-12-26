@@ -16,6 +16,7 @@ use App\Lab\Cowork\CoworkNodeHost;
 use App\Lab\Cowork\CoworkPackages;
 use App\Lab\Cowork\CoworkRunner;
 use App\Lab\Devtools\DevtoolsPackages;
+use App\Lab\FlowMcp\FlowMcpPackages;
 use App\Lab\FunLab\FunLabFixture;
 use App\Lab\FunLab\FunLabHost;
 use App\Lab\FunLab\FunLabPackages;
@@ -265,6 +266,7 @@ final class BenchmarkCandidates
             // The advisor snapshots committed showcase source and its own lock;
             // installed lab release candidates are deliberately untouched.
             'advisor' => [],
+            'flow-mcp-node' => [FlowMcpPackages::REPO => static fn (): bool => self::retained(FlowMcpPackages::REPO, FlowMcpPackages::find(FlowMcpPackages::REPO), 'fixture-tarball')],
             'pwa-lifecycle' => [PwaPackages::REPO => static fn (): bool => self::retained(PwaPackages::REPO, PwaPackages::find(PwaPackages::REPO), 'fixture-tarball')],
             'devtools-panel' => [DevtoolsPackages::REPO => static fn (): bool => self::retained(DevtoolsPackages::REPO, DevtoolsPackages::find(DevtoolsPackages::REPO), 'fixture-tarball')],
             'heuristics-collector' => [CollectorPackages::REPO => static fn (): bool => self::retained(CollectorPackages::REPO, CollectorPackages::find(CollectorPackages::REPO), 'fixture-tarball')],

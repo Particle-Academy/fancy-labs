@@ -431,6 +431,20 @@ return [
         'builder_timeout' => (int) env('FLABS_TEMPLATE_BUILDER_TIMEOUT', 600),
     ],
 
+    // Retained Node MCP artifacts and finite stdio bounds. Run receipts use
+    // kit_site.root so the existing artifact pages serve them.
+    'flow_mcp' => [
+        'root' => env('FLABS_FLOW_MCP_ROOT', storage_path('app/flow-mcp-node')),
+        'timeout' => (int) env('FLABS_FLOW_MCP_TIMEOUT', 180),
+        'timeout_ms' => (int) env('FLABS_FLOW_MCP_REPLY_MS', 15000),
+        'total_timeout_ms' => (int) env('FLABS_FLOW_MCP_TOTAL_MS', 150000),
+        'stop_timeout_ms' => (int) env('FLABS_FLOW_MCP_STOP_MS', 5000),
+        'max_frame_bytes' => (int) env('FLABS_FLOW_MCP_FRAME_BYTES', 1048576),
+        'max_exchanges' => (int) env('FLABS_FLOW_MCP_EXCHANGES', 100),
+        'max_coverage_files' => (int) env('FLABS_FLOW_MCP_COVERAGE_FILES', 10),
+        'max_coverage_bytes' => (int) env('FLABS_FLOW_MCP_COVERAGE_BYTES', 16777216),
+    ],
+
     // Production PWA lifecycle: timeout is seconds; readiness, settle and poll
     // intervals are milliseconds.
     'pwa' => [

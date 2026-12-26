@@ -135,6 +135,9 @@ final class CoverageApplicability
             // Includes late referral/XP listeners, not merely the classes visible before a model call.
             return array_keys($this->advisor);
         }
+        if ($kind === 'flow-mcp-node') {
+            return ($test['slug'] ?? null) === 'flow-mcp-node-v1' && $lane['runtime'] === 'php' && $lane['builder'] === 'reference' && ($lane['model'] ?? null) === null && ($lane['reference'] ?? null) === 'flow-mcp-node-v1' ? ['fancy-flow-mcp-js'] : [];
+        }
         if ($kind === 'pwa-lifecycle') {
             return ($test['slug'] ?? null) === 'pwa-lifecycle-v1' && $lane['runtime'] === 'php' && $lane['builder'] === 'reference' && ($lane['model'] ?? null) === null && ($lane['reference'] ?? null) === 'pwa-lifecycle-v1' ? ['fancy-pwa'] : [];
         }
