@@ -2,6 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
     clsFromShifts,
+    decodeEntities,
     duplicateIds,
     median,
     normaliseLandmark,
@@ -93,4 +94,10 @@ test('sitemap locations and same-origin paths', () => {
     assert.equal(samePath('https://example.com/x', 'http://127.0.0.1:5'), null);
     assert.equal(routeSlug('/'), 'home');
     assert.equal(routeSlug('/posts/winter-layering'), 'posts_winter_layering');
+});
+
+test('entities are decoded once, and a script closed with a space is still a script', () => {
+    assert.equal(decodeEntities('&amp;lt;b&amp;gt; &amp;amp; &lt;i&gt;'), '&lt;b&gt; &amp; <i>');
+    const seo = seoFromHtml('<html><head><title>a</title></head><body><h1>Real</h1><script>"<h1>no</h1>"</script ><style>/*<h1>no</h1>*/</style\n></body></html>');
+    assert.deepEqual(seo.h1, ['Real']);
 });

@@ -13,6 +13,9 @@
 
 ### Fixed
 
+- Decode HTML entities once in the site gates, and recognise script and style
+  elements whose closing tag contains a space, so page headings and text are
+  measured correctly. The Python cowork host states its TLS 1.2 minimum.
 - Keep crash reports local until an issue repository is explicitly configured;
   require an explicit reviewer for notifications and review requests. Environment
   destinations override private deployment data, including empty values.

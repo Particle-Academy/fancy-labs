@@ -159,7 +159,7 @@ async function inspectPage({ route, facts }, width) {
 
   // 1a. Render, first byte: the facts are in the server-rendered HTML.
   const ssr = await fetch(origin + route).then(async (r) => ({ status: r.status, html: await r.text() })).catch((e) => ({ status: 0, html: '', error: String(e) }));
-  const ssrText = decodeEntities(ssr.html.replace(/<script[\s\S]*?<\/script>/gi, ' ').replace(/<style[\s\S]*?<\/style>/gi, ' ').replace(/<[^>]+>/g, ' '));
+  const ssrText = decodeEntities(ssr.html.replace(/<script\b[\s\S]*?<\/script\b[^>]*>/gi, ' ').replace(/<style\b[\s\S]*?<\/style\b[^>]*>/gi, ' ').replace(/<[^>]+>/g, ' '));
   out.checks.ssr = { status: ssr.status, missing: facts.filter((f) => !normalise(ssrText).includes(normalise(f))), hasRoot: /data-page=|id="app"/.test(ssr.html), cmsNodes: (ssr.html.match(/data-cms=/g) ?? []).length };
 
   const s = await open(width);

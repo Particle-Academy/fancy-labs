@@ -121,6 +121,7 @@ class ServiceConnection(http.client.HTTPSConnection):
 
     def connect(self):
         context = ssl.create_default_context()
+        context.minimum_version = ssl.TLSVersion.TLSv1_2
         context.verify_flags &= ~ssl.VERIFY_X509_STRICT
         plain = socket.create_connection((socket.gethostbyname(self.host), self.port), self.timeout)
         self.sock = context.wrap_socket(plain, server_hostname=self.host)

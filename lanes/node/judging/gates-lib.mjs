@@ -81,7 +81,8 @@ function attr(tag, name) {
 }
 
 export function decodeEntities(s) {
-  return s.replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#0?39;/g, "'").replace(/&nbsp;/g, ' ');
+  // `&amp;` last: decoded first, `&amp;lt;` would come out as `<` instead of `&lt;`.
+  return s.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#0?39;/g, "'").replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&');
 }
 
 // What a crawler sees on the first byte, without running a script.
@@ -92,7 +93,7 @@ export function seoFromHtml(html) {
   const description = metas.find((m) => (attr(m, 'name') ?? '').toLowerCase() === 'description');
   const robots = metas.filter((m) => (attr(m, 'name') ?? '').toLowerCase() === 'robots').map((m) => attr(m, 'content') ?? '');
   const canonical = links.find((l) => (attr(l, 'rel') ?? '').toLowerCase().split(/\s+/).includes('canonical'));
-  const body = html.replace(/<script[\s\S]*?<\/script>/gi, '').replace(/<style[\s\S]*?<\/style>/gi, '');
+  const body = html.replace(/<script\b[\s\S]*?<\/script\b[^>]*>/gi, '').replace(/<style\b[\s\S]*?<\/style\b[^>]*>/gi, '');
   const h1s = [...body.matchAll(/<h1\b[^>]*>([\s\S]*?)<\/h1>/gi)].map((m) => decodeEntities(m[1].replace(/<[^>]+>/g, '')).replace(/\s+/g, ' ').trim());
   // A reader without JavaScript (and document.title) takes the FIRST title.
   const titles = [...head.matchAll(/<title\b[^>]*>([\s\S]*?)<\/title>/gi)].map((m) => decodeEntities(m[1]).replace(/\s+/g, ' ').trim());
