@@ -1,0 +1,8 @@
+{
+  "peer_dependencies": {
+    "ink": "^7.1.0",
+    "react": "^19.2.0",
+    "@particle-academy/agent-integrations": "0.71.1",
+    "@particle-academy/fancy-pty": "0.5.1"
+  }
+}

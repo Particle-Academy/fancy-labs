@@ -4,6 +4,11 @@
 
 ### Added
 
+- A zero-paid Fancy TUI consumer exercises real PTY keyboard input, committed
+  scrollback, Pillbox, default and custom themes, and an external MCP bridge,
+  with exact measured candidate provenance. Its private test host uses the
+  package's documented Ink and React integration frameworks; no dependency is
+  added to the lab application.
 - Zero-paid Node and Laravel catalog consumers exercise exact money, unchanged
   numeric-string resync, immutable-price replacement, tiered prices and both
   checkout modes over real loopback HTTP, with measured candidate provenance.

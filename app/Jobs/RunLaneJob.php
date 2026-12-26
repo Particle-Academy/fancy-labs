@@ -72,6 +72,8 @@ use App\Lab\Template\TemplateRunner;
 use App\Lab\Terminal\TerminalRunner;
 use App\Lab\Terminal\TerminalUsage;
 use App\Lab\Tests\LabTest;
+use App\Lab\Tui\TuiRunner;
+use App\Lab\Tui\TuiUsage;
 use App\Lab\WatchedBuild;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Queue\Queueable;
@@ -121,7 +123,7 @@ final class RunLaneJob implements ShouldQueue
      * Persist that result: looking it up again in shared node_modules would
      * describe a different installation, possibly installed after the run.
      */
-    public const SELF_CREDITING_NPM = [CatalogHttpRunner::PHP_KIND, CatalogHttpRunner::NODE_KIND, FeaturesRunner::KIND, CatalogRunner::KIND, FlowMcpRunner::KIND, PwaRunner::KIND, DevtoolsRunner::KIND, CollectorRunner::KIND, HeuristicsRunner::KIND, SidecarRunner::KIND, HttpGuardRunner::KIND, PasskeysRunner::KIND, CoworkRunner::KIND, AgentChatRunner::KIND, FunLabRunner::KIND, SignRunner::KIND, PixelRunner::KIND, GraphRunner::KIND, MapRunner::KIND, ScreensRunner::KIND, TemplateRunner::KIND, GitAdapterRunner::KIND, LaravelJobsRunner::KIND, ConnectorForwardRunner::KIND, InertiaServerRunner::KIND, TwinRunner::KIND];
+    public const SELF_CREDITING_NPM = [TuiRunner::KIND, CatalogHttpRunner::PHP_KIND, CatalogHttpRunner::NODE_KIND, FeaturesRunner::KIND, CatalogRunner::KIND, FlowMcpRunner::KIND, PwaRunner::KIND, DevtoolsRunner::KIND, CollectorRunner::KIND, HeuristicsRunner::KIND, SidecarRunner::KIND, HttpGuardRunner::KIND, PasskeysRunner::KIND, CoworkRunner::KIND, AgentChatRunner::KIND, FunLabRunner::KIND, SignRunner::KIND, PixelRunner::KIND, GraphRunner::KIND, MapRunner::KIND, ScreensRunner::KIND, TemplateRunner::KIND, GitAdapterRunner::KIND, LaravelJobsRunner::KIND, ConnectorForwardRunner::KIND, InertiaServerRunner::KIND, TwinRunner::KIND];
 
     public function __construct(
         public readonly int $laneId,
@@ -350,6 +352,12 @@ final class RunLaneJob implements ShouldQueue
         }
         if (isset(CatalogHttpRunner::REFERENCES[$test->kind])) {
             $report = app(CatalogHttpRunner::class)->run($this->laneId, $test, $log);
+            $this->markFinished($report->isClean(), $report->toArray(), $report->stack, control: true);
+
+            return;
+        }
+        if ($test->kind === TuiRunner::KIND) {
+            $report = app(TuiRunner::class)->run($this->laneId, $test, $log);
             $this->markFinished($report->isClean(), $report->toArray(), $report->stack, control: true);
 
             return;
@@ -842,6 +850,9 @@ final class RunLaneJob implements ShouldQueue
             }
             if (isset(CatalogHttpRunner::REFERENCES[$stack['instrument'] ?? ''])) {
                 return CatalogHttpUsage::collect($summary);
+            }
+            if (($stack['instrument'] ?? null) === TuiRunner::KIND) {
+                return TuiUsage::collect($summary);
             }
             if (($stack['instrument'] ?? null) === PwaRunner::KIND) {
                 return PwaUsage::collect($summary);

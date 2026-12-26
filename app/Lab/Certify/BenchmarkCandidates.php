@@ -70,6 +70,7 @@ use App\Lab\Template\TemplateHost;
 use App\Lab\Template\TemplatePackages;
 use App\Lab\Terminal\TerminalCandidates;
 use App\Lab\Tests\TestSpec;
+use App\Lab\Tui\TuiPackages;
 use Closure;
 use RuntimeException;
 use Throwable;
@@ -275,6 +276,7 @@ final class BenchmarkCandidates
             'features-python' => [FeaturesPackages::REPO => static fn (): bool => self::retained(FeaturesPackages::REPO, FeaturesPackages::find(FeaturesPackages::REPO), 'isolated-python')],
             'catalog-laravel' => [CatalogHttpPackages::PHP_REPO => static fn (): bool => CatalogPhpHost::selected() !== []],
             'catalog-node' => [CatalogHttpPackages::REPO => static fn (): bool => self::retained(CatalogHttpPackages::REPO, CatalogHttpPackages::find(CatalogHttpPackages::REPO), 'fixture-tarball')],
+            'tui-consumer' => [TuiPackages::REPO => static fn (): bool => self::retained(TuiPackages::REPO, TuiPackages::find(TuiPackages::REPO), 'fixture-tarball')],
             'pwa-lifecycle' => [PwaPackages::REPO => static fn (): bool => self::retained(PwaPackages::REPO, PwaPackages::find(PwaPackages::REPO), 'fixture-tarball')],
             'devtools-panel' => [DevtoolsPackages::REPO => static fn (): bool => self::retained(DevtoolsPackages::REPO, DevtoolsPackages::find(DevtoolsPackages::REPO), 'fixture-tarball')],
             'heuristics-collector' => [CollectorPackages::REPO => static fn (): bool => self::retained(CollectorPackages::REPO, CollectorPackages::find(CollectorPackages::REPO), 'fixture-tarball')],

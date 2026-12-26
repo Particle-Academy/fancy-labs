@@ -481,6 +481,26 @@ return [
         'max_coverage_bytes' => (int) env('FLABS_CATALOG_HTTP_COVERAGE_BYTES', 16777216),
     ],
 
+    // An actual owned PTY and bounded external MCP consumer. Millisecond
+    // deadlines leave a stop margin before the outer timeout in seconds.
+    'tui' => [
+        'root' => env('FLABS_TUI_ROOT', storage_path('app/tui-consumer')),
+        'timeout' => (int) env('FLABS_TUI_TIMEOUT', 120),
+        'total_timeout_ms' => (int) env('FLABS_TUI_TOTAL_TIMEOUT_MS', 90000),
+        'step_timeout_ms' => (int) env('FLABS_TUI_STEP_TIMEOUT_MS', 10000),
+        'call_timeout_ms' => (int) env('FLABS_TUI_CALL_TIMEOUT_MS', 3000),
+        'stop_timeout_ms' => (int) env('FLABS_TUI_STOP_TIMEOUT_MS', 5000),
+        'poll_ms' => (int) env('FLABS_TUI_POLL_MS', 20),
+        'max_frame_bytes' => (int) env('FLABS_TUI_FRAME_BYTES', 262144),
+        'max_total_bytes' => (int) env('FLABS_TUI_PROTOCOL_BYTES', 4194304),
+        'max_output_bytes' => (int) env('FLABS_TUI_OUTPUT_BYTES', 2097152),
+        'max_exchanges' => (int) env('FLABS_TUI_EXCHANGES', 1000),
+        'max_connections' => (int) env('FLABS_TUI_CONNECTIONS', 1),
+        'max_error_chars' => (int) env('FLABS_TUI_ERROR_CHARS', 2000),
+        'max_coverage_files' => (int) env('FLABS_TUI_COVERAGE_FILES', 20),
+        'max_coverage_bytes' => (int) env('FLABS_TUI_COVERAGE_BYTES', 33554432),
+    ],
+
     'pwa' => [
         'root' => env('FLABS_PWA_ROOT', storage_path('app/pwa')),
         'timeout' => (int) env('FLABS_PWA_TIMEOUT', 180),

@@ -1194,6 +1194,22 @@ Laravel observes active package method frames at the outgoing HTTP boundary.
 These references cover catalog synchronization and checkout, not webhook
 fulfilment, external Stripe behavior or the optional feature-source integration.
 
+## Terminal UI consumer
+
+`tui-consumer-v1` installs a packed `fancy-tui` candidate in a private Node
+project with its documented Ink and React peers. It drives real keyboard bytes
+through an owned PTY, checks multiline submission, committed scrollback, Pillbox
+and actual default/custom ANSI colors, then uses an external MCP client to read
+and invoke the same mounted components. The MCP byte stream has its own private
+loopback connection and never shares terminal output. It uses the released
+`agent-integrations` TUI bridge with its default human confirmation boundary.
+
+The lane accepts only its named reference with `--review-policy=checks
+--no-learnings`, makes no model calls, and requires exact installed candidate
+bytes plus measured own component and registry execution before credit. Imports
+and version probes alone do not count. All app, helper and bridge resources must
+stop. Coverage is limited to this named consumer flow.
+
 ## License
 
 MIT.

@@ -150,6 +150,9 @@ final class CoverageApplicability
         if ($kind === 'catalog-node') {
             return ($test['slug'] ?? null) === 'catalog-node-v1' && $lane['runtime'] === 'php' && $lane['builder'] === 'reference' && ($lane['model'] ?? null) === null && ($lane['reference'] ?? null) === 'catalog-node-v1' ? ['fancy-catalog-js'] : [];
         }
+        if ($kind === 'tui-consumer') {
+            return ($test['slug'] ?? null) === 'tui-consumer-v1' && $lane['runtime'] === 'php' && $lane['builder'] === 'reference' && ($lane['model'] ?? null) === null && ($lane['reference'] ?? null) === 'tui-consumer-v1' ? ['fancy-tui'] : [];
+        }
         if ($kind === 'pwa-lifecycle') {
             return ($test['slug'] ?? null) === 'pwa-lifecycle-v1' && $lane['runtime'] === 'php' && $lane['builder'] === 'reference' && ($lane['model'] ?? null) === null && ($lane['reference'] ?? null) === 'pwa-lifecycle-v1' ? ['fancy-pwa'] : [];
         }

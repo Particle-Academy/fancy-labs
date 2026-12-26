@@ -42,6 +42,7 @@ use App\Lab\ScriptFreeNpmPack;
 use App\Lab\Sign\SignPackages;
 use App\Lab\Template\TemplatePackages;
 use App\Lab\Terminal\TerminalPackages;
+use App\Lab\Tui\TuiPackages;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Process;
 use RuntimeException;
@@ -78,6 +79,7 @@ final class SidecarCandidates
         CatalogPackages::class => 'catalog_python',
         FeaturesPackages::class => 'features_python',
         CatalogHttpPackages::class => 'catalog_http',
+        TuiPackages::class => 'tui',
         PwaPackages::class => 'pwa', DevtoolsPackages::class => 'devtools',
         CollectorPackages::class => 'heuristics_collector',
         HashChainPackages::class => 'hash_chain',
@@ -100,7 +102,7 @@ final class SidecarCandidates
     {
         $commit = strtolower($commit);
         $package = $this->package($repo);
-        $this->privateBuild = CatalogHttpPackages::find($repo) !== null || FlowMcpPackages::find($repo) !== null || PwaPackages::find($repo) !== null || DevtoolsPackages::find($repo) !== null || CollectorPackages::find($repo) !== null || LaneNpmPackages::find($repo) !== null || GraphPackages::find($repo) !== null || MapPackages::find($repo) !== null || ScreensPackages::find($repo) !== null
+        $this->privateBuild = CatalogHttpPackages::find($repo) !== null || TuiPackages::find($repo) !== null || FlowMcpPackages::find($repo) !== null || PwaPackages::find($repo) !== null || DevtoolsPackages::find($repo) !== null || CollectorPackages::find($repo) !== null || LaneNpmPackages::find($repo) !== null || GraphPackages::find($repo) !== null || MapPackages::find($repo) !== null || ScreensPackages::find($repo) !== null
             || $repo === InertiaServerPackages::NODE_REPO || TwinPackages::find($repo) !== null || TerminalPackages::find($repo) !== null;
         $root = $this->root($repo).'/install-'.bin2hex(random_bytes(12));
         File::ensureDirectoryExists($root);
@@ -165,7 +167,7 @@ final class SidecarCandidates
 
     private function package(string $repo): array
     {
-        return FlowMcpPackages::find($repo) ?? CatalogPackages::find($repo) ?? FeaturesPackages::find($repo) ?? CatalogHttpPackages::find($repo) ?? PwaPackages::find($repo) ?? DevtoolsPackages::find($repo) ?? CollectorPackages::find($repo) ?? HashChainPackages::find($repo) ?? HeuristicsPackages::find($repo) ?? TerminalPackages::find($repo) ?? AgentFloPackages::find($repo) ?? ScreensPackages::find($repo) ?? SidecarPackages::find($repo) ?? PasskeysPackages::find($repo) ?? CoworkPackages::find($repo) ?? CliPackages::find($repo)
+        return FlowMcpPackages::find($repo) ?? CatalogPackages::find($repo) ?? FeaturesPackages::find($repo) ?? CatalogHttpPackages::find($repo) ?? TuiPackages::find($repo) ?? PwaPackages::find($repo) ?? DevtoolsPackages::find($repo) ?? CollectorPackages::find($repo) ?? HashChainPackages::find($repo) ?? HeuristicsPackages::find($repo) ?? TerminalPackages::find($repo) ?? AgentFloPackages::find($repo) ?? ScreensPackages::find($repo) ?? SidecarPackages::find($repo) ?? PasskeysPackages::find($repo) ?? CoworkPackages::find($repo) ?? CliPackages::find($repo)
             ?? AgentChatPackages::find($repo) ?? FunLabPackages::find($repo) ?? SignPackages::find($repo) ?? TemplatePackages::find($repo)
             ?? PixelPackages::find($repo) ?? GraphPackages::find($repo) ?? MapPackages::find($repo) ?? InertiaServerPackages::find($repo) ?? HttpGuardPackages::find($repo) ?? GitAdapterPackages::find($repo) ?? DocumentPythonPackages::find($repo) ?? LaravelJobsPackages::find($repo) ?? LaravelHostPackages::find($repo) ?? ConnectorForwardPackages::find($repo)
             ?? TwinPackages::find($repo) ?? LaneNpmPackages::find($repo) ?? throw new RuntimeException("{$repo} is not a fixture package.");
