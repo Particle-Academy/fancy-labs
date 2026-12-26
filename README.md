@@ -554,6 +554,27 @@ bounds are configured under `lab.flow_mcp`; its total deadline must leave time
 for server teardown before the outer process timeout. Run receipts are available
 from the lab's normal artifact view.
 
+### Python catalog (`catalog-python`)
+
+`catalog-python-v1` runs the selected `fancy-catalog-py` candidate in an isolated
+Python consumer. Its injected Stripe protocol adapter uses real loopback HTTP
+to a finite stand-in. Independent checks read the outgoing requests and returned
+money, product and price identities: exact currency exponents, archive/replace,
+metadata-only updates, subscription/payment checkout, invoice creation and nullable
+tiered prices. Invalid money and checkout inputs must refuse. No model or external
+Stripe service is called; the optional feature-source bridge is a separate contract.
+
+```bash
+php artisan lab:install-candidate fancy-catalog-py <sha>
+php artisan lab:run catalog-python-v1 --review-policy=checks --no-learnings
+php artisan lab:certify fancy-catalog-py <version> <sha> --plan
+```
+
+The definition awaits agent approval. The lane keeps its raw HTTP observations,
+native process exit and measured Python execution in the normal artifact view.
+Credit requires exact installed candidate bytes and its own functions running,
+and is checked again at settlement. Limits live under `lab.catalog_python`.
+
 ### Agent chat (`agent-chat`)
 
 A person and a scripted agent share one chat surface (CC-fancy-0042): a HEADLESS

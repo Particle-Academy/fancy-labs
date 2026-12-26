@@ -4,6 +4,9 @@
 
 ### Added
 
+- A zero-paid Python catalog consumer checks exact money, immutable Stripe prices
+  and checkout through a real loopback HTTP stand-in, with selected-candidate
+  source verification and measured own-function execution before commit credit.
 - Zero-paid Node workflow MCP coverage drives the selected packed server over
   real stdio, checks trigger seeds, graph execution and readback, and refuses
   commit credit without matching installed bytes and native execution evidence.

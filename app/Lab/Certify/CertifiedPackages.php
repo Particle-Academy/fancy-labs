@@ -69,6 +69,7 @@ final class CertifiedPackages
         // `php` is the lab lane driver; the writer itself is the measured Python host.
         'fancy-hash-chain' => ['ecosystem' => 'packagist', 'name' => 'particle-academy/fancy-hash-chain', 'lab' => TestSpec::LAB_SITES, 'kind' => 'hash-chain', 'runtime' => 'php', 'role' => 'writer'],
         'fancy-flow-mcp-js' => ['ecosystem' => 'npm', 'name' => '@particle-academy/fancy-flow-mcp-js', 'lab' => TestSpec::LAB_SITES, 'kind' => 'flow-mcp-node', 'runtime' => 'php', 'role' => 'writer'],
+        'fancy-catalog-py' => ['ecosystem' => 'pypi', 'name' => 'fancy-catalog', 'lab' => TestSpec::LAB_SITES, 'kind' => 'catalog-python', 'runtime' => 'php', 'role' => 'writer'],
         'fancy-pwa' => ['ecosystem' => 'npm', 'name' => '@particle-academy/fancy-pwa', 'lab' => TestSpec::LAB_SITES, 'kind' => 'pwa-lifecycle', 'runtime' => 'php', 'role' => 'writer'],
         'fancy-devtools' => ['ecosystem' => 'npm', 'name' => '@particle-academy/fancy-devtools', 'lab' => TestSpec::LAB_SITES, 'kind' => 'devtools-panel', 'runtime' => 'php', 'role' => 'writer'],
         'fancy-heuristics-js' => ['ecosystem' => 'npm', 'name' => '@particle-academy/fancy-heuristics-js', 'lab' => TestSpec::LAB_SITES, 'kind' => 'heuristics-collector', 'runtime' => 'php', 'role' => 'writer'],

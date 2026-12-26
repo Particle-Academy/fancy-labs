@@ -138,6 +138,9 @@ final class CoverageApplicability
         if ($kind === 'flow-mcp-node') {
             return ($test['slug'] ?? null) === 'flow-mcp-node-v1' && $lane['runtime'] === 'php' && $lane['builder'] === 'reference' && ($lane['model'] ?? null) === null && ($lane['reference'] ?? null) === 'flow-mcp-node-v1' ? ['fancy-flow-mcp-js'] : [];
         }
+        if ($kind === 'catalog-python') {
+            return ($test['slug'] ?? null) === 'catalog-python-v1' && $lane['runtime'] === 'php' && $lane['builder'] === 'reference' && ($lane['model'] ?? null) === null && ($lane['reference'] ?? null) === 'catalog-python-v1' ? ['fancy-catalog-py'] : [];
+        }
         if ($kind === 'pwa-lifecycle') {
             return ($test['slug'] ?? null) === 'pwa-lifecycle-v1' && $lane['runtime'] === 'php' && $lane['builder'] === 'reference' && ($lane['model'] ?? null) === null && ($lane['reference'] ?? null) === 'pwa-lifecycle-v1' ? ['fancy-pwa'] : [];
         }

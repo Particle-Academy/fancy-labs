@@ -8,6 +8,7 @@ use App\Lab\AgentChat\AgentChatFixture;
 use App\Lab\AgentChat\AgentChatHost;
 use App\Lab\AgentChat\AgentChatPackages;
 use App\Lab\AgentFlo\AgentFloPackages;
+use App\Lab\CatalogPython\CatalogPackages;
 use App\Lab\Cli\CliFixture;
 use App\Lab\ConnectorForward\ConnectorForwardPackages;
 use App\Lab\Cowork\CoworkBriefs;
@@ -267,6 +268,7 @@ final class BenchmarkCandidates
             // installed lab release candidates are deliberately untouched.
             'advisor' => [],
             'flow-mcp-node' => [FlowMcpPackages::REPO => static fn (): bool => self::retained(FlowMcpPackages::REPO, FlowMcpPackages::find(FlowMcpPackages::REPO), 'fixture-tarball')],
+            'catalog-python' => [CatalogPackages::REPO => static fn (): bool => self::retained(CatalogPackages::REPO, CatalogPackages::find(CatalogPackages::REPO), 'isolated-python')],
             'pwa-lifecycle' => [PwaPackages::REPO => static fn (): bool => self::retained(PwaPackages::REPO, PwaPackages::find(PwaPackages::REPO), 'fixture-tarball')],
             'devtools-panel' => [DevtoolsPackages::REPO => static fn (): bool => self::retained(DevtoolsPackages::REPO, DevtoolsPackages::find(DevtoolsPackages::REPO), 'fixture-tarball')],
             'heuristics-collector' => [CollectorPackages::REPO => static fn (): bool => self::retained(CollectorPackages::REPO, CollectorPackages::find(CollectorPackages::REPO), 'fixture-tarball')],

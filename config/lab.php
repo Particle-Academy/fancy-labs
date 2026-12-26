@@ -445,6 +445,15 @@ return [
         'max_coverage_bytes' => (int) env('FLABS_FLOW_MCP_COVERAGE_BYTES', 16777216),
     ],
 
+    // Python catalog candidate retention and finite HTTP consumer bounds.
+    'catalog_python' => [
+        'root' => env('FLABS_CATALOG_PYTHON_ROOT', storage_path('app/catalog-python')),
+        'timeout' => (int) env('FLABS_CATALOG_PYTHON_TIMEOUT', 120),
+        'http_timeout' => (int) env('FLABS_CATALOG_HTTP_TIMEOUT', 5),
+        'max_body_bytes' => (int) env('FLABS_CATALOG_BODY_BYTES', 2097152),
+        'max_requests' => (int) env('FLABS_CATALOG_REQUESTS', 100),
+    ],
+
     // Production PWA lifecycle: timeout is seconds; readiness, settle and poll
     // intervals are milliseconds.
     'pwa' => [
