@@ -16,6 +16,8 @@ use App\Lab\CatalogPython\CatalogRunner;
 use App\Lab\CatalogPython\CatalogUsage;
 use App\Lab\Certify\CandidateInstaller;
 use App\Lab\Certify\UsedPackages;
+use App\Lab\ChatPython\ChatRunner;
+use App\Lab\ChatPython\ChatUsage;
 use App\Lab\Cli\CliRunner;
 use App\Lab\ConnectorForward\ConnectorForwardRunner;
 use App\Lab\Cowork\CoworkRunner;
@@ -125,7 +127,7 @@ final class RunLaneJob implements ShouldQueue
      * Persist that result: looking it up again in shared node_modules would
      * describe a different installation, possibly installed after the run.
      */
-    public const SELF_CREDITING_NPM = [AudioRunner::KIND, TuiRunner::KIND, CatalogHttpRunner::PHP_KIND, CatalogHttpRunner::NODE_KIND, FeaturesRunner::KIND, CatalogRunner::KIND, FlowMcpRunner::KIND, PwaRunner::KIND, DevtoolsRunner::KIND, CollectorRunner::KIND, HeuristicsRunner::KIND, SidecarRunner::KIND, HttpGuardRunner::KIND, PasskeysRunner::KIND, CoworkRunner::KIND, AgentChatRunner::KIND, FunLabRunner::KIND, SignRunner::KIND, PixelRunner::KIND, GraphRunner::KIND, MapRunner::KIND, ScreensRunner::KIND, TemplateRunner::KIND, GitAdapterRunner::KIND, LaravelJobsRunner::KIND, ConnectorForwardRunner::KIND, InertiaServerRunner::KIND, TwinRunner::KIND];
+    public const SELF_CREDITING_NPM = [AudioRunner::KIND, TuiRunner::KIND, CatalogHttpRunner::PHP_KIND, CatalogHttpRunner::NODE_KIND, FeaturesRunner::KIND, ChatRunner::KIND, CatalogRunner::KIND, FlowMcpRunner::KIND, PwaRunner::KIND, DevtoolsRunner::KIND, CollectorRunner::KIND, HeuristicsRunner::KIND, SidecarRunner::KIND, HttpGuardRunner::KIND, PasskeysRunner::KIND, CoworkRunner::KIND, AgentChatRunner::KIND, FunLabRunner::KIND, SignRunner::KIND, PixelRunner::KIND, GraphRunner::KIND, MapRunner::KIND, ScreensRunner::KIND, TemplateRunner::KIND, GitAdapterRunner::KIND, LaravelJobsRunner::KIND, ConnectorForwardRunner::KIND, InertiaServerRunner::KIND, TwinRunner::KIND];
 
     public function __construct(
         public readonly int $laneId,
@@ -348,6 +350,12 @@ final class RunLaneJob implements ShouldQueue
         }
         if ($test->kind === FeaturesRunner::KIND) {
             $report = app(FeaturesRunner::class)->run($this->laneId, $test, $log);
+            $this->markFinished($report->isClean(), $report->toArray(), $report->stack, control: true);
+
+            return;
+        }
+        if ($test->kind === ChatRunner::KIND) {
+            $report = app(ChatRunner::class)->run($this->laneId, $test, $log);
             $this->markFinished($report->isClean(), $report->toArray(), $report->stack, control: true);
 
             return;
@@ -855,6 +863,9 @@ final class RunLaneJob implements ShouldQueue
             }
             if (($stack['instrument'] ?? null) === FeaturesRunner::KIND) {
                 return FeaturesUsage::collect($summary);
+            }
+            if (($stack['instrument'] ?? null) === ChatRunner::KIND) {
+                return ChatUsage::collect($summary);
             }
             if (isset(CatalogHttpRunner::REFERENCES[$stack['instrument'] ?? ''])) {
                 return CatalogHttpUsage::collect($summary);

@@ -1,0 +1,178 @@
+{
+  "about": "What the lab's fake GitHub answers in each case of this family (App\\Lab\\LanguageTwins\\TwinGitHost serves it through lanes/git-adapter/fake-provider.mjs, whose header explains the placeholders). It says nothing about what a package should make of an answer: that is in expected.json, which no driver reads.",
+  "token": "lab-fake-token-not-a-credential-0000",
+  "providers": {
+    "github": {
+      "base_path": "/api/v3",
+      "api_prefix": "/api/v3",
+      "data": {
+        "repo": {
+          "id": 1296269,
+          "name": "app",
+          "full_name": "octo/app",
+          "html_url": "https://ghes.example.test/octo/app",
+          "default_branch": "main",
+          "private": false,
+          "description": "The lab's fake repository",
+          "owner": {
+            "login": "octo"
+          }
+        },
+        "pr7": {
+          "id": 1007,
+          "number": 7,
+          "title": "Add the thing",
+          "state": "open",
+          "draft": false,
+          "merged": false,
+          "mergeable": true,
+          "body": "What it does.",
+          "html_url": "https://ghes.example.test/octo/app/pull/7",
+          "head": {
+            "ref": "feature-x"
+          },
+          "base": {
+            "ref": "main"
+          },
+          "user": {
+            "login": "mona"
+          },
+          "created_at": "2026-11-01T10:00:00Z",
+          "updated_at": "2026-11-02T10:00:00Z"
+        },
+        "pr1": {
+          "id": 1001,
+          "number": 1,
+          "title": "PR 1",
+          "state": "open",
+          "draft": false,
+          "html_url": "https://ghes.example.test/octo/app/pull/1",
+          "head": {
+            "ref": "feature-1"
+          },
+          "base": {
+            "ref": "main"
+          },
+          "user": {
+            "login": "mona"
+          }
+        },
+        "pr2": {
+          "id": 1002,
+          "number": 2,
+          "title": "PR 2",
+          "state": "open",
+          "draft": true,
+          "html_url": "https://ghes.example.test/octo/app/pull/2",
+          "head": {
+            "ref": "feature-2"
+          },
+          "base": {
+            "ref": "main"
+          },
+          "user": {
+            "login": "hubot"
+          }
+        },
+        "pr3": {
+          "id": 1003,
+          "number": 3,
+          "title": "PR 3",
+          "state": "closed",
+          "draft": false,
+          "html_url": "https://ghes.example.test/octo/app/pull/3",
+          "head": {
+            "ref": "feature-3"
+          },
+          "base": {
+            "ref": "main"
+          },
+          "user": {
+            "login": "mona"
+          }
+        },
+        "pr4": {
+          "id": 1004,
+          "number": 4,
+          "title": "PR 4",
+          "state": "open",
+          "draft": false,
+          "html_url": "https://ghes.example.test/octo/app/pull/4",
+          "head": {
+            "ref": "feature-4"
+          },
+          "base": {
+            "ref": "release"
+          },
+          "user": {
+            "login": "mona"
+          }
+        },
+        "pr5": {
+          "id": 1005,
+          "number": 5,
+          "title": "PR 5",
+          "state": "open",
+          "draft": false,
+          "html_url": "https://ghes.example.test/octo/app/pull/5",
+          "head": {
+            "ref": "feature-5"
+          },
+          "base": {
+            "ref": "main"
+          },
+          "user": {
+            "login": "hubot"
+          }
+        },
+        "pr6": {
+          "id": 1006,
+          "number": 6,
+          "title": "PR 6",
+          "state": "closed",
+          "draft": false,
+          "html_url": "https://ghes.example.test/octo/app/pull/6",
+          "head": {
+            "ref": "feature-6"
+          },
+          "base": {
+            "ref": "main"
+          },
+          "user": {
+            "login": "mona"
+          }
+        }
+      },
+      "scenarios": [
+    {"id": "identify-ssh", "routes": []},
+    {"id": "identify-https", "routes": []},
+    {"id": "identify-other", "routes": []},
+    {"id": "repository", "routes": [{"method": "GET", "path": "/repos/octo/app", "status": 200, "body": {"$ref": "repo"}}]},
+    {"id": "reviews-any", "routes": [{"method": "GET", "path": "/repos/octo/app/pulls", "status": 200, "body": [{"id": 1001, "number": 1, "title": "PR 1", "state": "open", "draft": false, "html_url": "https://ghes.example.test/octo/app/pull/1", "head": {"ref": "feature-1"}, "base": {"ref": "main"}, "user": {"login": "mona"}}, {"id": 1002, "number": 2, "title": "PR 2", "state": "open", "draft": true, "html_url": "https://ghes.example.test/octo/app/pull/2", "head": {"ref": "feature-2"}, "base": {"ref": "main"}, "user": {"login": "hubot"}}, {"id": 1003, "number": 3, "title": "PR 3", "state": "closed", "draft": false, "html_url": "https://ghes.example.test/octo/app/pull/3", "head": {"ref": "feature-3"}, "base": {"ref": "main"}, "user": {"login": "mona"}, "merged_at": "2026-11-02T10:00:00Z"}, {"id": 1004, "number": 4, "title": "PR 4", "state": "open", "draft": false, "html_url": "https://ghes.example.test/octo/app/pull/4", "head": {"ref": "feature-4"}, "base": {"ref": "release"}, "user": {"login": "mona"}}, {"id": 1005, "number": 5, "title": "PR 5", "state": "open", "draft": false, "html_url": "https://ghes.example.test/octo/app/pull/5", "head": {"ref": "feature-5"}, "base": {"ref": "main"}, "user": {"login": "hubot"}}, {"id": 1006, "number": 6, "title": "PR 6", "state": "closed", "draft": false, "html_url": "https://ghes.example.test/octo/app/pull/6", "head": {"ref": "feature-6"}, "base": {"ref": "main"}, "user": {"login": "mona"}}], "query": {"state": "all"}}]},
+    {"id": "reviews-open", "routes": [{"method": "GET", "path": "/repos/octo/app/pulls", "status": 200, "body": [{"id": 1001, "number": 1, "title": "PR 1", "state": "open", "draft": false, "html_url": "https://ghes.example.test/octo/app/pull/1", "head": {"ref": "feature-1"}, "base": {"ref": "main"}, "user": {"login": "mona"}}, {"id": 1002, "number": 2, "title": "PR 2", "state": "open", "draft": true, "html_url": "https://ghes.example.test/octo/app/pull/2", "head": {"ref": "feature-2"}, "base": {"ref": "main"}, "user": {"login": "hubot"}}, {"id": 1004, "number": 4, "title": "PR 4", "state": "open", "draft": false, "html_url": "https://ghes.example.test/octo/app/pull/4", "head": {"ref": "feature-4"}, "base": {"ref": "release"}, "user": {"login": "mona"}}, {"id": 1005, "number": 5, "title": "PR 5", "state": "open", "draft": false, "html_url": "https://ghes.example.test/octo/app/pull/5", "head": {"ref": "feature-5"}, "base": {"ref": "main"}, "user": {"login": "hubot"}}], "query": {"state": "open"}}]},
+    {"id": "reviews-draft", "routes": [{"method": "GET", "path": "/repos/octo/app/pulls", "status": 200, "body": [{"id": 1001, "number": 1, "title": "PR 1", "state": "open", "draft": false, "html_url": "https://ghes.example.test/octo/app/pull/1", "head": {"ref": "feature-1"}, "base": {"ref": "main"}, "user": {"login": "mona"}}, {"id": 1002, "number": 2, "title": "PR 2", "state": "open", "draft": true, "html_url": "https://ghes.example.test/octo/app/pull/2", "head": {"ref": "feature-2"}, "base": {"ref": "main"}, "user": {"login": "hubot"}}, {"id": 1004, "number": 4, "title": "PR 4", "state": "open", "draft": false, "html_url": "https://ghes.example.test/octo/app/pull/4", "head": {"ref": "feature-4"}, "base": {"ref": "release"}, "user": {"login": "mona"}}, {"id": 1005, "number": 5, "title": "PR 5", "state": "open", "draft": false, "html_url": "https://ghes.example.test/octo/app/pull/5", "head": {"ref": "feature-5"}, "base": {"ref": "main"}, "user": {"login": "hubot"}}], "query": {"state": "open"}}]},
+    {"id": "reviews-merged", "routes": [{"method": "GET", "path": "/repos/octo/app/pulls", "status": 200, "body": [{"id": 1003, "number": 3, "title": "PR 3", "state": "closed", "draft": false, "html_url": "https://ghes.example.test/octo/app/pull/3", "head": {"ref": "feature-3"}, "base": {"ref": "main"}, "user": {"login": "mona"}, "merged_at": "2026-11-02T10:00:00Z"}, {"id": 1006, "number": 6, "title": "PR 6", "state": "closed", "draft": false, "html_url": "https://ghes.example.test/octo/app/pull/6", "head": {"ref": "feature-6"}, "base": {"ref": "main"}, "user": {"login": "mona"}}], "query": {"state": "closed"}}]},
+    {"id": "reviews-closed", "routes": [{"method": "GET", "path": "/repos/octo/app/pulls", "status": 200, "body": [{"id": 1003, "number": 3, "title": "PR 3", "state": "closed", "draft": false, "html_url": "https://ghes.example.test/octo/app/pull/3", "head": {"ref": "feature-3"}, "base": {"ref": "main"}, "user": {"login": "mona"}, "merged_at": "2026-11-02T10:00:00Z"}, {"id": 1006, "number": 6, "title": "PR 6", "state": "closed", "draft": false, "html_url": "https://ghes.example.test/octo/app/pull/6", "head": {"ref": "feature-6"}, "base": {"ref": "main"}, "user": {"login": "mona"}}], "query": {"state": "closed"}}]},
+    {"id": "get-review", "routes": [{"method": "GET", "path": "/repos/octo/app/pulls/7", "status": 200, "body": {"$ref": "pr7"}}]},
+    {"id": "reviews-walk", "routes": [{"method": "GET", "path": "/repos/octo/app/pulls", "query": {"page": "1"}, "status": 200, "headers": {"link": "<{api}/repos/octo/app/pulls?state=open&page=2&per_page=2>; rel=\"next\", <{api}/repos/octo/app/pulls?state=open&page=3&per_page=2>; rel=\"last\""}, "body": [{"$ref": "pr1"}, {"$ref": "pr2"}]}, {"method": "GET", "path": "/repos/octo/app/pulls", "query": {"page": "2"}, "status": 200, "headers": {"link": "<{api}/repos/octo/app/pulls?state=open&page=1&per_page=2>; rel=\"prev\", <{api}/repos/octo/app/pulls?state=open&page=3&per_page=2>; rel=\"next\", <{api}/repos/octo/app/pulls?state=open&page=3&per_page=2>; rel=\"last\", <{api}/repos/octo/app/pulls?state=open&page=1&per_page=2>; rel=\"first\""}, "body": [{"$ref": "pr3"}, {"$ref": "pr4"}]}, {"method": "GET", "path": "/repos/octo/app/pulls", "query": {"page": "3"}, "status": 200, "headers": {"link": "<{api}/repos/octo/app/pulls?state=open&page=2&per_page=2>; rel=\"prev\", <{api}/repos/octo/app/pulls?state=open&page=1&per_page=2>; rel=\"first\""}, "body": [{"$ref": "pr5"}, {"$ref": "pr6"}]}, {"method": "GET", "path": "/repos/octo/app/pulls", "status": 200, "body": []}]},
+    {"id": "compare", "routes": [{"method": "GET", "path": "/repos/octo/app/compare/main...feature-x", "status": 200, "body": {"ahead_by": 1, "behind_by": 0, "html_url": "https://ghes.example.test/octo/app/compare/main...feature-x", "commits": [{"sha": "4c3f9b1a6d2e8f7051c9a3b2d4e6f8091a2b3c4d", "parents": [{"sha": "0f1e2d3c4b5a69788796a5b4c3d2e1f00f1e2d3c"}], "author": {"login": "mona"}, "commit": {"author": {"name": "Mona Lisa", "email": "mona@example.test", "date": "2026-11-01T09:00:00Z"}, "message": "Add the thing\n\nThe longer story."}}]}}]},
+    {"id": "checks", "routes": [{"method": "GET", "path": "/repos/octo/app/commits/4c3f9b1a6d2e8f7051c9a3b2d4e6f8091a2b3c4d/check-runs", "status": 200, "body": {"total_count": 1, "check_runs": [{"id": 11, "name": "build", "status": "completed", "conclusion": "success", "html_url": "https://ghes.example.test/octo/app/runs/11", "started_at": "2026-11-01T09:01:00Z", "completed_at": "2026-11-01T09:05:00Z"}]}}, {"method": "GET", "path": "/repos/octo/app/commits/4c3f9b1a6d2e8f7051c9a3b2d4e6f8091a2b3c4d/status", "status": 200, "body": {"state": "failure", "statuses": [{"id": 21, "context": "ci/lint", "state": "failure", "target_url": "https://ci.example.test/lint/21"}]}}]},
+    {"id": "create-review", "routes": [{"method": "POST", "path": "/repos/octo/app/pulls", "status": 201, "body": {"$ref": "pr7"}}]},
+    {"id": "create-draft", "routes": [{"method": "POST", "path": "/repos/octo/app/pulls", "status": 201, "body": {"id": 1007, "number": 7, "title": "Add the thing", "state": "open", "draft": true, "merged": false, "mergeable": true, "body": "What it does.", "html_url": "https://ghes.example.test/octo/app/pull/7", "head": {"ref": "feature-x"}, "base": {"ref": "main"}, "user": {"login": "mona"}, "created_at": "2026-11-01T10:00:00Z", "updated_at": "2026-11-02T10:00:00Z"}}]},
+    {"id": "error-401", "routes": [{"method": "GET", "path": "/repos/octo/app", "status": 401, "body": {"message": "Bad credentials", "documentation_url": "https://docs.github.com/rest"}}]},
+    {"id": "error-404", "routes": [{"method": "GET", "path": "/repos/octo/app/pulls/999", "status": 404, "body": {"message": "Not Found"}}]},
+    {"id": "error-422", "routes": [{"method": "POST", "path": "/repos/octo/app/pulls", "status": 422, "body": {"message": "Validation Failed", "errors": [{"resource": "PullRequest", "code": "custom", "message": "A pull request already exists for octo:feature-x."}]}}]},
+    {"id": "rate-limit", "routes": [{"method": "GET", "path": "/repos/octo/app", "status": 429, "headers": {"retry-after": "120", "x-ratelimit-remaining": "0"}, "body": {"message": "API rate limit exceeded"}}]},
+    {"id": "retry-503", "routes": [{"method": "GET", "path": "/repos/octo/app", "times": 1, "status": 503, "body": {"message": "Service Unavailable"}}, {"method": "GET", "path": "/repos/octo/app", "status": 200, "body": {"$ref": "repo"}}]},
+    {"id": "no-replay", "routes": [{"method": "POST", "path": "/repos/octo/app/pulls", "times": 1, "status": 502, "body": {"message": "Bad Gateway"}}, {"method": "POST", "path": "/repos/octo/app/pulls", "status": 201, "body": {"$ref": "pr7"}}]},
+    {"id": "dropped", "routes": [{"method": "POST", "path": "/repos/octo/app/pulls", "status": 200, "drop": true, "times": 1}, {"method": "POST", "path": "/repos/octo/app/pulls", "status": 201, "body": {"$ref": "pr7"}}]},
+    {"id": "redirect-elsewhere", "routes": [{"method": "GET", "path": "/repos/octo/app", "status": 302, "headers": {"location": "{elsewhere}/api/v3/repos/octo/app"}, "body": {"$ref": "repo"}}]},
+    {"id": "redirect-plain", "routes": [{"method": "GET", "path": "/repos/octo/app", "status": 302, "headers": {"location": "{plain}/api/v3/repos/octo/app"}, "body": {"$ref": "repo"}}]},
+    {"id": "redirect-same", "routes": [{"method": "GET", "path": "/repos/octo/app", "status": 302, "headers": {"location": "{api}/repos/octo/app-moved"}, "body": {"$ref": "repo"}}, {"method": "GET", "path": "/repos/octo/app-moved", "status": 200, "body": {"$ref": "repo"}}]},
+    {"id": "http-base", "routes": []},
+    {"id": "echoed-token", "routes": [{"method": "GET", "path": "/repos/octo/app", "status": 401, "body": {"message": "Bad credential {token}."}}]},
+    {"id": "echoed-token-long", "routes": [{"method": "GET", "path": "/repos/octo/app", "status": 401, "body": {"message": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx{token}yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy"}}]}
+  ]
+    }
+  }
+}

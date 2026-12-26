@@ -9,6 +9,7 @@ use App\Lab\AgentFlo\AgentFloPackages;
 use App\Lab\Audio\AudioPackages;
 use App\Lab\CatalogHttp\CatalogPackages as CatalogHttpPackages;
 use App\Lab\CatalogPython\CatalogPackages;
+use App\Lab\ChatPython\ChatPackages;
 use App\Lab\Cli\CliPackages;
 use App\Lab\ConnectorForward\ConnectorForwardPackages;
 use App\Lab\Cowork\CoworkPackages;
@@ -234,7 +235,7 @@ class CandidateInstaller
     /** A package a retained fixture or document runtime loads, never the lab itself. */
     private static function isFixturePackage(string $repo): bool
     {
-        return FlowMcpPackages::find($repo) !== null || CatalogPackages::find($repo) !== null || FeaturesPackages::find($repo) !== null || CatalogHttpPackages::find($repo) !== null || AudioPackages::find($repo) !== null || TuiPackages::find($repo) !== null || PwaPackages::find($repo) !== null || DevtoolsPackages::find($repo) !== null || CollectorPackages::find($repo) !== null || HashChainPackages::find($repo) !== null || HeuristicsPackages::find($repo) !== null || TerminalPackages::find($repo) !== null || AgentFloPackages::find($repo) !== null || SidecarPackages::find($repo) !== null || PasskeysPackages::find($repo) !== null || CoworkPackages::find($repo) !== null || CliPackages::find($repo) !== null
+        return FlowMcpPackages::find($repo) !== null || CatalogPackages::find($repo) !== null || FeaturesPackages::find($repo) !== null || ChatPackages::find($repo) !== null || CatalogHttpPackages::find($repo) !== null || AudioPackages::find($repo) !== null || TuiPackages::find($repo) !== null || PwaPackages::find($repo) !== null || DevtoolsPackages::find($repo) !== null || CollectorPackages::find($repo) !== null || HashChainPackages::find($repo) !== null || HeuristicsPackages::find($repo) !== null || TerminalPackages::find($repo) !== null || AgentFloPackages::find($repo) !== null || SidecarPackages::find($repo) !== null || PasskeysPackages::find($repo) !== null || CoworkPackages::find($repo) !== null || CliPackages::find($repo) !== null
             || AgentChatPackages::find($repo) !== null || FunLabPackages::find($repo) !== null || SignPackages::find($repo) !== null
             || TemplatePackages::find($repo) !== null || PixelPackages::find($repo) !== null || GraphPackages::find($repo) !== null || MapPackages::find($repo) !== null || ScreensPackages::find($repo) !== null || InertiaServerPackages::find($repo) !== null || HttpGuardPackages::find($repo) !== null
             || GitAdapterPackages::find($repo) !== null || DocumentPythonPackages::find($repo) !== null || LaneNpmPackages::find($repo) !== null || LaravelJobsPackages::find($repo) !== null || LaravelHostPackages::find($repo) !== null || ConnectorForwardPackages::find($repo) !== null
@@ -374,7 +375,7 @@ class CandidateInstaller
         if (($terminal = TerminalPackages::find($repo)) !== null) {
             return ['ecosystem' => $terminal['ecosystem'], 'name' => $terminal['name'], 'repo' => $repo];
         }
-        $fixture = FlowMcpPackages::find($repo) ?? CatalogPackages::find($repo) ?? FeaturesPackages::find($repo) ?? CatalogHttpPackages::find($repo) ?? AudioPackages::find($repo) ?? TuiPackages::find($repo) ?? PwaPackages::find($repo) ?? DevtoolsPackages::find($repo) ?? CollectorPackages::find($repo) ?? HeuristicsPackages::find($repo) ?? ScreensPackages::find($repo) ?? SidecarPackages::find($repo) ?? PasskeysPackages::find($repo) ?? CoworkPackages::find($repo) ?? CliPackages::find($repo) ?? AgentChatPackages::find($repo) ?? FunLabPackages::find($repo) ?? SignPackages::find($repo) ?? TemplatePackages::find($repo) ?? PixelPackages::find($repo) ?? GraphPackages::find($repo) ?? MapPackages::find($repo) ?? InertiaServerPackages::find($repo) ?? HttpGuardPackages::find($repo) ?? GitAdapterPackages::find($repo) ?? LaravelJobsPackages::find($repo) ?? LaravelHostPackages::find($repo) ?? ConnectorForwardPackages::find($repo) ?? TwinPackages::find($repo);
+        $fixture = FlowMcpPackages::find($repo) ?? CatalogPackages::find($repo) ?? FeaturesPackages::find($repo) ?? ChatPackages::find($repo) ?? CatalogHttpPackages::find($repo) ?? AudioPackages::find($repo) ?? TuiPackages::find($repo) ?? PwaPackages::find($repo) ?? DevtoolsPackages::find($repo) ?? CollectorPackages::find($repo) ?? HeuristicsPackages::find($repo) ?? ScreensPackages::find($repo) ?? SidecarPackages::find($repo) ?? PasskeysPackages::find($repo) ?? CoworkPackages::find($repo) ?? CliPackages::find($repo) ?? AgentChatPackages::find($repo) ?? FunLabPackages::find($repo) ?? SignPackages::find($repo) ?? TemplatePackages::find($repo) ?? PixelPackages::find($repo) ?? GraphPackages::find($repo) ?? MapPackages::find($repo) ?? InertiaServerPackages::find($repo) ?? HttpGuardPackages::find($repo) ?? GitAdapterPackages::find($repo) ?? LaravelJobsPackages::find($repo) ?? LaravelHostPackages::find($repo) ?? ConnectorForwardPackages::find($repo) ?? TwinPackages::find($repo);
         if ($fixture !== null) {
             return ['ecosystem' => $fixture['ecosystem'], 'name' => $fixture['name'], 'repo' => $repo];
         }

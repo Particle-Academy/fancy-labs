@@ -1,0 +1,33 @@
+{
+  "family": "git-gitlab",
+  "cases": [
+    {"id": "identify-ssh", "op": "call", "args": {"scenario": "identify-ssh", "call": "identify", "remote": "git@127.0.0.1:group/sub/app.git"}},
+    {"id": "identify-https", "op": "call", "args": {"scenario": "identify-https", "call": "identify", "remote": "https://127.0.0.1/gitlab/group/sub/app.git"}},
+    {"id": "identify-other", "op": "call", "args": {"scenario": "identify-other", "call": "identify", "remote": "git@git.example.com:group/sub/app.git"}},
+    {"id": "repository", "op": "call", "args": {"scenario": "repository", "call": "repository"}},
+    {"id": "reviews-any", "op": "call", "args": {"scenario": "reviews-any", "call": "numbers"}},
+    {"id": "reviews-open", "op": "call", "args": {"scenario": "reviews-open", "call": "numbers", "state": "open"}},
+    {"id": "reviews-draft", "op": "call", "args": {"scenario": "reviews-draft", "call": "numbers", "state": "draft"}},
+    {"id": "reviews-merged", "op": "call", "args": {"scenario": "reviews-merged", "call": "numbers", "state": "merged"}},
+    {"id": "reviews-closed", "op": "call", "args": {"scenario": "reviews-closed", "call": "numbers", "state": "closed"}},
+    {"id": "get-review", "op": "call", "args": {"scenario": "get-review", "call": "getReview", "number": 7}},
+    {"id": "reviews-walk", "op": "call", "args": {"scenario": "reviews-walk", "call": "walk", "state": "open", "limit": 2}},
+    {"id": "compare", "op": "call", "args": {"scenario": "compare", "call": "compare", "from": "main", "to": "feature-x"}},
+    {"id": "checks", "op": "call", "args": {"scenario": "checks", "call": "checks", "revision": "4c3f9b1a6d2e8f7051c9a3b2d4e6f8091a2b3c4d"}},
+    {"id": "create-review", "op": "call", "args": {"scenario": "create-review", "call": "createReview", "input": {"title": "Add the thing", "body": "What it does.", "sourceBranch": "feature-x", "targetBranch": "main"}}},
+    {"id": "create-draft", "op": "call", "args": {"scenario": "create-draft", "call": "createReview", "input": {"title": "Add the thing", "body": "What it does.", "sourceBranch": "feature-x", "targetBranch": "main", "draft": true}}},
+    {"id": "error-401", "op": "call", "args": {"scenario": "error-401", "call": "repository"}},
+    {"id": "error-404", "op": "call", "args": {"scenario": "error-404", "call": "getReview", "number": 999}},
+    {"id": "error-422", "op": "call", "args": {"scenario": "error-422", "call": "createReview", "input": {"title": "Add the thing", "body": "What it does.", "sourceBranch": "feature-x", "targetBranch": "main"}}},
+    {"id": "rate-limit", "op": "call", "args": {"scenario": "rate-limit", "call": "repository"}},
+    {"id": "retry-503", "op": "call", "args": {"scenario": "retry-503", "call": "repository"}},
+    {"id": "no-replay", "op": "call", "args": {"scenario": "no-replay", "call": "createReview", "input": {"title": "Add the thing", "body": "What it does.", "sourceBranch": "feature-x", "targetBranch": "main"}}},
+    {"id": "dropped", "op": "call", "args": {"scenario": "dropped", "call": "createReview", "input": {"title": "Add the thing", "body": "What it does.", "sourceBranch": "feature-x", "targetBranch": "main"}}},
+    {"id": "redirect-elsewhere", "op": "call", "args": {"scenario": "redirect-elsewhere", "call": "repository"}},
+    {"id": "redirect-plain", "op": "call", "args": {"scenario": "redirect-plain", "call": "repository"}},
+    {"id": "redirect-same", "op": "call", "args": {"scenario": "redirect-same", "call": "repository"}},
+    {"id": "http-base", "op": "call", "args": {"scenario": "http-base", "call": "repository", "base": "{plain}/gitlab"}},
+    {"id": "echoed-token", "op": "call", "args": {"scenario": "echoed-token", "call": "repository"}},
+    {"id": "echoed-token-long", "op": "call", "args": {"scenario": "echoed-token-long", "call": "repository"}}
+  ]
+}

@@ -1,0 +1,220 @@
+{
+  "about": "What the lab's fake Bitbucket answers in each case of this family (App\\Lab\\LanguageTwins\\TwinGitHost serves it through lanes/git-adapter/fake-provider.mjs, whose header explains the placeholders). It says nothing about what a package should make of an answer: that is in expected.json, which no driver reads.",
+  "token": "lab-fake-token-not-a-credential-0000",
+  "providers": {
+    "bitbucket": {
+      "base_path": "/2.0",
+      "api_prefix": "/2.0",
+      "data": {
+        "repo": {
+          "uuid": "{8a1b2c3d-0000-4000-8000-00000000b17b}",
+          "full_name": "team/app",
+          "links": {
+            "html": {
+              "href": "https://bitbucket.example.test/team/app"
+            }
+          },
+          "mainbranch": {
+            "name": "main"
+          },
+          "is_private": true,
+          "description": "The lab's fake repository"
+        },
+        "pr7": {
+          "id": 7,
+          "title": "Add the thing",
+          "state": "OPEN",
+          "description": "What it does.",
+          "links": {
+            "html": {
+              "href": "https://bitbucket.example.test/team/app/pull-requests/7"
+            }
+          },
+          "source": {
+            "branch": {
+              "name": "feature-x"
+            }
+          },
+          "destination": {
+            "branch": {
+              "name": "main"
+            }
+          },
+          "author": {
+            "display_name": "Mona Lisa"
+          },
+          "created_on": "2026-11-01T10:00:00+00:00",
+          "updated_on": "2026-11-02T10:00:00+00:00"
+        },
+        "pr1": {
+          "id": 1,
+          "title": "PR 1",
+          "state": "OPEN",
+          "links": {
+            "html": {
+              "href": "https://bitbucket.example.test/team/app/pull-requests/1"
+            }
+          },
+          "source": {
+            "branch": {
+              "name": "feature-1"
+            }
+          },
+          "destination": {
+            "branch": {
+              "name": "main"
+            }
+          },
+          "author": {
+            "display_name": "Mona Lisa"
+          }
+        },
+        "pr2": {
+          "id": 2,
+          "title": "PR 2",
+          "state": "OPEN",
+          "links": {
+            "html": {
+              "href": "https://bitbucket.example.test/team/app/pull-requests/2"
+            }
+          },
+          "source": {
+            "branch": {
+              "name": "feature-2"
+            }
+          },
+          "destination": {
+            "branch": {
+              "name": "main"
+            }
+          },
+          "author": {
+            "display_name": "Hubot"
+          }
+        },
+        "pr3": {
+          "id": 3,
+          "title": "PR 3",
+          "state": "OPEN",
+          "links": {
+            "html": {
+              "href": "https://bitbucket.example.test/team/app/pull-requests/3"
+            }
+          },
+          "source": {
+            "branch": {
+              "name": "feature-3"
+            }
+          },
+          "destination": {
+            "branch": {
+              "name": "main"
+            }
+          },
+          "author": {
+            "display_name": "Mona Lisa"
+          }
+        },
+        "pr4": {
+          "id": 4,
+          "title": "PR 4",
+          "state": "OPEN",
+          "links": {
+            "html": {
+              "href": "https://bitbucket.example.test/team/app/pull-requests/4"
+            }
+          },
+          "source": {
+            "branch": {
+              "name": "feature-4"
+            }
+          },
+          "destination": {
+            "branch": {
+              "name": "release"
+            }
+          },
+          "author": {
+            "display_name": "Mona Lisa"
+          }
+        },
+        "pr5": {
+          "id": 5,
+          "title": "PR 5",
+          "state": "OPEN",
+          "links": {
+            "html": {
+              "href": "https://bitbucket.example.test/team/app/pull-requests/5"
+            }
+          },
+          "source": {
+            "branch": {
+              "name": "feature-5"
+            }
+          },
+          "destination": {
+            "branch": {
+              "name": "main"
+            }
+          },
+          "author": {
+            "display_name": "Hubot"
+          }
+        },
+        "pr6": {
+          "id": 6,
+          "title": "PR 6",
+          "state": "OPEN",
+          "links": {
+            "html": {
+              "href": "https://bitbucket.example.test/team/app/pull-requests/6"
+            }
+          },
+          "source": {
+            "branch": {
+              "name": "feature-6"
+            }
+          },
+          "destination": {
+            "branch": {
+              "name": "main"
+            }
+          },
+          "author": {
+            "display_name": "Mona Lisa"
+          }
+        }
+      },
+      "scenarios": [
+    {"id": "identify-ssh", "routes": []},
+    {"id": "identify-https", "routes": []},
+    {"id": "identify-other", "routes": []},
+    {"id": "repository", "routes": [{"method": "GET", "path": "/repositories/team/app", "status": 200, "body": {"$ref": "repo"}}]},
+    {"id": "reviews-any", "routes": [{"method": "GET", "path": "/repositories/team/app/pullrequests", "status": 200, "body": {"pagelen": 50, "page": 1, "size": 6, "values": [{"id": 1, "title": "PR 1", "state": "OPEN", "links": {"html": {"href": "https://bitbucket.example.test/team/app/pull-requests/1"}}, "source": {"branch": {"name": "feature-1"}}, "destination": {"branch": {"name": "main"}}, "author": {"display_name": "Mona Lisa"}}, {"id": 2, "title": "PR 2", "state": "OPEN", "links": {"html": {"href": "https://bitbucket.example.test/team/app/pull-requests/2"}}, "source": {"branch": {"name": "feature-2"}}, "destination": {"branch": {"name": "main"}}, "author": {"display_name": "Hubot"}}, {"id": 3, "title": "PR 3", "state": "MERGED", "links": {"html": {"href": "https://bitbucket.example.test/team/app/pull-requests/3"}}, "source": {"branch": {"name": "feature-3"}}, "destination": {"branch": {"name": "main"}}, "author": {"display_name": "Mona Lisa"}}, {"id": 4, "title": "PR 4", "state": "DECLINED", "links": {"html": {"href": "https://bitbucket.example.test/team/app/pull-requests/4"}}, "source": {"branch": {"name": "feature-4"}}, "destination": {"branch": {"name": "release"}}, "author": {"display_name": "Mona Lisa"}}, {"id": 5, "title": "PR 5", "state": "OPEN", "links": {"html": {"href": "https://bitbucket.example.test/team/app/pull-requests/5"}}, "source": {"branch": {"name": "feature-5"}}, "destination": {"branch": {"name": "main"}}, "author": {"display_name": "Hubot"}}, {"id": 6, "title": "PR 6", "state": "SUPERSEDED", "links": {"html": {"href": "https://bitbucket.example.test/team/app/pull-requests/6"}}, "source": {"branch": {"name": "feature-6"}}, "destination": {"branch": {"name": "main"}}, "author": {"display_name": "Mona Lisa"}}]}}]},
+    {"id": "reviews-open", "routes": [{"method": "GET", "path": "/repositories/team/app/pullrequests", "status": 200, "body": {"pagelen": 50, "page": 1, "size": 3, "values": [{"id": 1, "title": "PR 1", "state": "OPEN", "links": {"html": {"href": "https://bitbucket.example.test/team/app/pull-requests/1"}}, "source": {"branch": {"name": "feature-1"}}, "destination": {"branch": {"name": "main"}}, "author": {"display_name": "Mona Lisa"}}, {"id": 2, "title": "PR 2", "state": "OPEN", "links": {"html": {"href": "https://bitbucket.example.test/team/app/pull-requests/2"}}, "source": {"branch": {"name": "feature-2"}}, "destination": {"branch": {"name": "main"}}, "author": {"display_name": "Hubot"}}, {"id": 5, "title": "PR 5", "state": "OPEN", "links": {"html": {"href": "https://bitbucket.example.test/team/app/pull-requests/5"}}, "source": {"branch": {"name": "feature-5"}}, "destination": {"branch": {"name": "main"}}, "author": {"display_name": "Hubot"}}]}, "query": {"state": "OPEN"}}]},
+    {"id": "reviews-draft", "routes": [{"method": "GET", "path": "/repositories/team/app/pullrequests", "status": 200, "body": {"pagelen": 50, "page": 1, "size": 3, "values": [{"id": 1, "title": "PR 1", "state": "OPEN", "links": {"html": {"href": "https://bitbucket.example.test/team/app/pull-requests/1"}}, "source": {"branch": {"name": "feature-1"}}, "destination": {"branch": {"name": "main"}}, "author": {"display_name": "Mona Lisa"}}, {"id": 2, "title": "PR 2", "state": "OPEN", "links": {"html": {"href": "https://bitbucket.example.test/team/app/pull-requests/2"}}, "source": {"branch": {"name": "feature-2"}}, "destination": {"branch": {"name": "main"}}, "author": {"display_name": "Hubot"}}, {"id": 5, "title": "PR 5", "state": "OPEN", "links": {"html": {"href": "https://bitbucket.example.test/team/app/pull-requests/5"}}, "source": {"branch": {"name": "feature-5"}}, "destination": {"branch": {"name": "main"}}, "author": {"display_name": "Hubot"}}]}, "query": {"state": "OPEN"}}]},
+    {"id": "reviews-merged", "routes": [{"method": "GET", "path": "/repositories/team/app/pullrequests", "status": 200, "body": {"pagelen": 50, "page": 1, "size": 1, "values": [{"id": 3, "title": "PR 3", "state": "MERGED", "links": {"html": {"href": "https://bitbucket.example.test/team/app/pull-requests/3"}}, "source": {"branch": {"name": "feature-3"}}, "destination": {"branch": {"name": "main"}}, "author": {"display_name": "Mona Lisa"}}]}, "query": {"state": "MERGED"}}]},
+    {"id": "reviews-closed", "routes": [{"method": "GET", "path": "/repositories/team/app/pullrequests", "status": 200, "body": {"pagelen": 50, "page": 1, "size": 1, "values": [{"id": 4, "title": "PR 4", "state": "DECLINED", "links": {"html": {"href": "https://bitbucket.example.test/team/app/pull-requests/4"}}, "source": {"branch": {"name": "feature-4"}}, "destination": {"branch": {"name": "release"}}, "author": {"display_name": "Mona Lisa"}}]}, "query": {"state": "DECLINED"}}]},
+    {"id": "get-review", "routes": [{"method": "GET", "path": "/repositories/team/app/pullrequests/7", "status": 200, "body": {"$ref": "pr7"}}]},
+    {"id": "reviews-walk", "routes": [{"method": "GET", "path": "/repositories/team/app/pullrequests", "query": {"page": "1"}, "status": 200, "body": {"pagelen": 2, "page": 1, "size": 6, "next": "{api}/repositories/team/app/pullrequests?state=OPEN&page=2&pagelen=2", "values": [{"$ref": "pr1"}, {"$ref": "pr2"}]}}, {"method": "GET", "path": "/repositories/team/app/pullrequests", "query": {"page": "2"}, "status": 200, "body": {"pagelen": 2, "page": 2, "size": 6, "previous": "{api}/repositories/team/app/pullrequests?state=OPEN&page=1&pagelen=2", "next": "{api}/repositories/team/app/pullrequests?state=OPEN&page=3&pagelen=2", "values": [{"$ref": "pr3"}, {"$ref": "pr4"}]}}, {"method": "GET", "path": "/repositories/team/app/pullrequests", "query": {"page": "3"}, "status": 200, "body": {"pagelen": 2, "page": 3, "size": 6, "previous": "{api}/repositories/team/app/pullrequests?state=OPEN&page=2&pagelen=2", "values": [{"$ref": "pr5"}, {"$ref": "pr6"}]}}, {"method": "GET", "path": "/repositories/team/app/pullrequests", "status": 200, "body": {"pagelen": 2, "size": 6, "values": []}}]},
+    {"id": "compare", "routes": [{"method": "GET", "path": "/repositories/team/app/commits/feature-x", "status": 200, "body": {"pagelen": 30, "values": [{"hash": "4c3f9b1a6d2e8f7051c9a3b2d4e6f8091a2b3c4d", "parents": [{"hash": "0f1e2d3c4b5a69788796a5b4c3d2e1f00f1e2d3c"}], "author": {"raw": "Mona Lisa <mona@example.test>"}, "date": "2026-11-01T09:00:00+00:00", "message": "Add the thing\n\nThe longer story."}]}}]},
+    {"id": "checks", "routes": [{"method": "GET", "path": "/repositories/team/app/commit/4c3f9b1a6d2e8f7051c9a3b2d4e6f8091a2b3c4d/statuses", "status": 200, "body": {"pagelen": 10, "values": [{"key": "build", "name": "Build", "state": "SUCCESSFUL", "url": "https://ci.example.test/build/1", "created_on": "2026-11-01T09:01:00+00:00", "updated_on": "2026-11-01T09:05:00+00:00"}, {"key": "lint", "name": "Lint", "state": "FAILED", "url": "https://ci.example.test/lint/1", "created_on": "2026-11-01T09:01:00+00:00", "updated_on": "2026-11-01T09:02:00+00:00"}]}}]},
+    {"id": "create-review", "routes": [{"method": "POST", "path": "/repositories/team/app/pullrequests", "status": 201, "body": {"$ref": "pr7"}}]},
+    {"id": "create-draft", "routes": [{"method": "POST", "path": "/repositories/team/app/pullrequests", "status": 201, "body": {"id": 7, "title": "Add the thing", "state": "OPEN", "description": "What it does.", "links": {"html": {"href": "https://bitbucket.example.test/team/app/pull-requests/7"}}, "source": {"branch": {"name": "feature-x"}}, "destination": {"branch": {"name": "main"}}, "author": {"display_name": "Mona Lisa"}, "created_on": "2026-11-01T10:00:00+00:00", "updated_on": "2026-11-02T10:00:00+00:00", "draft": true}}]},
+    {"id": "error-401", "routes": [{"method": "GET", "path": "/repositories/team/app", "status": 401, "body": {"type": "error", "error": {"message": "Unauthorized"}}}]},
+    {"id": "error-404", "routes": [{"method": "GET", "path": "/repositories/team/app/pullrequests/999", "status": 404, "body": {"type": "error", "error": {"message": "Not found"}}}]},
+    {"id": "error-422", "routes": [{"method": "POST", "path": "/repositories/team/app/pullrequests", "status": 422, "body": {"type": "error", "error": {"message": "There are no changes to be pulled", "fields": {"source": ["There are no changes to be pulled"]}}}}]},
+    {"id": "rate-limit", "routes": [{"method": "GET", "path": "/repositories/team/app", "status": 429, "headers": {"retry-after": "120"}, "body": {"type": "error", "error": {"message": "Rate limit for this resource has been exceeded"}}}]},
+    {"id": "retry-503", "routes": [{"method": "GET", "path": "/repositories/team/app", "times": 1, "status": 503, "body": {"type": "error", "error": {"message": "Service Unavailable"}}}, {"method": "GET", "path": "/repositories/team/app", "status": 200, "body": {"$ref": "repo"}}]},
+    {"id": "no-replay", "routes": [{"method": "POST", "path": "/repositories/team/app/pullrequests", "times": 1, "status": 502, "body": {"type": "error", "error": {"message": "Bad Gateway"}}}, {"method": "POST", "path": "/repositories/team/app/pullrequests", "status": 201, "body": {"$ref": "pr7"}}]},
+    {"id": "dropped", "routes": [{"method": "POST", "path": "/repositories/team/app/pullrequests", "status": 200, "drop": true, "times": 1}, {"method": "POST", "path": "/repositories/team/app/pullrequests", "status": 201, "body": {"$ref": "pr7"}}]},
+    {"id": "redirect-elsewhere", "routes": [{"method": "GET", "path": "/repositories/team/app", "status": 302, "headers": {"location": "{elsewhere}/2.0/repositories/team/app"}, "body": {"$ref": "repo"}}]},
+    {"id": "redirect-plain", "routes": [{"method": "GET", "path": "/repositories/team/app", "status": 302, "headers": {"location": "{plain}/2.0/repositories/team/app"}, "body": {"$ref": "repo"}}]},
+    {"id": "redirect-same", "routes": [{"method": "GET", "path": "/repositories/team/app", "status": 302, "headers": {"location": "{api}/repositories/team/app-moved"}, "body": {"$ref": "repo"}}, {"method": "GET", "path": "/repositories/team/app-moved", "status": 200, "body": {"$ref": "repo"}}]},
+    {"id": "http-base", "routes": []},
+    {"id": "echoed-token", "routes": [{"method": "GET", "path": "/repositories/team/app", "status": 401, "body": {"type": "error", "error": {"message": "Bad credential {token}."}}}]},
+    {"id": "echoed-token-long", "routes": [{"method": "GET", "path": "/repositories/team/app", "status": 401, "body": {"type": "error", "error": {"message": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx{token}yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy"}}}]}
+  ]
+    }
+  }
+}

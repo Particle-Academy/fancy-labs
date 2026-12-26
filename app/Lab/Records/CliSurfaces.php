@@ -124,6 +124,8 @@ final class CliSurfaces
                     'globs' => ['catalog-python-*.json', 'catalog-python-*.log']],
                 'features-python' => ['label' => 'Python features HTTP requests, consumer observations and exact execution provenance',
                     'globs' => ['features-python-*.json', 'features-python-*.log']],
+                'chat-python' => ['label' => 'Python chat HTTP requests, consumer observations and exact execution provenance',
+                    'globs' => ['chat-python-*.json', 'chat-python-*.log', 'chat-python.sqlite']],
                 'catalog-node' => ['label' => 'Node catalog HTTP requests, consumer observations and exact execution provenance',
                     'globs' => ['catalog-http-*.json', 'catalog-http-*.log', 'consumer-job.json', 'consumer-result.json', 'phase.json', 'coverage/*.json']],
                 'catalog-laravel' => ['label' => 'Laravel catalog HTTP requests, consumer observations and exact execution provenance',
@@ -220,7 +222,7 @@ final class CliSurfaces
                 // A language-twins lane (App\Lab\LanguageTwins\TwinRunner) writes here too.
                 'language-twins' => ['label' => 'language-twins capture: what each language answered to every case, the package files that ran with their hashes and the commit they belong to, and each driver\'s output',
                     'globs' => ['twins-result.json', 'twins-provenance.json', 'twins-php.json', 'twins-node.json', 'twins-python.json', 'twins-python-loaded.json',
-                        'twins-php.log', 'twins-node.log', 'twins-python.log']],
+                        'twins-php.log', 'twins-node.log', 'twins-python.log', 'twins-host-job.json', 'twins-host.log', 'twins-host-requests.log']],
                 'agent-flo' => ['label' => 'Native agent-flo consumer observations and driver exit',
                     'globs' => ['agent-flo-result.json', 'agent-flo-error.json', 'agent-flo-driver.log']],
                 // A connector-forward lane (App\Lab\ConnectorForward\ConnectorForwardRunner) writes here too.
@@ -538,6 +540,7 @@ final class CliSurfaces
         'driver-unused.sqlite' => 'internal: the database path KitProcessEnv forces into the sign driver\'s scrubbed environment; the driver opens no database, so it is never created',
         '.sockets-apps.json' => 'internal: the per-run fancy-sockets app (with its secret), deleted as soon as the server has read it; never kept, never shown',
         'input.json' => 'read: a language-twins family\'s committed cases (lanes/language-twins), never written by a run; twins-*-input.json is the artifact',
+        'host.json' => 'committed: what the fake Git host answers in a language-twins git provider family (lanes/language-twins/git-*), served by TwinGitHost, never written by a run',
         'expected.json' => 'read: the committed answers TwinChecks judges a language-twins run by, never written by a run',
         'notes.txt' => 'internal: a file in the temporary git repositories a language-twins git lane works in (TwinGitWorkspace), removed after the run',
         'feature.txt' => 'internal: a file in the temporary language-twins git repositories, removed after the run',

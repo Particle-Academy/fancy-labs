@@ -682,6 +682,33 @@
       ],
       "dependencies": []
     },
+    "fancy-git-github-py": {
+      "names": [
+        {
+          "ecosystem": "pypi",
+          "name": "fancy-git-github"
+        }
+      ],
+      "dependencies": []
+    },
+    "fancy-git-gitlab-py": {
+      "names": [
+        {
+          "ecosystem": "pypi",
+          "name": "fancy-git-gitlab"
+        }
+      ],
+      "dependencies": []
+    },
+    "fancy-git-bitbucket-py": {
+      "names": [
+        {
+          "ecosystem": "pypi",
+          "name": "fancy-git-bitbucket"
+        }
+      ],
+      "dependencies": []
+    },
     "fancy-git-ui": {
       "names": [
         {

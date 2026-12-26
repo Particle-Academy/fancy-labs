@@ -12,6 +12,7 @@ use App\Lab\Audio\AudioPackages;
 use App\Lab\CatalogHttp\CatalogPackages as CatalogHttpPackages;
 use App\Lab\CatalogHttp\CatalogPhpHost;
 use App\Lab\CatalogPython\CatalogPackages;
+use App\Lab\ChatPython\ChatPackages;
 use App\Lab\Cli\CliFixture;
 use App\Lab\ConnectorForward\ConnectorForwardPackages;
 use App\Lab\Cowork\CoworkBriefs;
@@ -275,6 +276,7 @@ final class BenchmarkCandidates
             'flow-mcp-node' => [FlowMcpPackages::REPO => static fn (): bool => self::retained(FlowMcpPackages::REPO, FlowMcpPackages::find(FlowMcpPackages::REPO), 'fixture-tarball')],
             'catalog-python' => [CatalogPackages::REPO => static fn (): bool => self::retained(CatalogPackages::REPO, CatalogPackages::find(CatalogPackages::REPO), 'isolated-python')],
             'features-python' => [FeaturesPackages::REPO => static fn (): bool => self::retained(FeaturesPackages::REPO, FeaturesPackages::find(FeaturesPackages::REPO), 'isolated-python')],
+            'chat-python' => [ChatPackages::REPO => static fn (): bool => self::retained(ChatPackages::REPO, ChatPackages::find(ChatPackages::REPO), 'isolated-python')],
             'catalog-laravel' => [CatalogHttpPackages::PHP_REPO => static fn (): bool => CatalogPhpHost::selected() !== []],
             'catalog-node' => [CatalogHttpPackages::REPO => static fn (): bool => self::retained(CatalogHttpPackages::REPO, CatalogHttpPackages::find(CatalogHttpPackages::REPO), 'fixture-tarball')],
             'tui-consumer' => [TuiPackages::REPO => static fn (): bool => self::retained(TuiPackages::REPO, TuiPackages::find(TuiPackages::REPO), 'fixture-tarball')],

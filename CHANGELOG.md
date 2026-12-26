@@ -4,6 +4,14 @@
 
 ### Added
 
+- Three zero-paid language-twins families run the GitHub, GitLab and Bitbucket
+  adapters in PHP, Node and Python through the same cases against a loopback
+  stand-in, and compare every answer with hand-written ones. The three Python
+  adapters are certified by them.
+- A zero-paid Python chat consumer streams a turn, grants, refuses and outlasts an
+  approval, stops two turns and reloads every thread from its SQLite file, with
+  exact measured candidate provenance. Seven broken variants of the package are
+  kept as fixtures, and each fails exactly its own step.
 - A zero-paid Fancy Audio browser consumer checks generated signals through a
   real AudioWorklet, track release, SSR imports, tempo accuracy, modulation
   refusals and flash limits, frequency readouts and low/high onset groups, with

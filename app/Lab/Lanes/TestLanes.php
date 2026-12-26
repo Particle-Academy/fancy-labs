@@ -8,6 +8,7 @@ use App\Lab\AgentFlo\AgentFloBriefs;
 use App\Lab\Audio\AudioRunner;
 use App\Lab\CatalogHttp\CatalogRunner as CatalogHttpRunner;
 use App\Lab\CatalogPython\CatalogRunner;
+use App\Lab\ChatPython\ChatRunner;
 use App\Lab\Devtools\DevtoolsRunner;
 use App\Lab\FeaturesPython\FeaturesRunner;
 use App\Lab\FlowMcp\FlowMcpRunner;
@@ -193,6 +194,7 @@ final class TestLanes
                 FlowMcpRunner::KIND => ['runtime' => 'php', 'builder' => 'reference', 'model' => null, 'reference' => FlowMcpRunner::REFERENCE],
                 CatalogRunner::KIND => ['runtime' => 'php', 'builder' => 'reference', 'model' => null, 'reference' => CatalogRunner::REFERENCE],
                 FeaturesRunner::KIND => ['runtime' => 'php', 'builder' => 'reference', 'model' => null, 'reference' => FeaturesRunner::REFERENCE],
+                ChatRunner::KIND => ['runtime' => 'php', 'builder' => 'reference', 'model' => null, 'reference' => ChatRunner::REFERENCE],
                 CatalogHttpRunner::PHP_KIND => ['runtime' => 'php', 'builder' => 'reference', 'model' => null, 'reference' => CatalogHttpRunner::REFERENCES[CatalogHttpRunner::PHP_KIND]],
                 CatalogHttpRunner::NODE_KIND => ['runtime' => 'php', 'builder' => 'reference', 'model' => null, 'reference' => CatalogHttpRunner::REFERENCES[CatalogHttpRunner::NODE_KIND]],
                 TuiRunner::KIND => ['runtime' => 'php', 'builder' => 'reference', 'model' => null, 'reference' => TuiRunner::REFERENCE],

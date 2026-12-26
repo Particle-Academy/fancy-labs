@@ -463,6 +463,14 @@ return [
         'max_requests' => (int) env('FLABS_FEATURES_REQUESTS', 100),
     ],
 
+    // Finite Python chat consumer: process and HTTP timeouts are seconds.
+    'chat_python' => [
+        'root' => env('FLABS_CHAT_PYTHON_ROOT', storage_path('app/chat-python')),
+        'timeout' => (int) env('FLABS_CHAT_PYTHON_TIMEOUT', 120),
+        'http_timeout' => (int) env('FLABS_CHAT_HTTP_TIMEOUT', 5),
+        'max_body_bytes' => (int) env('FLABS_CHAT_BODY_BYTES', 2097152),
+    ],
+
     // Production PWA lifecycle: timeout is seconds; readiness, settle and poll
     // intervals are milliseconds.
     // Finite catalog consumers and their local HTTP Stripe stand-in.

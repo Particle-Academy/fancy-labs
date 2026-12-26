@@ -8,6 +8,7 @@ use App\Lab\AgentFlo\AgentFloBriefs;
 use App\Lab\Audio\AudioRunner;
 use App\Lab\CatalogHttp\CatalogRunner as CatalogHttpRunner;
 use App\Lab\CatalogPython\CatalogRunner;
+use App\Lab\ChatPython\ChatRunner;
 use App\Lab\Devtools\DevtoolsRunner;
 use App\Lab\FeaturesPython\FeaturesRunner;
 use App\Lab\FlowMcp\FlowMcpRunner;
@@ -102,6 +103,7 @@ final class LaneCatalog
             FlowMcpRunner::REFERENCE => 'Node MCP: external stdio authoring, execution and exact candidate bytes (zero paid)',
             CatalogRunner::REFERENCE => 'Python catalog: money, immutable prices and checkout over HTTP (zero paid)',
             FeaturesRunner::REFERENCE => 'Python features: metered-resource gating over HTTP (zero paid)',
+            ChatRunner::REFERENCE => 'Python chat: a streamed turn, approvals, a stop and reload from storage over HTTP (zero paid)',
             CatalogHttpRunner::REFERENCES[CatalogHttpRunner::PHP_KIND] => 'Laravel catalog: exact money, unchanged resync and checkout over HTTP (zero paid)',
             CatalogHttpRunner::REFERENCES[CatalogHttpRunner::NODE_KIND] => 'Node catalog: exact money, unchanged resync and checkout over HTTP (zero paid)',
             TuiRunner::REFERENCE => 'Fancy TUI: real keyboard, scrollback, themes and external MCP (zero paid)',
@@ -209,7 +211,7 @@ final class LaneCatalog
      * these is zero-paid, and an agent may approve it (owner, 2026-11-15,
      * q_0c6611d8). A test equal to the catalogue's "(zero paid" labels.
      */
-    public const ZERO_PAID_REFERENCES = [AudioRunner::REFERENCE, TuiRunner::REFERENCE, CatalogHttpRunner::REFERENCES[CatalogHttpRunner::PHP_KIND], CatalogHttpRunner::REFERENCES[CatalogHttpRunner::NODE_KIND], FeaturesRunner::REFERENCE, CatalogRunner::REFERENCE, FlowMcpRunner::REFERENCE, PwaRunner::REFERENCE, DevtoolsRunner::REFERENCE, HashChainRunner::REFERENCE, CollectorRunner::REFERENCE, HeuristicsRunner::REFERENCE, AgentFloBriefs::REFERENCE, 'terminal-host-v1', 'terminal-pty-v1', FlowUxReference::NAME, 'kit-v1', 'copilot-v1', 'sidecar-v1', 'passkeys-v1', 'cowork-v1', 'agent-chat-v1', 'cli-v1', 'fun-lab-v1', 'sign-v1', 'template-v1', 'pixel-v1', 'graph-v1', 'map-v1', 'screens-v1', 'template-builder-v1', 'http-guard-v1', 'git-adapter-v1', 'laravel-jobs-v1', 'audit-log-v1', 'fancy-seo-v1', 'laravel-courses-v1', 'fancy-mlm-v1', 'fancy-live-v1', 'fancy-x-files-v1', 'connector-forward-v1', 'inertia-server-v1', 'inertia-server-js-v1', 'language-twins-v1'];
+    public const ZERO_PAID_REFERENCES = [AudioRunner::REFERENCE, TuiRunner::REFERENCE, CatalogHttpRunner::REFERENCES[CatalogHttpRunner::PHP_KIND], CatalogHttpRunner::REFERENCES[CatalogHttpRunner::NODE_KIND], FeaturesRunner::REFERENCE, ChatRunner::REFERENCE, CatalogRunner::REFERENCE, FlowMcpRunner::REFERENCE, PwaRunner::REFERENCE, DevtoolsRunner::REFERENCE, HashChainRunner::REFERENCE, CollectorRunner::REFERENCE, HeuristicsRunner::REFERENCE, AgentFloBriefs::REFERENCE, 'terminal-host-v1', 'terminal-pty-v1', FlowUxReference::NAME, 'kit-v1', 'copilot-v1', 'sidecar-v1', 'passkeys-v1', 'cowork-v1', 'agent-chat-v1', 'cli-v1', 'fun-lab-v1', 'sign-v1', 'template-v1', 'pixel-v1', 'graph-v1', 'map-v1', 'screens-v1', 'template-builder-v1', 'http-guard-v1', 'git-adapter-v1', 'laravel-jobs-v1', 'audit-log-v1', 'fancy-seo-v1', 'laravel-courses-v1', 'fancy-mlm-v1', 'fancy-live-v1', 'fancy-x-files-v1', 'connector-forward-v1', 'inertia-server-v1', 'inertia-server-js-v1', 'language-twins-v1'];
 
     public function __construct(
         private readonly RuntimeExecutors $executors = new RuntimeExecutors,
@@ -254,6 +256,10 @@ final class LaneCatalog
         if ((($test['kind'] ?? null) === FeaturesRunner::KIND || ($lane['reference'] ?? null) === FeaturesRunner::REFERENCE)
             && ! ($lab === TestSpec::LAB_SITES && ($test['kind'] ?? null) === FeaturesRunner::KIND && $runtime === 'php' && $builder === self::BUILDER_REFERENCE && ($lane['model'] ?? null) === null && ($lane['reference'] ?? null) === FeaturesRunner::REFERENCE)) {
             $errors[] = 'The Python features test accepts only its named zero-paid reference wrapper and no model.';
+        }
+        if ((($test['kind'] ?? null) === ChatRunner::KIND || ($lane['reference'] ?? null) === ChatRunner::REFERENCE)
+            && ! ($lab === TestSpec::LAB_SITES && ($test['kind'] ?? null) === ChatRunner::KIND && $runtime === 'php' && $builder === self::BUILDER_REFERENCE && ($lane['model'] ?? null) === null && ($lane['reference'] ?? null) === ChatRunner::REFERENCE)) {
+            $errors[] = 'The Python chat test accepts only its named zero-paid reference wrapper and no model.';
         }
         if ((($test['kind'] ?? null) === CatalogHttpRunner::NODE_KIND || ($lane['reference'] ?? null) === CatalogHttpRunner::REFERENCES[CatalogHttpRunner::NODE_KIND])
             && ! ($lab === TestSpec::LAB_SITES && ($test['kind'] ?? null) === CatalogHttpRunner::NODE_KIND && $runtime === 'php' && $builder === self::BUILDER_REFERENCE && ($lane['model'] ?? null) === null && ($lane['reference'] ?? null) === CatalogHttpRunner::REFERENCES[CatalogHttpRunner::NODE_KIND])) {

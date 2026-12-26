@@ -71,7 +71,7 @@ final class SitesLabPageTest extends TestCase
                 // and the two Inertia server protocol tests (Python and Node), awaiting approval.
                 // and the scripted screens consumer, awaiting approval.
                 // and map-consumer-v1, of kind `map`, awaiting approval.
-                // and the five language-twins families, each awaiting its own approval.
+                // and the eight language-twins families, each awaiting its own approval.
                 // and cowork-python-v1 and passkeys-python-v1, each awaiting its own approval.
                 // and the agent-flo scripted PHP consumer, awaiting its own approval.
                 // and the two separately approved private terminal consumers.
@@ -79,12 +79,13 @@ final class SitesLabPageTest extends TestCase
                 // and the isolated hash-chain storage consumer, awaiting its own approval.
                 // and the production PWA lifecycle consumer, awaiting its own approval.
                 // and the Node workflow MCP stdio consumer, awaiting its own approval.
-                ->where('tests', fn ($tests): bool => collect($tests)->where('lab', 'sites')->count() === 97
+                ->where('tests', fn ($tests): bool => collect($tests)->where('lab', 'sites')->count() === 101
                     && collect($tests)->where('slug', 'tui-consumer-v1')->where('kind', 'tui-consumer')->where('status', 'awaiting_approval')->count() === 1
                     && collect($tests)->where('slug', 'audio-consumer-v1')->where('kind', 'audio-consumer')->where('status', 'awaiting_approval')->count() === 1
                     && collect($tests)->where('slug', 'catalog-node-v1')->where('kind', 'catalog-node')->where('status', 'awaiting_approval')->count() === 1
                     && collect($tests)->where('slug', 'catalog-laravel-v1')->where('kind', 'catalog-laravel')->where('status', 'awaiting_approval')->count() === 1
                     && collect($tests)->where('slug', 'features-python-v1')->where('kind', 'features-python')->where('status', 'awaiting_approval')->count() === 1
+                    && collect($tests)->where('slug', 'chat-python-v1')->where('kind', 'chat-python')->where('status', 'awaiting_approval')->count() === 1
                     && collect($tests)->where('slug', 'catalog-python-v1')->where('kind', 'catalog-python')->where('status', 'awaiting_approval')->count() === 1
                     && collect($tests)->where('slug', 'flow-mcp-node-v1')->where('kind', 'flow-mcp-node')->where('status', 'awaiting_approval')->count() === 1
                     && collect($tests)->where('slug', 'audit-log-host-v1')->where('kind', 'laravel-host')->where('status', 'awaiting_approval')->count() === 1
@@ -96,7 +97,7 @@ final class SitesLabPageTest extends TestCase
                     && collect($tests)->where('slug', 'agent-flo-host-v1')->where('kind', 'agent-flo')->where('status', 'awaiting_approval')->count() === 1
                     && collect($tests)->whereIn('slug', ['terminal-host-v1', 'terminal-pty-v1'])->where('status', 'awaiting_approval')->count() === 2
                     && collect($tests)->whereIn('slug', ['cowork-python-v1', 'passkeys-python-v1'])->where('status', 'awaiting_approval')->count() === 2
-                    && collect($tests)->where('kind', 'language-twins')->where('status', 'awaiting_approval')->count() === 5
+                    && collect($tests)->where('kind', 'language-twins')->where('status', 'awaiting_approval')->count() === 8
                     && collect($tests)->where('slug', 'screens-consumer-v1')->where('kind', 'screens')->where('status', 'awaiting_approval')->count() === 1
                     && collect($tests)->where('slug', 'map-consumer-v1')->where('kind', 'map')->where('status', 'awaiting_approval')->count() === 1
                     && collect($tests)->contains('slug', 'showcase-advisor-chat-v1')

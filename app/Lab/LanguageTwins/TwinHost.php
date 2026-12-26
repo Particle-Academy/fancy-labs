@@ -146,6 +146,9 @@ class TwinHost
             'require' => new \stdClass,
             'minimum-stability' => 'dev',
             'prefer-stable' => true,
+            // A plugin the GitHub adapter's HTTP client pulls in. Nothing here needs it, and
+            // Composer stops a non-interactive install at a plugin nobody has decided on.
+            'config' => ['allow-plugins' => ['php-http/discovery' => false]],
         ], JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES)."\n");
 
         $require = TwinPackages::legs($this->family)['php']['name'];

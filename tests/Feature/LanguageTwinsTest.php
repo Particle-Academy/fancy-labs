@@ -35,7 +35,7 @@ use Tests\TestCase;
 
 /**
  * The language-twins kind around its judge (TwinChecksTest covers the judge):
- * the five definitions, the seven candidates, the proof of which code ran, and
+ * the eight definitions, the ten candidates, the proof of which code ran, and
  * every way a lane refuses.
  */
 final class LanguageTwinsTest extends TestCase
@@ -46,7 +46,7 @@ final class LanguageTwinsTest extends TestCase
 
     private const NEXT = 'dddddddddddddddddddddddddddddddddddddddd';
 
-    private const FAMILIES = ['x-files', 'mlm', 'seo', 'git', 'formula'];
+    private const FAMILIES = ['x-files', 'mlm', 'seo', 'git', 'git-github', 'git-gitlab', 'git-bitbucket', 'formula'];
 
     private string $root;
 
@@ -144,11 +144,14 @@ final class LanguageTwinsTest extends TestCase
             'fancy-mlm-py' => ['fancy-mlm-py', 'isolated-python'],
             'fancy-seo-js' => ['fancy-seo-js', 'fixture-tarball'],
             'fancy-git-py' => ['fancy-git-py', 'isolated-python'],
+            'fancy-git-github-py' => ['fancy-git-github-py', 'isolated-python'],
+            'fancy-git-gitlab-py' => ['fancy-git-gitlab-py', 'isolated-python'],
+            'fancy-git-bitbucket-py' => ['fancy-git-bitbucket-py', 'isolated-python'],
             'fancy-formula' => ['fancy-formula', 'host-path'],
         ];
     }
 
-    public function test_the_seven_targets_are_exactly_these(): void
+    public function test_the_ten_targets_are_exactly_these(): void
     {
         self::assertEqualsCanonicalizing(array_keys(self::targets()), array_keys(TwinPackages::all()));
         self::assertNull(TwinPackages::find('fancy-x-files'), 'an original keeps the candidate store its own benchmark owns');
@@ -174,6 +177,21 @@ final class LanguageTwinsTest extends TestCase
         $this->artisan('lab:install-candidate', ['package' => $repo, '--restore' => true])->assertSuccessful();
         self::assertArrayNotHasKey($repo, $installer->state());
         self::assertFalse(TwinPackages::installed($family, $repo, $installer->state()));
+    }
+
+    public function test_a_git_adapter_candidate_gets_the_released_core_it_depends_on_and_a_check_of_its_range(): void
+    {
+        $this->fakeInstall('fancy-git-github-py', self::SHA);
+        $this->artisan('lab:install-candidate', ['package' => 'fancy-git-github-py', 'commit' => self::SHA])->assertSuccessful();
+        $pip = static fn (string $package, string $flag): Closure => static fn (PendingProcess $process): bool => in_array('install', (array) $process->command, true)
+            && in_array($flag, (array) $process->command, true) && last((array) $process->command) === $package;
+        Process::assertRan($pip('fancy-git-core', '--no-deps'));
+        Process::assertRan($pip('fancy-git-github', '--dry-run'));
+
+        // A package with no such dependency installs nothing but itself.
+        $this->fakeInstall('fancy-mlm-py', self::SHA);
+        $this->artisan('lab:install-candidate', ['package' => 'fancy-mlm-py', 'commit' => self::SHA])->assertSuccessful();
+        Process::assertDidntRun($pip('fancy-mlm', '--dry-run'));
     }
 
     public function test_the_formula_candidate_keeps_the_npm_package_of_the_same_commit(): void

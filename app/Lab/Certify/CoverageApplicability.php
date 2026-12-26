@@ -144,6 +144,9 @@ final class CoverageApplicability
         if ($kind === 'features-python') {
             return ($test['slug'] ?? null) === 'features-python-v1' && $lane['runtime'] === 'php' && $lane['builder'] === 'reference' && ($lane['model'] ?? null) === null && ($lane['reference'] ?? null) === 'features-python-v1' ? ['fancy-features-py'] : [];
         }
+        if ($kind === 'chat-python') {
+            return ($test['slug'] ?? null) === 'chat-python-v1' && $lane['runtime'] === 'php' && $lane['builder'] === 'reference' && ($lane['model'] ?? null) === null && ($lane['reference'] ?? null) === 'chat-python-v1' ? ['fancy-chat-py'] : [];
+        }
         if ($kind === 'catalog-laravel') {
             return ($test['slug'] ?? null) === 'catalog-laravel-v1' && $lane['runtime'] === 'php' && $lane['builder'] === 'reference' && ($lane['model'] ?? null) === null && ($lane['reference'] ?? null) === 'catalog-laravel-v1' ? ['laravel-catalog'] : [];
         }

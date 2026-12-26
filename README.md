@@ -1176,6 +1176,37 @@ php artisan lab:run features-python-v1 --review-policy=checks --no-learnings
 php artisan lab:certify fancy-features-py <version> <sha> --plan
 ```
 
+## Python chat consumer
+
+The zero-paid `chat-python-v1` reference runs the selected `fancy-chat-py`
+candidate in an isolated Python HTTP host with a scripted agent and the package's
+own SQLite store. A streamed reply must reach the person while the agent is still
+working. One approval is granted, one refused and one decided too late; two turns
+are stopped, one by an agent that cannot say whether it stopped. The app is then
+closed, and a new one on the same file must read every thread unchanged and
+continue it. It makes no model calls. Limits live under `lab.chat_python`.
+
+```bash
+php artisan lab:install-candidate fancy-chat-py <sha>
+php artisan lab:run chat-python-v1 --review-policy=checks --no-learnings
+php artisan lab:certify fancy-chat-py <version> <sha> --plan
+```
+
+## Git provider adapters in PHP, Node and Python
+
+`language-twins-git-github-v1`, `language-twins-git-gitlab-v1` and
+`language-twins-git-bitbucket-v1` run the PHP, Node and Python adapters of one
+provider through the same cases, against a stand-in on loopback and a made-up
+token, and hold each to the same hand-written answers. A case that asks fewer than
+all three says why in its `why`. The PHP and Node adapters run at their newest
+release unless their own candidate is installed.
+
+```bash
+php artisan lab:install-candidate fancy-git-github-py <sha>
+php artisan lab:run language-twins-git-github-v1 --review-policy=checks --no-learnings
+php artisan lab:certify fancy-git-github-py <version> <sha> --plan
+```
+
 ## Node and Laravel catalog consumers
 
 `catalog-node-v1` and `catalog-laravel-v1` are separate zero-paid references.

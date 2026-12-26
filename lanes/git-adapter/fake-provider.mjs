@@ -6,7 +6,7 @@
 //
 //   node lanes/git-adapter/fake-provider.mjs <job.json>
 //
-// job: {"scenarios", "cert", "key", "events"}
+// job: {"scenarios", "cert", "key", "events", "elsewhere"?}
 //
 // Two listeners on loopback:
 // - the API, over TLS with the run's throwaway certificate (GitLab adapters
@@ -19,6 +19,16 @@
 // Every API request is one JSON line in `events`: what arrived, which route
 // answered, and with what status. Nothing is written about the credential
 // beyond which header carried it.
+//
+// With `elsewhere` in the job (the `language-twins` git hosts) there are two
+// more listeners, and what each heard is part of GET /requests on the control
+// port, which describes the scenario named last:
+// - `{elsewhere}`: https on another port, so another origin, with the same
+//   certificate. A redirect can point at it; nothing should follow.
+// - `{plain}`: plain http. A base URL can point at it; nothing should send.
+// A route with `"drop": true` closes the connection instead of answering, and
+// `{token}` in a body is the credential the twins were given, for a host that
+// echoes it.
 import { appendFileSync, readFileSync } from 'node:fs';
 import { createServer as createHttps } from 'node:https';
 import { createServer as createHttp } from 'node:http';
@@ -29,12 +39,16 @@ const doc = JSON.parse(readFileSync(job.scenarios, 'utf8'));
 
 let current = null; // {twin, provider, id, scenario, hits: Map<routeIndex, n>}
 let origin = '';
+let elsewhere = '';
+let plain = '';
+let heard = { sent: [], posted: [], elsewhere: 0, plain: 0 };
 
 /** {repeat,count} -> repeated string; list -> concatenated parts; string -> placeholders filled. */
 function text(value, vars) {
   if (Array.isArray(value)) return value.map((part) => text(part, vars)).join('');
   if (value && typeof value === 'object' && typeof value.repeat === 'string') return value.repeat.repeat(value.count);
-  return String(value).replaceAll('{origin}', vars.origin).replaceAll('{base}', vars.base).replaceAll('{api}', vars.api);
+  const filled = String(value).replaceAll('{origin}', vars.origin).replaceAll('{base}', vars.base).replaceAll('{api}', vars.api);
+  return job.elsewhere ? filled.replaceAll('{elsewhere}', elsewhere).replaceAll('{plain}', plain).replaceAll('{token}', doc.token) : filled;
 }
 
 /** A body with every {"$ref": name} replaced by the provider's data[name], and placeholders filled. */
@@ -85,6 +99,10 @@ function api(req, res) {
     record.outside = !inside;
     const rel = inside ? url.pathname.slice(provider.api_prefix.length) : null;
     const page = url.searchParams.get('page') ?? '1';
+    // The filter and the page are part of the contract; the page size is each adapter's own.
+    const asked = ['state', 'page'].flatMap((key) => url.searchParams.getAll(key).filter((v) => key !== 'page' || v !== '1').sort().map((v) => `${key}=${v}`));
+    heard.sent.push([req.method, decodeURIComponent(rel ?? `outside the API: ${url.pathname.slice(0, 200)}`), ...asked, ...(record.auth === null ? ['with no credential'] : [])].join(' '));
+    if (job.elsewhere && record.body_bytes > 0) heard.posted.push(JSON.parse(Buffer.concat(chunks).toString('utf8')));
 
     let chosen = -1;
     (current.scenario.routes ?? []).some((route, i) => {
@@ -109,6 +127,10 @@ function api(req, res) {
     const body = route.body === undefined ? '' : JSON.stringify(resolve(route.body, provider.data ?? {}, vars));
     record.route = chosen; record.status = route.status;
     event(record);
+    if (route.drop) {
+      req.socket.destroy();
+      return;
+    }
     res.writeHead(route.status, headers).end(body);
   });
 }
@@ -132,8 +154,13 @@ function control(req, res, servers) {
         return;
       }
       current = { twin, provider, id, scenario, hits: new Map() };
+      heard = { sent: [], posted: [], elsewhere: 0, plain: 0 };
       event({ kind: 'scenario', twin, provider, scenario: id });
-      res.writeHead(200, { 'content-type': 'application/json' }).end(JSON.stringify({ origin, ...varsFor(provider) }));
+      res.writeHead(200, { 'content-type': 'application/json' }).end(JSON.stringify({ origin, ...varsFor(provider), ...(job.elsewhere ? { elsewhere, plain } : {}) }));
+      return;
+    }
+    if (req.url === '/requests') {
+      res.writeHead(200, { 'content-type': 'application/json' }).end(JSON.stringify(heard));
       return;
     }
     res.writeHead(404).end();
@@ -146,6 +173,20 @@ const https = createHttps({ cert: readFileSync(job.cert), key: readFileSync(job.
 const servers = [https];
 const http = createHttp((req, res) => control(req, res, servers));
 servers.push(http);
+
+if (job.elsewhere) {
+  const answer = (name) => (req, res) => {
+    heard[name] += 1;
+    event({ kind: name, method: req.method, auth: ['authorization', 'private-token', 'job-token'].find((h) => req.headers[h] !== undefined) ?? null });
+    res.writeHead(200, { 'content-type': 'application/json' }).end('{"message":"nobody should be here"}');
+  };
+  const other = createHttps({ cert: readFileSync(job.cert), key: readFileSync(job.key) }, answer('elsewhere'));
+  const open = createHttp(answer('plain'));
+  servers.push(other, open);
+  await Promise.all([other, open].map((s) => new Promise((ready) => s.listen(0, '127.0.0.1', ready))));
+  elsewhere = `https://127.0.0.1:${other.address().port}`;
+  plain = `http://127.0.0.1:${open.address().port}`;
+}
 
 https.listen(0, '127.0.0.1', () => {
   origin = `https://127.0.0.1:${https.address().port}`;

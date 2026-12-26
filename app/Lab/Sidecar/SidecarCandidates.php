@@ -13,6 +13,7 @@ use App\Lab\Certify\CertificateGit;
 use App\Lab\Certify\DocumentPythonPackages;
 use App\Lab\Certify\LaneNpmPackages;
 use App\Lab\Certify\PythonCandidateGit;
+use App\Lab\ChatPython\ChatPackages;
 use App\Lab\Cli\CliPackages;
 use App\Lab\ConnectorForward\ConnectorForwardPackages;
 use App\Lab\Cowork\CoworkPackages;
@@ -79,6 +80,7 @@ final class SidecarCandidates
         FlowMcpPackages::class => 'flow_mcp',
         CatalogPackages::class => 'catalog_python',
         FeaturesPackages::class => 'features_python',
+        ChatPackages::class => 'chat_python',
         CatalogHttpPackages::class => 'catalog_http',
         TuiPackages::class => 'tui',
         AudioPackages::class => 'audio',
@@ -118,7 +120,7 @@ final class SidecarCandidates
             // node_modules is never touched.
             $package['ecosystem'] === 'npm' && ($package['target'] ?? null) === 'fixture' => $this->pack($repo, $commit, $package['name'], $root),
             $package['ecosystem'] === 'npm' => $this->packAndInstall($repo, $commit, $package['name'], $root),
-            $package['ecosystem'] === 'pypi' => $this->pipInstall($repo, $commit, $package['name'], $root),
+            $package['ecosystem'] === 'pypi' => $this->pipInstall($repo, $commit, $package['name'], $root, $package['requires'] ?? []),
         };
         // One repo, two packages: the npm package packed from the same commit.
         if (isset($package['companion_npm'])) {
@@ -169,7 +171,7 @@ final class SidecarCandidates
 
     private function package(string $repo): array
     {
-        return FlowMcpPackages::find($repo) ?? CatalogPackages::find($repo) ?? FeaturesPackages::find($repo) ?? CatalogHttpPackages::find($repo) ?? AudioPackages::find($repo) ?? TuiPackages::find($repo) ?? PwaPackages::find($repo) ?? DevtoolsPackages::find($repo) ?? CollectorPackages::find($repo) ?? HashChainPackages::find($repo) ?? HeuristicsPackages::find($repo) ?? TerminalPackages::find($repo) ?? AgentFloPackages::find($repo) ?? ScreensPackages::find($repo) ?? SidecarPackages::find($repo) ?? PasskeysPackages::find($repo) ?? CoworkPackages::find($repo) ?? CliPackages::find($repo)
+        return FlowMcpPackages::find($repo) ?? CatalogPackages::find($repo) ?? FeaturesPackages::find($repo) ?? ChatPackages::find($repo) ?? CatalogHttpPackages::find($repo) ?? AudioPackages::find($repo) ?? TuiPackages::find($repo) ?? PwaPackages::find($repo) ?? DevtoolsPackages::find($repo) ?? CollectorPackages::find($repo) ?? HashChainPackages::find($repo) ?? HeuristicsPackages::find($repo) ?? TerminalPackages::find($repo) ?? AgentFloPackages::find($repo) ?? ScreensPackages::find($repo) ?? SidecarPackages::find($repo) ?? PasskeysPackages::find($repo) ?? CoworkPackages::find($repo) ?? CliPackages::find($repo)
             ?? AgentChatPackages::find($repo) ?? FunLabPackages::find($repo) ?? SignPackages::find($repo) ?? TemplatePackages::find($repo)
             ?? PixelPackages::find($repo) ?? GraphPackages::find($repo) ?? MapPackages::find($repo) ?? InertiaServerPackages::find($repo) ?? HttpGuardPackages::find($repo) ?? GitAdapterPackages::find($repo) ?? DocumentPythonPackages::find($repo) ?? LaravelJobsPackages::find($repo) ?? LaravelHostPackages::find($repo) ?? ConnectorForwardPackages::find($repo)
             ?? TwinPackages::find($repo) ?? LaneNpmPackages::find($repo) ?? throw new RuntimeException("{$repo} is not a fixture package.");
@@ -246,8 +248,11 @@ final class SidecarCandidates
         return array_replace($pack, ['kind' => 'isolated-npm', 'path' => $root]);
     }
 
-    /** @return array{kind:string, version:?string} */
-    private function pipInstall(string $repo, string $commit, string $name, string $root): array
+    /**
+     * @param  list<string>  $requires  the kit's own packages the candidate depends on
+     * @return array{kind:string, version:?string}
+     */
+    private function pipInstall(string $repo, string $commit, string $name, string $root, array $requires = []): array
     {
         $shared = (new SafePaths($this->base()))->contained((string) config('lab.lanes.python_venv'));
         if ($shared === null || ! is_dir($shared)) {
@@ -262,6 +267,12 @@ final class SidecarCandidates
         }
         $this->copySite($sites[0], $root.'/venv/'.substr($sites[0], strlen($shared) + 1));
         $python = ProcessDocRuntime::venvPython($root.'/venv');
+        if ($requires !== []) {
+            // The candidate is installed without its dependencies, so these come
+            // first, as released: the newest version, as a new consumer gets it.
+            $this->run([$python, '-I', '-B', '-m', 'pip', 'install', '--upgrade', '--disable-pip-version-check', '--no-deps', '--only-binary', ':all:', ...$requires],
+                'pip install (the kit packages it depends on)', $this->base(), PythonCandidateGit::environment($root));
+        }
         $run = fn (array $command, array $env): string => $this->run($command, 'Python candidate verification', $this->base(), $env);
         $plan = PythonCandidateGit::prepare($root.'/source-proof', $python, $root.'/venv', $repo, $name, $commit, $run);
         $this->run([$python, '-I', '-B', '-m', 'pip', 'install', '--force-reinstall', '--disable-pip-version-check', '--no-deps', '--no-cache-dir',
@@ -271,6 +282,12 @@ final class SidecarCandidates
             'read back', $this->base()), true);
         if (($probe['commit'] ?? null) !== $commit) {
             throw new RuntimeException("Asked for {$repo} at {$commit}, but the isolated venv holds ".($probe['commit'] ?? 'no recorded commit').'.');
+        }
+        if ($requires !== []) {
+            // Offline, and it installs nothing: fails when the candidate declares a
+            // dependency this environment does not hold, or not in its range.
+            $this->run([$python, '-I', '-B', '-m', 'pip', 'install', '--dry-run', '--no-index', '--disable-pip-version-check', $name],
+                'pip check of the dependencies the candidate declares', $this->base());
         }
         $proof = PythonCandidateGit::verify($plan, $python, $root.'/venv', $repo, $name, $commit, $run);
 

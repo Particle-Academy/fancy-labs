@@ -36,6 +36,9 @@ use Throwable;
  *    what ran is credited from measurement: the PHP class log, Node's V8
  *    coverage, and the Python behaviour report.
  *
+ * A family that talks to a Git host is given the lab's own, on loopback
+ * (TwinGitHost), and reaches nothing else.
+ *
  * Zero paid: no model is called and nothing is fetched while the drivers run.
  */
 class TwinRunner
@@ -48,7 +51,8 @@ class TwinRunner
     public const FILES = ['twins-result.json', 'twins-provenance.json',
         'twins-php-job.json', 'twins-node-job.json', 'twins-python-job.json',
         'twins-php-input.json', 'twins-node-input.json', 'twins-python-input.json', 'twins-php.json', 'twins-node.json', 'twins-python.json',
-        'twins-php.log', 'twins-node.log', 'twins-python.log', 'twins-python-loaded.json', 'node-coverage.json', 'node-coverage.log', 'classes.log'];
+        'twins-php.log', 'twins-node.log', 'twins-python.log', 'twins-python-loaded.json', 'node-coverage.json', 'node-coverage.log', 'classes.log',
+        'twins-host-job.json', 'twins-host-requests.log', 'twins-host.log', 'tls/cert.pem', 'tls/key.pem'];
 
     public function run(int $laneId, LabTest $test, ?RunLog $log = null): KitSiteReport
     {
@@ -144,7 +148,11 @@ class TwinRunner
         $workspace = null;
 
         try {
-            $workspace = $family === 'git' ? new TwinGitWorkspace(array_keys(TwinPackages::legs($family))) : null;
+            $workspace = match (true) {
+                $family === 'git' => new TwinGitWorkspace(array_keys(TwinPackages::legs($family))),
+                isset(TwinPackages::GIT_HOSTS[$family]) => new TwinGitHost($family, $runDir),
+                default => null,
+            };
             foreach (array_keys(TwinPackages::legs($family)) as $runtime) {
                 $say === null || $say("driving {$family} in {$runtime}");
                 $answered = $this->drive($family, $runtime, $projects[$runtime] ?? null, $runDir, $workspace?->paths($runtime) ?? []);
@@ -179,12 +187,14 @@ class TwinRunner
         $jobFile = $runDir."/twins-{$runtime}-job.json";
         File::put($jobFile, json_encode($job, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR));
 
+        // The fake Git host's certificate, trusted where a consumer's runtime looks for one.
+        $trust = $workspace['certificate'] ?? null;
         [$command, $env] = match ($runtime) {
-            'php' => [[(string) config('lab.kit_site.php'), '-d', 'auto_prepend_file='.resource_path('kit-site/record-classes.php'), $lane.'/harness.php', $jobFile],
+            'php' => [[(string) config('lab.kit_site.php'), ...($trust === null ? [] : ['-d', 'curl.cainfo='.$trust, '-d', 'openssl.cafile='.$trust]), '-d', 'auto_prepend_file='.resource_path('kit-site/record-classes.php'), $lane.'/harness.php', $jobFile],
                 ['LAB_CLASS_LOG' => $runDir.'/classes.log', 'LAB_CLASS_PREFIXES' => implode(',', LoadedClasses::prefixes((string) $project))]],
-            'node' => [[(string) config('lab.lanes.node'), $lane.'/harness.mjs', $jobFile], ['NODE_V8_COVERAGE' => $runDir.'/node-coverage']],
+            'node' => [[(string) config('lab.lanes.node'), $lane.'/harness.mjs', $jobFile], ['NODE_V8_COVERAGE' => $runDir.'/node-coverage'] + ($trust === null ? [] : ['NODE_EXTRA_CA_CERTS' => $trust])],
             'python' => [[(new FixtureRuntime)->python(TwinPackages::legs($family)['python']['repo']), '-I', '-B', $lane.'/harness.py', $jobFile],
-                ['PYTHONDONTWRITEBYTECODE' => '1', 'PYTHONIOENCODING' => 'utf-8']],
+                ['PYTHONDONTWRITEBYTECODE' => '1', 'PYTHONIOENCODING' => 'utf-8'] + ($trust === null ? [] : ['SSL_CERT_FILE' => $trust])],
         };
         $process = new Process($command, $project ?? $runDir, KitProcessEnv::make($runDir.'/unused.sqlite', $env), null, (int) config('lab.language_twins.timeout'));
         $process->run();

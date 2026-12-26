@@ -47,6 +47,21 @@ final class TwinPackages
             'node' => ['repo' => 'fancy-git-js', 'name' => '@particle-academy/fancy-git', 'target' => false],
             'python' => ['repo' => 'fancy-git-py', 'name' => 'fancy-git-core', 'target' => true],
         ],
+        'git-github' => [
+            'php' => ['repo' => 'fancy-git-github-php', 'name' => 'particle-academy/fancy-git-github', 'target' => false],
+            'node' => ['repo' => 'fancy-git-github-js', 'name' => '@particle-academy/fancy-git-github', 'target' => false],
+            'python' => ['repo' => 'fancy-git-github-py', 'name' => 'fancy-git-github', 'target' => true],
+        ],
+        'git-gitlab' => [
+            'php' => ['repo' => 'fancy-git-gitlab-php', 'name' => 'particle-academy/fancy-git-gitlab', 'target' => false],
+            'node' => ['repo' => 'fancy-git-gitlab-js', 'name' => '@particle-academy/fancy-git-gitlab', 'target' => false],
+            'python' => ['repo' => 'fancy-git-gitlab-py', 'name' => 'fancy-git-gitlab', 'target' => true],
+        ],
+        'git-bitbucket' => [
+            'php' => ['repo' => 'fancy-git-bitbucket-php', 'name' => 'particle-academy/fancy-git-bitbucket', 'target' => false],
+            'node' => ['repo' => 'fancy-git-bitbucket-js', 'name' => '@particle-academy/fancy-git-bitbucket', 'target' => false],
+            'python' => ['repo' => 'fancy-git-bitbucket-py', 'name' => 'fancy-git-bitbucket', 'target' => true],
+        ],
         'formula' => [
             'php' => ['repo' => 'fancy-formula', 'name' => 'particle-academy/fancy-formula', 'target' => true],
             'node' => ['repo' => 'fancy-formula', 'name' => '@particle-academy/fancy-formula', 'target' => true],
@@ -55,6 +70,16 @@ final class TwinPackages
 
     /** The framework an original integrates with, which its Composer project needs to boot. */
     public const HOST_REQUIRE = ['seo' => ['laravel/framework:^13.0']];
+
+    /** The families that talk to a Git host, and which of the fake hosts (TwinGitHost) each one is given. */
+    public const GIT_HOSTS = ['git-github' => 'github', 'git-gitlab' => 'gitlab', 'git-bitbucket' => 'bitbucket'];
+
+    /**
+     * The kit's own packages a Python candidate depends on, installed at their
+     * newest release beside it: its environment starts from the lanes' one,
+     * which holds the lanes' dependencies and not these.
+     */
+    private const REQUIRES = ['fancy-git-github-py' => ['fancy-git-core'], 'fancy-git-gitlab-py' => ['fancy-git-core'], 'fancy-git-bitbucket-py' => ['fancy-git-core']];
 
     private const ECOSYSTEMS = ['php' => 'packagist', 'node' => 'npm', 'python' => 'pypi'];
 
@@ -91,7 +116,7 @@ final class TwinPackages
      * Where a target's candidate goes, or null for a repo this benchmark does
      * not own (an original included).
      *
-     * @return array{ecosystem:string, name:string, target:string, runtime:string, family:string, companion_npm?:string}|null
+     * @return array{ecosystem:string, name:string, target:string, runtime:string, family:string, companion_npm?:string, requires?:list<string>}|null
      */
     public static function find(string $repo): ?array
     {
@@ -104,7 +129,8 @@ final class TwinPackages
 
             return ['ecosystem' => self::ECOSYSTEMS[$runtime], 'name' => $own[$runtime]['name'], 'runtime' => $runtime, 'family' => $family,
                 'target' => ['php' => 'host', 'node' => 'fixture', 'python' => 'venv'][$runtime]]
-                + ($runtime === 'php' && isset($own['node']) ? ['companion_npm' => $own['node']['name']] : []);
+                + ($runtime === 'php' && isset($own['node']) ? ['companion_npm' => $own['node']['name']] : [])
+                + (isset(self::REQUIRES[$repo]) ? ['requires' => self::REQUIRES[$repo]] : []);
         }
 
         return null;

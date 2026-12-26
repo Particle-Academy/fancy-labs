@@ -1,0 +1,167 @@
+{
+  "about": "What the lab's fake GitLab answers in each case of this family (App\\Lab\\LanguageTwins\\TwinGitHost serves it through lanes/git-adapter/fake-provider.mjs, whose header explains the placeholders). It says nothing about what a package should make of an answer: that is in expected.json, which no driver reads.",
+  "token": "lab-fake-token-not-a-credential-0000",
+  "providers": {
+    "gitlab": {
+      "base_path": "/gitlab",
+      "api_prefix": "/gitlab/api/v4",
+      "data": {
+        "project": {
+          "id": 42,
+          "name": "app",
+          "path_with_namespace": "group/sub/app",
+          "web_url": "https://gitlab.example.test/group/sub/app",
+          "default_branch": "main",
+          "visibility": "private",
+          "description": "The lab's fake project"
+        },
+        "mr7": {
+          "id": 5007,
+          "iid": 7,
+          "title": "Add the thing",
+          "state": "opened",
+          "draft": false,
+          "description": "What it does.",
+          "merge_status": "can_be_merged",
+          "web_url": "https://gitlab.example.test/group/sub/app/-/merge_requests/7",
+          "source_branch": "feature-x",
+          "target_branch": "main",
+          "author": {
+            "username": "mona"
+          },
+          "created_at": "2026-11-01T10:00:00Z",
+          "updated_at": "2026-11-02T10:00:00Z"
+        },
+        "mr1": {
+          "id": 5001,
+          "iid": 1,
+          "title": "MR 1",
+          "state": "opened",
+          "draft": false,
+          "web_url": "https://gitlab.example.test/group/sub/app/-/merge_requests/1",
+          "source_branch": "feature-1",
+          "target_branch": "main",
+          "author": {
+            "username": "mona"
+          }
+        },
+        "mr2": {
+          "id": 5002,
+          "iid": 2,
+          "title": "Draft: MR 2",
+          "state": "opened",
+          "draft": true,
+          "web_url": "https://gitlab.example.test/group/sub/app/-/merge_requests/2",
+          "source_branch": "feature-2",
+          "target_branch": "main",
+          "author": {
+            "username": "hubot"
+          }
+        },
+        "mr3": {
+          "id": 5003,
+          "iid": 3,
+          "title": "MR 3",
+          "state": "merged",
+          "draft": false,
+          "web_url": "https://gitlab.example.test/group/sub/app/-/merge_requests/3",
+          "source_branch": "feature-3",
+          "target_branch": "main",
+          "author": {
+            "username": "mona"
+          }
+        },
+        "mr4": {
+          "id": 5004,
+          "iid": 4,
+          "title": "MR 4",
+          "state": "closed",
+          "draft": false,
+          "web_url": "https://gitlab.example.test/group/sub/app/-/merge_requests/4",
+          "source_branch": "feature-4",
+          "target_branch": "release",
+          "author": {
+            "username": "mona"
+          }
+        },
+        "mr5": {
+          "id": 5005,
+          "iid": 5,
+          "title": "MR 5",
+          "state": "opened",
+          "draft": false,
+          "web_url": "https://gitlab.example.test/group/sub/app/-/merge_requests/5",
+          "source_branch": "feature-5",
+          "target_branch": "main",
+          "author": {
+            "username": "hubot"
+          }
+        },
+        "mr6": {
+          "id": 5006,
+          "iid": 6,
+          "title": "MR 6",
+          "state": "locked",
+          "draft": false,
+          "web_url": "https://gitlab.example.test/group/sub/app/-/merge_requests/6",
+          "source_branch": "feature-6",
+          "target_branch": "main",
+          "author": {
+            "username": "mona"
+          }
+        },
+        "pipe1": {
+          "id": 301,
+          "status": "success",
+          "web_url": "https://gitlab.example.test/group/sub/app/-/pipelines/301",
+          "created_at": "2026-11-01T09:01:00Z",
+          "updated_at": "2026-11-01T09:05:00Z"
+        },
+        "pipe2": {
+          "id": 302,
+          "status": "running",
+          "web_url": "https://gitlab.example.test/group/sub/app/-/pipelines/302",
+          "created_at": "2026-11-01T09:06:00Z",
+          "updated_at": "2026-11-01T09:07:00Z"
+        },
+        "pipe3": {
+          "id": 303,
+          "status": "canceled",
+          "web_url": "https://gitlab.example.test/group/sub/app/-/pipelines/303",
+          "created_at": "2026-11-01T09:08:00Z",
+          "updated_at": "2026-11-01T09:09:00Z"
+        }
+      },
+      "scenarios": [
+    {"id": "identify-ssh", "routes": []},
+    {"id": "identify-https", "routes": []},
+    {"id": "identify-other", "routes": []},
+    {"id": "repository", "routes": [{"method": "GET", "path": "/projects/group%2Fsub%2Fapp", "status": 200, "body": {"$ref": "project"}}]},
+    {"id": "reviews-any", "routes": [{"method": "GET", "path": "/projects/group%2Fsub%2Fapp/merge_requests", "status": 200, "body": [{"id": 5001, "iid": 1, "title": "MR 1", "state": "opened", "draft": false, "web_url": "https://gitlab.example.test/group/sub/app/-/merge_requests/1", "source_branch": "feature-1", "target_branch": "main", "author": {"username": "mona"}}, {"id": 5002, "iid": 2, "title": "Draft: MR 2", "state": "opened", "draft": true, "web_url": "https://gitlab.example.test/group/sub/app/-/merge_requests/2", "source_branch": "feature-2", "target_branch": "main", "author": {"username": "hubot"}}, {"id": 5003, "iid": 3, "title": "MR 3", "state": "merged", "draft": false, "web_url": "https://gitlab.example.test/group/sub/app/-/merge_requests/3", "source_branch": "feature-3", "target_branch": "main", "author": {"username": "mona"}}, {"id": 5004, "iid": 4, "title": "MR 4", "state": "closed", "draft": false, "web_url": "https://gitlab.example.test/group/sub/app/-/merge_requests/4", "source_branch": "feature-4", "target_branch": "release", "author": {"username": "mona"}}, {"id": 5005, "iid": 5, "title": "MR 5", "state": "opened", "draft": false, "web_url": "https://gitlab.example.test/group/sub/app/-/merge_requests/5", "source_branch": "feature-5", "target_branch": "main", "author": {"username": "hubot"}}, {"id": 5006, "iid": 6, "title": "MR 6", "state": "locked", "draft": false, "web_url": "https://gitlab.example.test/group/sub/app/-/merge_requests/6", "source_branch": "feature-6", "target_branch": "main", "author": {"username": "mona"}}]}]},
+    {"id": "reviews-open", "routes": [{"method": "GET", "path": "/projects/group%2Fsub%2Fapp/merge_requests", "status": 200, "body": [{"id": 5001, "iid": 1, "title": "MR 1", "state": "opened", "draft": false, "web_url": "https://gitlab.example.test/group/sub/app/-/merge_requests/1", "source_branch": "feature-1", "target_branch": "main", "author": {"username": "mona"}}, {"id": 5002, "iid": 2, "title": "Draft: MR 2", "state": "opened", "draft": true, "web_url": "https://gitlab.example.test/group/sub/app/-/merge_requests/2", "source_branch": "feature-2", "target_branch": "main", "author": {"username": "hubot"}}, {"id": 5005, "iid": 5, "title": "MR 5", "state": "opened", "draft": false, "web_url": "https://gitlab.example.test/group/sub/app/-/merge_requests/5", "source_branch": "feature-5", "target_branch": "main", "author": {"username": "hubot"}}], "query": {"state": "opened"}}]},
+    {"id": "reviews-draft", "routes": [{"method": "GET", "path": "/projects/group%2Fsub%2Fapp/merge_requests", "status": 200, "body": [{"id": 5001, "iid": 1, "title": "MR 1", "state": "opened", "draft": false, "web_url": "https://gitlab.example.test/group/sub/app/-/merge_requests/1", "source_branch": "feature-1", "target_branch": "main", "author": {"username": "mona"}}, {"id": 5002, "iid": 2, "title": "Draft: MR 2", "state": "opened", "draft": true, "web_url": "https://gitlab.example.test/group/sub/app/-/merge_requests/2", "source_branch": "feature-2", "target_branch": "main", "author": {"username": "hubot"}}, {"id": 5005, "iid": 5, "title": "MR 5", "state": "opened", "draft": false, "web_url": "https://gitlab.example.test/group/sub/app/-/merge_requests/5", "source_branch": "feature-5", "target_branch": "main", "author": {"username": "hubot"}}], "query": {"state": "opened"}}]},
+    {"id": "reviews-merged", "routes": [{"method": "GET", "path": "/projects/group%2Fsub%2Fapp/merge_requests", "status": 200, "body": [{"id": 5003, "iid": 3, "title": "MR 3", "state": "merged", "draft": false, "web_url": "https://gitlab.example.test/group/sub/app/-/merge_requests/3", "source_branch": "feature-3", "target_branch": "main", "author": {"username": "mona"}}], "query": {"state": "merged"}}]},
+    {"id": "reviews-closed", "routes": [{"method": "GET", "path": "/projects/group%2Fsub%2Fapp/merge_requests", "status": 200, "body": [{"id": 5004, "iid": 4, "title": "MR 4", "state": "closed", "draft": false, "web_url": "https://gitlab.example.test/group/sub/app/-/merge_requests/4", "source_branch": "feature-4", "target_branch": "release", "author": {"username": "mona"}}], "query": {"state": "closed"}}]},
+    {"id": "get-review", "routes": [{"method": "GET", "path": "/projects/group%2Fsub%2Fapp/merge_requests/7", "status": 200, "body": {"$ref": "mr7"}}]},
+    {"id": "reviews-walk", "routes": [{"method": "GET", "path": "/projects/group%2Fsub%2Fapp/merge_requests", "query": {"page": "1"}, "status": 200, "headers": {"x-page": "1", "x-per-page": "2", "x-next-page": "2", "x-prev-page": "", "x-total": "6", "x-total-pages": "3"}, "body": [{"$ref": "mr1"}, {"$ref": "mr2"}]}, {"method": "GET", "path": "/projects/group%2Fsub%2Fapp/merge_requests", "query": {"page": "2"}, "status": 200, "headers": {"x-page": "2", "x-per-page": "2", "x-next-page": "3", "x-prev-page": "1", "x-total": "6", "x-total-pages": "3"}, "body": [{"$ref": "mr3"}, {"$ref": "mr4"}]}, {"method": "GET", "path": "/projects/group%2Fsub%2Fapp/merge_requests", "query": {"page": "3"}, "status": 200, "headers": {"x-page": "3", "x-per-page": "2", "x-next-page": "", "x-prev-page": "2", "x-total": "6", "x-total-pages": "3"}, "body": [{"$ref": "mr5"}, {"$ref": "mr6"}]}, {"method": "GET", "path": "/projects/group%2Fsub%2Fapp/merge_requests", "status": 200, "headers": {"x-next-page": ""}, "body": []}]},
+    {"id": "compare", "routes": [{"method": "GET", "path": "/projects/group%2Fsub%2Fapp/repository/compare", "status": 200, "body": {"commit": null, "diffs": [], "compare_same_ref": false, "commits": [{"id": "4c3f9b1a6d2e8f7051c9a3b2d4e6f8091a2b3c4d", "short_id": "4c3f9b1a", "parent_ids": ["0f1e2d3c4b5a69788796a5b4c3d2e1f00f1e2d3c"], "title": "Add the thing", "message": "Add the thing\n\nThe longer story.", "author_name": "Mona Lisa", "author_email": "mona@example.test", "authored_date": "2026-11-01T09:00:00Z"}]}}]},
+    {"id": "checks", "routes": [{"method": "GET", "path": "/projects/group%2Fsub%2Fapp/pipelines", "query": {"page": "1"}, "status": 200, "headers": {"link": "<{api}/projects/group%2Fsub%2Fapp/pipelines?sha=4c3f9b1a6d2e8f7051c9a3b2d4e6f8091a2b3c4d&per_page=100&page=2>; rel=\"next\""}, "body": [{"$ref": "pipe1"}, {"$ref": "pipe2"}]}, {"method": "GET", "path": "/projects/group%2Fsub%2Fapp/pipelines", "query": {"page": "2"}, "status": 200, "body": [{"$ref": "pipe3"}]}, {"method": "GET", "path": "/projects/group%2Fsub%2Fapp/pipelines", "status": 200, "body": []}]},
+    {"id": "create-review", "routes": [{"method": "POST", "path": "/projects/group%2Fsub%2Fapp/merge_requests", "status": 201, "body": {"$ref": "mr7"}}]},
+    {"id": "create-draft", "routes": [{"method": "POST", "path": "/projects/group%2Fsub%2Fapp/merge_requests", "status": 201, "body": {"id": 5007, "iid": 7, "title": "Draft: Add the thing", "state": "opened", "draft": true, "description": "What it does.", "merge_status": "can_be_merged", "web_url": "https://gitlab.example.test/group/sub/app/-/merge_requests/7", "source_branch": "feature-x", "target_branch": "main", "author": {"username": "mona"}, "created_at": "2026-11-01T10:00:00Z", "updated_at": "2026-11-02T10:00:00Z"}}]},
+    {"id": "error-401", "routes": [{"method": "GET", "path": "/projects/group%2Fsub%2Fapp", "status": 401, "body": {"message": "401 Unauthorized"}}]},
+    {"id": "error-404", "routes": [{"method": "GET", "path": "/projects/group%2Fsub%2Fapp/merge_requests/999", "status": 404, "body": {"message": "404 Not found"}}]},
+    {"id": "error-422", "routes": [{"method": "POST", "path": "/projects/group%2Fsub%2Fapp/merge_requests", "status": 422, "body": {"message": ["Another open merge request already exists for this source branch: !7"]}}]},
+    {"id": "rate-limit", "routes": [{"method": "GET", "path": "/projects/group%2Fsub%2Fapp", "status": 429, "headers": {"retry-after": "120", "ratelimit-remaining": "0"}, "body": {"message": "Retry later"}}]},
+    {"id": "retry-503", "routes": [{"method": "GET", "path": "/projects/group%2Fsub%2Fapp", "times": 1, "status": 503, "body": {"message": "503 Service Unavailable"}}, {"method": "GET", "path": "/projects/group%2Fsub%2Fapp", "status": 200, "body": {"$ref": "project"}}]},
+    {"id": "no-replay", "routes": [{"method": "POST", "path": "/projects/group%2Fsub%2Fapp/merge_requests", "times": 1, "status": 502, "body": {"message": "502 Bad Gateway"}}, {"method": "POST", "path": "/projects/group%2Fsub%2Fapp/merge_requests", "status": 201, "body": {"$ref": "mr7"}}]},
+    {"id": "dropped", "routes": [{"method": "POST", "path": "/projects/group%2Fsub%2Fapp/merge_requests", "status": 200, "drop": true, "times": 1}, {"method": "POST", "path": "/projects/group%2Fsub%2Fapp/merge_requests", "status": 201, "body": {"$ref": "mr7"}}]},
+    {"id": "redirect-elsewhere", "routes": [{"method": "GET", "path": "/projects/group%2Fsub%2Fapp", "status": 302, "headers": {"location": "{elsewhere}/gitlab/api/v4/projects/group%2Fsub%2Fapp"}, "body": {"$ref": "project"}}]},
+    {"id": "redirect-plain", "routes": [{"method": "GET", "path": "/projects/group%2Fsub%2Fapp", "status": 302, "headers": {"location": "{plain}/gitlab/api/v4/projects/group%2Fsub%2Fapp"}, "body": {"$ref": "project"}}]},
+    {"id": "redirect-same", "routes": [{"method": "GET", "path": "/projects/group%2Fsub%2Fapp", "status": 302, "headers": {"location": "{api}/projects/group%2Fsub%2Fapp-moved"}, "body": {"$ref": "project"}}, {"method": "GET", "path": "/projects/group%2Fsub%2Fapp-moved", "status": 200, "body": {"$ref": "project"}}]},
+    {"id": "http-base", "routes": []},
+    {"id": "echoed-token", "routes": [{"method": "GET", "path": "/projects/group%2Fsub%2Fapp", "status": 401, "body": {"message": "Bad credential {token}."}}]},
+    {"id": "echoed-token-long", "routes": [{"method": "GET", "path": "/projects/group%2Fsub%2Fapp", "status": 401, "body": {"message": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx{token}yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy"}}]}
+  ]
+    }
+  }
+}
