@@ -25,7 +25,7 @@ final class ChatPythonTest extends TestCase
 
     public function test_the_selected_python_candidate_has_a_zero_paid_chat_consumer_lane(): void
     {
-        $this->assertSame(['ecosystem' => 'pypi', 'name' => 'fancy-chat', 'repo' => 'fancy-chat-py'], (new CandidateInstaller)->resolve('fancy-chat-py'));
+        $this->assertSame(['ecosystem' => 'pypi', 'name' => 'fancy-chat-core', 'repo' => 'fancy-chat-py'], (new CandidateInstaller)->resolve('fancy-chat-py'));
         $tests = new LabTests;
         $test = $tests->findBySlug(ChatRunner::REFERENCE);
         $this->assertNotNull($test);
@@ -123,8 +123,8 @@ final class ChatPythonTest extends TestCase
         $root = storage_path('framework/testing/fancy-chat-credit-'.bin2hex(random_bytes(5)));
         try {
             $sha = str_repeat('a', 40);
-            $report = PythonBehaviourFixture::report($root, 'fancy-chat', $sha, 'fancy-chat-py');
-            $this->assertSame([['repo' => 'fancy-chat-py', 'name' => 'fancy-chat', 'ecosystem' => 'pypi', 'version' => '1.2.3', 'reference' => $sha]], UsedPackages::fromPythonReport($report));
+            $report = PythonBehaviourFixture::report($root, 'fancy-chat-core', $sha, 'fancy-chat-py');
+            $this->assertSame([['repo' => 'fancy-chat-py', 'name' => 'fancy-chat-core', 'ecosystem' => 'pypi', 'version' => '1.2.3', 'reference' => $sha]], UsedPackages::fromPythonReport($report));
             $report['behaviour']['distributions'] = [];
             $this->assertSame([], UsedPackages::fromPythonReport($report), 'An import or version probe cannot earn this package credit.');
             $this->assertSame([], ChatUsage::collect(['structural' => ['outcome' => 'fail']]), 'Failed consumer behavior never earns credit.');

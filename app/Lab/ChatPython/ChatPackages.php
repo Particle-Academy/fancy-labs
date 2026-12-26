@@ -8,7 +8,7 @@ final class ChatPackages
 {
     public const REPO = 'fancy-chat-py';
 
-    public const NAME = 'fancy-chat';
+    public const NAME = 'fancy-chat-core';
 
     public static function find(string $repo): ?array
     {
