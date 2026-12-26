@@ -127,14 +127,16 @@ export async function capture(job, resultFile) {
         await read('tags:add', state => state.value === 'two');
         write('\r');
         await read('host', state => JSON.stringify(state.tags) === '["one","two"]' && state.submits.length === 1, 'pills');
-        await until('the default Pillbox output', () => output.includes('\x1b[36m[one]\x1b[39m') && output.includes('[two]'));
+        // ConPTY may move a line break after SGR and rewrite ESC[39m as ESC[m.
+        // Readiness only waits for the paint; the independent PHP oracle judges color.
+        await until('the default Pillbox output', () => output.includes('\x1b[36m') && output.includes('[one]') && output.includes('[two]'));
         result.output.default = output;
         const customStart = output.length;
         await invoke('live-update', 'host', 'live', { value: 'changed while committed output remains' });
         await read('host', state => state.live === 'changed while committed output remains');
         await invoke('custom-theme', 'host', 'theme');
         await read('host', state => state.theme === 'custom');
-        await until('the custom Pillbox output', () => output.slice(customStart).includes('\x1b[35m[one]\x1b[39m') && output.slice(customStart).includes('[two]'));
+        await until('the custom Pillbox output', () => output.slice(customStart).includes('\x1b[35m') && output.slice(customStart).includes('[one]') && output.slice(customStart).includes('[two]'));
         result.output.custom = output.slice(customStart);
         await invoke('set', 'compose', 'set', { value: 'bridge-value' });
         await read('compose', state => state.value === 'bridge-value', 'bridge-read');

@@ -95,6 +95,23 @@ final class TuiConsumerTest extends TestCase
         $this->assertNotEmpty(TuiChecks::evaluate(self::good(), 1)['failures']);
     }
 
+    public function test_terminal_resets_and_line_breaks_do_not_change_the_foreground_color(): void
+    {
+        $capture = self::good();
+        $capture['output']['default'] = "\x1b[36m\r\n[one] [two]\x1b[m";
+        $capture['output']['custom'] = "\x1b[1;35m[one] [two]\x1b[0m";
+        $this->assertSame([], TuiChecks::evaluate($capture, 0)['failures']);
+    }
+
+    public function test_color_numbers_in_backgrounds_rgb_values_or_hidden_control_strings_do_not_count(): void
+    {
+        foreach (["\x1b[46m[one]\x1b[m", "\x1b[38;2;36;36;36m[one]\x1b[m", "\x1b]0;\x1b[36m[one]\x07", "\x1b[36m[on\x1b[39me]", "\x1b[36m[o\x1b[Hne]"] as $bytes) {
+            $capture = self::good();
+            $capture['output']['default'] = $bytes.' [two]';
+            $this->assertNotEmpty(TuiChecks::evaluate($capture, 0)['failures']);
+        }
+    }
+
     public static function defects(): array
     {
         return [

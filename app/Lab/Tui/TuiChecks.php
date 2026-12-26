@@ -88,7 +88,7 @@ final class TuiChecks
         $tool('observe-action', 'tui_action_invoke', ['surfaceId' => 'host', 'command' => 'observe'], true);
         foreach (['default' => 36, 'custom' => 35] as $stage => $color) {
             $output = (string) ($capture['output'][$stage] ?? '');
-            $book->is('theme', $stage.' primary', str_contains($output, "\x1b[".$color."m[one]\x1b[39m"), true, 'judge actual cyan or magenta ANSI bytes independently');
+            $book->is('theme', $stage.' primary', self::coloredLiteral($output, '[one]', $color), true, 'judge actual cyan or magenta foreground independently of valid terminal resets');
             $book->is('pillbox', $stage.' second tag', str_contains($output, '[two]'), true, 'both committed tags render in the real terminal');
         }
         $all = (string) ($capture['output']['all'] ?? '');
@@ -97,5 +97,56 @@ final class TuiChecks
         }
 
         return $book->result((array) ($capture['errors'] ?? []));
+    }
+
+    /** Interpret SGR foreground state without using the package renderer as its oracle. */
+    private static function coloredLiteral(string $output, string $literal, int $wanted): bool
+    {
+        $tokens = preg_split('/(\x1b\].*?(?:\x07|\x1b\\\\)|\x1b\[[0-?]*[ -\/]*[@-~]|\x1b.)/s', $output, flags: PREG_SPLIT_DELIM_CAPTURE | PREG_SPLIT_NO_EMPTY);
+        $foreground = null;
+        $matched = 0;
+        foreach ($tokens ?: [] as $token) {
+            if (str_starts_with($token, "\x1b")) {
+                if (preg_match('/^\x1b\[([0-9;]*)m$/D', $token, $match)) {
+                    $codes = array_map('intval', explode(';', $match[1]));
+                    for ($i = 0; $i < count($codes); $i++) {
+                        $code = $codes[$i];
+                        if ($code === 0 || $code === 39) {
+                            $foreground = null;
+                        } elseif (($code >= 30 && $code <= 37) || ($code >= 90 && $code <= 97)) {
+                            $foreground = $code;
+                        } elseif ($code === 38 || $code === 48) {
+                            if ($code === 38) {
+                                $foreground = null;
+                            }
+                            // Extended-color channels are data, never independent SGR codes.
+                            $mode = $codes[++$i] ?? null;
+                            $i += $mode === 2 ? 3 : ($mode === 5 ? 1 : count($codes));
+                        }
+                    }
+                    if ($foreground !== $wanted) {
+                        $matched = 0;
+                    }
+                } else {
+                    $matched = 0;
+                }
+
+                continue;
+            }
+            for ($i = 0; $i < strlen($token); $i++) {
+                $byte = $token[$i];
+                if ($foreground !== $wanted || ord($byte) < 32 || ord($byte) === 127) {
+                    $matched = 0;
+
+                    continue;
+                }
+                $matched = $byte === $literal[$matched] ? $matched + 1 : ($byte === $literal[0] ? 1 : 0);
+                if ($matched === strlen($literal)) {
+                    return true;
+                }
+            }
+        }
+
+        return false;
     }
 }
