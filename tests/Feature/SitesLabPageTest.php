@@ -78,7 +78,9 @@ final class SitesLabPageTest extends TestCase
                 // and heuristics-python-v1, of kind `heuristics-python`, awaiting its own approval.
                 // and the isolated hash-chain storage consumer, awaiting its own approval.
                 // and the production PWA lifecycle consumer, awaiting its own approval.
-                ->where('tests', fn ($tests): bool => collect($tests)->where('lab', 'sites')->count() === 90
+                // and the Node workflow MCP stdio consumer, awaiting its own approval.
+                ->where('tests', fn ($tests): bool => collect($tests)->where('lab', 'sites')->count() === 91
+                    && collect($tests)->where('slug', 'flow-mcp-node-v1')->where('kind', 'flow-mcp-node')->where('status', 'awaiting_approval')->count() === 1
                     && collect($tests)->where('slug', 'audit-log-host-v1')->where('kind', 'laravel-host')->where('status', 'awaiting_approval')->count() === 1
                     && collect($tests)->where('slug', 'pwa-lifecycle-v1')->where('kind', 'pwa-lifecycle')->where('status', 'awaiting_approval')->count() === 1
                     && collect($tests)->where('slug', 'devtools-panel-v1')->where('kind', 'devtools-panel')->where('status', 'awaiting_approval')->count() === 1
