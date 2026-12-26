@@ -115,6 +115,8 @@ final class TuiConsumerTest extends TestCase
             'unknown action accepted' => [['exchanges', 'unknown-action', 'response', 'result', 'isError'], false],
             'observe action executed' => [['exchanges', 'observe-action', 'response', 'result', 'isError'], false],
             'observe callback ran despite refusal' => [['exchanges', 'final', 'response', 'result', 'content', 0, 'text'], json_encode(['id' => 'host', 'kind' => 'fixture-host', 'state' => ['submits' => ["alpha\nbeta", 'bridge-value'], 'tags' => ['one', 'two'], 'forbidden_calls' => 1]], JSON_THROW_ON_ERROR)],
+            'Pillbox never focused' => [['exchanges', 'pills', 'response', 'result', 'content', 0, 'text'], json_encode(['id' => 'host', 'kind' => 'fixture-host', 'state' => ['submits' => ["alpha\nbeta"], 'tags' => ['one', 'two'], 'focus' => 'compose']], JSON_THROW_ON_ERROR)],
+            'MCP initialization not acknowledged' => [['client_notifications'], []],
             'child not stopped' => [['cleanup', 'child_stopped'], false],
             'helper not stopped' => [['cleanup', 'remaining_owned'], [456]],
             'bridge not closed' => [['cleanup', 'bridge_closed'], false],
@@ -146,6 +148,7 @@ final class TuiConsumerTest extends TestCase
         $read = static fn (string $surface, string $kind, array $state): array => $tool('tui_surface_read', ['id' => $surface], ['id' => $surface, 'kind' => $kind, 'state' => $state]);
 
         return ['schema' => 'flabs.tui-consumer.v1', 'errors' => [], 'child_exit' => 0,
+            'client_notifications' => [['jsonrpc' => '2.0', 'method' => 'notifications/initialized', 'params' => []]],
             'terminal' => ['stdin_tty' => true, 'stdout_tty' => true, 'cols' => 90, 'rows' => 30],
             'cleanup' => ['child_stopped' => true, 'remaining_owned' => [], 'bridge_closed' => true],
             'output' => ['default' => "\x1b[36m[one]\x1b[39m [two]", 'custom' => "\x1b[35m[one]\x1b[39m [two]", 'all' => 'COMMIT_1 alpha beta COMMIT_2 bridge-value'],
@@ -154,7 +157,7 @@ final class TuiConsumerTest extends TestCase
                 'tools' => $rpc('tools/list', [], ['tools' => array_map(static fn ($name) => ['name' => $name], ['tui_surfaces_list', 'tui_surface_read', 'tui_action_invoke'])]),
                 'surfaces' => $tool('tui_surfaces_list', [], [['id' => 'compose', 'kind' => 'multiline-input'], ['id' => 'tags:add', 'kind' => 'input'], ['id' => 'host', 'kind' => 'fixture-host']]),
                 'typed' => $read('compose', 'multiline-input', ['value' => "alpha\nbeta"]),
-                'pills' => $read('host', 'fixture-host', ['submits' => ["alpha\nbeta"], 'tags' => ['one', 'two']]),
+                'pills' => $read('host', 'fixture-host', ['submits' => ["alpha\nbeta"], 'tags' => ['one', 'two'], 'focus' => 'tags:add']),
                 'set' => $tool('tui_action_invoke', ['surfaceId' => 'compose', 'command' => 'set', 'input' => ['value' => 'bridge-value']], ['executed' => true]),
                 'bridge-read' => $read('compose', 'multiline-input', ['value' => 'bridge-value']),
                 'submit' => $tool('tui_action_invoke', ['surfaceId' => 'compose', 'command' => 'submit'], ['executed' => true]),

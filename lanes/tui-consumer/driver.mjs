@@ -97,6 +97,7 @@ export async function capture(job, resultFile) {
         result.terminal = ready.terminal;
         client = await McpClient.open({ host: ready.host, port: ready.port }, job.bounds);
         await client.named('initialize', 'initialize', { protocolVersion: '2025-11-25', capabilities: {}, clientInfo: { name: 'tui-consumer-client', version: '1.0.0' } });
+        client.notify('notifications/initialized');
         await client.named('tools', 'tools/list', {});
         const surfaces = await until('the mounted registry', async () => {
             const pair = await client.call('tools/call', { name: 'tui_surfaces_list', arguments: {} });
@@ -119,6 +120,7 @@ export async function capture(job, resultFile) {
         await read('host', state => state.submits.length === 1 && state.submits[0] === 'alpha\nbeta');
         await read('compose', state => state.value === '');
         write('\t');
+        await read('host', state => state.focus === 'tags:add');
         write('one,');
         await read('host', state => state.tags.length === 1 && state.tags[0] === 'one');
         write('two');
@@ -166,6 +168,7 @@ export async function capture(job, resultFile) {
             bridge_closed: ready ? await portClosed({ host: ready.host, port: ready.port }, job.bounds.call_timeout_ms) : false };
         result.started_pids = [...started];
         result.exchanges = client?.exchanges ?? {};
+        result.client_notifications = client?.notifications ?? [];
         result.output.all = output;
         fs.writeFileSync(path.join(run, 'tui-output.log'), output, { flag: 'wx' });
         fs.writeFileSync(path.join(run, 'tui-rpc-trace.json'), JSON.stringify(client?.trace ?? []), { flag: 'wx' });

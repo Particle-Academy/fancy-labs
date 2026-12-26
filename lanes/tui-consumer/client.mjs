@@ -15,6 +15,7 @@ export class McpClient {
         this.requests = 0;
         this.pending = new Map();
         this.trace = [];
+        this.notifications = [];
         this.exchanges = {};
         this.error = null;
         this.closed = false;
@@ -100,6 +101,17 @@ export class McpClient {
         const row = await this.call(method, params);
         this.exchanges[label] = row;
         return row;
+    }
+
+    notify(method, params = {}) {
+        if (this.error) throw this.error;
+        if (this.closed || ++this.requests > this.bounds.max_exchanges) throw new Error('The TUI MCP notification cannot be sent.');
+        const message = { jsonrpc: '2.0', method, params };
+        const line = JSON.stringify(message) + '\n';
+        if (Buffer.byteLength(line) > this.bounds.max_frame_bytes) throw new Error('The TUI MCP notification exceeded its frame bound.');
+        this.notifications.push(message);
+        this.trace.push({ sent_notification: message });
+        this.socket.write(line, error => { if (error) this.fail(error); });
     }
 
     keep(label, row) {

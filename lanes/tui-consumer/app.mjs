@@ -6,7 +6,7 @@ import { takeCoverage } from 'node:v8';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { render } from 'ink';
 import { FancyTuiProvider, TuiSurfaceProvider, createTuiSurfaceRegistry, useTuiSurface,
-    Composer, MessageList, LiveRegion, Pillbox, Stack, Text, darkTheme } from '@particle-academy/fancy-tui';
+    Composer, MessageList, LiveRegion, Pillbox, Stack, Text, darkTheme, useFocusManager } from '@particle-academy/fancy-tui';
 import { MicroMcpServer } from '@particle-academy/agent-integrations/mcp';
 import { attachStdio } from '@particle-academy/agent-integrations/mcp/stdio';
 import { registerTuiBridge } from '@particle-academy/agent-integrations/bridges/tui';
@@ -80,6 +80,7 @@ function App() {
     const [theme, setTheme] = useState('default');
     const [live, setLive] = useState('starting');
     const forbiddenCalls = useRef(0);
+    const { activeId } = useFocusManager();
     useEffect(() => {
         if (stopped) return;
         terminal = { stdin_tty: process.stdin.isTTY === true, stdout_tty: process.stdout.isTTY === true, cols: process.stdout.columns, rows: process.stdout.rows };
@@ -91,14 +92,14 @@ function App() {
         setValue('');
     }, []);
     const descriptor = useMemo(() => ({ id: 'host', kind: 'fixture-host',
-        read: () => ({ submits, tags, theme, live, forbidden_calls: forbiddenCalls.current }),
+        read: () => ({ submits, tags, theme, live, focus: activeId, forbidden_calls: forbiddenCalls.current }),
         commands: [
             { name: 'theme', policy: 'execute', invoke: () => { setTheme('custom'); return { theme: 'custom' }; } },
             { name: 'live', policy: 'execute', invoke: input => { setLive(String(input?.value ?? '')); return { changed: true }; } },
             { name: 'observe', policy: 'observe', invoke: () => { forbiddenCalls.current++; return { unexpectedly_executed: true }; } },
             { name: 'finish', policy: 'execute', invoke: () => { setImmediate(() => finish()); return { stopping: true }; } },
         ],
-    }), [submits, tags, theme, live]);
+    }), [submits, tags, theme, live, activeId]);
     useTuiSurface(descriptor);
     const selectedTheme = theme === 'custom' ? { ...darkTheme, colors: { ...darkTheme.colors, primary: 'magenta' } } : undefined;
 

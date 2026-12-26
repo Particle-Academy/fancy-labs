@@ -20,6 +20,7 @@ final class TuiChecks
         $book->is('terminal', 'schema', $capture['schema'] ?? null, 'flabs.tui-consumer.v1', 'a complete real terminal capture is required');
         $book->is('terminal', 'driver exit', $exit, 0, 'a partial driver cannot pass');
         $book->is('terminal', 'child exit', $capture['child_exit'] ?? null, 0, 'the actual app must finish successfully');
+        $book->is('bridge', 'initialized notification', $capture['client_notifications'] ?? null, [['jsonrpc' => '2.0', 'method' => 'notifications/initialized', 'params' => []]], 'acknowledge the real MCP initialization before tool calls');
         foreach (['stdin_tty' => true, 'stdout_tty' => true, 'cols' => 90, 'rows' => 30] as $key => $want) {
             $book->is('terminal', $key, $capture['terminal'][$key] ?? null, $want, 'assert the real requested pseudo-terminal rather than a fake renderer');
         }
@@ -71,6 +72,7 @@ final class TuiChecks
         $pills = $read('pills', 'host', 'fixture-host');
         $book->is('multiline', 'submitted value', $pills['submits'] ?? null, ["alpha\nbeta"], 'Enter submits the real multiline value exactly once');
         $book->is('pillbox', 'committed tags', $pills['tags'] ?? null, ['one', 'two'], 'comma and Enter both commit through the controlled Pillbox');
+        $book->is('pillbox', 'actual focus', $pills['focus'] ?? null, 'tags:add', 'wait for the public focus manager after Tab before typing into the tag input');
         $set = $tool('set', 'tui_action_invoke', ['surfaceId' => 'compose', 'command' => 'set', 'input' => ['value' => 'bridge-value']]);
         $book->is('bridge', 'set executed', $set['executed'] ?? null, true, 'invoke the package surface command over MCP');
         $bridge = $read('bridge-read', 'compose', 'multiline-input');
