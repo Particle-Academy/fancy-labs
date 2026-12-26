@@ -17,6 +17,7 @@ use App\Lab\Cowork\CoworkNodeHost;
 use App\Lab\Cowork\CoworkPackages;
 use App\Lab\Cowork\CoworkRunner;
 use App\Lab\Devtools\DevtoolsPackages;
+use App\Lab\FeaturesPython\FeaturesPackages;
 use App\Lab\FlowMcp\FlowMcpPackages;
 use App\Lab\FunLab\FunLabFixture;
 use App\Lab\FunLab\FunLabHost;
@@ -269,6 +270,7 @@ final class BenchmarkCandidates
             'advisor' => [],
             'flow-mcp-node' => [FlowMcpPackages::REPO => static fn (): bool => self::retained(FlowMcpPackages::REPO, FlowMcpPackages::find(FlowMcpPackages::REPO), 'fixture-tarball')],
             'catalog-python' => [CatalogPackages::REPO => static fn (): bool => self::retained(CatalogPackages::REPO, CatalogPackages::find(CatalogPackages::REPO), 'isolated-python')],
+            'features-python' => [FeaturesPackages::REPO => static fn (): bool => self::retained(FeaturesPackages::REPO, FeaturesPackages::find(FeaturesPackages::REPO), 'isolated-python')],
             'pwa-lifecycle' => [PwaPackages::REPO => static fn (): bool => self::retained(PwaPackages::REPO, PwaPackages::find(PwaPackages::REPO), 'fixture-tarball')],
             'devtools-panel' => [DevtoolsPackages::REPO => static fn (): bool => self::retained(DevtoolsPackages::REPO, DevtoolsPackages::find(DevtoolsPackages::REPO), 'fixture-tarball')],
             'heuristics-collector' => [CollectorPackages::REPO => static fn (): bool => self::retained(CollectorPackages::REPO, CollectorPackages::find(CollectorPackages::REPO), 'fixture-tarball')],

@@ -15,6 +15,7 @@ use App\Lab\Cli\CliPackages;
 use App\Lab\ConnectorForward\ConnectorForwardPackages;
 use App\Lab\Cowork\CoworkPackages;
 use App\Lab\Devtools\DevtoolsPackages;
+use App\Lab\FeaturesPython\FeaturesPackages;
 use App\Lab\FlowMcp\FlowMcpPackages;
 use App\Lab\FunLab\FunLabPackages;
 use App\Lab\Gc\SafePaths;
@@ -74,6 +75,7 @@ final class SidecarCandidates
     private const ROOTS = [
         FlowMcpPackages::class => 'flow_mcp',
         CatalogPackages::class => 'catalog_python',
+        FeaturesPackages::class => 'features_python',
         PwaPackages::class => 'pwa', DevtoolsPackages::class => 'devtools',
         CollectorPackages::class => 'heuristics_collector',
         HashChainPackages::class => 'hash_chain',
@@ -161,7 +163,7 @@ final class SidecarCandidates
 
     private function package(string $repo): array
     {
-        return FlowMcpPackages::find($repo) ?? CatalogPackages::find($repo) ?? PwaPackages::find($repo) ?? DevtoolsPackages::find($repo) ?? CollectorPackages::find($repo) ?? HashChainPackages::find($repo) ?? HeuristicsPackages::find($repo) ?? TerminalPackages::find($repo) ?? AgentFloPackages::find($repo) ?? ScreensPackages::find($repo) ?? SidecarPackages::find($repo) ?? PasskeysPackages::find($repo) ?? CoworkPackages::find($repo) ?? CliPackages::find($repo)
+        return FlowMcpPackages::find($repo) ?? CatalogPackages::find($repo) ?? FeaturesPackages::find($repo) ?? PwaPackages::find($repo) ?? DevtoolsPackages::find($repo) ?? CollectorPackages::find($repo) ?? HashChainPackages::find($repo) ?? HeuristicsPackages::find($repo) ?? TerminalPackages::find($repo) ?? AgentFloPackages::find($repo) ?? ScreensPackages::find($repo) ?? SidecarPackages::find($repo) ?? PasskeysPackages::find($repo) ?? CoworkPackages::find($repo) ?? CliPackages::find($repo)
             ?? AgentChatPackages::find($repo) ?? FunLabPackages::find($repo) ?? SignPackages::find($repo) ?? TemplatePackages::find($repo)
             ?? PixelPackages::find($repo) ?? GraphPackages::find($repo) ?? MapPackages::find($repo) ?? InertiaServerPackages::find($repo) ?? HttpGuardPackages::find($repo) ?? GitAdapterPackages::find($repo) ?? DocumentPythonPackages::find($repo) ?? LaravelJobsPackages::find($repo) ?? LaravelHostPackages::find($repo) ?? ConnectorForwardPackages::find($repo)
             ?? TwinPackages::find($repo) ?? LaneNpmPackages::find($repo) ?? throw new RuntimeException("{$repo} is not a fixture package.");

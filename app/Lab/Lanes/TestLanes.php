@@ -7,6 +7,7 @@ namespace App\Lab\Lanes;
 use App\Lab\AgentFlo\AgentFloBriefs;
 use App\Lab\CatalogPython\CatalogRunner;
 use App\Lab\Devtools\DevtoolsRunner;
+use App\Lab\FeaturesPython\FeaturesRunner;
 use App\Lab\FlowMcp\FlowMcpRunner;
 use App\Lab\HashChain\HashChainRunner;
 use App\Lab\Heuristics\CollectorRunner;
@@ -188,6 +189,7 @@ final class TestLanes
                 AgentFloBriefs::KIND => ['runtime' => 'php', 'builder' => 'reference', 'model' => null, 'reference' => AgentFloBriefs::REFERENCE],
                 FlowMcpRunner::KIND => ['runtime' => 'php', 'builder' => 'reference', 'model' => null, 'reference' => FlowMcpRunner::REFERENCE],
                 CatalogRunner::KIND => ['runtime' => 'php', 'builder' => 'reference', 'model' => null, 'reference' => CatalogRunner::REFERENCE],
+                FeaturesRunner::KIND => ['runtime' => 'php', 'builder' => 'reference', 'model' => null, 'reference' => FeaturesRunner::REFERENCE],
                 PwaRunner::KIND => ['runtime' => 'php', 'builder' => 'reference', 'model' => null, 'reference' => PwaRunner::REFERENCE],
                 DevtoolsRunner::KIND => ['runtime' => 'php', 'builder' => 'reference', 'model' => null, 'reference' => DevtoolsRunner::REFERENCE],
                 CollectorRunner::KIND => ['runtime' => 'php', 'builder' => 'reference', 'model' => null, 'reference' => CollectorRunner::REFERENCE],

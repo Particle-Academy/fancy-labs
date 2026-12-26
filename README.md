@@ -1161,6 +1161,21 @@ in real production builds: first control preserves an unsaved draft, updates
 wait for acceptance, each tab reloads once, and the app opens offline. See
 [the lifecycle contract and exact-byte evidence](docs/pwa-lifecycle.md).
 
+## Python feature consumer
+
+The zero-paid `features-python-v1` reference runs the selected `fancy-features-py`
+candidate in an isolated Python HTTP host. It measures metered consumption through
+exhaustion, entitlement, subject and billing-window isolation, renewal reset,
+unlimited resources, OR guards, invalid amounts and the async API. Only original
+successful execution from the selected candidate earns credit. It makes no model
+calls. The definition awaits agent approval; limits live under `lab.features_python`.
+
+```bash
+php artisan lab:install-candidate fancy-features-py <sha>
+php artisan lab:run features-python-v1 --review-policy=checks --no-learnings
+php artisan lab:certify fancy-features-py <version> <sha> --plan
+```
+
 ## License
 
 MIT.

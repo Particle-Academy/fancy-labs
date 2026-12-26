@@ -454,6 +454,15 @@ return [
         'max_requests' => (int) env('FLABS_CATALOG_REQUESTS', 100),
     ],
 
+    // Finite Python feature consumer: process and HTTP timeouts are seconds.
+    'features_python' => [
+        'root' => env('FLABS_FEATURES_PYTHON_ROOT', storage_path('app/features-python')),
+        'timeout' => (int) env('FLABS_FEATURES_PYTHON_TIMEOUT', 120),
+        'http_timeout' => (int) env('FLABS_FEATURES_HTTP_TIMEOUT', 5),
+        'max_body_bytes' => (int) env('FLABS_FEATURES_BODY_BYTES', 2097152),
+        'max_requests' => (int) env('FLABS_FEATURES_REQUESTS', 100),
+    ],
+
     // Production PWA lifecycle: timeout is seconds; readiness, settle and poll
     // intervals are milliseconds.
     'pwa' => [

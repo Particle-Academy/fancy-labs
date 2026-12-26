@@ -141,6 +141,9 @@ final class CoverageApplicability
         if ($kind === 'catalog-python') {
             return ($test['slug'] ?? null) === 'catalog-python-v1' && $lane['runtime'] === 'php' && $lane['builder'] === 'reference' && ($lane['model'] ?? null) === null && ($lane['reference'] ?? null) === 'catalog-python-v1' ? ['fancy-catalog-py'] : [];
         }
+        if ($kind === 'features-python') {
+            return ($test['slug'] ?? null) === 'features-python-v1' && $lane['runtime'] === 'php' && $lane['builder'] === 'reference' && ($lane['model'] ?? null) === null && ($lane['reference'] ?? null) === 'features-python-v1' ? ['fancy-features-py'] : [];
+        }
         if ($kind === 'pwa-lifecycle') {
             return ($test['slug'] ?? null) === 'pwa-lifecycle-v1' && $lane['runtime'] === 'php' && $lane['builder'] === 'reference' && ($lane['model'] ?? null) === null && ($lane['reference'] ?? null) === 'pwa-lifecycle-v1' ? ['fancy-pwa'] : [];
         }

@@ -20,6 +20,8 @@ use App\Lab\Devtools\DevtoolsUsage;
 use App\Lab\Docs\Artifacts;
 use App\Lab\Docs\DocLabRunner;
 use App\Lab\Docs\Stack;
+use App\Lab\FeaturesPython\FeaturesRunner;
+use App\Lab\FeaturesPython\FeaturesUsage;
 use App\Lab\Feedback\LabError;
 use App\Lab\Feedback\ZeroLearningReporter;
 use App\Lab\FlowMcp\FlowMcpRunner;
@@ -117,7 +119,7 @@ final class RunLaneJob implements ShouldQueue
      * Persist that result: looking it up again in shared node_modules would
      * describe a different installation, possibly installed after the run.
      */
-    public const SELF_CREDITING_NPM = [CatalogRunner::KIND, FlowMcpRunner::KIND, PwaRunner::KIND, DevtoolsRunner::KIND, CollectorRunner::KIND, HeuristicsRunner::KIND, SidecarRunner::KIND, HttpGuardRunner::KIND, PasskeysRunner::KIND, CoworkRunner::KIND, AgentChatRunner::KIND, FunLabRunner::KIND, SignRunner::KIND, PixelRunner::KIND, GraphRunner::KIND, MapRunner::KIND, ScreensRunner::KIND, TemplateRunner::KIND, GitAdapterRunner::KIND, LaravelJobsRunner::KIND, ConnectorForwardRunner::KIND, InertiaServerRunner::KIND, TwinRunner::KIND];
+    public const SELF_CREDITING_NPM = [FeaturesRunner::KIND, CatalogRunner::KIND, FlowMcpRunner::KIND, PwaRunner::KIND, DevtoolsRunner::KIND, CollectorRunner::KIND, HeuristicsRunner::KIND, SidecarRunner::KIND, HttpGuardRunner::KIND, PasskeysRunner::KIND, CoworkRunner::KIND, AgentChatRunner::KIND, FunLabRunner::KIND, SignRunner::KIND, PixelRunner::KIND, GraphRunner::KIND, MapRunner::KIND, ScreensRunner::KIND, TemplateRunner::KIND, GitAdapterRunner::KIND, LaravelJobsRunner::KIND, ConnectorForwardRunner::KIND, InertiaServerRunner::KIND, TwinRunner::KIND];
 
     public function __construct(
         public readonly int $laneId,
@@ -334,6 +336,12 @@ final class RunLaneJob implements ShouldQueue
         }
         if ($test->kind === CatalogRunner::KIND) {
             $report = app(CatalogRunner::class)->run($this->laneId, $test, $log);
+            $this->markFinished($report->isClean(), $report->toArray(), $report->stack, control: true);
+
+            return;
+        }
+        if ($test->kind === FeaturesRunner::KIND) {
+            $report = app(FeaturesRunner::class)->run($this->laneId, $test, $log);
             $this->markFinished($report->isClean(), $report->toArray(), $report->stack, control: true);
 
             return;
@@ -820,6 +828,9 @@ final class RunLaneJob implements ShouldQueue
             }
             if (($stack['instrument'] ?? null) === CatalogRunner::KIND) {
                 return CatalogUsage::collect($summary);
+            }
+            if (($stack['instrument'] ?? null) === FeaturesRunner::KIND) {
+                return FeaturesUsage::collect($summary);
             }
             if (($stack['instrument'] ?? null) === PwaRunner::KIND) {
                 return PwaUsage::collect($summary);

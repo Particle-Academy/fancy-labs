@@ -4,6 +4,8 @@
 
 ### Added
 
+- A zero-paid Python feature-manager consumer checks real HTTP metering,
+  exhaustion and exact measured candidate provenance.
 - A zero-paid Python catalog consumer checks exact money, immutable Stripe prices
   and checkout through a real loopback HTTP stand-in, with selected-candidate
   source verification and measured own-function execution before commit credit.
