@@ -13,6 +13,10 @@ use App\Lab\Lanes\TestLanes;
 use App\Lab\Tests\LabTest;
 use App\Lab\Tests\LabTests;
 use App\Lab\Tests\TestSpec;
+use FancyFlow\Capabilities\Capabilities;
+use FancyFlow\Capabilities\LlmClient;
+use FancyFlow\Capabilities\LlmRouteChoice;
+use FancyFlow\Capabilities\LlmRouteRequest;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Queue;
@@ -140,17 +144,38 @@ final class FlowLanesJudgeTheEngineTheyRanOnTest extends TestCase
         Hermetic::install();
         app()->instance(LaneRuntime::class, new LaneRuntime('rust'));
 
-        // smart-routing diverges on Rust (its llm_router drops `{port,
-        // description}` routes), so the same reference that passes on PHP
-        // produces a different run here: proof the graph went to fancy-flow-rs.
+        // Use distinct host clients as the oracle, rather than preserving a
+        // Rust defect. PHP alone sees this sentinel; the external Rust driver
+        // keeps its own first-route client. A PHP substitution would invoke
+        // the sentinel before the explicit PHP control and fail below.
         $test = (new LabTests)->findBySlug('smart-routing');
         $schema = $test['reference_graph'];
-        $rust = RuntimeExecutors::flow('rust')->run($schema, ['start' => $test['input']]);
-        $php = RuntimeExecutors::flow('php')->run($schema, ['start' => $test['input']]);
+        $previous = Capabilities::llmClient();
+        $client = new class implements LlmClient
+        {
+            public int $calls = 0;
 
-        $this->assertSame('default', $rust['outputs']['intent']['__port'] ?? null);
-        $this->assertSame('a', $php['outputs']['intent']['__port'] ?? null);
-        $this->assertSame('fancy-flow', RuntimeExecutors::flow('rust')->package()['name']);
+            public function chooseRoute(LlmRouteRequest $request): LlmRouteChoice
+            {
+                $this->calls++;
+
+                return new LlmRouteChoice('b', 'PHP-only routing sentinel');
+            }
+        };
+        Capabilities::setLlmClient($client);
+        try {
+            $rust = RuntimeExecutors::flow('rust')->run($schema, ['start' => $test['input']]);
+            $this->assertSame(0, $client->calls, 'The Rust run must not use the PHP client.');
+            $php = RuntimeExecutors::flow('php')->run($schema, ['start' => $test['input']]);
+
+            $this->assertSame('a', $rust['outputs']['intent']['__port'] ?? null);
+            $this->assertSame('b', $php['outputs']['intent']['__port'] ?? null);
+            $this->assertSame(1, $client->calls);
+            $this->assertSame('PHP-only routing sentinel', $php['outputs']['intent']['value']['reason'] ?? null);
+            $this->assertSame('fancy-flow', RuntimeExecutors::flow('rust')->package()['name']);
+        } finally {
+            Capabilities::setLlmClient($previous);
+        }
     }
 
     /**
