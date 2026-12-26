@@ -5,11 +5,11 @@ import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { pathToFileURL, fileURLToPath } from 'node:url';
 import { setTimeout as delay } from 'node:timers/promises';
-import { chromium } from 'playwright';
 
 const sha256 = bytes => createHash('sha256').update(bytes).digest('hex');
-const closed = port => new Promise(resolve => {
+const closed = (port, timeout) => new Promise(resolve => {
     const socket = net.createConnection({ host: '127.0.0.1', port });
+    socket.setTimeout(timeout, () => { socket.destroy(); resolve(false); });
     socket.once('connect', () => { socket.destroy(); resolve(false); });
     socket.once('error', error => { socket.destroy(); resolve(error.code === 'ECONNREFUSED'); });
 });
@@ -26,6 +26,12 @@ export async function capture(job, resultFile) {
     const packageDir = path.join(project, 'node_modules/@particle-academy/fancy-audio');
     const result = { schema: 'flabs.audio-consumer.v1', errors: [], requests: [], cleanup: { browser_closed: false, server_closed: false } };
     let server, browserServer, browser, page, timer, address;
+    const cleanupBound = async task => {
+        let stop;
+        try {
+            return await Promise.race([task(), new Promise((_, reject) => { stop = setTimeout(() => reject(new Error('The configured audio cleanup deadline was reached.')), job.bounds.stop_timeout_ms); })]);
+        } finally { clearTimeout(stop); }
+    };
     const until = async (label, probe) => {
         const end = Date.now() + job.bounds.step_timeout_ms;
         while (Date.now() < end) {
@@ -35,6 +41,7 @@ export async function capture(job, resultFile) {
         throw new Error('The audio consumer deadline was reached waiting for ' + label + '.');
     };
     try {
+        const { chromium } = await import(pathToFileURL(job.playwright).href);
         result.ssr = { browser_globals: ['window', 'document', 'AudioContext', 'AudioWorkletNode'].filter(name => name in globalThis), imports: [] };
         for (const [name, file] of [['core', 'index.js'], ['analysis', 'analysis.js'], ['modulate', 'modulate.js']]) {
             await import(pathToFileURL(path.join(packageDir, 'dist', file)).href);
@@ -107,13 +114,12 @@ export async function capture(job, resultFile) {
     } catch (error) { result.errors.push(error.message.slice(0, job.bounds.max_error_chars)); }
     finally {
         clearTimeout(timer);
-        try { if (page && !page.isClosed()) await page.evaluate(() => window.audioConsumer?.cleanup()); }
+        try { if (page && !page.isClosed()) await cleanupBound(() => page.evaluate(() => window.audioConsumer?.cleanup())); }
         catch (error) { result.errors.push('Audio page cleanup: ' + error.message.slice(0, job.bounds.max_error_chars)); }
         try {
-            if (browser) await browser.close();
+            if (browser) await cleanupBound(() => browser.close());
             if (browserServer) {
-                let stop;
-                await Promise.race([browserServer.close(), new Promise((_, reject) => { stop = setTimeout(() => reject(new Error('Owned browser stop deadline.')), job.bounds.stop_timeout_ms); })]).finally(() => clearTimeout(stop));
+                await cleanupBound(() => browserServer.close());
             }
             result.cleanup.browser_closed = !browserServer || browserServer.process().exitCode !== null;
         } catch (error) {
@@ -123,7 +129,7 @@ export async function capture(job, resultFile) {
         if (server) {
             server.closeAllConnections();
             await new Promise(resolve => server.close(resolve));
-            result.cleanup.server_closed = address ? await closed(address.port) : true;
+            result.cleanup.server_closed = address ? await closed(address.port, job.bounds.stop_timeout_ms) : true;
         } else result.cleanup.server_closed = true;
         fs.writeFileSync(resultFile, JSON.stringify(result), { flag: 'wx' });
     }

@@ -16,6 +16,7 @@ use App\Lab\Lanes\TestLanes;
 use App\Lab\Tests\LabTests;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\DataProvider;
+use Symfony\Component\Process\Process;
 use Tests\TestCase;
 
 final class AudioConsumerTest extends TestCase
@@ -49,6 +50,15 @@ final class AudioConsumerTest extends TestCase
         foreach ([['runtime' => 'node'], ['builder' => 'model'], ['model' => 'provider-model'], ['reference' => 'other']] as $change) {
             $this->assertNotEmpty(LaneCatalog::errors(array_replace($lane, $change), $definition));
         }
+    }
+
+    public function test_loading_the_driver_does_not_require_an_ambient_playwright_dependency(): void
+    {
+        $file = str_replace('\\', '/', base_path('lanes/audio-consumer/driver.mjs'));
+        $file = 'file:///'.ltrim($file, '/');
+        $process = new Process([(string) config('lab.lanes.node'), '--input-type=module', '-e', 'await import('.json_encode($file, JSON_THROW_ON_ERROR).');'], base_path());
+        $process->run();
+        $this->assertSame(0, $process->getExitCode(), $process->getErrorOutput());
     }
 
     public function test_a_disabled_deadline_refuses_before_starting_a_browser(): void

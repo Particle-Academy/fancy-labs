@@ -61,7 +61,7 @@ class AudioRunner
         if (glob($directory.'/audio-*.json') !== []) {
             throw new RuntimeException('Existing audio capture evidence is preserved.');
         }
-        $job = ['fixture' => $fixture, 'run_dir' => $directory, 'bounds' => []];
+        $job = ['fixture' => $fixture, 'run_dir' => $directory, 'playwright' => (string) config('lab.kit_site.playwright'), 'bounds' => []];
         foreach (['step_timeout_ms', 'total_timeout_ms', 'stop_timeout_ms', 'poll_ms', 'max_error_chars', 'max_coverage_bytes', 'max_requests', 'max_response_bytes'] as $key) {
             $job['bounds'][$key] = (int) config('lab.audio.'.$key);
             if ($job['bounds'][$key] < 1) {
