@@ -51,6 +51,7 @@ final readonly class KitSiteReport
                 'features-python' => 'The installed Python features and a loopback HTTP consumer app; deterministic checks decide, with no model calls.',
                 'catalog-node', 'catalog-laravel' => 'The installed Node or Laravel catalog and a loopback HTTP Stripe stand-in; deterministic checks decide, with no model calls.',
                 'tui-consumer' => 'The installed Fancy TUI in a real owned pseudo-terminal with its external MCP bridge; deterministic checks, no model calls.',
+                'audio-consumer' => 'The installed Fancy Audio in a generated-signal browser host; deterministic checks, no model calls.',
                 'pwa-lifecycle' => 'Production builds, real service workers and one finite headless browser; no model is called.',
                 'devtools-panel' => 'One real browser and the packed diagnostics consumer in both host themes; no model is called.',
                 'heuristics-collector' => 'One real browser, the installed PHP collector and private SQLite: raw request and stored-row controls decide. No model is called.',

@@ -8,6 +8,7 @@ use App\Lab\AgentChat\AgentChatFixture;
 use App\Lab\AgentChat\AgentChatHost;
 use App\Lab\AgentChat\AgentChatPackages;
 use App\Lab\AgentFlo\AgentFloPackages;
+use App\Lab\Audio\AudioPackages;
 use App\Lab\CatalogHttp\CatalogPackages as CatalogHttpPackages;
 use App\Lab\CatalogHttp\CatalogPhpHost;
 use App\Lab\CatalogPython\CatalogPackages;
@@ -277,6 +278,7 @@ final class BenchmarkCandidates
             'catalog-laravel' => [CatalogHttpPackages::PHP_REPO => static fn (): bool => CatalogPhpHost::selected() !== []],
             'catalog-node' => [CatalogHttpPackages::REPO => static fn (): bool => self::retained(CatalogHttpPackages::REPO, CatalogHttpPackages::find(CatalogHttpPackages::REPO), 'fixture-tarball')],
             'tui-consumer' => [TuiPackages::REPO => static fn (): bool => self::retained(TuiPackages::REPO, TuiPackages::find(TuiPackages::REPO), 'fixture-tarball')],
+            'audio-consumer' => [AudioPackages::REPO => static fn (): bool => self::retained(AudioPackages::REPO, AudioPackages::find(AudioPackages::REPO), 'fixture-tarball')],
             'pwa-lifecycle' => [PwaPackages::REPO => static fn (): bool => self::retained(PwaPackages::REPO, PwaPackages::find(PwaPackages::REPO), 'fixture-tarball')],
             'devtools-panel' => [DevtoolsPackages::REPO => static fn (): bool => self::retained(DevtoolsPackages::REPO, DevtoolsPackages::find(DevtoolsPackages::REPO), 'fixture-tarball')],
             'heuristics-collector' => [CollectorPackages::REPO => static fn (): bool => self::retained(CollectorPackages::REPO, CollectorPackages::find(CollectorPackages::REPO), 'fixture-tarball')],

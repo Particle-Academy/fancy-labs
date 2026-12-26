@@ -4,6 +4,11 @@
 
 ### Added
 
+- A zero-paid Fancy Audio browser consumer checks generated signals through a
+  real AudioWorklet, track release, SSR imports, tempo accuracy, modulation
+  refusals and flash limits, frequency readouts and low/high onset groups, with
+  exact measured candidate provenance. It never opens a microphone or uses
+  recorded audio.
 - A zero-paid Fancy TUI consumer exercises real PTY keyboard input, committed
   scrollback, Pillbox, default and custom themes, and an external MCP bridge,
   with exact measured candidate provenance. Its private test host uses the

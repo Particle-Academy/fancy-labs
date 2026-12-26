@@ -501,6 +501,20 @@ return [
         'max_coverage_bytes' => (int) env('FLABS_TUI_COVERAGE_BYTES', 33554432),
     ],
 
+    // A finite generated-audio browser consumer, with no device access.
+    'audio' => [
+        'root' => env('FLABS_AUDIO_ROOT', storage_path('app/audio-consumer')),
+        'timeout' => (int) env('FLABS_AUDIO_TIMEOUT', 150),
+        'total_timeout_ms' => (int) env('FLABS_AUDIO_TOTAL_TIMEOUT_MS', 120000),
+        'step_timeout_ms' => (int) env('FLABS_AUDIO_STEP_TIMEOUT_MS', 15000),
+        'stop_timeout_ms' => (int) env('FLABS_AUDIO_STOP_TIMEOUT_MS', 5000),
+        'poll_ms' => (int) env('FLABS_AUDIO_POLL_MS', 20),
+        'max_error_chars' => (int) env('FLABS_AUDIO_ERROR_CHARS', 2000),
+        'max_coverage_bytes' => (int) env('FLABS_AUDIO_COVERAGE_BYTES', 33554432),
+        'max_requests' => (int) env('FLABS_AUDIO_REQUESTS', 256),
+        'max_response_bytes' => (int) env('FLABS_AUDIO_RESPONSE_BYTES', 16777216),
+    ],
+
     'pwa' => [
         'root' => env('FLABS_PWA_ROOT', storage_path('app/pwa')),
         'timeout' => (int) env('FLABS_PWA_TIMEOUT', 180),

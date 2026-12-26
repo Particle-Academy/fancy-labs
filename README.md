@@ -1210,6 +1210,24 @@ bytes plus measured own component and registry execution before credit. Imports
 and version probes alone do not count. All app, helper and bridge resources must
 stop. Coverage is limited to this named consumer flow.
 
+## Audio browser consumer
+
+`audio-consumer-v1` installs a packed `fancy-audio` candidate in a private browser
+project. A real headless Chromium instance loads its AudioWorklet and measures
+generated tones. Real synthetic audio and video tracks replace only the
+display-capture API boundary; their release is observed before host cleanup.
+This tests no microphone, recorded material or permission dialog. Default
+twenty-second click tracks cover 60, 90, 120, 128, 140 and 174 BPM. The lane also
+checks SSR imports, graph cycles and configured limits, preserved replacement,
+the default brightness flash limiter, band-frequency readouts at two sample
+rates, and clean kick-like and hat-like onset groups.
+
+The lane accepts only its named reference with `--review-policy=checks
+--no-learnings`, makes no model calls, and requires exact installed candidate
+bytes plus measured own input, analysis and modulation execution before credit.
+Imports and version probes alone do not count. Every browser, track, context and
+local server must close. Coverage is limited to this named consumer flow.
+
 ## License
 
 MIT.

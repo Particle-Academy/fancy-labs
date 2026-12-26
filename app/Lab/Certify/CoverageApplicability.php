@@ -153,6 +153,9 @@ final class CoverageApplicability
         if ($kind === 'tui-consumer') {
             return ($test['slug'] ?? null) === 'tui-consumer-v1' && $lane['runtime'] === 'php' && $lane['builder'] === 'reference' && ($lane['model'] ?? null) === null && ($lane['reference'] ?? null) === 'tui-consumer-v1' ? ['fancy-tui'] : [];
         }
+        if ($kind === 'audio-consumer') {
+            return ($test['slug'] ?? null) === 'audio-consumer-v1' && $lane['runtime'] === 'php' && $lane['builder'] === 'reference' && ($lane['model'] ?? null) === null && ($lane['reference'] ?? null) === 'audio-consumer-v1' ? ['fancy-audio'] : [];
+        }
         if ($kind === 'pwa-lifecycle') {
             return ($test['slug'] ?? null) === 'pwa-lifecycle-v1' && $lane['runtime'] === 'php' && $lane['builder'] === 'reference' && ($lane['model'] ?? null) === null && ($lane['reference'] ?? null) === 'pwa-lifecycle-v1' ? ['fancy-pwa'] : [];
         }

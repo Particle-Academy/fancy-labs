@@ -130,6 +130,8 @@ final class CliSurfaces
                     'globs' => ['catalog-http-*.json', 'catalog-http-*.log', 'consumer-job.json', 'consumer-result.json', 'phase.json']],
                 'tui-consumer' => ['label' => 'Real terminal output, external MCP frames, keyboard observations and exact TUI execution provenance',
                     'globs' => ['tui-*.json', 'tui-*.log', 'coverage/*.json', 'fixture/app.mjs', 'fixture/package.json', 'fixture/package-lock.json', 'fixture/install.log']],
+                'audio-consumer' => ['label' => 'Browser audio observations, generated-signal analysis and exact candidate execution provenance',
+                    'globs' => ['audio-*.json', 'audio-*.log', 'fixture/page.mjs', 'fixture/package.json', 'fixture/package-lock.json', 'fixture/install.log']],
                 'pwa-lifecycle' => ['label' => 'PWA production builds, service-worker lifecycle and exact selected package bytes',
                     'globs' => ['pwa-*.json', 'pwa-*.log', 'fixture/index.html', 'fixture/src/*.js', 'fixture/vite.config.mjs',
                         'fixture/package.json', 'fixture/package-lock.json', 'fixture/install.log', 'fixture/build-a.log', 'fixture/build-b.log',
