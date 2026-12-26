@@ -16,6 +16,8 @@
 
 ### Fixed
 
+- Include bounded observation proof and both server-log metadata snapshots when
+  a native consumer fails to observe live log draining, without changing its deadline.
 - Decode HTML entities once in the site gates, and recognise script and style
   elements whose closing tag contains a space, so page headings and text are
   measured correctly. The Python cowork host states its TLS 1.2 minimum.

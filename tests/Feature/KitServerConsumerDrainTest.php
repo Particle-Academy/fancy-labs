@@ -94,6 +94,34 @@ final class KitServerConsumerDrainTest extends TestCase
         $this->assertProof($this->root.'/cache/runs/lane-'.$lane.'/inspect-pump-proof.json', true);
     }
 
+    public function test_failure_diagnostics_keep_bounded_observation_fields_and_both_server_metadata(): void
+    {
+        $directory = $this->root.'/diagnostic';
+        File::ensureDirectoryExists($directory);
+        $proof = ['server_run' => $directory, 'observed_while_alive' => false, 'seen_before' => 31, 'seen_after' => 31,
+            'complete_before_exit' => false, 'ssr_observed_while_alive' => true, 'ssr_seen_before' => 17, 'ssr_seen_after' => 99,
+            'ssr_complete_before_exit' => false, 'token' => str_repeat('proof-tail-', 1000), 'unneeded' => 'DO_NOT_PRINT_THIS_FIELD'];
+        foreach (['php' => 145, 'ssr' => 299] as $server => $seen) {
+            File::put($directory.'/'.$server.'-server.log.meta.json', json_encode(['seen_bytes' => $seen, 'complete' => true,
+                'streams' => ['out' => ['seen_bytes' => 50], 'err' => ['seen_bytes' => $seen - 50]], 'write_error' => str_repeat('metadata-tail-', 1000)], JSON_THROW_ON_ERROR));
+        }
+
+        $message = $this->failureContext($directory, $proof);
+        $context = json_decode(substr($message, strlen('Owned fixture consumer diagnostics: ')), true, flags: JSON_THROW_ON_ERROR);
+        self::assertArrayHasKey('proof', $context);
+        self::assertStringContainsString('observed_while_alive', $context['proof']);
+        self::assertStringContainsString('seen_before', $context['proof']);
+        self::assertStringContainsString('ssr_seen_after', $context['proof']);
+        self::assertStringNotContainsString('DO_NOT_PRINT_THIS_FIELD', $message);
+        foreach (['php' => 145, 'ssr' => 299] as $server => $seen) {
+            self::assertStringContainsString('"seen_bytes":'.$seen, $context[$server.'_server_log_metadata']);
+            self::assertStringContainsString('"complete":true', $context[$server.'_server_log_metadata']);
+            self::assertStringContainsString('[truncated]', $context[$server.'_server_log_metadata']);
+            self::assertLessThanOrEqual((int) (getenv('FLABS_TEST_KIT_CONSUMER_DIAGNOSTIC_CHARS') ?: 4000) + 32, strlen($context[$server.'_server_log_metadata']));
+        }
+        self::assertLessThanOrEqual((int) (getenv('FLABS_TEST_KIT_CONSUMER_DIAGNOSTIC_CHARS') ?: 4000) + 32, strlen($context['proof']));
+    }
+
     public function test_the_copilot_runner_drains_both_servers_while_its_driver_is_alive(): void
     {
         [$lane, $test] = $this->lane('copilot-content-reaction-v1', 'copilot-v1');
@@ -125,6 +153,7 @@ final class KitServerConsumerDrainTest extends TestCase
         self::assertFileExists($path, is_file($path) ? '' : $this->failureContext(dirname($path)));
         $proof = json_decode(File::get($path), true, flags: JSON_THROW_ON_ERROR);
         $run = $proof['server_run'];
+        $context = $this->failureContext(dirname($path), $proof);
         // Verify actual shutdown before the intended live-collection assertion.
         $ports = [(int) parse_url($proof['origin'], PHP_URL_PORT), (int) File::get($run.'/ssr-port.txt')];
         foreach ($ports as $port) {
@@ -141,16 +170,16 @@ final class KitServerConsumerDrainTest extends TestCase
         self::assertSame([], glob($this->root.'/cache/servers/*.json') ?: []);
         self::assertTrue($proof['fixture_application_only']);
         self::assertSame(0, $proof['paid_calls']);
-        self::assertTrue($proof['observed_while_alive'], 'The native child timed out waiting for its own server output to reach the log BEFORE it exited.');
-        self::assertFalse($proof['complete_before_exit']);
-        self::assertTrue($proof['ssr_observed_while_alive'], 'Both SSR stdout and stderr must reach the log while the native consumer is alive.');
-        self::assertFalse($proof['ssr_complete_before_exit']);
+        self::assertTrue($proof['observed_while_alive'], 'The native child timed out waiting for its own server output to reach the log BEFORE it exited. '.$context);
+        self::assertFalse($proof['complete_before_exit'], $context);
+        self::assertTrue($proof['ssr_observed_while_alive'], 'Both SSR stdout and stderr must reach the log while the native consumer is alive. '.$context);
+        self::assertFalse($proof['ssr_complete_before_exit'], $context);
         if ($inspector) {
             self::assertSame(config('lab.kit_site.diagnostics'), $proof['diagnostics'], 'The actual caller must forward the configured Inspector limits.');
         }
     }
 
-    private function failureContext(string $run): string
+    private function failureContext(string $run, ?array $proof = null): string
     {
         $limit = (int) (getenv('FLABS_TEST_KIT_CONSUMER_DIAGNOSTIC_CHARS') ?: 4000);
         self::assertGreaterThan(0, $limit);
@@ -163,6 +192,27 @@ final class KitServerConsumerDrainTest extends TestCase
             'fixture_preload' => getenv('NODE_OPTIONS'),
             'fixture_root' => getenv('FLABS_TEST_KIT_LOG_ROOT'),
         ];
+        if ($proof !== null) {
+            $selected = [];
+            foreach (['fixture_application_only', 'observed_while_alive', 'seen_before', 'seen_after', 'complete_before_exit',
+                'ssr_observed_while_alive', 'ssr_seen_before', 'ssr_seen_after', 'ssr_complete_before_exit', 'paid_calls', 'origin', 'token'] as $field) {
+                if (array_key_exists($field, $proof)) {
+                    $value = $proof[$field];
+                    $selected[$field] = is_scalar($value) || $value === null ? $value : get_debug_type($value);
+                }
+            }
+            $text = json_encode($selected, JSON_UNESCAPED_SLASHES | JSON_INVALID_UTF8_SUBSTITUTE | JSON_THROW_ON_ERROR);
+            $context['proof'] = mb_strcut($text, 0, $limit, 'UTF-8').(strlen($text) > $limit ? ' [truncated]' : '');
+        }
+        $serverRun = (new SafePaths($this->root))->contained((string) ($proof['server_run'] ?? $run));
+        foreach (['php', 'ssr'] as $server) {
+            $file = $serverRun === null ? null : $serverRun.'/'.$server.'-server.log.meta.json';
+            if ($file !== null && is_file($file) && ! is_link($file)) {
+                $text = @file_get_contents($file, false, null, 0, $limit + 1);
+                $context[$server.'_server_log_metadata'] = $text === false ? 'unreadable metadata'
+                    : mb_strcut(mb_scrub($text, 'UTF-8'), 0, $limit, 'UTF-8').(strlen($text) > $limit ? ' [truncated]' : '');
+            }
+        }
         foreach (['inspect.log', 'copilot.log', 'gates.log', 'server-pump-error.json'] as $name) {
             if (is_file($run.'/'.$name)) {
                 $text = mb_scrub(File::get($run.'/'.$name), 'UTF-8');
