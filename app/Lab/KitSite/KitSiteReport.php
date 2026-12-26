@@ -47,7 +47,7 @@ final readonly class KitSiteReport
                 'sign' => 'A scripted signing ceremony in a headless browser: no semantic verdict applies. The structural checks are the whole judgement.',
                 'pixel' => 'A scripted embed in a headless browser: no semantic verdict applies. The structural checks are the whole judgement.',
                 'flow-mcp-node' => 'A separate Node MCP server and an external stdio client: deterministic protocol and workflow checks; no model is called.',
-                'catalog-python' => 'The installed Node or Laravel catalog and a loopback HTTP Stripe stand-in; deterministic checks decide, with no model calls.',
+                'catalog-python' => 'The installed Python catalog and a loopback HTTP Stripe stand-in; deterministic checks decide, with no model calls.',
                 'features-python' => 'The installed Python features and a loopback HTTP consumer app; deterministic checks decide, with no model calls.',
                 'catalog-node', 'catalog-laravel' => 'The installed Node or Laravel catalog and a loopback HTTP Stripe stand-in; deterministic checks decide, with no model calls.',
                 'pwa-lifecycle' => 'Production builds, real service workers and one finite headless browser; no model is called.',

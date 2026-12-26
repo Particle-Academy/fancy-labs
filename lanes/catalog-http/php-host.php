@@ -18,21 +18,21 @@ use LaravelCatalog\Models\Product;
 use LaravelCatalog\Money;
 use Stripe\ApiRequestor;
 use Stripe\HttpClient\ClientInterface;
+use Stripe\Util\Util;
 
 $job = json_decode(file_get_contents($argv[1]), true, flags: JSON_THROW_ON_ERROR);
 $root = $job['fixture']['dir'];
 require $root.'/vendor/autoload.php';
 $package = realpath($root.'/vendor/particle-academy/laravel-catalog');
-$home = $job['run_dir'].'/app';
+$home = $root;
 foreach (['config', 'bootstrap/cache', 'storage/framework/views', 'storage/framework/sessions', 'storage/logs'] as $directory) {
-    if (! mkdir($home.'/'.$directory, 0777, true) && ! is_dir($home.'/'.$directory)) {
+    if (! is_dir($home.'/'.$directory) && ! mkdir($home.'/'.$directory, 0777, true)) {
         throw new RuntimeException('Cannot create the private Laravel app.');
     }
 }
 $database = $home.'/consumer.sqlite';
 touch($database);
 $app = Application::configure(basePath: $home)->withProviders([CatalogServiceProvider::class, CashierServiceProvider::class], withBootstrapProviders: false)->create();
-$app->useVendorPath($root.'/vendor');
 $app->afterBootstrapping(LoadConfiguration::class, static function (Application $app) use ($database, $home): void {
     $app['env'] = 'testing';
     $app['config']->set(['app.env' => 'testing', 'app.key' => 'base64:'.base64_encode(str_repeat('k', 32)),
@@ -53,12 +53,12 @@ final class LoopbackStripeHttp implements ClientInterface
 
     public function __construct(private readonly array $job, private readonly string $package) {}
 
-    public function request($method, $absUrl, $headers, $params, $hasFile)
+    public function request($method, $absUrl, $headers, $params, $hasFile, $apiMode = 'v1', $maxNetworkRetries = null)
     {
         $url = parse_url($absUrl);
         $target = parse_url($this->job['endpoint']);
         if (($url['scheme'] ?? null) !== 'https' || ($url['host'] ?? null) !== 'api.stripe.com'
-            || ($target['host'] ?? null) !== '127.0.0.1' || $hasFile) {
+            || ($target['host'] ?? null) !== '127.0.0.1' || $hasFile || $apiMode !== 'v1') {
             throw new RuntimeException('Only a Stripe request to the owned loopback stand-in is allowed.');
         }
         // Observe the active package methods at the HTTP boundary. A reflected
@@ -74,7 +74,7 @@ final class LoopbackStripeHttp implements ClientInterface
                 $this->execution[$key] = ['file' => substr($file, strlen($this->package) + 1), 'sha256' => hash_file('sha256', $file), 'calls' => ($this->execution[$key]['calls'] ?? 0) + 1];
             }
         }
-        $body = is_array($params) ? http_build_query($params) : (string) $params;
+        $body = is_array($params) ? Util::encodeParameters($params, $apiMode) : (string) $params;
         $method = strtoupper($method);
         $path = $url['path'] ?? '/';
         if ($method === 'GET' && $body !== '') {
