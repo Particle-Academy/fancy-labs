@@ -30,6 +30,8 @@ use RuntimeException;
  * A runner that crashes is an exception. A runner that answers without the
  * fields a verdict reads from is one too: a missing `warnings` read as "no
  * warnings" would pass a graph whose edges deliver nothing.
+ * Rust additionally reports `engine_identity` on every run; it must match
+ * Cargo.lock and is retained in the saved report, independently of `version`.
  */
 final class ProcessFlowRuntime implements FlowRuntime
 {
@@ -123,6 +125,16 @@ final class ProcessFlowRuntime implements FlowRuntime
             }
         }
 
+        $identity = null;
+        if ($this->runtime === 'rust') {
+            $identity = $answer['engine_identity'] ?? null;
+            foreach (self::lockedRustIdentity() as $field => $expected) {
+                if (! is_array($identity) || ($identity[$field] ?? null) !== $expected) {
+                    throw new RuntimeException("Rust run identity does not match Cargo.lock ({$field}). Rebuild the Rust lane from its locked source.");
+                }
+            }
+        }
+
         $result = [
             'ok' => (bool) $answer['ok'],
             'errors' => array_values(array_map('strval', (array) $answer['errors'])),
@@ -133,6 +145,7 @@ final class ProcessFlowRuntime implements FlowRuntime
             'unsupported' => array_values(array_map('strval', (array) $answer['unsupported'])),
             ...SnapshotEvidence::bound(array_values((array) $answer['snapshots']), (int) $answer['snapshots_omitted']),
             ...(isset($answer['engine_evidence']) ? ['engine_evidence' => $answer['engine_evidence']] : []),
+            ...($identity !== null ? ['engine_identity' => $identity] : []),
         ];
         if (! isset($answer['engine_evidence']) && $this->runtime === 'node' && $this->npmBase === null && ($schema['graph']['nodes'] ?? []) !== []
             && $result['unsupported'] === [] && $result['errors'] === [] && ($result['ok'] || $result['paused'])) {
@@ -140,6 +153,31 @@ final class ProcessFlowRuntime implements FlowRuntime
         }
 
         return $result;
+    }
+
+    /** Identity must come from this run; a separate version probe proves no execution. */
+    private static function lockedRustIdentity(): array
+    {
+        $lock = file_get_contents(base_path('lanes/rust/Cargo.lock'));
+        if ($lock === false) {
+            throw new RuntimeException('Rust run identity cannot be checked without Cargo.lock.');
+        }
+        $identities = [];
+        foreach (explode('[[package]]', str_replace("\r\n", "\n", $lock)) as $package) {
+            if (! preg_match('/^name\s*=\s*"fancy-flow"\s*$/m', $package)) {
+                continue;
+            }
+            if (! preg_match('/^version\s*=\s*"([^"]+)"\s*$/m', $package, $version)
+                || ! preg_match('/^source\s*=\s*"git\+[^"\n]+#([0-9a-f]{40})"\s*$/m', $package, $commit)) {
+                throw new RuntimeException('Rust run identity requires a version and pinned git commit in Cargo.lock.');
+            }
+            $identities[] = ['runtime' => 'rust', 'name' => 'fancy-flow', 'version' => $version[1], 'commit' => $commit[1]];
+        }
+        if (count($identities) !== 1) {
+            throw new RuntimeException('Rust run identity requires exactly one fancy-flow package in Cargo.lock.');
+        }
+
+        return $identities[0];
     }
 
     private function call(string $what, array $args): array

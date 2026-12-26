@@ -8,7 +8,9 @@
 //!
 //! `run` reads `{"schema", "initialInputs", "workflows", "snapshotLimits"}` and prints
 //! `{"ok", "errors", "warnings", "paused", "paused_detail", "outputs", "unsupported",
-//! "snapshots", "snapshots_omitted"}`. `snapshots` is what each `lab_snapshot`
+//! "snapshots", "snapshots_omitted", "engine_identity"}`. The identity names this
+//! runtime and the crate version and commit baked in from Cargo.lock.
+//! `snapshots` is what each `lab_snapshot`
 //! recorded, as `{"node", "label", "value"}` in run order, up to
 //! `snapshotLimits.maxCount` (default 20) with the rest counted as omitted; the
 //! size bound is applied by the PHP side, once for every engine.
@@ -469,6 +471,12 @@ fn run(request: &Value) -> Result<Value, String> {
         .collect();
 
     let mut answer = Map::new();
+    answer.insert("engine_identity", obj(vec![
+        ("runtime", Value::from("rust")),
+        ("name", Value::from(ENGINE)),
+        ("version", Value::from(ENGINE_VERSION)),
+        ("commit", Value::from(ENGINE_COMMIT)),
+    ]));
 
     if !unsupported.is_empty() {
         answer.insert("ok", Value::Bool(false));

@@ -19,6 +19,7 @@ final readonly class RunReport
     /**
      * @param  list<string>  $kindsUsed
      * @param  array<string,mixed>|null  $engineEvidence  Native evidence handed to settlement separately from the report array.
+     * @param  array<string,string>|null  $engineIdentity  Identity reported by this execution, separately from measured package coverage.
      */
     public function __construct(
         public LabTest $test,
@@ -31,6 +32,7 @@ final readonly class RunReport
         public string $transcript,
         public \DateTimeInterface $filedAt,
         public ?array $engineEvidence = null,
+        public ?array $engineIdentity = null,
     ) {}
 
     /**
@@ -69,6 +71,7 @@ final readonly class RunReport
             // a structure nobody can look at once the run's cached log expires.
             'exported' => $this->exported,
             'filed_at' => $this->filedAt->format(\DateTimeInterface::ATOM),
+            ...($this->engineIdentity !== null ? ['engine_identity' => $this->engineIdentity] : []),
         ];
     }
 }

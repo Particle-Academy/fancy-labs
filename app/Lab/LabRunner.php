@@ -15,6 +15,7 @@ use FancyFlow\Registry\KindId;
 use FancyFlow\Schema\FlowGraph;
 use FancyFlow\Workflow;
 use Prism\Harness\AgentRuntime;
+use RuntimeException;
 use Throwable;
 
 /**
@@ -49,6 +50,8 @@ final class LabRunner
 {
     private ?array $engineEvidence = null;
 
+    private ?array $engineIdentity = null;
+
     public function __construct(
         private readonly Coverage $coverage = new Coverage,
         private readonly ?FlowRuntime $runtime = null,
@@ -79,6 +82,7 @@ final class LabRunner
     public function runReference(LabTest $test, array $schema, \DateTimeInterface $now): RunReport
     {
         $this->engineEvidence = null;
+        $this->engineIdentity = null;
         $import = Workflow::import($schema, registry: app(NodeKindRegistry::class));
 
         if (! $import->ok || $import->graph->nodes === []) {
@@ -122,6 +126,7 @@ final class LabRunner
             transcript: '(reference flow — no agent involved)',
             filedAt: $now,
             engineEvidence: $this->engineEvidence,
+            engineIdentity: $this->engineIdentity,
         );
     }
 
@@ -139,6 +144,7 @@ final class LabRunner
     public function judge(LabTest $test, array $build, FlowTools $tools, \DateTimeInterface $now): RunReport
     {
         $this->engineEvidence = null;
+        $this->engineIdentity = null;
         if ($build['exported'] === null) {
             return new RunReport(
                 test: $test,
@@ -209,6 +215,7 @@ final class LabRunner
             transcript: $build['transcript'],
             filedAt: $now,
             engineEvidence: $this->engineEvidence,
+            engineIdentity: $this->engineIdentity,
         );
     }
 
@@ -408,6 +415,12 @@ final class LabRunner
 
         try {
             $answer = ($this->runtime ?? RuntimeExecutors::flow(LaneRuntime::current()->name))->run($schema, self::seedEntryNodes($graph, $props));
+            if (is_array($answer['engine_identity'] ?? null)) {
+                if ($this->engineIdentity !== null && $this->engineIdentity !== $answer['engine_identity']) {
+                    throw new RuntimeException('The Flow engine identity changed between executions.');
+                }
+                $this->engineIdentity = $answer['engine_identity'];
+            }
             if (is_array($answer['engine_evidence'] ?? null)) {
                 $measured = $answer['engine_evidence'];
                 if (($measured['provenance'] ?? null) === 'flow-attempt-unmeasured') {
@@ -454,6 +467,8 @@ final class LabRunner
                 'outputs' => [], 'unsupported' => [], 'snapshots' => [], 'snapshots_omitted' => 0,
                 'infrastructure_error' => $e->getMessage()];
         } catch (Throwable $e) {
+            $this->engineIdentity = null;
+
             // The lane's engine could not be driven at all. Reported as a failed
             // run naming the runtime, never as a clean one.
             return [

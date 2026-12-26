@@ -192,6 +192,10 @@ final class FlowLanesRunTheReferenceGraphsLikePhpTest extends TestCase
                 }
                 unset($actual['engine_evidence']);
             }
+            if ($runtime === 'rust') {
+                $this->assertSame(RustRunIdentityTest::lockedIdentity(), $actual['engine_identity'] ?? null);
+                unset($actual['engine_identity']);
+            }
 
             // An engine with no executor for a kind ran nothing, and says so.
             // That is recorded and pinned below, never counted as agreement.
