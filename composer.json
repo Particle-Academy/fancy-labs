@@ -16,6 +16,7 @@
         "particle-academy/dark-slide": ">=0.9 <2.0",
         "particle-academy/fancy-chat-php": "dev-main#1b416da86a06c92a323defbcbdfa08f28d4f6219",
         "particle-academy/fancy-cms": ">=0.8 <2.0",
+        "particle-academy/fancy-conformance": "0.71.0",
         "particle-academy/fancy-flow-mcp": ">=0.3 <2.0",
         "particle-academy/fancy-flow-php": ">=0.44 <2.0",
         "particle-academy/fancy-live": ">=0.1 <1.0",
@@ -33,7 +34,6 @@
         "laravel/pint": "^1.30",
         "mockery/mockery": "^1.6.12",
         "nunomaduro/collision": "^8.9.5",
-        "particle-academy/fancy-conformance": "0.71.0",
         "pestphp/pest": "5.3.4"
     },
     "autoload": {
