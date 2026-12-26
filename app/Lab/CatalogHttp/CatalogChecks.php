@@ -11,7 +11,7 @@ final class CatalogChecks
 {
     public const STEPS = ['host', 'money', 'initial-sync', 'unchanged-resync', 'reprice', 'tiered', 'checkout'];
 
-    public static function evaluate(array $capture, int $exit): array
+    public static function evaluate(array $capture, int $exit, string $runtime = 'node'): array
     {
         $book = new StepBook(self::STEPS, []);
         foreach (self::STEPS as $step) {
@@ -21,6 +21,7 @@ final class CatalogChecks
             $book->is('host', $key, $capture[$key] ?? null, $want, 'complete finite HTTP and consumer evidence is required');
         }
         $book->is('host', 'driver exit', $exit, 0, 'nonzero or partial drivers cannot pass');
+        $book->is('host', 'runtime', in_array($runtime, ['node', 'php'], true), true, 'only a named installed consumer is judged');
         foreach (['usd' => 1999, 'jpy' => 1000, 'kwd' => 1005, 'precision_refused' => true] as $key => $want) {
             $book->is('money', $key, $capture['money'][$key] ?? null, $want, 'decimal strings keep their exact currency units');
         }
@@ -51,11 +52,15 @@ final class CatalogChecks
         $call('tiered', 'tiered', 0, 'POST', '/v1/prices', ['billing_scheme' => 'tiered', 'tiers' => [['up_to' => 'inf', 'unit_amount' => '80']]]);
         $book->is('tiered', 'no unit amount', array_key_exists('unit_amount', $requests['tiered'][0]['body'] ?? []), false, 'nullable tiered money is omitted, never zero');
         foreach (['subscription' => ['subscription', 'price_2', '1'], 'payment' => ['payment', 'price_3', '2']] as $phase => [$mode, $price, $quantity]) {
-            $book->is('checkout', $phase.' count', count($requests[$phase] ?? []), 1, 'exactly one checkout request is made');
-            $call('checkout', $phase, 0, 'POST', '/v1/checkout/sessions', ['mode' => $mode, 'line_items' => [['price' => $price, 'quantity' => $quantity]]]);
+            $index = $runtime === 'php' ? 1 : 0;
+            $book->is('checkout', $phase.' count', count($requests[$phase] ?? []), $index + 1, 'one checkout, plus only the declared Cashier customer read when applicable');
+            if ($runtime === 'php') {
+                $call('checkout', $phase, 0, 'GET', '/v1/customers/cus_example', []);
+            }
+            $call('checkout', $phase, $index, 'POST', '/v1/checkout/sessions', ['mode' => $mode, 'line_items' => [['price' => $price, 'quantity' => $quantity]]]);
             $book->is('checkout', $phase.' url', $capture['checkout'][$phase] ?? null, 'https://checkout.example.com/session_'.($phase === 'subscription' ? '1' : '2'), 'return the actual HTTP reply');
         }
-        $book->is('checkout', 'invoice', $requests['payment'][0]['body']['invoice_creation']['enabled'] ?? null, 'true', 'one-time checkout requests an invoice');
+        $book->is('checkout', 'invoice', $requests['payment'][$runtime === 'php' ? 1 : 0]['body']['invoice_creation']['enabled'] ?? null, 'true', 'one-time checkout requests an invoice');
 
         return $book->result((array) ($capture['errors'] ?? []));
     }

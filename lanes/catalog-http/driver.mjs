@@ -48,7 +48,8 @@ export async function capture(job, resultFile) {
             const body = decodeForm(raw);
             const phase = JSON.parse(fs.readFileSync(path.join(job.run_dir, 'phase.json'), 'utf8'));
             const pathname = new URL(request.url, 'http://127.0.0.1').pathname;
-            (result.requests[phase] ??= []).push({ method: request.method, path: pathname, body, raw });
+            const observation = { method: request.method, path: pathname, body, raw };
+            (result.requests[phase] ??= []).push(observation);
             let reply;
             if (request.method === 'POST' && pathname === '/v1/products') reply = { ...stripeReply(body), id: 'prod_' + (++state.product), object: 'product' };
             else if (request.method === 'POST' && pathname === '/v1/prices') {
@@ -60,10 +61,13 @@ export async function capture(job, resultFile) {
                 if (!row) throw new Error('Unknown fake Stripe price.');
                 if (request.method === 'POST') Object.assign(row, stripeReply(body));
                 reply = row;
+            } else if (request.method === 'GET' && pathname === '/v1/customers/cus_example') {
+                reply = { id: 'cus_example', object: 'customer', email: 'buyer@example.test' };
             } else if (request.method === 'POST' && pathname === '/v1/checkout/sessions') {
                 const id = 'session_' + (++state.session);
                 reply = { ...stripeReply(body), id, object: 'checkout.session', url: 'https://checkout.example.com/' + id };
             } else throw new Error('Unexpected Stripe HTTP resource.');
+            observation.response = structuredClone(reply);
             response.writeHead(200, { 'content-type': 'application/json' });
             response.end(JSON.stringify(reply));
         } catch (error) {

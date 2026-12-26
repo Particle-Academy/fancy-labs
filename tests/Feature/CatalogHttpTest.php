@@ -45,6 +45,18 @@ final class CatalogHttpTest extends TestCase
         $this->assertNotEmpty(CatalogChecks::evaluate(self::good(), 1)['failures']);
     }
 
+    public function test_the_cashier_host_reads_only_its_known_customer_before_each_checkout(): void
+    {
+        $capture = self::good();
+        foreach (['subscription', 'payment'] as $phase) {
+            array_unshift($capture['requests'][$phase], ['method' => 'GET', 'path' => '/v1/customers/cus_example', 'body' => []]);
+        }
+        $this->assertSame([], CatalogChecks::evaluate($capture, 0, 'php')['failures']);
+        $this->assertNotEmpty(CatalogChecks::evaluate($capture, 0, 'node')['failures']);
+        $capture['requests']['subscription'][0]['path'] = '/v1/customers/other';
+        $this->assertNotEmpty(CatalogChecks::evaluate($capture, 0, 'php')['failures']);
+    }
+
     public static function defects(): array
     {
         return [

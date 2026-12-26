@@ -27,7 +27,7 @@ final class CatalogUsage
         $result = json_decode(File::get($directory.'/catalog-http-result.json'), true, flags: JSON_THROW_ON_ERROR);
         $fixture = $summary['catalog_fixture'] ?? null;
         if (! is_array($fixture) || ($job['fixture'] ?? null) !== $fixture || ($job['runtime'] ?? null) !== $runtime || ($fixture['candidate'] ?? null) !== $selected
-            || CatalogChecks::evaluate($result, (int) ($summary['driver_exit'] ?? -1))['failures'] !== []) {
+            || CatalogChecks::evaluate($result, (int) ($summary['driver_exit'] ?? -1), $runtime)['failures'] !== []) {
             throw new RuntimeException('The catalog receipt does not prove the selected candidate ran.');
         }
         if ($runtime === 'node') {

@@ -42,7 +42,7 @@ class CatalogRunner
             $runtime = $test->kind === self::NODE_KIND ? 'node' : 'php';
             $fixture = $runtime === 'node' ? (new CatalogNodeFixture)->prepare($directory.'/fixture') : (new CatalogPhpHost)->prepare($directory.'/fixture');
             $capture = $this->execute($fixture, $directory, $runtime);
-            $judged = CatalogChecks::evaluate($capture['result'], $capture['exit']);
+            $judged = CatalogChecks::evaluate($capture['result'], $capture['exit'], $runtime);
             $summary = ['catalog_fixture' => $fixture, 'catalog_runtime' => $runtime, 'run_dir' => $directory, 'driver_exit' => $capture['exit'],
                 'structural' => ['outcome' => $judged['failures'] === [] ? 'pass' : 'fail']];
             $used = CatalogUsage::collect($summary);

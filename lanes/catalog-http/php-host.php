@@ -6,6 +6,8 @@ use Illuminate\Contracts\Console\Kernel;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Foundation\Bootstrap\LoadConfiguration;
+use Illuminate\Foundation\Configuration\Exceptions;
+use Illuminate\Foundation\Configuration\Middleware;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\DB;
 use Laravel\Cashier\Billable;
@@ -32,7 +34,11 @@ foreach (['config', 'bootstrap/cache', 'storage/framework/views', 'storage/frame
 }
 $database = $home.'/consumer.sqlite';
 touch($database);
-$app = Application::configure(basePath: $home)->withProviders([CatalogServiceProvider::class, CashierServiceProvider::class], withBootstrapProviders: false)->create();
+$app = Application::configure(basePath: $home)
+    ->withProviders([CatalogServiceProvider::class, CashierServiceProvider::class], withBootstrapProviders: false)
+    ->withMiddleware(static function (Middleware $middleware): void {})
+    ->withExceptions(static function (Exceptions $exceptions): void {})
+    ->create();
 $app->afterBootstrapping(LoadConfiguration::class, static function (Application $app) use ($database, $home): void {
     $app['env'] = 'testing';
     $app['config']->set(['app.env' => 'testing', 'app.key' => 'base64:'.base64_encode(str_repeat('k', 32)),
