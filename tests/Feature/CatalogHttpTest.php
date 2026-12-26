@@ -8,6 +8,7 @@ use App\Lab\CatalogHttp\CatalogChecks;
 use App\Lab\CatalogHttp\CatalogRunner;
 use App\Lab\CatalogHttp\CatalogUsage;
 use App\Lab\Certify\CandidateInstaller;
+use App\Lab\Certify\CertifiedPackages;
 use App\Lab\Certify\LabCertification;
 use App\Lab\Lanes\LaneCatalog;
 use App\Lab\Lanes\TestLanes;
@@ -24,6 +25,7 @@ final class CatalogHttpTest extends TestCase
     {
         foreach (['fancy-catalog-js' => ['npm', '@particle-academy/fancy-catalog', 'catalog-node-v1'], 'laravel-catalog' => ['packagist', 'particle-academy/laravel-catalog', 'catalog-laravel-v1']] as $repo => [$eco, $name, $slug]) {
             $this->assertSame(['ecosystem' => $eco, 'name' => $name, 'repo' => $repo], (new CandidateInstaller)->resolve($repo));
+            $this->assertSame('writer', CertifiedPackages::find($repo)['role']);
             $test = (new LabTests)->findBySlug($slug);
             $this->assertNotNull($test);
             $this->assertSame('awaiting_approval', $test['status']);
