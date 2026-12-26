@@ -4,6 +4,11 @@
 
 ### Added
 
+- Zero-paid Node and Laravel catalog consumers exercise exact money, unchanged
+  numeric-string resync, immutable-price replacement, tiered prices and both
+  checkout modes over real loopback HTTP, with measured candidate provenance.
+  Stripe is the packages' existing integration peer in these isolated hosts;
+  no dependency is added to the lab application.
 - A zero-paid Python feature-manager consumer checks real HTTP metering,
   exhaustion and exact measured candidate provenance.
 - A zero-paid Python catalog consumer checks exact money, immutable Stripe prices

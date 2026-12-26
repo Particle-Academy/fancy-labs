@@ -1176,6 +1176,24 @@ php artisan lab:run features-python-v1 --review-policy=checks --no-learnings
 php artisan lab:certify fancy-features-py <version> <sha> --plan
 ```
 
+## Node and Laravel catalog consumers
+
+`catalog-node-v1` and `catalog-laravel-v1` are separate zero-paid references.
+Install the corresponding candidate, then run its reference with
+`--review-policy=checks --no-learnings`. They use an isolated installed Node
+package or a fresh Laravel app with SQLite, the public catalog API, and the
+Stripe SDK against a loopback HTTP stand-in. They never call Stripe or a model.
+
+Both inspect exact money, unchanged numeric-string resync, archive-and-replace
+ordering with lookup-key transfer, tiered prices and both checkout modes. The
+Laravel consumer enables PDO string fetching to exercise the stored numeric
+string while retaining the model's documented casts. Original wire payloads,
+installed candidate bytes and active own-code execution are checked before
+credit; a version probe or import alone earns none. Node uses V8 coverage;
+Laravel observes active package method frames at the outgoing HTTP boundary.
+These references cover catalog synchronization and checkout, not webhook
+fulfilment, external Stripe behavior or the optional feature-source integration.
+
 ## License
 
 MIT.

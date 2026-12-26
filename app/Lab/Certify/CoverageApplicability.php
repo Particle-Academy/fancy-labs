@@ -144,6 +144,12 @@ final class CoverageApplicability
         if ($kind === 'features-python') {
             return ($test['slug'] ?? null) === 'features-python-v1' && $lane['runtime'] === 'php' && $lane['builder'] === 'reference' && ($lane['model'] ?? null) === null && ($lane['reference'] ?? null) === 'features-python-v1' ? ['fancy-features-py'] : [];
         }
+        if ($kind === 'catalog-laravel') {
+            return ($test['slug'] ?? null) === 'catalog-laravel-v1' && $lane['runtime'] === 'php' && $lane['builder'] === 'reference' && ($lane['model'] ?? null) === null && ($lane['reference'] ?? null) === 'catalog-laravel-v1' ? ['laravel-catalog'] : [];
+        }
+        if ($kind === 'catalog-node') {
+            return ($test['slug'] ?? null) === 'catalog-node-v1' && $lane['runtime'] === 'php' && $lane['builder'] === 'reference' && ($lane['model'] ?? null) === null && ($lane['reference'] ?? null) === 'catalog-node-v1' ? ['fancy-catalog-js'] : [];
+        }
         if ($kind === 'pwa-lifecycle') {
             return ($test['slug'] ?? null) === 'pwa-lifecycle-v1' && $lane['runtime'] === 'php' && $lane['builder'] === 'reference' && ($lane['model'] ?? null) === null && ($lane['reference'] ?? null) === 'pwa-lifecycle-v1' ? ['fancy-pwa'] : [];
         }

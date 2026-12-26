@@ -465,6 +465,22 @@ return [
 
     // Production PWA lifecycle: timeout is seconds; readiness, settle and poll
     // intervals are milliseconds.
+    // Finite catalog consumers and their local HTTP Stripe stand-in.
+    'catalog_http' => [
+        'root' => env('FLABS_CATALOG_HTTP_ROOT', storage_path('app/catalog-http')),
+        'php' => env('FLABS_CATALOG_HTTP_PHP', PHP_BINARY),
+        'timeout' => (int) env('FLABS_CATALOG_HTTP_TIMEOUT', 120),
+        'timeout_ms' => (int) env('FLABS_CATALOG_CONSUMER_TIMEOUT_MS', 60000),
+        'stop_timeout_ms' => (int) env('FLABS_CATALOG_STOP_TIMEOUT_MS', 5000),
+        'http_timeout_ms' => (int) env('FLABS_CATALOG_REQUEST_TIMEOUT_MS', 5000),
+        'max_body_bytes' => (int) env('FLABS_CATALOG_HTTP_BODY_BYTES', 2097152),
+        'max_requests' => (int) env('FLABS_CATALOG_HTTP_REQUESTS', 100),
+        'max_log_bytes' => (int) env('FLABS_CATALOG_HTTP_LOG_BYTES', 2097152),
+        'poll_ms' => (int) env('FLABS_CATALOG_HTTP_POLL_MS', 20),
+        'max_coverage_files' => (int) env('FLABS_CATALOG_HTTP_COVERAGE_FILES', 20),
+        'max_coverage_bytes' => (int) env('FLABS_CATALOG_HTTP_COVERAGE_BYTES', 16777216),
+    ],
+
     'pwa' => [
         'root' => env('FLABS_PWA_ROOT', storage_path('app/pwa')),
         'timeout' => (int) env('FLABS_PWA_TIMEOUT', 180),

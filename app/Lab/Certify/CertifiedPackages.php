@@ -71,6 +71,8 @@ final class CertifiedPackages
         'fancy-flow-mcp-js' => ['ecosystem' => 'npm', 'name' => '@particle-academy/fancy-flow-mcp-js', 'lab' => TestSpec::LAB_SITES, 'kind' => 'flow-mcp-node', 'runtime' => 'php', 'role' => 'writer'],
         'fancy-catalog-py' => ['ecosystem' => 'pypi', 'name' => 'fancy-catalog', 'lab' => TestSpec::LAB_SITES, 'kind' => 'catalog-python', 'runtime' => 'php', 'role' => 'writer'],
         'fancy-features-py' => ['ecosystem' => 'pypi', 'name' => 'fancy-features', 'lab' => TestSpec::LAB_SITES, 'kind' => 'features-python', 'runtime' => 'php', 'role' => 'writer'],
+        'laravel-catalog' => ['ecosystem' => 'packagist', 'name' => 'particle-academy/laravel-catalog', 'lab' => TestSpec::LAB_SITES, 'kind' => 'catalog-laravel', 'runtime' => 'php', 'role' => 'host'],
+        'fancy-catalog-js' => ['ecosystem' => 'npm', 'name' => '@particle-academy/fancy-catalog', 'lab' => TestSpec::LAB_SITES, 'kind' => 'catalog-node', 'runtime' => 'php', 'role' => 'writer'],
         'fancy-pwa' => ['ecosystem' => 'npm', 'name' => '@particle-academy/fancy-pwa', 'lab' => TestSpec::LAB_SITES, 'kind' => 'pwa-lifecycle', 'runtime' => 'php', 'role' => 'writer'],
         'fancy-devtools' => ['ecosystem' => 'npm', 'name' => '@particle-academy/fancy-devtools', 'lab' => TestSpec::LAB_SITES, 'kind' => 'devtools-panel', 'runtime' => 'php', 'role' => 'writer'],
         'fancy-heuristics-js' => ['ecosystem' => 'npm', 'name' => '@particle-academy/fancy-heuristics-js', 'lab' => TestSpec::LAB_SITES, 'kind' => 'heuristics-collector', 'runtime' => 'php', 'role' => 'writer'],

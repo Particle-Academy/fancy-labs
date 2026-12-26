@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Lab\Lanes;
 
 use App\Lab\AgentFlo\AgentFloBriefs;
+use App\Lab\CatalogHttp\CatalogRunner as CatalogHttpRunner;
 use App\Lab\CatalogPython\CatalogRunner;
 use App\Lab\Devtools\DevtoolsRunner;
 use App\Lab\FeaturesPython\FeaturesRunner;
@@ -190,6 +191,8 @@ final class TestLanes
                 FlowMcpRunner::KIND => ['runtime' => 'php', 'builder' => 'reference', 'model' => null, 'reference' => FlowMcpRunner::REFERENCE],
                 CatalogRunner::KIND => ['runtime' => 'php', 'builder' => 'reference', 'model' => null, 'reference' => CatalogRunner::REFERENCE],
                 FeaturesRunner::KIND => ['runtime' => 'php', 'builder' => 'reference', 'model' => null, 'reference' => FeaturesRunner::REFERENCE],
+                CatalogHttpRunner::PHP_KIND => ['runtime' => 'php', 'builder' => 'reference', 'model' => null, 'reference' => CatalogHttpRunner::REFERENCES[CatalogHttpRunner::PHP_KIND]],
+                CatalogHttpRunner::NODE_KIND => ['runtime' => 'php', 'builder' => 'reference', 'model' => null, 'reference' => CatalogHttpRunner::REFERENCES[CatalogHttpRunner::NODE_KIND]],
                 PwaRunner::KIND => ['runtime' => 'php', 'builder' => 'reference', 'model' => null, 'reference' => PwaRunner::REFERENCE],
                 DevtoolsRunner::KIND => ['runtime' => 'php', 'builder' => 'reference', 'model' => null, 'reference' => DevtoolsRunner::REFERENCE],
                 CollectorRunner::KIND => ['runtime' => 'php', 'builder' => 'reference', 'model' => null, 'reference' => CollectorRunner::REFERENCE],
