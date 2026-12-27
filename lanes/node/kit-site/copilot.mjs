@@ -24,6 +24,7 @@
 // Run with NODE_V8_COVERAGE: the relay's code runs in THIS process, and the
 // coverage written on exit is how the lab knows it ran.
 
+import { consoleErrors } from './console-errors.mjs';
 import { createServer } from 'node:http';
 import { randomBytes } from 'node:crypto';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -74,7 +75,8 @@ try {
     }
     return route.continue();
   });
-  page.on('console', (m) => { if (m.type() === 'error') log.errors.push(m.text().slice(0, 600)); });
+  const pageErrors = consoleErrors(log, `${base}/${session}`);
+  page.on('console', (m) => { if (m.type() === 'error') pageErrors.record(m.text(), m.location()?.url); });
   page.on('pageerror', (e) => log.pageErrors.push(String(e?.message ?? e).slice(0, 600)));
   page.on('requestfailed', (r) => {
     const url = r.url();
@@ -144,6 +146,7 @@ try {
     mkdirSync(job.screenshots, { recursive: true });
     await page.screenshot({ path: join(job.screenshots, 'copilot-1280.png'), fullPage: true });
     stopped = true;
+    pageErrors.end();
     await fetch(`${base}/${session}/unregister?token=${token}`, { method: 'POST' }).catch(() => {});
     await Promise.race([pump, sleep(2500)]);
   }
