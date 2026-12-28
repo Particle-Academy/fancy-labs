@@ -7,6 +7,7 @@ namespace Tests\Feature;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use LabAgentFlo\ScriptedTransport;
+use Prism\Harness\Exceptions\DuplicateToolCallId;
 use Prism\Harness\PrismHarness;
 use Prism\Harness\Subagents\RunBudget;
 use Prism\Harness\Subagents\RunContext;
@@ -87,7 +88,7 @@ final class AgentFloHarnessBoundaryTest extends TestCase
         $this->assertSame($script->receipt()['scripted_http_requests'], $script->receipt()['http_attempts']);
     }
 
-    public function test_the_original_stored_call_adds_one_host_row_then_its_outcome_on_resume(): void
+    public function test_reusing_a_stored_call_is_refused_without_host_rows_or_repeated_effects(): void
     {
         $idle = ['tools' => ['lab_flo_effect'], 'reply' => [['type' => 'text', 'text' => 'done']]];
         [$session, $script, $context] = $this->control([...$this->mainScript(), $idle]);
@@ -102,11 +103,24 @@ final class AgentFloHarnessBoundaryTest extends TestCase
         }
         $this->assertNotNull($stored);
         $before = $session->thread()->storedMessages()->count();
-        $session->thread()->record([$stored], toolNames: ['lab_flo_effect']);
-        $this->assertSame($before + 1, $session->thread()->storedMessages()->count());
+        $refusal = null;
+        try {
+            $session->thread()->record([$stored], toolNames: ['lab_flo_effect']);
+        } catch (DuplicateToolCallId $error) {
+            $refusal = $error;
+        }
+        $this->assertInstanceOf(DuplicateToolCallId::class, $refusal);
+        $this->assertSame('duplicate_tool_call_id', $refusal->code());
+        $this->assertSame($before, $session->thread()->storedMessages()->count());
         $this->assertSame(1, $this->effects);
         $session->approve($approval, context: $context);
-        $this->assertSame($before + 3, $session->thread()->storedMessages()->count());
+        // The idle continuation adds its assistant reply, never the refused
+        // call or a fabricated second outcome for it.
+        $this->assertSame($before + 1, $session->thread()->storedMessages()->count());
+        $messages = iterator_to_array($session->thread()->messages(), false);
+        $last = $messages[array_key_last($messages)];
+        $this->assertInstanceOf(AssistantMessage::class, $last);
+        $this->assertSame('done', $last->content);
         $this->assertSame(1, $this->effects);
         $script->assertConsumed();
     }
