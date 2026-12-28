@@ -4,7 +4,7 @@ import { createDiagnostics, diagnosticOptions } from '../../lanes/node/kit-site/
 
 test('Inspector diagnostic limits require positive safe integers', () => {
     const defaults = diagnosticOptions();
-    for (const name of ['max_entries', 'max_text_chars', 'summary_entries', 'hydration_timeout_ms']) {
+    for (const name of ['max_entries', 'max_text_chars', 'summary_entries', 'hydration_timeout_ms', 'validation_timeout_ms']) {
         assert.ok(Number.isSafeInteger(defaults[name]) && defaults[name] > 0);
         for (const value of [0, -1, 1.5, NaN, Infinity, Number.MAX_SAFE_INTEGER + 1, '3', null]) {
             assert.throws(() => diagnosticOptions({ [name]: value }), /positive safe integer/);

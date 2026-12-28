@@ -20,4 +20,4 @@ for (const name of ['kit-inspector-diagnostics', 'kit-island-ready']) {
     if (child.error) throw child.error;
     assert.equal(child.status, 0, `${name} failed with ${child.status ?? child.signal}; evidence: ${output}`);
 }
-console.log(JSON.stringify({ inspector_checks: 15, actual_react_checks: 5, output, paid_calls: 0, live_operations: 0 }));
+console.log(JSON.stringify({ inspector_checks: 19, actual_react_checks: 5, output, paid_calls: 0, live_operations: 0 }));

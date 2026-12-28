@@ -321,6 +321,7 @@ return [
             'max_text_chars' => (int) env('FLABS_KIT_SITE_DIAGNOSTIC_MAX_TEXT_CHARS', 600),
             'summary_entries' => (int) env('FLABS_KIT_SITE_DIAGNOSTIC_SUMMARY_ENTRIES', 3),
             'hydration_timeout_ms' => (int) env('FLABS_KIT_SITE_HYDRATION_TIMEOUT_MS', 5000),
+            'validation_timeout_ms' => (int) env('FLABS_KIT_SITE_VALIDATION_TIMEOUT_MS', 5000),
         ],
         // Node heap for building a release candidate (react-fancy needs more than the default).
         'build_memory_mb' => (int) env('FLABS_KIT_SITE_BUILD_MEMORY_MB', 8192),
