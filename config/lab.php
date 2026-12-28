@@ -729,6 +729,12 @@ return [
     | `timeout` bounds each driver process and the host's migrate and seed.
     */
     'laravel_host' => [
+        // Bounds for the separate HTTP-only FMS consumer and its execution receipts.
+        'fms_startup_timeout' => (int) env('FLABS_FMS_STARTUP_TIMEOUT', 60),
+        'fms_request_timeout' => (int) env('FLABS_FMS_REQUEST_TIMEOUT', 20),
+        'fms_receipt_bytes' => (int) env('FLABS_FMS_RECEIPT_BYTES', 1048576),
+        'fms_trace_bytes' => (int) env('FLABS_FMS_TRACE_BYTES', 1048576),
+        'fms_trace_records' => (int) env('FLABS_FMS_TRACE_RECORDS', 512),
         'matcher_budget_ms' => (int) env('FLABS_LARAVEL_HOST_MATCHER_BUDGET_MS', 1000),
         'root' => env('FLABS_LARAVEL_HOST_ROOT', storage_path('app/laravel-host')),
         'timeout' => (int) env('FLABS_LARAVEL_HOST_TIMEOUT', 300),

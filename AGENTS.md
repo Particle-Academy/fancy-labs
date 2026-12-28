@@ -102,3 +102,14 @@ own functions from the exact retained bytes. Imports, versions and dependency
 closures earn no credit. `--restore` verifies and returns the exact predecessor
 entry and artifact without reinstalling shared dependencies. Existing whole-kit
 test requirements and paid-run policy are unchanged.
+
+The FMS reference selects `laravel-feature-management-system` with
+`lab:install-candidate <repo> <commit>`, then runs `fms-laravel-http-v1` with
+`--review-policy=checks --no-learnings` after its definition is approved.
+It uses a private Laravel host, two fixture subjects and an app-owned SQLite
+usage table. Real feature middleware and quota decisions must execute the
+selected package's own parent methods; imports and provider startup earn no
+credit. Three serial writes exhaust the allowance without removing entitlement.
+This is not sign-in, CSRF, billing, atomic `tryIncrement` or concurrency coverage.
+Use `--restore` for exact predecessor restoration; shared dependencies are not
+reinstalled. No model calls are made.

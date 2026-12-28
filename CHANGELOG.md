@@ -15,6 +15,14 @@
 
 ### Added
 
+- A zero-paid FMS HTTP reference installs the exact selected Composer candidate
+  in a private Laravel host. It checks real feature middleware, two subjects
+  and serial app-persisted quota, including entitlement at zero allowance.
+  Credit requires the original receipts, unchanged candidate and consumer
+  bytes, and post-return parent-method witnesses from the HTTP requests.
+  The new definition awaits its own approval. Existing definitions and paid
+  gates stay unchanged; this does not test billing or concurrent consumption.
+
 - A zero-paid trading core reference drives the selected packed package through
   its public Node API: exact decimals, human approval, cumulative order reports,
   timestamps and position arithmetic. Credit requires the original completed

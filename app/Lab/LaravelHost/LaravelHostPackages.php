@@ -34,6 +34,8 @@ final class LaravelHostPackages
 {
     /** @var array<string, array{ecosystem:string, name:string, reference:string, slug:string, lane:string, provider:string, checks:class-string}> */
     private const PACKAGES = [
+        'laravel-feature-management-system' => ['ecosystem' => 'packagist', 'name' => FmsHttpChecks::NAME, 'reference' => FmsHttpRunner::REFERENCE, 'slug' => FmsHttpRunner::SLUG,
+            'lane' => 'laravel-fms', 'provider' => 'App\Providers\LabFmsProvider', 'checks' => FmsHttpChecks::class],
         'fancy-audit-log' => ['ecosystem' => 'packagist', 'name' => 'particle-academy/fancy-audit-log', 'reference' => 'audit-log-v1', 'slug' => 'audit-log-host-v1',
             'lane' => 'audit-log', 'provider' => 'App\Providers\LabAuditLogProvider', 'checks' => AuditLogChecks::class],
         'fancy-seo' => ['ecosystem' => 'packagist', 'name' => 'particle-academy/fancy-seo', 'reference' => 'fancy-seo-v1', 'slug' => 'fancy-seo-host-v1',

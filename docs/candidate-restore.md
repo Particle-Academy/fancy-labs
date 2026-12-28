@@ -1,5 +1,22 @@
 # Restoring fixture candidates
 
+## FMS HTTP consumer
+
+`lab:install-candidate laravel-feature-management-system <sha>` retains its
+Composer tree under the Laravel-host candidate store. The separate
+`fms-laravel-http-v1` reference requires that tree through a path repository in
+an isolated host; it never changes shared Composer files. Both Composer records,
+the retained snapshot, the installed bytes and the host's selected-commit marker
+must agree. A released substitute refuses even if its HTTP answers look right.
+
+Settlement rechecks the current selection, the original lane/job/result/exit
+receipts and the frozen host observer. Only post-return parent calls during
+the nonce-bound HTTP requests earn credit; startup classes and dependency
+metadata do not. The quota counter is the consumer app's own serial storage,
+not the subscription service's atomic increment. Restore uses the existing
+verified history, preserving predecessor metadata, bytes and other selections
+without resolving or reinstalling shared dependencies.
+
 ## Socket and Rust JSON consumers
 
 `lab:install-candidate fancy-sockets <sha>` and

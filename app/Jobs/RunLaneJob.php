@@ -63,6 +63,9 @@ use App\Lab\LanguageTwins\TwinRunner;
 use App\Lab\LaravelHost\AuditLogCandidate;
 use App\Lab\LaravelHost\CoursesCandidates;
 use App\Lab\LaravelHost\CoursesFinePrintCandidate;
+use App\Lab\LaravelHost\FmsHttpChecks;
+use App\Lab\LaravelHost\FmsHttpRunner;
+use App\Lab\LaravelHost\FmsHttpUsage;
 use App\Lab\LaravelHost\LaravelHostRunner;
 use App\Lab\LaravelJobs\LaravelJobsRunner;
 use App\Lab\LearningFiler;
@@ -485,7 +488,7 @@ final class RunLaneJob implements ShouldQueue
             // starter kit + the candidate + the host overlay), driven over HTTP
             // and in-process: a control, settled on its structural verdict.
             // Credited from the class log (loaded); no npm is loaded.
-            $report = app(LaravelHostRunner::class)->run($this->laneId, $test, $log);
+            $report = ($test->slug === FmsHttpRunner::SLUG ? app(FmsHttpRunner::class) : app(LaravelHostRunner::class))->run($this->laneId, $test, $log);
             $this->markFinished($report->isClean(), $report->toArray(), $report->stack, control: true);
 
             return;
@@ -876,6 +879,10 @@ final class RunLaneJob implements ShouldQueue
     private function used(array $stack, array $summary): array
     {
         try {
+            if (($stack['instrument'] ?? null) === LaravelHostRunner::KIND && (($summary['package'] ?? null) === FmsHttpChecks::REPO
+                || ($stack['reference'] ?? null) === FmsHttpRunner::REFERENCE)) {
+                return FmsHttpUsage::collect($summary);
+            }
             if (($stack['instrument'] ?? null) === CoworkRunner::KIND) {
                 SocketCandidates::verifyReceipt($summary, $stack);
             }
