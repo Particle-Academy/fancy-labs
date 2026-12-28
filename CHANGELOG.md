@@ -4,6 +4,11 @@
 
 ### Security
 
+- Update Prism to 0.156.3, Prism Harness to 0.26.12 and Nette Utils to 4.1.7
+  for their published security fixes. Before deploying, finish pending tool
+  approvals under the old harness and stop its workers before the new harness
+  serves the same sessions. Existing application limits remain unchanged.
+
 - Update `egulias/email-validator` to 4.0.7 for stricter malformed-address
   handling, and `league/commonmark` to 2.12.0 for its published security fixes.
   No application configuration change is needed.
