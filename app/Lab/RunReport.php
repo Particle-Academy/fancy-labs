@@ -19,7 +19,7 @@ final readonly class RunReport
     /**
      * @param  list<string>  $kindsUsed
      * @param  array<string,mixed>|null  $engineEvidence  Native evidence handed to settlement separately from the report array.
-     * @param  array<string,string>|null  $engineIdentity  Identity reported by this execution, separately from measured package coverage.
+     * @param  array<string,mixed>|null  $engineIdentity  Identity reported by this execution, separately from measured package coverage.
      */
     public function __construct(
         public LabTest $test,

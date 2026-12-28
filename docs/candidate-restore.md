@@ -1,5 +1,42 @@
 # Restoring fixture candidates
 
+## Socket and Rust JSON consumers
+
+`lab:install-candidate fancy-sockets <sha>` and
+`lab:install-candidate fancy-ws <sha>` retain script-free npm tarballs. The
+co-work lane's own socket mode installs them in a separate consumer tree;
+the lab's dependencies and configured server commit are not modified.
+Both npm ledgers, the packed files and the selected commit must match.
+Selecting only `fancy-ws` requires a configured socket revision that already
+depends on it. An incompatible server refuses instead of changing its
+dependencies. Genie socket mode does not load or credit these selections.
+
+The selected socket process resets precise V8 coverage after startup and
+captures it after the lane's requests. A module import or version probe earns
+no candidate credit. The host, selection, installed bytes and execution receipt
+are verified again before usage is saved. Cache keys include all selected
+artifacts and the measurement driver. A failed measurement refuses credit.
+
+`lab:install-candidate fancy-json-rs <sha>` retains the crate source and builds
+an isolated copy of the Rust Flow driver. Its Cargo patch binds the driver's
+direct JSON dependency and Flow's transitive dependency to that same source.
+The other locked dependencies remain unchanged. Cargo metadata, source bytes,
+project inputs, binary and run identity must agree before parsing and writing
+earn credit for the selected commit. A missing or stale driver never falls back
+to the shared binary. Reinstall the candidate after changing the Rust driver
+or pinned engine.
+
+Rust restore verifies the saved source and runtime checkpoint independently of
+later driver changes, then recovers the exact predecessor entry without a
+network request or rebuild. A subsequent run still requires a driver built for
+the current lab. Socket tarballs and Rust source/runtime checkpoints participate
+in the normal nested history and tamper checks.
+
+Host roots, Cargo cache, build jobs and build timeouts are configured through
+`lab.rust_candidates.*`; the socket host build and measurement deadlines use
+`lab.cowork.sockets.*`. These routes add no test definition or free model-run
+eligibility. Use the existing reference lanes and the usual approval policy.
+
 ## Template consumers
 
 `lab:install-candidate fancy-expr <sha>` retains the Composer source and a

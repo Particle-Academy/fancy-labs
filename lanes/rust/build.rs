@@ -41,4 +41,20 @@ fn main() {
 
     println!("cargo:rustc-env=FANCY_FLOW_VERSION={version}");
     println!("cargo:rustc-env=FANCY_FLOW_COMMIT={commit}");
+
+    // The isolated host verifies Cargo metadata binds both JSON edges to the
+    // retained source before building. This file carries that checked identity.
+    println!("cargo:rerun-if-changed=lab-json-source.txt");
+    let selected = fs::read_to_string("lab-json-source.txt").ok();
+    let fields: Vec<&str> = selected.as_deref().map(|text| text.lines().collect()).unwrap_or(vec!["", "", "", ""]);
+    assert_eq!(fields.len(), 4, "The selected JSON identity needs four fields");
+    if selected.is_some() {
+        assert!(!fields[0].is_empty(), "The JSON version is missing");
+        for (field, length) in [(fields[1], 40), (fields[2], 64), (fields[3], 64)] {
+            assert!(field.len() == length && field.chars().all(|c| c.is_ascii_hexdigit()), "The selected JSON fingerprint is invalid");
+        }
+    }
+    for (name, value) in ["FLABS_JSON_VERSION", "FLABS_JSON_COMMIT", "FLABS_JSON_SOURCE_SHA256", "FLABS_JSON_HOST_KEY"].into_iter().zip(fields) {
+        println!("cargo:rustc-env={name}={value}");
+    }
 }

@@ -114,11 +114,10 @@ final class RuntimeExecutors
             return 'the Python lanes virtualenv is not installed. Run `php artisan lab:lanes-install`.';
         }
 
-        if ($runtime === 'rust' && ! is_file(ProcessFlowRuntime::rustBinary())) {
-            return 'the Rust lane runner is not built. Run `php artisan lab:lanes-install` (it needs cargo).';
-        }
-
         try {
+            if ($runtime === 'rust' && ! is_file(ProcessFlowRuntime::rustBinary())) {
+                return 'the Rust lane runner is not built. Run `php artisan lab:lanes-install` (it needs cargo).';
+            }
             if (self::flow($runtime)->package()['version'] === null) {
                 return "the {$runtime} flow engine did not report a version.";
             }

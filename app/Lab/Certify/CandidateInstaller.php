@@ -26,6 +26,8 @@ use App\Lab\HttpGuard\HttpGuardPackages;
 use App\Lab\InertiaServer\InertiaServerPackages;
 use App\Lab\Lanes\ProcessDocRuntime;
 use App\Lab\Lanes\RuntimeExecutors;
+use App\Lab\Lanes\RustJsonHost;
+use App\Lab\Lanes\RustPackages;
 use App\Lab\LanguageTwins\TwinPackages;
 use App\Lab\LaravelHost\LaravelHostPackages;
 use App\Lab\LaravelJobs\LaravelJobsPackages;
@@ -95,6 +97,9 @@ class CandidateInstaller
         // committed manifest (App\Lab\Sidecar\SidecarCandidates).
         if (self::isFixturePackage($repo)) {
             $state = $this->state();
+            if (RustPackages::find($repo) !== null && isset($state[$repo])) {
+                RustJsonHost::verifySnapshot($state[$repo]);
+            }
             $sidecar = new SidecarCandidates($this->base);
             $history = new FixtureCandidateHistory($sidecar->root($repo), $this->base());
             $restore = $history->remember($state[$repo] ?? null);
@@ -111,6 +116,9 @@ class CandidateInstaller
             $entry['artifact'] = $history->snapshot($entry);
             $entry['restore'] = $restore;
             $history->previous($entry);
+            if (RustPackages::find($repo) !== null) {
+                $entry['runtime'] = RustJsonHost::prepare($entry);
+            }
             $state[$repo] = $entry;
             $this->saveState($state);
             RuntimeExecutors::forget();
@@ -239,7 +247,7 @@ class CandidateInstaller
             || AgentChatPackages::find($repo) !== null || FunLabPackages::find($repo) !== null || SignPackages::find($repo) !== null
             || TemplatePackages::find($repo) !== null || PixelPackages::find($repo) !== null || GraphPackages::find($repo) !== null || MapPackages::find($repo) !== null || ScreensPackages::find($repo) !== null || InertiaServerPackages::find($repo) !== null || HttpGuardPackages::find($repo) !== null
             || GitAdapterPackages::find($repo) !== null || DocumentPythonPackages::find($repo) !== null || LaneNpmPackages::find($repo) !== null || LaravelJobsPackages::find($repo) !== null || LaravelHostPackages::find($repo) !== null || ConnectorForwardPackages::find($repo) !== null
-            || TwinPackages::find($repo) !== null;
+            || TwinPackages::find($repo) !== null || RustPackages::find($repo) !== null;
     }
 
     /** Restore the recorded baseline; never guess that a fixture had none. */
@@ -259,6 +267,9 @@ class CandidateInstaller
         if (self::isFixturePackage($repo)) {
             $history = new FixtureCandidateHistory((new SidecarCandidates($this->base))->root($repo), $this->base());
             $previous = $history->previous($entry);
+            if (RustPackages::find($repo) !== null && $previous !== null) {
+                RustJsonHost::verifySnapshot($previous);
+            }
             if (DocumentPythonPackages::find($repo) !== null && $previous === null) {
                 $baseline = $entry['restore']['shared_python'] ?? null;
                 if (! is_array($baseline) || $baseline !== $history->sharedPythonSnapshot()) {
@@ -369,6 +380,9 @@ class CandidateInstaller
      */
     public function resolve(string $repo): array
     {
+        if (($rust = RustPackages::find($repo)) !== null) {
+            return ['ecosystem' => $rust['ecosystem'], 'name' => $rust['name'], 'repo' => $repo];
+        }
         if (($package = HashChainPackages::find($repo) ?? AgentFloPackages::find($repo)) !== null) {
             return ['ecosystem' => $package['ecosystem'], 'name' => $package['name'], 'repo' => $repo];
         }

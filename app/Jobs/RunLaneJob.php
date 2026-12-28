@@ -21,6 +21,7 @@ use App\Lab\ChatPython\ChatUsage;
 use App\Lab\Cli\CliRunner;
 use App\Lab\ConnectorForward\ConnectorForwardRunner;
 use App\Lab\Cowork\CoworkRunner;
+use App\Lab\Cowork\SocketCandidates;
 use App\Lab\Devtools\DevtoolsRunner;
 use App\Lab\Devtools\DevtoolsUsage;
 use App\Lab\Docs\Artifacts;
@@ -56,6 +57,7 @@ use App\Lab\Lanes\LaneCatalog;
 use App\Lab\Lanes\LaneRuntime;
 use App\Lab\Lanes\NodeRootOperations;
 use App\Lab\Lanes\RuntimeExecutors;
+use App\Lab\Lanes\RustJsonHost;
 use App\Lab\LanguageTwins\TwinRunner;
 use App\Lab\LaravelHost\AuditLogCandidate;
 use App\Lab\LaravelHost\CoursesCandidates;
@@ -865,6 +867,9 @@ final class RunLaneJob implements ShouldQueue
     private function used(array $stack, array $summary): array
     {
         try {
+            if (($stack['instrument'] ?? null) === CoworkRunner::KIND) {
+                SocketCandidates::verifyReceipt($summary, $stack);
+            }
             if (($stack['instrument'] ?? null) === FlowMcpRunner::KIND) {
                 return FlowMcpUsage::collect($summary);
             }
@@ -925,6 +930,17 @@ final class RunLaneJob implements ShouldQueue
             $run = DB::table('lab_runs')->find($lane->run_id);
             $used = ($stack['instrument'] ?? null) === HeuristicsRunner::KIND ? []
                 : UsedPackages::forLane((string) $run->lab, (string) $lane->runtime, (string) $lane->builder, (string) ($run->review_policy ?? 'model'), $stack);
+            if ($run->lab === 'flow' && $lane->runtime === 'rust') {
+                $selectedJson = RustJsonHost::selected();
+                if ($selectedJson === null && isset($summary['engine_identity']['json'])) {
+                    throw new RuntimeException('The Rust JSON selection was removed before its usage could be persisted.');
+                }
+                if ($selectedJson !== null) {
+                    RustJsonHost::existing($selectedJson);
+                    $json = RustJsonHost::verifyIdentity($selectedJson, (array) ($summary['engine_identity']['json'] ?? []));
+                    $used = [...array_values(array_filter($used, static fn (array $entry): bool => ($entry['repo'] ?? null) !== 'fancy-json-rs')), $json];
+                }
+            }
 
             // A project's lockfiles count only where the run measured the code
             // LOADING (`loaded`, from coverage); never the lockfile closure.

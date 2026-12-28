@@ -17,6 +17,7 @@ use App\Lab\ChatPython\ChatPackages;
 use App\Lab\Cli\CliPackages;
 use App\Lab\ConnectorForward\ConnectorForwardPackages;
 use App\Lab\Cowork\CoworkPackages;
+use App\Lab\Cowork\SocketCandidates;
 use App\Lab\Devtools\DevtoolsPackages;
 use App\Lab\FeaturesPython\FeaturesPackages;
 use App\Lab\FlowMcp\FlowMcpPackages;
@@ -31,6 +32,7 @@ use App\Lab\HttpGuard\HttpGuardPackages;
 use App\Lab\InertiaServer\InertiaServerPackages;
 use App\Lab\KitSite\KitProcessEnv;
 use App\Lab\Lanes\ProcessDocRuntime;
+use App\Lab\Lanes\RustPackages;
 use App\Lab\LanguageTwins\TwinPackages;
 use App\Lab\LaravelHost\LaravelHostPackages;
 use App\Lab\LaravelJobs\LaravelJobsPackages;
@@ -97,6 +99,7 @@ final class SidecarCandidates
         InertiaServerPackages::class => 'inertia_server', HttpGuardPackages::class => 'http_guard', GitAdapterPackages::class => 'git_adapter',
         LaravelJobsPackages::class => 'laravel_jobs', LaravelHostPackages::class => 'laravel_host', ConnectorForwardPackages::class => 'connector_forward',
         TwinPackages::class => 'language_twins',
+        RustPackages::class => 'rust_candidates',
     ];
 
     public function __construct(private readonly ?string $base = null) {}
@@ -107,13 +110,15 @@ final class SidecarCandidates
         $commit = strtolower($commit);
         $package = $this->package($repo);
         $this->privateBuild = CatalogHttpPackages::find($repo) !== null || AudioPackages::find($repo) !== null || TuiPackages::find($repo) !== null || FlowMcpPackages::find($repo) !== null || PwaPackages::find($repo) !== null || DevtoolsPackages::find($repo) !== null || CollectorPackages::find($repo) !== null || LaneNpmPackages::find($repo) !== null || GraphPackages::find($repo) !== null || MapPackages::find($repo) !== null || ScreensPackages::find($repo) !== null
-            || $repo === InertiaServerPackages::NODE_REPO || TwinPackages::find($repo) !== null || TerminalPackages::find($repo) !== null || $repo === 'fancy-expr';
+            || $repo === InertiaServerPackages::NODE_REPO || TwinPackages::find($repo) !== null || TerminalPackages::find($repo) !== null || $repo === 'fancy-expr'
+            || isset(SocketCandidates::PACKAGES[$repo]);
         $root = $this->root($repo).'/install-'.bin2hex(random_bytes(12));
         File::ensureDirectoryExists($root);
 
         $record = ['ecosystem' => $package['ecosystem'], 'name' => $package['name'], 'commit' => $commit, 'original' => '', 'source' => 'github', 'branch' => 'main'];
 
         $record += match (true) {
+            $package['ecosystem'] === 'crates' => $this->keepRustTree($repo, $commit, $package['name'], $root),
             $package['ecosystem'] === 'packagist' => $this->keepTree($repo, $commit, $package['name'], $root),
             // Packed only: the passkeys fixture project installs the tarball
             // itself (App\Lab\Passkeys\PasskeysFixture), so the lab's own
@@ -174,7 +179,23 @@ final class SidecarCandidates
         return FlowMcpPackages::find($repo) ?? CatalogPackages::find($repo) ?? FeaturesPackages::find($repo) ?? ChatPackages::find($repo) ?? CatalogHttpPackages::find($repo) ?? AudioPackages::find($repo) ?? TuiPackages::find($repo) ?? PwaPackages::find($repo) ?? DevtoolsPackages::find($repo) ?? CollectorPackages::find($repo) ?? HashChainPackages::find($repo) ?? HeuristicsPackages::find($repo) ?? TerminalPackages::find($repo) ?? AgentFloPackages::find($repo) ?? ScreensPackages::find($repo) ?? SidecarPackages::find($repo) ?? PasskeysPackages::find($repo) ?? CoworkPackages::find($repo) ?? CliPackages::find($repo)
             ?? AgentChatPackages::find($repo) ?? FunLabPackages::find($repo) ?? SignPackages::find($repo) ?? TemplatePackages::find($repo)
             ?? PixelPackages::find($repo) ?? GraphPackages::find($repo) ?? MapPackages::find($repo) ?? InertiaServerPackages::find($repo) ?? HttpGuardPackages::find($repo) ?? GitAdapterPackages::find($repo) ?? DocumentPythonPackages::find($repo) ?? LaravelJobsPackages::find($repo) ?? LaravelHostPackages::find($repo) ?? ConnectorForwardPackages::find($repo)
-            ?? TwinPackages::find($repo) ?? LaneNpmPackages::find($repo) ?? throw new RuntimeException("{$repo} is not a fixture package.");
+            ?? TwinPackages::find($repo) ?? LaneNpmPackages::find($repo) ?? RustPackages::find($repo) ?? throw new RuntimeException("{$repo} is not a fixture package.");
+    }
+
+    private function keepRustTree(string $repo, string $commit, string $name, string $root): array
+    {
+        $tree = $root.'/rust/'.$repo.'-'.substr($commit, 0, 12);
+        $this->clone($repo, $commit, $tree, linksAsFiles: true);
+        $manifest = (string) @file_get_contents($tree.'/Cargo.toml');
+        preg_match('/^\[package\]\s*$(.*?)(?=^\[|\z)/ms', $manifest, $package);
+        preg_match('/^name\s*=\s*"([^"]+)"\s*$/m', $package[1] ?? '', $actual);
+        preg_match('/^version\s*=\s*"([0-9]+\.[0-9]+\.[0-9]+(?:[-+][^"]+)?)"\s*$/m', $package[1] ?? '', $version);
+        if (($actual[1] ?? null) !== $name || ! isset($version[1])) {
+            throw new RuntimeException('The Rust candidate manifest does not identify the requested package and version.');
+        }
+        self::wipe($tree.'/.git');
+
+        return ['kind' => 'rust-source', 'path' => $tree, 'version' => $version[1]];
     }
 
     /** @return array{kind:string, tarball:string, integrity:string, version:string} */

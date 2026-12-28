@@ -60,7 +60,7 @@ class CoworkRunner
 
     /** Every file a lane writes into its run directory (screenshots aside). */
     public const FILES = ['cowork-job.json', 'cowork-result.json', 'cowork-events.log', 'driver.log', 'classes.log', 'doctor.log', 'host.sqlite', 'storage/logs/laravel.log', 'sockets.log', 'node-coverage.json', 'node-coverage.log',
-        ...self::PYTHON_REPORTS];
+        'sockets-execution.json', 'sockets-window.json', ...self::PYTHON_REPORTS];
 
     /**
      * Genie's WebSockets connection, as Genie hands it to every process.
@@ -246,6 +246,7 @@ class CoworkRunner
             'loaded_python' => $executed,
             'coverage' => ['php' => $php['loaded'], 'php_booted_only' => $php['booted_only'] ?? [], 'browser' => $driver['coverage'] ?? null, 'node' => $npm, 'python' => $executed, 'used' => $used],
             'used_packages' => $used,
+            'socket_receipt' => $sockets->receipt(),
             'browser_version' => $driver['browser'] ?? null,
             'steps' => $steps,
             'failures' => $failures,

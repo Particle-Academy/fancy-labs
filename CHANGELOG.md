@@ -4,6 +4,15 @@
 
 ### Added
 
+- Retained candidates for `fancy-sockets`, `fancy-ws` and `fancy-json-rs`
+  run in isolated consumer hosts. Socket credit requires functions executed
+  during the request window; Rust JSON credit requires parsing and writing
+  through the selected crate in the pinned Flow driver. Changed artifacts,
+  dependency substitutions and stale drivers refuse before credit. Existing
+  test definitions, the configured socket default and paid-run gates stay
+  unchanged. Consumers can install the desired commit with
+  `lab:install-candidate` and restore its exact retained predecessor.
+
 - A zero-paid saved-screen template reference runs the selected PHP and Node
   implementations, compares their trees and renders text, markdown and a
   labeled chart gap with the real kit. Unsafe tokens refuse before rendering;

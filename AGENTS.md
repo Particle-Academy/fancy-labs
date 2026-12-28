@@ -70,3 +70,9 @@ https://ui.particle.academy/packages.
 ## Maintainer changes
 
 Read [CONTRIBUTING.md](CONTRIBUTING.md) before changing the application.
+
+For socket-server, WebSocket and Rust JSON candidates, use
+`lab:install-candidate <repo> <sha>` and the existing reference lanes. Selected
+artifacts run in isolated hosts; imports alone earn no credit. See
+[candidate restoration](docs/candidate-restore.md) for compatible socket peers,
+Rust driver invalidation, configuration and exact predecessor restoration.

@@ -44,6 +44,7 @@ final class ProcessFlowRuntime implements FlowRuntime
         private readonly string $runtime,
         private readonly array $command,
         private readonly ?string $npmBase = null,
+        private readonly ?array $rustSelection = null,
     ) {}
 
     public static function node(): self
@@ -64,12 +65,18 @@ final class ProcessFlowRuntime implements FlowRuntime
 
     public static function rust(): self
     {
-        return new self('rust', [self::rustBinary()]);
+        $selected = RustJsonHost::selected();
+
+        return new self('rust', [self::rustBinary()], null, $selected);
     }
 
     /** Where `cargo build --release` leaves the Rust lane runner. */
     public static function rustBinary(): string
     {
+        $selected = RustJsonHost::selected();
+        if ($selected !== null) {
+            return RustJsonHost::existing($selected)['binary'];
+        }
         $dir = (string) config('lab.lanes.rust_target');
         $name = PHP_OS_FAMILY === 'Windows' ? 'flabs-flow-lane.exe' : 'flabs-flow-lane';
 
@@ -89,7 +96,8 @@ final class ProcessFlowRuntime implements FlowRuntime
         if ($this->runtime === 'node') {
             return ($this->nodeBinding ??= new LaneNpmRuntime('fancy-flow'))->package(base_path('lanes/node/flow-runner.mjs'), ['version'], 'The node flow lane could not report its engine');
         }
-        $package = LaneProcess::json("The {$this->runtime} flow lane could not report its engine", [...$this->command, 'version']);
+        $package = LaneProcess::json("The {$this->runtime} flow lane could not report its engine", [...$this->command, 'version'],
+            $this->rustSelection === null ? null : KitProcessEnv::make(':memory:'));
 
         return ['name' => (string) ($package['name'] ?? ''), 'version' => isset($package['version']) ? (string) $package['version'] : null,
             'reference' => ProcessDocRuntime::commitOf($package)];
@@ -132,6 +140,10 @@ final class ProcessFlowRuntime implements FlowRuntime
                 if (! is_array($identity) || ($identity[$field] ?? null) !== $expected) {
                     throw new RuntimeException("Rust run identity does not match Cargo.lock ({$field}). Rebuild the Rust lane from its locked source.");
                 }
+            }
+            if ($this->rustSelection !== null) {
+                RustJsonHost::existing($this->rustSelection);
+                RustJsonHost::verifyIdentity($this->rustSelection, (array) ($identity['json'] ?? []));
             }
         }
 
@@ -197,6 +209,7 @@ final class ProcessFlowRuntime implements FlowRuntime
                 : $binding->call(base_path('lanes/node/flow-runner.mjs'), $args, 'The node flow lane could not '.$what);
         }
 
-        return LaneProcess::json("The {$this->runtime} flow lane could not {$what}", [...$this->command, ...$args]);
+        return LaneProcess::json("The {$this->runtime} flow lane could not {$what}", [...$this->command, ...$args],
+            $this->rustSelection === null ? null : KitProcessEnv::make(':memory:'));
     }
 }

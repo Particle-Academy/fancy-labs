@@ -149,6 +149,13 @@ return [
         'stale_run_hours' => (float) env('FLABS_STALE_RUN_HOURS', 3),
     ],
 
+    'rust_candidates' => [
+        'root' => env('FLABS_RUST_CANDIDATES_ROOT', storage_path('app/rust-candidates')),
+        'build_timeout_seconds' => (int) env('FLABS_RUST_CANDIDATE_BUILD_TIMEOUT_SECONDS', 1800),
+        'cargo_home' => env('FLABS_RUST_CANDIDATE_CARGO_HOME', storage_path('app/rust-candidates/cargo-cache')),
+        'build_jobs' => (int) env('FLABS_RUST_CANDIDATE_BUILD_JOBS', 1),
+    ],
+
     'lanes' => [
         'node' => env('FLABS_NODE', 'node'),
         'python' => env('FLABS_PYTHON', 'python'),
@@ -372,6 +379,8 @@ return [
             'server' => env('FLABS_COWORK_SOCKETS', 'fancy-sockets'),
             'commit' => env('FLABS_COWORK_SOCKETS_COMMIT', 'f7b1dc18d6ef230cc961b1b17f739dc24ede7acf'),
             'git' => env('FLABS_GIT', 'git'),
+            'build_timeout_seconds' => (int) env('FLABS_SOCKET_CANDIDATE_BUILD_TIMEOUT_SECONDS', 900),
+            'measurement_timeout_ms' => (int) env('FLABS_SOCKET_MEASUREMENT_TIMEOUT_MS', 5000),
         ],
     ],
 

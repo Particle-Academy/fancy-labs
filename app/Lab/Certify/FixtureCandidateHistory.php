@@ -87,6 +87,7 @@ final class FixtureCandidateHistory
         $key = match (true) {
             $isolated => 'path',
             ($entry['ecosystem'] ?? null) === 'packagist' && ($entry['kind'] ?? null) === 'host-path' => 'path',
+            ($entry['ecosystem'] ?? null) === 'crates' && ($entry['kind'] ?? null) === 'rust-source' => 'path',
             ($entry['ecosystem'] ?? null) === 'npm' && ($entry['kind'] ?? null) === 'fixture-tarball' => 'tarball',
             default => throw new RuntimeException('Cannot verify an exact restore of this fixture candidate type. Nothing was changed.'),
         };

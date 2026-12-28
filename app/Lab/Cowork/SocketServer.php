@@ -8,8 +8,10 @@ use App\Lab\Certify\CertificateGit;
 use App\Lab\Certify\SourceGit;
 use App\Lab\Certify\UsedPackages;
 use App\Lab\Gc\LabGc;
+use App\Lab\KitSite\KitProcessEnv;
 use Illuminate\Support\Facades\File;
 use RuntimeException;
+use Symfony\Component\Process\InputStream;
 use Symfony\Component\Process\Process;
 
 /**
@@ -38,10 +40,17 @@ class SocketServer
 
     private ?Process $process = null;
 
+    private ?InputStream $control = null;
+
+    private ?array $measurement = null;
+
+    private ?string $measurementError = null;
+
     public function __construct(
         private readonly string $mode,
         private readonly string $commit,
         private readonly string $root,
+        private readonly array $candidates = [],
     ) {
         if (! in_array($mode, [self::GENIE, self::FANCY_SOCKETS], true)) {
             throw new RuntimeException("lab.cowork.sockets.server must be `genie` or `fancy-sockets`, not `{$mode}`.");
@@ -53,10 +62,14 @@ class SocketServer
 
     public static function fromConfig(): self
     {
+        $mode = (string) config('lab.cowork.sockets.server', self::FANCY_SOCKETS);
+        $candidates = $mode === self::FANCY_SOCKETS ? SocketCandidates::selected() : [];
+
         return new self(
-            (string) config('lab.cowork.sockets.server', self::FANCY_SOCKETS),
-            strtolower((string) config('lab.cowork.sockets.commit', '')),
+            $mode,
+            $candidates[self::REPO]['commit'] ?? strtolower((string) config('lab.cowork.sockets.commit', '')),
             rtrim((string) config('lab.cowork.root'), '/\\').'/sockets',
+            $candidates,
         );
     }
 
@@ -78,7 +91,15 @@ class SocketServer
 
     public function dir(): string
     {
-        return $this->root.'/'.$this->commit;
+        if ($this->candidates === []) {
+            return $this->root.'/'.$this->commit;
+        }
+        $identity = ['candidates' => SocketCandidates::fingerprint($this->candidates),
+            'entry' => hash_file('sha256', base_path('lanes/cowork/socket-entry.mjs')),
+            'coverage' => hash_file('sha256', base_path('lanes/node/flow-coverage.mjs')),
+            'host' => hash_file('sha256', base_path('app/Lab/Cowork/SocketCandidateHost.php'))];
+
+        return $this->root.'/'.$this->commit.'-'.substr(hash('sha256', json_encode($identity, JSON_THROW_ON_ERROR)), 0, 16);
     }
 
     /**
@@ -89,6 +110,11 @@ class SocketServer
      */
     public function ensure(?callable $say = null): string
     {
+        if ($this->candidates !== []) {
+            $this->candidateHost()->ensure();
+
+            return $this->dir();
+        }
         $dir = $this->dir();
         if (is_file($dir.'/.built.json') && is_file($dir.'/dist/cli.js')) {
             $this->assertAtCommit($dir);
@@ -141,7 +167,16 @@ class SocketServer
         $config = $runDir.'/.sockets-apps.json';
         File::put($config, (string) json_encode(['apps' => [['id' => $id, 'key' => $key, 'secret' => $secret, 'clientEvents' => true]]]));
 
-        $this->process = new Process([(string) config('lab.lanes.node'), $dir.'/dist/cli.js', '--config', $config, '--port', '0', '--host', '127.0.0.1'], $dir, null, null, null);
+        $args = ['--config', $config, '--port', '0', '--host', '127.0.0.1'];
+        $command = [(string) config('lab.lanes.node'), $dir.'/dist/cli.js', ...$args];
+        $this->measurement = null;
+        $this->measurementError = null;
+        if ($this->candidates !== []) {
+            $this->control = new InputStream;
+            $command = [(string) config('lab.lanes.node'), base_path('lanes/cowork/socket-entry.mjs'), $dir, $this->candidateHost()->cli(),
+                $runDir.'/sockets-execution.json', $runDir.'/sockets-window.json', ...$args];
+        }
+        $this->process = new Process($command, $dir, $this->candidates === [] ? null : KitProcessEnv::make(':memory:'), $this->control, null);
         $this->process->start();
         $ready = null;
         $buffer = '';
@@ -164,6 +199,13 @@ class SocketServer
             $this->stop($runDir);
             throw new RuntimeException('fancy-sockets did not start: '.$tail);
         }
+        if ($this->control !== null) {
+            $this->control->write("begin\n");
+            $marker = $this->waitForMeasurement($runDir.'/sockets-window.json');
+            if (($marker['ready'] ?? null) !== true || ($marker['phase'] ?? null) !== 'requests') {
+                throw new RuntimeException('The socket request measurement window never opened.');
+            }
+        }
 
         return [
             'REVERB_APP_ID' => $id,
@@ -181,6 +223,17 @@ class SocketServer
         if ($this->process === null) {
             return;
         }
+        if ($this->control !== null) {
+            try {
+                $this->control->write("finish\n");
+                $this->measurement = $this->waitForMeasurement($runDir.'/sockets-execution.json');
+            } catch (\Throwable $error) {
+                $this->measurementError = $error->getMessage();
+            } finally {
+                $this->control->close();
+                $this->control = null;
+            }
+        }
         $this->process->stop(5);
         File::put($runDir.'/sockets.log', $this->process->getErrorOutput());
         $this->process = null;
@@ -193,6 +246,14 @@ class SocketServer
      */
     public function used(): array
     {
+        if ($this->candidates !== []) {
+            foreach ($this->measuredUsage() as $entry) {
+                if ($entry['repo'] === self::REPO) {
+                    return $entry;
+                }
+            }
+            throw new RuntimeException('The selected socket host did not execute its server package.');
+        }
         $dir = $this->dir();
         $this->assertAtCommit($dir);
         $package = json_decode((string) @file_get_contents($dir.'/package.json'), true);
@@ -216,6 +277,9 @@ class SocketServer
      */
     public function dependencies(): array
     {
+        if ($this->candidates !== []) {
+            return array_values(array_filter($this->measuredUsage(), static fn (array $entry): bool => $entry['repo'] !== self::REPO));
+        }
         $dir = $this->dir();
         $this->assertAtCommit($dir);
         $package = json_decode((string) @file_get_contents($dir.'/package.json'), true);
@@ -251,6 +315,39 @@ class SocketServer
         if (trim($head->getOutput()) !== $this->commit || trim($dirty->getOutput()) !== '') {
             throw new RuntimeException("The fancy-sockets tree at {$dir} is not a clean checkout of {$this->commit}. The run would measure code the record does not describe.");
         }
+    }
+
+    public function receipt(): ?array
+    {
+        return $this->candidates === [] ? null : ['selection' => SocketCandidates::fingerprint($this->candidates),
+            'host' => $this->dir(), 'server_commit' => $this->commit, 'measurement' => $this->measurement];
+    }
+
+    private function measuredUsage(): array
+    {
+        if ($this->measurementError !== null || $this->measurement === null) {
+            throw new RuntimeException('The selected socket run has no completed execution proof: '.($this->measurementError ?? 'no measurement'));
+        }
+        $this->candidateHost()->verified();
+
+        return SocketCandidates::usage($this->dir(), $this->candidates, $this->measurement);
+    }
+
+    private function candidateHost(): SocketCandidateHost
+    {
+        return new SocketCandidateHost($this->dir(), $this->commit, $this->candidates);
+    }
+
+    private function waitForMeasurement(string $file): array
+    {
+        $deadline = microtime(true) + max(1, (int) config('lab.cowork.sockets.measurement_timeout_ms', 5000)) / 1000;
+        while (microtime(true) < $deadline && $this->process?->isRunning()) {
+            if (is_file($file)) {
+                return json_decode((string) file_get_contents($file), true, flags: JSON_THROW_ON_ERROR);
+            }
+            usleep(20_000);
+        }
+        throw new RuntimeException('The socket execution measurement did not finish; no candidate credit is available.');
     }
 
     /** @param  list<string>  $command */

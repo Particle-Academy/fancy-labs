@@ -580,6 +580,29 @@ fn main() {
         other => Err(format!("unknown operation: {other:?}")),
     };
 
+    let answer = answer.and_then(|mut value| {
+        if args.first().map(String::as_str) == Some("run") && !env!("FLABS_JSON_COMMIT").is_empty() {
+            // The request parser already ran. Exercise the selected writer and
+            // parse its output before recording the driver's direct API calls.
+            let encoded = fancy_json::to_string(&value);
+            fancy_json::parse(&encoded).map_err(|error| format!("The selected JSON writer did not produce JSON: {error:?}"))?;
+            let identity = value.as_object_mut()
+                .and_then(|object| object.get_mut("engine_identity"))
+                .and_then(Value::as_object_mut)
+                .ok_or_else(|| "The Rust execution has no engine identity".to_string())?;
+            identity.insert("json", obj(vec![
+                ("schema", Value::from("rust-json-execution.v1")),
+                ("name", Value::from("fancy-json")),
+                ("version", Value::from(env!("FLABS_JSON_VERSION"))),
+                ("commit", Value::from(env!("FLABS_JSON_COMMIT"))),
+                ("source_sha256", Value::from(env!("FLABS_JSON_SOURCE_SHA256"))),
+                ("host_key", Value::from(env!("FLABS_JSON_HOST_KEY"))),
+                ("calls", obj(vec![("parse", Value::from(2u64)), ("serialize", Value::from(1u64))])),
+            ]));
+        }
+        Ok(value)
+    });
+
     match answer {
         Ok(value) => print!("{}", fancy_json::to_string(&value)),
         Err(message) => {
