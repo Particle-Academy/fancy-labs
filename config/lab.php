@@ -446,8 +446,7 @@ return [
         'builder_timeout' => (int) env('FLABS_TEMPLATE_BUILDER_TIMEOUT', 600),
     ],
 
-    // Retained Node MCP artifacts and finite stdio bounds. Run receipts use
-    // kit_site.root so the existing artifact pages serve them.
+    // Retained trading artifacts and finite plain Node consumer bounds.
     'trading_core' => [
         'root' => env('FLABS_TRADING_CORE_ROOT', storage_path('app/trading-core')),
         'install_timeout' => (int) env('FLABS_TRADING_CORE_INSTALL_TIMEOUT', 180),
@@ -458,6 +457,8 @@ return [
         'max_functions' => (int) env('FLABS_TRADING_CORE_FUNCTIONS', 1024),
     ],
 
+    // Retained Node MCP artifacts and finite stdio bounds. Run receipts use
+    // kit_site.root so the existing artifact pages serve them.
     'flow_mcp' => [
         'root' => env('FLABS_FLOW_MCP_ROOT', storage_path('app/flow-mcp-node')),
         'timeout' => (int) env('FLABS_FLOW_MCP_TIMEOUT', 180),
