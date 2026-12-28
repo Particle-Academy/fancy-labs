@@ -78,7 +78,8 @@ class BuilderFixture
 
         return substr(hash('sha256', (string) json_encode(['format' => self::FORMAT, 'releases' => self::RELEASES,
             'candidate' => $c === null ? null : ['commit' => $c['commit'], 'integrity' => $c['integrity']],
-            'react_fancy_candidate' => ReactFancyCandidate::fingerprint(ReactFancyCandidate::selected()), 'sources' => $sources])), 0, 12);
+            'react_fancy_candidate' => ReactFancyCandidate::fingerprint(ReactFancyCandidate::selected()),
+            'expression_candidate' => ExpressionCandidate::fingerprint(ExpressionCandidate::selected()), 'sources' => $sources])), 0, 12);
     }
 
     public function dir(): string
@@ -103,6 +104,10 @@ class BuilderFixture
             $info = is_file($dir.'/.fixture.json') ? json_decode((string) file_get_contents($dir.'/.fixture.json'), true) : null;
             if (is_array($info)) {
                 ReactFancyCandidate::verifySelection($dir, $info['react_fancy_candidate'] ?? null);
+                ExpressionCandidate::verifySelection($info['expression_candidate'] ?? null);
+                if (($info['expression_candidate'] ?? null) !== null) {
+                    ExpressionCandidate::verifyNpm($dir, $info['expression_candidate']);
+                }
 
                 return $info + ['dir' => $dir, 'built_now' => false];
             }
@@ -119,6 +124,7 @@ class BuilderFixture
     {
         $candidate = (array) $this->candidate();
         $peer = ReactFancyCandidate::selected();
+        $expression = ExpressionCandidate::selected();
         $releases = self::RELEASES;
         if ($peer !== null) {
             unset($releases[ReactFancyCandidate::NAME]);
@@ -126,6 +132,9 @@ class BuilderFixture
         $dependencies = [$candidate['name'] => 'file:'.str_replace('\\', '/', $candidate['tarball'])] + $releases;
         if ($peer !== null) {
             $dependencies[ReactFancyCandidate::NAME] = 'file:'.str_replace('\\', '/', $peer['tarball']);
+        }
+        if ($expression !== null) {
+            $dependencies[ExpressionCandidate::NPM] = 'file:'.str_replace('\\', '/', $expression['npm']['tarball']);
         }
         File::deleteDirectory($dir);
         File::ensureDirectoryExists($dir.'/app');
@@ -155,6 +164,9 @@ class BuilderFixture
         if ($peer !== null) {
             ReactFancyCandidate::verifyInstalled($dir, $peer);
         }
+        if ($expression !== null) {
+            ExpressionCandidate::verifyNpm($dir, $expression);
+        }
 
         // Read back: node_modules must hold exactly the tarball packed from the
         // commit, and exactly the releases named, nothing resolved around them.
@@ -177,7 +189,8 @@ class BuilderFixture
         }
         ReactFancyCandidate::verifySelection($dir, $peer);
 
-        $info = ['key' => basename($dir), 'candidate' => $candidate, 'releases' => $releases, 'react_fancy_candidate' => $peer, 'built_at' => now()->toIso8601String(), 'timings_s' => $timings];
+        $info = ['key' => basename($dir), 'candidate' => $candidate, 'releases' => $releases, 'react_fancy_candidate' => $peer,
+            'expression_candidate' => $expression, 'built_at' => now()->toIso8601String(), 'timings_s' => $timings];
         File::put($dir.'/.fixture.json', json_encode($info, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES)."\n");
         foreach (glob($this->root().'/fixture/*', GLOB_ONLYDIR) ?: [] as $old) {
             if ($old !== $dir) {

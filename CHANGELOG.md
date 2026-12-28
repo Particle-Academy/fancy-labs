@@ -55,6 +55,14 @@
 
 ### Fixed
 
+- Template consumers honor selected expression candidates in Composer and npm.
+  The courses host also honors the selected template, alongside fine-print.
+  Exact retained bytes and measured usage are checked again before credit is
+  recorded; a released, missing or changed copy cannot certify the selection.
+  Without a selection, normal package resolution is unchanged. Install
+  `fancy-expr` with `lab:install-candidate fancy-expr <sha>`; it retains both
+  runtime artifacts without changing the lab's shared dependencies.
+
 - The site inspector waits for visible, accessible empty-submit validation
   before entering valid data, instead of assuming the response finishes in
   1.5 seconds. Missing errors and stored empty submissions still fail.

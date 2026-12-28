@@ -107,7 +107,7 @@ final class SidecarCandidates
         $commit = strtolower($commit);
         $package = $this->package($repo);
         $this->privateBuild = CatalogHttpPackages::find($repo) !== null || AudioPackages::find($repo) !== null || TuiPackages::find($repo) !== null || FlowMcpPackages::find($repo) !== null || PwaPackages::find($repo) !== null || DevtoolsPackages::find($repo) !== null || CollectorPackages::find($repo) !== null || LaneNpmPackages::find($repo) !== null || GraphPackages::find($repo) !== null || MapPackages::find($repo) !== null || ScreensPackages::find($repo) !== null
-            || $repo === InertiaServerPackages::NODE_REPO || TwinPackages::find($repo) !== null || TerminalPackages::find($repo) !== null;
+            || $repo === InertiaServerPackages::NODE_REPO || TwinPackages::find($repo) !== null || TerminalPackages::find($repo) !== null || $repo === 'fancy-expr';
         $root = $this->root($repo).'/install-'.bin2hex(random_bytes(12));
         File::ensureDirectoryExists($root);
 

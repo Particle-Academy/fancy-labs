@@ -58,6 +58,7 @@ use App\Lab\Lanes\NodeRootOperations;
 use App\Lab\Lanes\RuntimeExecutors;
 use App\Lab\LanguageTwins\TwinRunner;
 use App\Lab\LaravelHost\AuditLogCandidate;
+use App\Lab\LaravelHost\CoursesCandidates;
 use App\Lab\LaravelHost\CoursesFinePrintCandidate;
 use App\Lab\LaravelHost\LaravelHostRunner;
 use App\Lab\LaravelJobs\LaravelJobsRunner;
@@ -73,6 +74,8 @@ use App\Lab\ScreensTemplate\ScreensTemplateRunner;
 use App\Lab\Sidecar\SidecarRunner;
 use App\Lab\Sign\SignRunner;
 use App\Lab\Sites\SiteLabRunner;
+use App\Lab\Template\ExpressionCandidate;
+use App\Lab\Template\TemplateBuilderRunner;
 use App\Lab\Template\TemplateRunner;
 use App\Lab\Terminal\TerminalRunner;
 use App\Lab\Terminal\TerminalUsage;
@@ -928,8 +931,14 @@ final class RunLaneJob implements ShouldQueue
             $project = $summary['project_dir'] ?? null;
             if (is_string($project) && is_dir($project)) {
                 $projectUsed = UsedPackages::fromProject($project, is_array($summary['loaded'] ?? null) ? $summary['loaded'] : null);
+                if (($stack['instrument'] ?? null) === 'template') {
+                    ExpressionCandidate::verifyReceipt($summary, $projectUsed, ($stack['reference'] ?? null) === TemplateBuilderRunner::REFERENCE);
+                }
                 if (($stack['instrument'] ?? null) === LaravelHostRunner::KIND) {
                     CoursesFinePrintCandidate::verifyReceipt($summary, $projectUsed);
+                    if (($summary['package'] ?? null) === 'laravel-courses') {
+                        CoursesCandidates::verifyReceipt($summary, $projectUsed);
+                    }
                     AuditLogCandidate::verifyReceipt($summary, $projectUsed);
                 }
                 if (($stack['instrument'] ?? null) === 'advisor') {

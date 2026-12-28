@@ -65,6 +65,9 @@ class TemplateHost
                 $out[$repo] = $c;
             }
         }
+        if (($expression = ExpressionCandidate::selected()) !== null) {
+            $out[ExpressionCandidate::REPO] = $expression;
+        }
 
         return $out;
     }

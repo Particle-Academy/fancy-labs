@@ -71,6 +71,7 @@ class TemplateBuilderRunner
         }
 
         try {
+            $expression = ExpressionCandidate::selected();
             $log?->append('template-builder.fixture', ['message' => 'Preparing the browser fixture']);
             $fixture = ($this->fixture ?? new BuilderFixture)->ensure(fn (string $m) => $log?->append('template-builder.fixture', ['message' => $m]));
             $log?->append('template.host', ['message' => 'Preparing the Composer host']);
@@ -110,7 +111,10 @@ class TemplateBuilderRunner
         $php = LoadedClasses::packages($hostDir, $runDir.'/classes.log');
         $browser = array_values(array_map('strval', (array) ($driver['coverage']['packages'] ?? [])));
         try {
-            $used = [...UsedPackages::projectUsage($hostDir, $php['loaded'])['used'], ...$this->npmUsed($fixtureDir, $browser, $fixture['react_fancy_candidate'] ?? null)];
+            $used = [...UsedPackages::projectUsage($hostDir, $php['loaded'])['used'], ...$this->npmUsed($fixtureDir, $browser, $fixture['react_fancy_candidate'] ?? null, $fixture['expression_candidate'] ?? null)];
+            if ($expression !== null) {
+                ExpressionCandidate::verifyPhp($hostDir, array_values(array_filter($used, static fn (array $entry): bool => $entry['ecosystem'] === 'packagist')), $expression);
+            }
         } catch (RuntimeException $e) {
             $used = [];
             $failures[] = ['check' => 'lockfile', 'step' => null, 'detail' => 'fails closed: '.$e->getMessage()];
@@ -129,6 +133,8 @@ class TemplateBuilderRunner
 
         $detail += [
             'run_dir' => $runDir,
+            'selected_expr' => ExpressionCandidate::fingerprint($expression),
+            'expression_fixture' => $fixtureDir,
             'loaded' => $php['loaded'],
             'coverage' => ['php' => $php['loaded'], 'php_booted_only' => $php['booted_only'], 'browser' => $driver['coverage'] ?? null, 'used' => $used],
             'used_packages' => $used,
@@ -148,7 +154,7 @@ class TemplateBuilderRunner
      * @param  list<string>  $names
      * @return list<array{repo:string, name:string, ecosystem:string, version:?string, reference:?string}>
      */
-    private function npmUsed(string $fixtureDir, array $names, ?array $peer = null): array
+    private function npmUsed(string $fixtureDir, array $names, ?array $peer = null, ?array $expression = null): array
     {
         $lock = json_decode((string) @file_get_contents($fixtureDir.'/package-lock.json'), true)['packages'] ?? [];
         $inFixture = [];
@@ -157,6 +163,10 @@ class TemplateBuilderRunner
             isset($lock['node_modules/'.$name]) ? $inFixture[] = $name : $inLab[] = $name;
         }
         $candidates = app(CandidateInstaller::class)->state();
+        if ($expression !== null) {
+            ExpressionCandidate::verifyNpm($fixtureDir, $expression);
+            $candidates[ExpressionCandidate::REPO] = ExpressionCandidate::npmRecord($expression);
+        }
 
         return [
             ...ReactFancyCandidate::usage($fixtureDir, $inFixture, $candidates, $peer),

@@ -88,6 +88,7 @@ class LaravelHostRunner
 
         try {
             $writer = $repo === 'laravel-courses' ? CoursesFinePrintCandidate::selected() : null;
+            $coursesCandidates = $repo === 'laravel-courses' ? CoursesCandidates::selected() : [];
             $auditCandidate = $repo === 'fancy-audit-log' ? AuditLogCandidate::selected() : null;
             $log?->append('laravel-host.host', ['message' => "Preparing the {$repo} host"]);
             $host = ($this->host ?? SidecarHost::forLaravelHost($repo))->ensure(fn (string $m) => $log?->append('laravel-host.host', ['message' => $m]));
@@ -141,6 +142,14 @@ class LaravelHostRunner
                 $failures[] = ['check' => 'candidate-identity', 'step' => null, 'unknown' => false, 'detail' => $e->getMessage()];
             }
         }
+        if ($coursesCandidates !== []) {
+            try {
+                CoursesCandidates::verify($hostDir, $used, $coursesCandidates);
+            } catch (RuntimeException $error) {
+                $used = array_values(array_filter($used, static fn (array $entry): bool => ! isset($coursesCandidates[$entry['repo']])));
+                $failures[] = ['check' => 'candidate-identity', 'step' => null, 'unknown' => false, 'detail' => $error->getMessage()];
+            }
+        }
 
         $timing['total_s'] = round(microtime(true) - $t0, 1);
         $passed = count(array_filter($steps, static fn (array $s): bool => $s['pass']));
@@ -158,6 +167,7 @@ class LaravelHostRunner
             // (`loaded`, against `project_dir`). No npm is loaded by these lanes.
             'loaded' => $php['loaded'],
             'used_packages' => $used,
+            ...($repo === 'laravel-courses' ? ['selected_courses_candidates' => CoursesCandidates::fingerprint($coursesCandidates)] : []),
             ...($writer !== null ? ['selected_fine_print' => ['commit' => $writer['commit'], 'tree_sha256' => $writer['tree_sha256']]] : []),
             ...($auditCandidate !== null ? ['selected_candidate' => ['repo' => 'fancy-audit-log', 'commit' => $auditCandidate['commit'],
                 'tree_sha256' => $auditCandidate['tree_sha256'], 'files' => count($auditCandidate['files'])]] : []),

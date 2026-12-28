@@ -6,16 +6,19 @@ namespace Tests\Feature;
 
 use App\Jobs\RunLaneJob;
 use App\Lab\Certify\FixtureCandidateHistory;
+use App\Lab\Certify\LabCertification;
 use App\Lab\Lanes\LabRuns;
 use App\Lab\LaravelHost\LaravelHostRunner;
 use App\Lab\Sidecar\SidecarHost;
 use App\Lab\Tests\LabTest;
 use App\Lab\Tests\LabTests;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\DataProvider;
 use RuntimeException;
+use Tests\Support\NpmPackFixture;
 use Tests\TestCase;
 
 final class CoursesFinePrintCandidateTest extends TestCase
@@ -98,30 +101,50 @@ final class CoursesFinePrintCandidateTest extends TestCase
 
     public static function provenance(): array
     {
-        return ['selected commit' => ['selected', 'pass'], 'released commit' => ['released', 'fail'],
-            'not loaded' => ['missing', 'fail'], 'changed installed code' => ['tampered', 'fail']];
+        $cases = [];
+        foreach (['fine-print', 'fancy-template', 'fancy-expr'] as $repo) {
+            foreach (['selected' => 'pass', 'released' => 'fail', 'missing' => 'fail', 'tampered' => 'fail'] as $mode => $outcome) {
+                $cases[$repo.' '.$mode] = [$mode, $outcome, $repo];
+            }
+        }
+
+        return $cases;
     }
 
     #[DataProvider('provenance')]
-    public function test_the_runner_fails_when_the_selected_writer_did_not_run(string $mode, string $outcome): void
+    public function test_the_runner_fails_when_the_selected_writer_did_not_run(string $mode, string $outcome, string $repo): void
     {
         Queue::fake();
-        $this->state($this->writer);
+        if ($repo !== 'fine-print') {
+            config(['lab.template.root' => $this->root.'/template']);
+            $this->writer['name'] = 'particle-academy/'.$repo;
+            $this->writer['path'] = $this->root.'/template/candidates/'.$repo;
+            File::ensureDirectoryExists($this->writer['path'].'/src');
+            File::put($this->writer['path'].'/composer.json', json_encode(['name' => $this->writer['name']]));
+            File::put($this->writer['path'].'/src/Writer.php', '<?php namespace ProofFinePrint; final class Writer {}');
+            if ($repo === 'fancy-expr') {
+                $pack = NpmPackFixture::make($this->root.'/template/candidates/expr.tgz', '@particle-academy/fancy-expr', $this->writer['version']);
+                $this->writer['npm'] = ['kind' => 'fixture-tarball', 'name' => '@particle-academy/fancy-expr', 'version' => $this->writer['version'],
+                    'tarball' => $this->root.'/template/candidates/expr.tgz', 'integrity' => $pack['integrity']];
+            }
+            $this->writer['artifact'] = (new FixtureCandidateHistory($this->root.'/template/candidates'))->snapshot($this->writer);
+        }
+        $this->state($this->writer, $repo);
         $hostDir = $this->root.'/host';
         File::ensureDirectoryExists($hostDir.'/vendor/composer');
-        File::copyDirectory($this->writer['path'], $hostDir.'/vendor/particle-academy/fine-print');
+        File::copyDirectory($this->writer['path'], $hostDir.'/vendor/'.$this->writer['name']);
         if ($mode === 'tampered') {
-            File::append($hostDir.'/vendor/particle-academy/fine-print/src/Writer.php', ' // wrong code');
+            File::append($hostDir.'/vendor/'.$this->writer['name'].'/src/Writer.php', ' // wrong code');
         }
         $packages = [['name' => 'particle-academy/laravel-courses', 'version' => '0.4.0',
             'source' => ['url' => 'https://github.com/Particle-Academy/laravel-courses', 'reference' => str_repeat('c', 40)],
             'autoload' => ['psr-4' => ['ProofCourses\\' => 'src/']]],
-            ['name' => 'particle-academy/fine-print', 'version' => '0.9.0',
+            ['name' => $this->writer['name'], 'version' => '0.9.0',
                 'dist' => ['type' => 'path', 'url' => $this->writer['path'], 'reference' => 'path-reference'],
                 'autoload' => ['psr-4' => ['ProofFinePrint\\' => 'src/']]]];
         if ($mode === 'released') {
             unset($packages[1]['dist']);
-            $packages[1]['source'] = ['url' => 'https://github.com/Particle-Academy/fine-print', 'reference' => str_repeat('b', 40)];
+            $packages[1]['source'] = ['url' => 'https://github.com/Particle-Academy/'.$repo, 'reference' => str_repeat('b', 40)];
         }
         File::put($hostDir.'/composer.lock', json_encode(['packages' => $packages]));
         File::put($hostDir.'/vendor/composer/installed.json', json_encode(['packages' => $packages]));
@@ -162,31 +185,37 @@ final class CoursesFinePrintCandidateTest extends TestCase
         $report = $runner->run($run['lanes'][0]['id'], LabTest::fromRow($row));
         $this->assertSame($outcome, $report->structural->outcome->value, json_encode($report->detail));
         if ($outcome === 'fail') {
-            $this->assertStringContainsString('fine-print', json_encode($report->detail['failures']));
+            $this->assertStringContainsString($repo, json_encode($report->detail['failures']));
         } else {
-            $this->assertSame(str_repeat('a', 40), array_column($report->detail['used_packages'], 'reference', 'repo')['fine-print']);
+            $this->assertSame(str_repeat('a', 40), array_column($report->detail['used_packages'], 'reference', 'repo')[$repo]);
         }
         $persisted = (new \ReflectionMethod(RunLaneJob::class, 'used'))->invoke(new RunLaneJob($run['lanes'][0]['id']),
             ['instrument' => LaravelHostRunner::KIND], $report->detail);
         if ($outcome === 'fail') {
-            $this->assertArrayNotHasKey('fine-print', array_column($persisted, 'reference', 'repo'), 'Rejected candidate bytes cannot regain persisted certification credit.');
+            $this->assertArrayNotHasKey($repo, array_column($persisted, 'reference', 'repo'), 'Rejected candidate bytes cannot regain persisted certification credit.');
         } else {
-            $this->assertSame(str_repeat('a', 40), array_column($persisted, 'reference', 'repo')['fine-print'] ?? null);
-            File::append($hostDir.'/vendor/particle-academy/fine-print/src/Writer.php', ' // changed after capture');
+            $this->assertSame(str_repeat('a', 40), array_column($persisted, 'reference', 'repo')[$repo] ?? null);
+            DB::table('lab_runs')->where('id', $run['id'])->update(['state' => 'done', 'finished_at' => now()]);
+            DB::table('lab_lanes')->where('id', $run['lanes'][0]['id'])->update(['status' => 'clean', 'structural_outcome' => 'pass',
+                'semantic_outcome' => 'pass', 'used' => json_encode($persisted), 'report' => json_encode($report->detail), 'finished_at' => now()]);
+            $plan = (new LabCertification)->evaluate($repo, '0.9.0', str_repeat('a', 40));
+            $this->assertSame([], $plan['refusals'], json_encode($plan['refusals']));
+            $this->assertNotNull($plan['certificate'], 'Matching measured usage satisfies the read-only certification plan.');
+            File::append($hostDir.'/vendor/'.$this->writer['name'].'/src/Writer.php', ' // changed after capture');
             $changed = (new \ReflectionMethod(RunLaneJob::class, 'used'))->invoke(new RunLaneJob($run['lanes'][0]['id']),
                 ['instrument' => LaravelHostRunner::KIND], $report->detail);
-            $this->assertArrayNotHasKey('fine-print', array_column($changed, 'reference', 'repo'), 'Bytes changed after capture cannot earn credit.');
+            $this->assertArrayNotHasKey($repo, array_column($changed, 'reference', 'repo'), 'Bytes changed after capture cannot earn credit.');
         }
         $this->assertSame(0, $report->detail['cost_usd']);
         $this->assertSame($before, File::get($this->root.'/state.json'));
     }
 
-    private function state(?array $writer = null): void
+    private function state(?array $writer = null, string $repo = 'fine-print'): void
     {
         $state = ['laravel-courses' => ['kind' => 'host-path', 'name' => 'particle-academy/laravel-courses',
             'path' => $this->root.'/courses', 'commit' => str_repeat('c', 40)], 'unrelated' => ['kind' => 'stale']];
         if ($writer !== null) {
-            $state['fine-print'] = $writer;
+            $state[$repo] = $writer;
         }
         File::put($this->root.'/state.json', json_encode($state));
     }

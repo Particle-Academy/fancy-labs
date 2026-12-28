@@ -1,5 +1,23 @@
 # Restoring fixture candidates
 
+## Template consumers
+
+`lab:install-candidate fancy-expr <sha>` retains the Composer source and a
+script-free npm tarball from the same commit. Both artifacts participate in the
+exact predecessor fingerprint. Template quote, builder, saved-screen and courses
+hosts use the selected expression artifact instead of a released dependency.
+The courses host also substitutes selected `fancy-template` and `fine-print`
+trees. These selections are optional: without one, each consumer keeps its
+normal released dependency. Python template parity is a package suite, not a lab
+lane, so this route installs no Python environment.
+
+Host and fixture cache keys include their selections. Composer locks, installed
+metadata and copied bytes must agree; npm ledgers and every packed file must
+agree. Runtime class logs and browser/Node execution coverage determine credit.
+The saved-screen Node recorder resets coverage after importing, so a dependency
+that was only imported earns nothing. Selection and bytes are rechecked before
+the worker persists usage. A missing, changed or released copy fails closed.
+
 `php artisan lab:install-candidate <repo> <commit>` preserves the previously
 recorded fixture candidate before installing its replacement. The new entry
 contains its exact predecessor and SHA-256 fingerprints of that entry and its

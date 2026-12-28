@@ -64,6 +64,7 @@ class TemplateRunner
         }
 
         try {
+            $expression = ExpressionCandidate::selected();
             $log?->append('template.host', ['message' => 'Preparing the Composer host']);
             $host = ($this->host ?? new TemplateHost)->ensure(fn (string $m) => $log?->append('template.host', ['message' => $m]));
         } catch (KitHostBuildFailed $e) {
@@ -107,6 +108,14 @@ class TemplateRunner
                 $failures[] = ['check' => 'coverage', 'step' => null, 'detail' => "the run did not load {$repo}, so it measured nothing about it"];
             }
         }
+        if ($expression !== null) {
+            try {
+                ExpressionCandidate::verifyPhp($hostDir, $used, $expression);
+            } catch (RuntimeException $error) {
+                $used = array_values(array_filter($used, static fn (array $entry): bool => $entry['repo'] !== ExpressionCandidate::REPO));
+                $failures[] = ['check' => 'candidate-identity', 'step' => null, 'detail' => $error->getMessage()];
+            }
+        }
 
         $timing['total_s'] = round(microtime(true) - $t0, 1);
         $passed = count(array_filter($steps, static fn (array $s): bool => $s['pass']));
@@ -116,6 +125,7 @@ class TemplateRunner
 
         $detail += [
             'run_dir' => $runDir,
+            'selected_expr' => ExpressionCandidate::fingerprint($expression),
             // Read by RunLaneJob::used(): the host's PHP packages that LOADED.
             'loaded' => $php['loaded'],
             'coverage' => ['php' => $php['loaded'], 'php_booted_only' => $php['booted_only'], 'used' => $used],

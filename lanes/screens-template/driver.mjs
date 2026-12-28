@@ -1,8 +1,9 @@
 import { createHash } from 'node:crypto';
 import { createServer } from 'node:http';
+import { Session } from 'node:inspector';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, extname, resolve, sep } from 'node:path';
-import { pathToFileURL } from 'node:url';
+import { pathToFileURL, fileURLToPath } from 'node:url';
 
 const job = JSON.parse(await readFile(process.argv[2], 'utf8'));
 const directory = dirname(process.argv[2]);
@@ -11,13 +12,31 @@ let browser, server;
 try {
   const spec = JSON.parse(await readFile(job.saved, 'utf8'));
   const moduleFile = resolve(job.fixture.dir, 'source/dist/index.js');
+  const session = new Session();
+  session.connect();
+  const post = (method, params = {}) => new Promise((accept, reject) => session.post(method, params, (error, result) => error ? reject(error) : accept(result)));
+  await post('Profiler.enable');
+  await post('Profiler.startPreciseCoverage', { callCount: true, detailed: false });
   const { render, TemplateError } = await import(pathToFileURL(moduleFile).href);
+  await post('Profiler.takePreciseCoverage'); // Imports alone earn no expression credit.
   const document = render(spec.template, spec.data, spec.options);
   spec.template.document.children[0].props = { href: '{{ title }}' };
   let refused = null, renderedUnsafe = false;
   try { render(spec.template, spec.data, spec.options); renderedUnsafe = true; }
   catch (error) { if (!(error instanceof TemplateError)) throw error; refused = { code: error.code, path: error.path }; }
+  const expression = [];
+  const expressionRoot = resolve(job.fixture.dir, 'source/node_modules/@particle-academy/fancy-expr') + sep;
+  for (const script of (await post('Profiler.takePreciseCoverage')).result) {
+    if (!script.url.startsWith('file:')) continue;
+    const file = fileURLToPath(script.url);
+    const functions = script.functions.filter(fn => fn.functionName && fn.ranges.some(range => range.count > 0));
+    if (file.startsWith(expressionRoot) && functions.length) expression.push({ file,
+      sha256: createHash('sha256').update(await readFile(file)).digest('hex'), functions: functions.map(fn => fn.functionName) });
+  }
+  await post('Profiler.stopPreciseCoverage');
+  session.disconnect();
   result.node = { document, refused, rendered_unsafe: renderedUnsafe,
+    expression,
     loaded: { file: moduleFile, sha256: createHash('sha256').update(await readFile(moduleFile)).digest('hex') } };
   const dist = resolve(job.fixture.dir, 'browser/dist');
   server = createServer(async (request, response) => {

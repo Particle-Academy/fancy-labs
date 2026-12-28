@@ -377,6 +377,32 @@ final class FixtureCandidateRestoreTest extends TestCase
         File::put($this->root.'/lab-candidates.json', json_encode($state, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_PRESERVE_ZERO_FRACTION)."\n");
     }
 
+    public function test_expression_swaps_preserve_and_restore_both_artifacts_without_shared_installs(): void
+    {
+        config(['lab.template.root' => $this->root.'/template']);
+        $this->writeState([]);
+        $this->fakeInstall(self::OLD, 'particle-academy/fancy-expr');
+        $installer = new CandidateInstaller($this->root);
+        $installer->install('fancy-expr', self::OLD);
+        $previous = $installer->state()['fancy-expr'];
+        $history = new FixtureCandidateHistory($this->root.'/template/candidates');
+        $before = $history->snapshot($previous);
+        $this->fakeInstall(self::NEXT, 'particle-academy/fancy-expr');
+        $installer->install('fancy-expr', self::NEXT);
+        $current = $installer->state()['fancy-expr'];
+        $this->assertNotSame($previous['path'], $current['path']);
+        $this->assertNotSame($previous['npm']['tarball'], $current['npm']['tarball']);
+        $this->assertSame($before, $history->snapshot($previous));
+        $this->assertSame(self::NEXT, $current['commit']);
+        $this->assertSame('@particle-academy/fancy-expr', $current['npm']['name']);
+        $installer->restore('fancy-expr');
+        $this->assertSame($previous, $installer->state()['fancy-expr']);
+        $this->assertSame($before, $history->snapshot($previous));
+        $this->assertFileExists($current['npm']['tarball']);
+        Process::assertRan(fn (PendingProcess $process): bool => in_array('ci', (array) $process->command, true)
+            ? in_array('--ignore-scripts', (array) $process->command, true) : false);
+    }
+
     private function fakeInstall(string $commit = self::NEXT, string $name = 'particle-academy/fancy-sign'): void
     {
         Process::fake(function (PendingProcess $process) use ($commit, $name) {
@@ -393,10 +419,12 @@ final class FixtureCandidateRestoreTest extends TestCase
                 File::put($tree.'/composer.json', json_encode(['name' => $name]));
                 File::put($tree.'/CHANGELOG.md', "## [0.4.0]\n");
                 File::put($tree.'/new-code.php', 'new candidate bytes');
+                File::put($tree.'/package-lock.json', '{}');
             }
             if (in_array('pack', $command, true)) {
                 $destination = $command[array_search('--pack-destination', $command, true) + 1];
-                $pack = NpmPackFixture::make($destination.'/same-version.tgz', $name, '0.4.0', ['candidate.txt' => 'packed bytes '.$commit]);
+                $packName = $name === 'particle-academy/fancy-expr' ? '@particle-academy/fancy-expr' : $name;
+                $pack = NpmPackFixture::make($destination.'/same-version.tgz', $packName, '0.4.0', ['candidate.txt' => 'packed bytes '.$commit]);
 
                 return Process::result(json_encode([$pack]));
             }

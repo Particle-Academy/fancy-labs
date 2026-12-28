@@ -10,8 +10,9 @@ use App\Lab\KitSite\KitProcessEnv;
 use App\Lab\KitSite\KitSiteHost;
 use App\Lab\KitSite\StarterArchive;
 use App\Lab\LaravelHost\AuditLogCandidate;
-use App\Lab\LaravelHost\CoursesFinePrintCandidate;
+use App\Lab\LaravelHost\CoursesCandidates;
 use App\Lab\LaravelHost\LaravelHostPackages;
+use App\Lab\Template\ExpressionCandidate;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\ServiceProvider;
 use RuntimeException;
@@ -152,9 +153,11 @@ class SidecarHost
         if ($this->repo === 'fancy-audit-log') {
             $records[$this->repo]['tree_sha256'] = AuditLogCandidate::selected()['tree_sha256'];
         }
-        if ($this->repo === 'laravel-courses' && ($writer = CoursesFinePrintCandidate::selected()) !== null) {
-            $records['fine-print'] = ['name' => $writer['name'], 'kind' => 'composer', 'commit' => $writer['commit'],
-                'path' => $writer['path'], 'version' => $writer['version'], 'tree_sha256' => $writer['tree_sha256']];
+        if ($this->repo === 'laravel-courses') {
+            foreach (CoursesCandidates::selected() as $repo => $selected) {
+                $records[$repo] = ['name' => $selected['name'], 'kind' => 'composer', 'commit' => $selected['commit'],
+                    'path' => $selected['path'], 'version' => $selected['version'], 'tree_sha256' => $selected['tree_sha256']];
+            }
         }
 
         return $records;
@@ -166,7 +169,7 @@ class SidecarHost
         $require = [];
         foreach ($this->labCandidatesRecord() as $repo => $record) {
             $constraint = 'dev-lab-candidate';
-            if ($repo === 'fine-print') {
+            if (in_array($repo, ['fine-print', 'fancy-template', ExpressionCandidate::REPO], true)) {
                 $constraint .= ' as '.$record['version'];
             }
             $require[] = $record['name'].':'.$constraint;
