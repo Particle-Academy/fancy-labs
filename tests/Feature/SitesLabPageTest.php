@@ -80,7 +80,9 @@ final class SitesLabPageTest extends TestCase
                 // and the production PWA lifecycle consumer, awaiting its own approval.
                 // and the Node workflow MCP stdio consumer, awaiting its own approval.
                 // and the saved screen template consumer, awaiting its own approval.
-                ->where('tests', fn ($tests): bool => collect($tests)->where('lab', 'sites')->count() === 102
+                // and the isolated trading core consumer, awaiting its own approval.
+                ->where('tests', fn ($tests): bool => collect($tests)->where('lab', 'sites')->count() === 103
+                    && collect($tests)->where('slug', 'trading-core-reference-v1')->where('kind', 'trading-core')->where('status', 'awaiting_approval')->count() === 1
                     && collect($tests)->where('slug', 'screens-template-v1')->where('kind', 'screens-template')->where('status', 'awaiting_approval')->count() === 1
                     && collect($tests)->where('slug', 'tui-consumer-v1')->where('kind', 'tui-consumer')->where('status', 'awaiting_approval')->count() === 1
                     && collect($tests)->where('slug', 'audio-consumer-v1')->where('kind', 'audio-consumer')->where('status', 'awaiting_approval')->count() === 1
