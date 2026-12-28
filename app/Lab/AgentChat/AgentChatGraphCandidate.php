@@ -77,6 +77,23 @@ final class AgentChatGraphCandidate
         return ['type' => 'package', 'package' => $manifest];
     }
 
+    /** Package metadata is JSON data, never a composer.bat/shell argument. */
+    public static function configure(string $host, array $entry): void
+    {
+        $file = $host.'/composer.json';
+        $manifest = json_decode((string) file_get_contents($file), true, flags: JSON_THROW_ON_ERROR);
+        $existing = $manifest['repositories'] ?? [];
+        if (! is_array($existing)) {
+            throw new RuntimeException('Graph host Composer repositories are not a valid map or list.');
+        }
+        $added = ['lab-prism-graph' => self::repository($entry)];
+        $manifest['repositories'] = array_is_list($existing) ? [...array_values($added), ...$existing] : $added + $existing;
+        $json = json_encode($manifest, JSON_THROW_ON_ERROR | JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES)."\n";
+        if (file_put_contents($file, $json, LOCK_EX) !== strlen($json)) {
+            throw new RuntimeException('Cannot write the complete graph host Composer manifest.');
+        }
+    }
+
     /** Composer scripts stay disabled; boot only after its stale provider caches are gone. */
     public static function rediscover(string $host, array $entry, callable $step): void
     {

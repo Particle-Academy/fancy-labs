@@ -213,8 +213,8 @@ class AgentChatHost
         if ($graph !== null) {
             $before = json_decode(File::get($tmp.'/composer.lock'), true, flags: JSON_THROW_ON_ERROR);
             File::copy($tmp.'/composer.lock', $tmp.'/graph-base.lock');
-            $step('graph candidate repository', [$composer, 'config', 'repositories.lab-prism-graph',
-                json_encode(AgentChatGraphCandidate::repository($graph), JSON_THROW_ON_ERROR | JSON_UNESCAPED_SLASHES)]);
+            $say('agent-chat host: graph candidate repository');
+            AgentChatGraphCandidate::configure($tmp, $graph);
             $step('graph candidate resolve', [$composer, 'update', AgentChatGraphCandidate::NAME, '--minimal-changes',
                 '--no-install', '--no-interaction', '--no-progress', '--no-scripts', '--no-plugins']);
             $difference = AgentChatGraphCandidate::lockDifference($before, json_decode(File::get($tmp.'/composer.lock'), true, flags: JSON_THROW_ON_ERROR));

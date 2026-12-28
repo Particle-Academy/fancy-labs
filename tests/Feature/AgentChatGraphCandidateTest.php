@@ -127,6 +127,28 @@ final class AgentChatGraphCandidateTest extends TestCase
         }
     }
 
+    public function test_repository_metadata_with_shell_characters_is_written_as_data_with_constraints_intact(): void
+    {
+        $entry = $this->select();
+        $manifest = json_decode(File::get($entry['path'].'/composer.json'), true, flags: JSON_THROW_ON_ERROR);
+        $manifest['require-dev'] = ['fixture/testbench' => '^10.0 || ^11.0'];
+        $manifest['description'] = 'fixture & echo forbidden > canary.txt | fixture';
+        File::put($entry['path'].'/composer.json', json_encode($manifest, JSON_THROW_ON_ERROR));
+        $host = $this->root.'/host';
+        File::ensureDirectoryExists($host);
+        $original = ['require' => AgentChatHost::REQUIRE, 'repositories' => [['type' => 'composer', 'url' => 'https://example.com/packages'], ['packagist.org' => false]]];
+        File::put($host.'/composer.json', json_encode($original, JSON_THROW_ON_ERROR));
+        AgentChatGraphCandidate::configure($host, $entry);
+        $configured = json_decode(File::get($host.'/composer.json'), true, flags: JSON_THROW_ON_ERROR);
+        $this->assertSame($original['require'], $configured['require']);
+        $this->assertTrue(array_is_list($configured['repositories']));
+        $this->assertSame($original['repositories'], array_slice($configured['repositories'], 1));
+        $this->assertSame(AgentChatGraphCandidate::repository($entry), $configured['repositories'][0]);
+        $this->assertSame('^10.0 || ^11.0', $configured['repositories'][0]['package']['require-dev']['fixture/testbench']);
+        $this->assertSame($manifest['description'], $configured['repositories'][0]['package']['description']);
+        $this->assertFileDoesNotExist($host.'/canary.txt');
+    }
+
     private function select(): array
     {
         $path = $this->root.'/candidates/graph';
