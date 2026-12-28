@@ -29,6 +29,7 @@ use Prism\Prism\Testing\TextResponseFake;
 use Prism\Prism\ValueObjects\Media\Image;
 use Prism\Prism\ValueObjects\Usage;
 use RuntimeException;
+use Tests\Support\FlowToolIdentity;
 use Tests\TestCase;
 
 final class LabHarnessCallsTest extends TestCase
@@ -104,7 +105,7 @@ final class LabHarnessCallsTest extends TestCase
         $this->assertHarnessRun('flow_build', 'flow');
         $fake->assertRequest(function (array $requests) use ($tools): void {
             $this->assertSame('anthropic', $requests[0]->provider());
-            $this->assertSame($tools->tools, array_values($requests[0]->tools()), 'Use the objects that determined the recorded transport; never resolve a second tool path.');
+            $this->assertSame(FlowToolIdentity::ids($tools->tools), FlowToolIdentity::ids(array_values($requests[0]->tools())), 'Use the original transport objects beneath the SDK authorization guards; never resolve a second tool path.');
             $this->assertStringContainsString('PORTS ARE NOT FIELDS', $requests[0]->systemPrompts()[0]->content);
         });
     }
