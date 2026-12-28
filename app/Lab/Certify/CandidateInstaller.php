@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Lab\Certify;
 
+use App\Lab\AgentChat\AgentChatGraphCandidate;
 use App\Lab\AgentChat\AgentChatPackages;
 use App\Lab\AgentFlo\AgentFloPackages;
 use App\Lab\Audio\AudioPackages;
@@ -107,6 +108,12 @@ class CandidateInstaller
                 $restore['shared_python'] = $history->sharedPythonSnapshot();
             }
             $entry = $sidecar->install($repo, $commit);
+            if ($repo === AgentChatGraphCandidate::REPO) {
+                if ($alias !== null) {
+                    $entry['as'] = $alias;
+                }
+                AgentChatGraphCandidate::version($entry);
+            }
             if (LaneNpmPackages::find($repo) !== null) {
                 $entry['branch'] = $branch;
             }

@@ -19,6 +19,9 @@
   Successful SQL operations in the selected store, existing scoped knowledge
   checks and a revalidated receipt are required for candidate credit. A plain
   run keeps using the released package; no test definition or paid policy moves.
+  Unversioned graph commits require an explicit `--as=X.Y.Z`; an alias cannot
+  conceal a declared version or certify a different one. Provider discovery is
+  refreshed after verified installation without enabling Composer scripts.
 
 - A zero-paid saved-screen template reference runs the selected PHP and Node
   implementations, compares their trees and renders text, markdown and a

@@ -81,6 +81,9 @@ The agent-chat reference accepts an optional `prism-graph` candidate through
 `lab:install-candidate prism-graph <commit>`. It retains source privately and
 builds an isolated host with that exact package. The normal `^0.4` requirement
 still applies; a conflicting candidate or an unrelated lock change refuses.
+If the source declares no version, add `--as=X.Y.Z` explicitly. Installation
+refuses without it or if it disagrees with the source's own version. A graph
+run recorded with one version cannot certify a different version.
 Run the existing reference with `--review-policy=checks --no-learnings` for
 zero model calls. The lane records the selected graph only after its store
 executes the required database operations. Existing scoped knowledge checks

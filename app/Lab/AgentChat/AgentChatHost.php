@@ -12,6 +12,7 @@ use App\Lab\KitSite\StarterArchive;
 use Illuminate\Support\Facades\File;
 use RuntimeException;
 use Symfony\Component\Process\Process;
+use Throwable;
 
 /**
  * The `agent-chat` benchmark's Laravel host: the starter kit, at the same
@@ -97,6 +98,7 @@ class AgentChatHost
             $out[$repo] = ['name' => (string) $c['name'], 'kind' => 'composer', 'commit' => strtolower((string) $c['commit']), 'path' => (string) $c['path']];
             if ($repo === AgentChatGraphCandidate::REPO) {
                 $out[$repo]['tree_sha256'] = $c['tree_sha256'];
+                $out[$repo]['version'] = $c['version'];
             }
         }
 
@@ -143,7 +145,11 @@ class AgentChatHost
             $info = is_file($dir.'/'.self::MARKER) ? json_decode((string) file_get_contents($dir.'/'.self::MARKER), true) : null;
             if (is_array($info)) {
                 if (($graph = AgentChatGraphCandidate::selected()) !== null) {
-                    AgentChatGraphProvenance::host($dir, $info, $graph);
+                    try {
+                        AgentChatGraphProvenance::host($dir, $info, $graph);
+                    } catch (Throwable $error) {
+                        throw new RuntimeException('Cached graph host '.$dir.' refused: '.$error->getMessage().' Remove this host folder and run again; evidence was left intact.', previous: $error);
+                    }
                 }
                 LabGc::touch($dir);
 
@@ -216,8 +222,9 @@ class AgentChatHost
             $step('graph candidate install', [$composer, 'install', '--no-interaction', '--no-progress', '--prefer-dist', '--no-scripts', '--no-plugins']);
             AgentChatGraphCandidate::assertCurrent($graph);
             AgentChatGraphProvenance::installed($tmp, $graph);
+            AgentChatGraphCandidate::rediscover($tmp, $graph, $step);
             $hashes = [];
-            foreach (['composer.json', 'composer.lock', 'graph-base.lock', 'graph-lock-difference.json'] as $file) {
+            foreach (['composer.json', 'composer.lock', 'graph-base.lock', 'graph-lock-difference.json', 'bootstrap/cache/packages.php'] as $file) {
                 $hashes[$file] = hash_file('sha256', $tmp.'/'.$file);
             }
             $graphInfo = ['graph_candidate' => $graph, 'graph_lock_difference' => $difference,

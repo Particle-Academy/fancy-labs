@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Tests\Feature;
 
+use App\Lab\AgentChat\AgentChatGraphCandidate;
 use App\Lab\Certify\CandidateInstaller;
 use App\Lab\Certify\FixtureCandidateHistory;
 use App\Lab\Gc\SafePaths;
@@ -410,8 +411,9 @@ final class FixtureCandidateRestoreTest extends TestCase
         $original = File::get($this->root.'/lab-candidates.json');
         $this->fakeInstall(self::OLD, 'particle-academy/prism-graph');
         $installer = new CandidateInstaller($this->root);
-        $installer->install('prism-graph', self::OLD);
+        $installer->install('prism-graph', self::OLD, alias: '0.4.0');
         $previous = $installer->state()['prism-graph'];
+        $this->assertSame('0.4.0', $previous['as'] ?? null);
         $history = new FixtureCandidateHistory($this->root.'/agent-chat/candidates');
         $bytes = $history->snapshot($previous);
         $this->fakeInstall(self::NEXT, 'particle-academy/prism-graph');
@@ -439,9 +441,41 @@ final class FixtureCandidateRestoreTest extends TestCase
         Process::assertNotRan(static fn (PendingProcess $process): bool => str_contains(strtolower((string) ((array) $process->command)[0]), 'composer'));
     }
 
-    private function fakeInstall(string $commit = self::NEXT, string $name = 'particle-academy/fancy-sign'): void
+    public function test_an_unversioned_graph_refuses_during_install_without_an_explicit_alias(): void
     {
-        Process::fake(function (PendingProcess $process) use ($commit, $name) {
+        config(['lab.agent_chat.root' => $this->root.'/agent-chat']);
+        $this->writeState([]);
+        $before = File::get($this->root.'/lab-candidates.json');
+        $this->fakeInstall(self::NEXT, 'particle-academy/prism-graph', null);
+        try {
+            (new CandidateInstaller($this->root))->install('prism-graph', self::NEXT);
+            $this->fail('An unversioned graph was selected without an alias.');
+        } catch (\RuntimeException $error) {
+            $this->assertStringContainsString('--as=X.Y.Z', $error->getMessage());
+        }
+        $this->assertSame($before, File::get($this->root.'/lab-candidates.json'));
+        (new CandidateInstaller($this->root))->install('prism-graph', self::NEXT, alias: '0.4.0');
+        $this->assertSame('0.4.0', AgentChatGraphCandidate::selected()['version']);
+    }
+
+    public function test_an_alias_cannot_disagree_with_the_graph_commits_declared_version(): void
+    {
+        config(['lab.agent_chat.root' => $this->root.'/agent-chat']);
+        $this->writeState([]);
+        $before = File::get($this->root.'/lab-candidates.json');
+        $this->fakeInstall(self::NEXT, 'particle-academy/prism-graph', null, '0.5.0');
+        try {
+            (new CandidateInstaller($this->root))->install('prism-graph', self::NEXT, alias: '0.4.0');
+            $this->fail('An alias concealed the commit version.');
+        } catch (\RuntimeException $error) {
+            $this->assertStringContainsString('version', $error->getMessage());
+        }
+        $this->assertSame($before, File::get($this->root.'/lab-candidates.json'));
+    }
+
+    private function fakeInstall(string $commit = self::NEXT, string $name = 'particle-academy/fancy-sign', ?string $version = '0.4.0', ?string $manifestVersion = null): void
+    {
+        Process::fake(function (PendingProcess $process) use ($commit, $name, $version, $manifestVersion) {
             $command = (array) $process->command;
             if (($metadata = ScopedGitFixture::bootstrap($process)) !== null) {
                 return $metadata;
@@ -452,8 +486,10 @@ final class FixtureCandidateRestoreTest extends TestCase
             if (in_array('fetch', $command, true)) {
                 $tree = (string) $process->path;
                 File::ensureDirectoryExists($tree.'/.git');
-                File::put($tree.'/composer.json', json_encode(['name' => $name]));
-                File::put($tree.'/CHANGELOG.md', "## [0.4.0]\n");
+                File::put($tree.'/composer.json', json_encode(['name' => $name] + ($manifestVersion === null ? [] : ['version' => $manifestVersion])));
+                if ($version !== null) {
+                    File::put($tree.'/CHANGELOG.md', "## [{$version}]\n");
+                }
                 File::put($tree.'/new-code.php', 'new candidate bytes');
                 File::put($tree.'/package-lock.json', '{}');
             }

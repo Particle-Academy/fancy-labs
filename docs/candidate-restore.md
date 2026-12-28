@@ -46,6 +46,14 @@ builds the normal released host, then resolves only the selected graph with
 `--minimal-changes`. The existing root constraint is preserved. Any other
 package change refuses before installing that derived lock.
 
+An unversioned source needs an explicit `--as=X.Y.Z` at installation, recorded
+as candidate metadata. No version is guessed. A conflicting declared version
+refuses before the selection changes, and certification refuses a version
+different from the one the run installed. Composer scripts stay disabled for
+the substitution. After the bytes are checked, the host removes its stale
+package/service discovery caches and runs `artisan package:discover` explicitly,
+so renamed, new or removed candidate providers follow the selected manifest.
+
 Both Composer ledgers and all copied package files must identify the selected
 tree. The real HTTP knowledge scenario records successful SQL operations from
 the graph store's reflected source, without saving SQL text or bound values.
@@ -61,6 +69,10 @@ trees and isolated hosts remain intact; no shared Composer update runs. Without
 a selected graph the existing released-host key, constraint and behaviour stay
 the same. These checks do not sandbox arbitrary candidate code running under
 the same operating-system account.
+
+Ordinary builds retain older selected graph hosts; the existing idle `lab:gc`
+cache policy collects eligible old hosts. A failed cache check preserves its
+evidence and names the host folder to remove before running again.
 
 ## Template consumers
 

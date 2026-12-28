@@ -7,6 +7,7 @@ namespace App\Lab\AgentChat;
 use App\Lab\Advisor\AdvisorProvenance;
 use App\Lab\Certify\CandidateInstaller;
 use App\Lab\Certify\FixtureCandidateHistory;
+use App\Lab\Gc\SafePaths;
 use RuntimeException;
 
 /** Optional knowledge source; a selection never falls back to Packagist. */
@@ -24,26 +25,38 @@ final class AgentChatGraphCandidate
         }
         if (! is_array($entry) || ($entry['ecosystem'] ?? null) !== 'packagist' || ($entry['kind'] ?? null) !== 'host-path'
             || ($entry['name'] ?? null) !== self::NAME || ! is_string($entry['path'] ?? null)
-            || preg_match('/^[0-9a-f]{40}$/D', (string) ($entry['commit'] ?? '')) !== 1
-            || preg_match('/^\d+\.\d+\.\d+$/D', (string) ($entry['version'] ?? '')) !== 1) {
+            || preg_match('/^[0-9a-f]{40}$/D', (string) ($entry['commit'] ?? '')) !== 1) {
             throw new RuntimeException('The selected prism-graph is not a verifiable retained candidate; released fallback refused.');
         }
         $root = rtrim((string) config('lab.agent_chat.root'), '/\\').'/candidates';
         if (($entry['artifact'] ?? null) !== (new FixtureCandidateHistory($root))->snapshot($entry)) {
             throw new RuntimeException('Selected prism-graph source differs from its retained artifact.');
         }
-        $manifest = json_decode((string) file_get_contents($entry['path'].'/composer.json'), true, flags: JSON_THROW_ON_ERROR);
-        if (($manifest['name'] ?? null) !== self::NAME || (isset($manifest['version']) && $manifest['version'] !== $entry['version'])) {
-            throw new RuntimeException('The prism-graph manifest does not identify the selected package and version.');
-        }
+        $version = self::version($entry);
         $files = AdvisorProvenance::files($entry['path']);
 
-        return array_replace($entry, ['files' => $files, 'tree_sha256' => hash('sha256', json_encode($files, JSON_THROW_ON_ERROR | JSON_UNESCAPED_SLASHES))]);
+        return array_replace($entry, ['version' => $version, 'files' => $files, 'tree_sha256' => hash('sha256', json_encode($files, JSON_THROW_ON_ERROR | JSON_UNESCAPED_SLASHES))]);
+    }
+
+    /** Refuse before selecting an unversioned source; never invent its release alias. */
+    public static function version(array $entry): string
+    {
+        $manifest = json_decode((string) file_get_contents($entry['path'].'/composer.json'), true, flags: JSON_THROW_ON_ERROR);
+        $version = $entry['version'] ?? $manifest['version'] ?? $entry['as'] ?? null;
+        if (! is_string($version) || preg_match('/^\d+\.\d+\.\d+$/D', $version) !== 1) {
+            throw new RuntimeException('The unversioned graph candidate needs an explicit --as=X.Y.Z; its host constraint is unchanged.');
+        }
+        if (($manifest['name'] ?? null) !== self::NAME || (isset($manifest['version']) && $manifest['version'] !== $version)
+            || (isset($entry['as']) && $entry['as'] !== $version)) {
+            throw new RuntimeException('The prism-graph manifest does not identify the selected package and version.');
+        }
+
+        return $version;
     }
 
     public static function fingerprint(?array $entry): ?array
     {
-        return $entry === null ? null : ['commit' => $entry['commit'], 'path' => $entry['path'], 'tree_sha256' => $entry['tree_sha256']];
+        return $entry === null ? null : ['commit' => $entry['commit'], 'version' => $entry['version'], 'path' => $entry['path'], 'tree_sha256' => $entry['tree_sha256']];
     }
 
     public static function assertCurrent(array $entry): void
@@ -62,6 +75,25 @@ final class AgentChatGraphCandidate
         $manifest['transport-options'] = ['symlink' => false];
 
         return ['type' => 'package', 'package' => $manifest];
+    }
+
+    /** Composer scripts stay disabled; boot only after its stale provider caches are gone. */
+    public static function rediscover(string $host, array $entry, callable $step): void
+    {
+        AgentChatGraphProvenance::installed($host, $entry);
+        $safe = new SafePaths($host);
+        $cache = $safe->contained($host.'/bootstrap/cache');
+        if ($cache === null || ! is_dir($cache)) {
+            throw new RuntimeException('The graph host package-discovery cache is not isolated.');
+        }
+        foreach (['packages.php', 'services.php'] as $file) {
+            $path = $cache.'/'.$file;
+            if ((file_exists($path) || is_link($path)) && (! is_file($path) || ! unlink($path))) {
+                throw new RuntimeException('Cannot clear the stale graph host provider cache.');
+            }
+        }
+        $step('graph package discovery', [(string) config('lab.kit_site.php'), 'artisan', 'package:discover', '--no-interaction']);
+        AgentChatGraphProvenance::installed($host, $entry);
     }
 
     /** The graph is the only package this derived update may change. */

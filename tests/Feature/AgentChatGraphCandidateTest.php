@@ -89,6 +89,44 @@ final class AgentChatGraphCandidateTest extends TestCase
         }
     }
 
+    public function test_unversioned_graph_source_uses_only_an_explicit_composer_alias(): void
+    {
+        $entry = $this->select();
+        $entry['version'] = null;
+        $entry['as'] = '0.4.0';
+        $manifest = json_decode(File::get($entry['path'].'/composer.json'), true, flags: JSON_THROW_ON_ERROR);
+        unset($manifest['version']);
+        File::put($entry['path'].'/composer.json', json_encode($manifest, JSON_THROW_ON_ERROR));
+        $entry['artifact'] = (new FixtureCandidateHistory($this->root.'/candidates'))->snapshot($entry);
+        File::put($this->root.'/state.json', json_encode(['prism-graph' => $entry], JSON_THROW_ON_ERROR));
+        $this->assertSame('0.4.0', AgentChatGraphCandidate::selected()['version']);
+        unset($entry['as']);
+        File::put($this->root.'/state.json', json_encode(['prism-graph' => $entry], JSON_THROW_ON_ERROR));
+        $this->expectException(RuntimeException::class);
+        $this->expectExceptionMessage('--as');
+        AgentChatGraphCandidate::selected();
+    }
+
+    public function test_a_bad_cached_host_names_its_folder_and_the_rebuild_action(): void
+    {
+        $this->select();
+        $state = json_decode(File::get($this->root.'/state.json'), true, flags: JSON_THROW_ON_ERROR);
+        $state['fancy-chat-php'] = ['kind' => 'host-path', 'name' => 'particle-academy/fancy-chat-php', 'path' => '/fixture/chat', 'commit' => str_repeat('a', 40)];
+        File::put($this->root.'/state.json', json_encode($state, JSON_THROW_ON_ERROR));
+        $host = new AgentChatHost;
+        $dir = $host->dir();
+        File::ensureDirectoryExists($dir);
+        File::put($dir.'/'.AgentChatHost::MARKER, '{}');
+        try {
+            $host->ensure();
+            $this->fail('A stale selected host was accepted.');
+        } catch (RuntimeException $error) {
+            $this->assertStringContainsString($dir, $error->getMessage());
+            $this->assertStringContainsString('Remove this host folder and run again', $error->getMessage());
+            $this->assertFileExists($dir.'/'.AgentChatHost::MARKER, 'A refusal must not silently remove evidence.');
+        }
+    }
+
     private function select(): array
     {
         $path = $this->root.'/candidates/graph';

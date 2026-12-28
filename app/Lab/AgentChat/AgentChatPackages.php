@@ -12,9 +12,11 @@ namespace App\Lab\AgentChat;
  * | fancy-chat-php | a source tree the Laravel HOST requires through a Composer path repository | `lab:install-candidate fancy-chat-php <sha>` |
  * | fancy-chat-js | a tarball packed from the commit, installed only into the fixture project | `lab:install-candidate fancy-chat-js <sha>` |
  * | fancy-chat-ui | the same, for the browser app | `lab:install-candidate fancy-chat-ui <sha>` |
+ * | prism-graph | an optional retained knowledge-store source for a derived host | `lab:install-candidate prism-graph <sha> --as=<version>` when unversioned |
  *
- * Three packages since fancy-chat-php 0.2.0 absorbed fancy-chat-prism-php (its
- * Harness backend and knowledge bridge). None is a lab dependency. `target: fixture` keeps
+ * The three required chat packages follow fancy-chat-php 0.2.0 absorbing
+ * fancy-chat-prism-php (its Harness backend and knowledge bridge); prism-graph
+ * stays optional. None is a lab dependency. `target: fixture` keeps
  * the lab's own node_modules untouched (an `npm install --no-save` there would
  * prune every other --no-save candidate). Nothing is declared: what a run
  * covers is derived from what it loaded (UsedPackages).

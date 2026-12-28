@@ -1185,6 +1185,24 @@ final class LabCertifyTest extends TestCase
 
     // ------------------------------------------------------------------ helpers
 
+    public function test_graph_certification_cannot_change_the_versions_used_as_explicit_aliases(): void
+    {
+        $tests = new LabTests;
+        $test = $tests->draft(new TestSpec(lab: 'sites', title: 'Graph memory', brief: 'b', structural: 's', semantic: 'm', kind: 'agent-chat'), 'operator');
+        (new TestLanes)->replace($test['id'], [['runtime' => 'php', 'builder' => 'reference', 'reference' => 'agent-chat-v1']]);
+        $tests->requestApproval($test['id']);
+        $test = $tests->approveAsAgent($test['id'], 'fixture', 'Existing zero-paid scripted knowledge contract.');
+        $stack = $this->used(['prism-graph', 'packagist', 'particle-academy/prism-graph', self::COMMIT]);
+        $stack['used'][0]['version'] = '0.4.0';
+        $run = $this->settledRun($test, 'clean', self::COMMIT, builder: 'reference', stack: $stack);
+        DB::table('lab_runs')->where('id', $run)->update(['review_policy' => 'checks']);
+        DB::table('lab_lanes')->where('run_id', $run)->update(['reference' => 'agent-chat-v1']);
+        $this->artisan('lab:certify', ['package' => 'prism-graph', 'version' => '0.5.0', 'commit' => self::COMMIT, '--plan' => true])
+            ->expectsOutputToContain('installed as 0.4.0')->assertFailed();
+        $this->artisan('lab:certify', ['package' => 'prism-graph', 'version' => '0.4.0', 'commit' => self::COMMIT, '--plan' => true])->assertSuccessful();
+        $this->assertSame([], glob($this->dir.'/prism-graph/*.json') ?: [], 'A plan never publishes.');
+    }
+
     /** @return array<string,mixed> */
     private function approvedSite(string $title): array
     {

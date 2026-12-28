@@ -12,6 +12,7 @@ use App\Lab\Certify\FixtureCandidateHistory;
 use Illuminate\Support\Facades\File;
 use PHPUnit\Framework\Attributes\DataProvider;
 use RuntimeException;
+use Symfony\Component\Process\Process;
 use Tests\TestCase;
 
 final class AgentChatGraphProvenanceTest extends TestCase
@@ -123,6 +124,15 @@ final class AgentChatGraphProvenanceTest extends TestCase
         AgentChatGraphProvenance::host($this->root, $info, $this->entry);
     }
 
+    public function test_a_cached_host_cannot_restore_the_released_provider_list(): void
+    {
+        $info = $this->marker();
+        File::ensureDirectoryExists($this->root.'/bootstrap/cache');
+        File::put($this->root.'/bootstrap/cache/packages.php', '<?php return ["released-provider" => []];');
+        $this->expectException(RuntimeException::class);
+        AgentChatGraphProvenance::host($this->root, $info, $this->entry);
+    }
+
     public function test_settlement_rechecks_selected_execution_and_preserves_other_earned_packages(): void
     {
         [$summary, $used] = $this->runReceipt();
@@ -168,6 +178,38 @@ final class AgentChatGraphProvenanceTest extends TestCase
         return [['graph_candidate'], ['graph_provenance']];
     }
 
+    public function test_the_selected_manifest_replaces_the_released_provider_discovery_cache(): void
+    {
+        $file = $this->root.'/vendor/'.AgentChatGraphCandidate::NAME.'/composer.json';
+        $manifest = ['name' => AgentChatGraphCandidate::NAME, 'extra' => ['laravel' => ['providers' => ['FixtureGraph\\SelectedProvider']]]];
+        File::put($file, json_encode($manifest, JSON_THROW_ON_ERROR));
+        $this->entry['files'] = AdvisorProvenance::files(dirname($file));
+        $installed = json_decode(File::get($this->root.'/vendor/composer/installed.json'), true, flags: JSON_THROW_ON_ERROR);
+        $installed['packages'][0]['extra'] = $manifest['extra'];
+        File::put($this->root.'/vendor/composer/installed.json', json_encode($installed, JSON_THROW_ON_ERROR));
+        File::ensureDirectoryExists($this->root.'/bootstrap/cache');
+        File::put($this->root.'/composer.json', '{}');
+        File::put($this->root.'/bootstrap/cache/packages.php', '<?php return ["old" => ["providers" => ["FixtureGraph\\\\ReleasedProvider"]]];');
+        File::put($this->root.'/bootstrap/cache/services.php', '<?php return ["stale" => true];');
+        $autoload = var_export(base_path('vendor/autoload.php'), true);
+        File::put($this->root.'/artisan', '<?php require '.$autoload.'; if (($argv[1] ?? "") !== "package:discover") exit(3);'
+            .'(new Illuminate\\Foundation\\PackageManifest(new Illuminate\\Filesystem\\Filesystem, __DIR__, __DIR__."/bootstrap/cache/packages.php"))->build();');
+        $called = false;
+        AgentChatGraphCandidate::rediscover($this->root, $this->entry, function (string $label, array $command) use (&$called): void {
+            $called = true;
+            $this->assertSame('graph package discovery', $label);
+            $this->assertFileDoesNotExist($this->root.'/bootstrap/cache/packages.php', 'Stale provider classes must not boot before discovery.');
+            $this->assertFileDoesNotExist($this->root.'/bootstrap/cache/services.php');
+            $process = new Process($command, $this->root);
+            $process->run();
+            $this->assertSame(0, $process->getExitCode(), $process->getErrorOutput());
+        });
+        $this->assertTrue($called);
+        $cache = require $this->root.'/bootstrap/cache/packages.php';
+        $this->assertSame(['FixtureGraph\\SelectedProvider'], $cache[AgentChatGraphCandidate::NAME]['providers']);
+        $this->assertStringNotContainsString('ReleasedProvider', File::get($this->root.'/bootstrap/cache/packages.php'));
+    }
+
     private function runReceipt(): array
     {
         $path = $this->root.'/candidates/source';
@@ -203,8 +245,10 @@ final class AgentChatGraphProvenanceTest extends TestCase
         $before['packages'][0]['dist'] = ['type' => 'zip', 'url' => 'https://example.com/graph.zip'];
         File::put($this->root.'/graph-base.lock', json_encode($before, JSON_THROW_ON_ERROR));
         File::put($this->root.'/graph-lock-difference.json', json_encode(AgentChatGraphCandidate::lockDifference($before, $after), JSON_THROW_ON_ERROR));
+        File::ensureDirectoryExists($this->root.'/bootstrap/cache');
+        File::put($this->root.'/bootstrap/cache/packages.php', '<?php return [];');
         $hashes = [];
-        foreach (['composer.json', 'composer.lock', 'graph-base.lock', 'graph-lock-difference.json'] as $file) {
+        foreach (['composer.json', 'composer.lock', 'graph-base.lock', 'graph-lock-difference.json', 'bootstrap/cache/packages.php'] as $file) {
             $hashes[$file] = hash_file('sha256', $this->root.'/'.$file);
         }
 

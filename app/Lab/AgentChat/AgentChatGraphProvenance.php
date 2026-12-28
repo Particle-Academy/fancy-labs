@@ -17,7 +17,7 @@ final class AgentChatGraphProvenance
         if (($info['graph_candidate'] ?? null) !== $entry) {
             throw new RuntimeException('Cached graph host does not name the current selected candidate.');
         }
-        foreach (['composer.json', 'composer.lock', 'graph-base.lock', 'graph-lock-difference.json'] as $file) {
+        foreach (['composer.json', 'composer.lock', 'graph-base.lock', 'graph-lock-difference.json', 'bootstrap/cache/packages.php'] as $file) {
             if (! is_file($host.'/'.$file) || ! is_string($info['graph_host_sha256'][$file] ?? null)
                 || hash_file('sha256', $host.'/'.$file) !== $info['graph_host_sha256'][$file]) {
                 throw new RuntimeException('Cached graph host constraints or lock evidence changed.');

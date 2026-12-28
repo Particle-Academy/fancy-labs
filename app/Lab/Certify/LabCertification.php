@@ -324,6 +324,22 @@ final class LabCertification
                 $candidates[$runId] = $complete[$runId];
             }
             $statuses = array_column($candidates[$runId], 'status');
+            if ($package === 'prism-graph' && $item['uses']) {
+                $different = [];
+                foreach ($candidates[$runId] as $lane) {
+                    foreach ($lane['used'] as $used) {
+                        if (($used['repo'] ?? null) === $package && strtolower((string) ($used['reference'] ?? '')) === $commit
+                            && ltrim((string) ($used['version'] ?? ''), 'v') !== ltrim($version, 'v')) {
+                            $different[] = (string) ($used['version'] ?? 'unknown');
+                        }
+                    }
+                }
+                if ($different !== []) {
+                    $refusals[] = "{$label}: run {$runId} installed as ".implode(', ', array_unique($different))."; that evidence cannot certify {$package} {$version}.";
+
+                    continue;
+                }
+            }
             // Which verdicts a lane must pass is the package's JudgingPolicy:
             // `clean` by default, a finished structural pass where the owner ruled so.
             $failing = array_filter($candidates[$runId], static fn (array $l): bool => ! JudgingPolicy::passes($package, $l));
