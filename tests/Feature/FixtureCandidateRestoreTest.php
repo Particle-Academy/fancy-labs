@@ -403,6 +403,39 @@ final class FixtureCandidateRestoreTest extends TestCase
             ? in_array('--ignore-scripts', (array) $process->command, true) : false);
     }
 
+    public function test_graph_swaps_restore_the_exact_predecessor_and_refuse_changed_previous_bytes(): void
+    {
+        config(['lab.agent_chat.root' => $this->root.'/agent-chat']);
+        $this->writeState(['untouched-package' => ['commit' => self::OLD]]);
+        $this->fakeInstall(self::OLD, 'particle-academy/prism-graph');
+        $installer = new CandidateInstaller($this->root);
+        $installer->install('prism-graph', self::OLD);
+        $previous = $installer->state()['prism-graph'];
+        $history = new FixtureCandidateHistory($this->root.'/agent-chat/candidates');
+        $bytes = $history->snapshot($previous);
+        $this->fakeInstall(self::NEXT, 'particle-academy/prism-graph');
+        $installer->install('prism-graph', self::NEXT);
+        $current = $installer->state()['prism-graph'];
+        $this->assertNotSame($previous['path'], $current['path']);
+        $this->assertSame($bytes, $history->snapshot($previous));
+        $state = File::get($this->root.'/lab-candidates.json');
+        File::append($previous['path'].'/new-code.php', '// changed predecessor');
+        try {
+            $installer->restore('prism-graph');
+            $this->fail('Changed predecessor bytes were restored.');
+        } catch (\RuntimeException $error) {
+            $this->assertStringContainsString('previous candidate bytes', $error->getMessage());
+        }
+        $this->assertSame($state, File::get($this->root.'/lab-candidates.json'));
+        File::put($previous['path'].'/new-code.php', 'new candidate bytes');
+        $installer->restore('prism-graph');
+        $this->assertSame($previous, $installer->state()['prism-graph']);
+        $this->assertSame($bytes, $history->snapshot($previous));
+        $this->assertFileExists($current['path'].'/new-code.php');
+        $installer->restore('prism-graph');
+        $this->assertSame(['untouched-package' => ['commit' => self::OLD]], $installer->state());
+    }
+
     private function fakeInstall(string $commit = self::NEXT, string $name = 'particle-academy/fancy-sign'): void
     {
         Process::fake(function (PendingProcess $process) use ($commit, $name) {

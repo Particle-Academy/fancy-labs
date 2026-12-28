@@ -37,6 +37,31 @@ Host roots, Cargo cache, build jobs and build timeouts are configured through
 `lab.cowork.sockets.*`. These routes add no test definition or free model-run
 eligibility. Use the existing reference lanes and the usual approval policy.
 
+## Optional agent-chat knowledge candidate
+
+`lab:install-candidate prism-graph <sha>` retains a Composer source tree without
+changing the lab's shared vendor. The existing agent-chat host keys an optional
+derived installation on its exact selection and source fingerprint. It first
+builds the normal released host, then resolves only the selected graph with
+`--minimal-changes`. The existing root constraint is preserved. Any other
+package change refuses before installing that derived lock.
+
+Both Composer ledgers and all copied package files must identify the selected
+tree. The real HTTP knowledge scenario records successful SQL operations from
+the graph store's reflected source, without saving SQL text or bound values.
+Source writes, listings, search and fact reads must all occur. Provider boot,
+schema creation and class loading alone cannot earn candidate credit. Profile
+bytes, event count and backtrace depth have configurable limits under
+`lab.agent_chat.graph_execution`; exceeding a profile limit refuses rather than
+silently truncating evidence. The worker rechecks selection, lock differences,
+installed files and execution evidence before persisting usage.
+
+Restoration uses the ordinary retained-artifact history below. Previous source
+trees and isolated hosts remain intact; no shared Composer update runs. Without
+a selected graph the existing released-host key, constraint and behaviour stay
+the same. These checks do not sandbox arbitrary candidate code running under
+the same operating-system account.
+
 ## Template consumers
 
 `lab:install-candidate fancy-expr <sha>` retains the Composer source and a

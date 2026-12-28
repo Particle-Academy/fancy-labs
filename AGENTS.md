@@ -76,3 +76,14 @@ For socket-server, WebSocket and Rust JSON candidates, use
 artifacts run in isolated hosts; imports alone earn no credit. See
 [candidate restoration](docs/candidate-restore.md) for compatible socket peers,
 Rust driver invalidation, configuration and exact predecessor restoration.
+
+The agent-chat reference accepts an optional `prism-graph` candidate through
+`lab:install-candidate prism-graph <commit>`. It retains source privately and
+builds an isolated host with that exact package. The normal `^0.4` requirement
+still applies; a conflicting candidate or an unrelated lock change refuses.
+Run the existing reference with `--review-policy=checks --no-learnings` for
+zero model calls. The lane records the selected graph only after its store
+executes the required database operations. Existing scoped knowledge checks
+must pass for certification.
+Use `--restore` to return to the exact previous selection, without re-resolving
+shared dependencies. With no selection, the existing released host is used.

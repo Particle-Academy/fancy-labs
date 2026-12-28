@@ -26,6 +26,7 @@ final class AgentChatPackages
         'fancy-chat-php' => ['ecosystem' => 'packagist', 'name' => 'particle-academy/fancy-chat-php', 'target' => 'host'],
         'fancy-chat-js' => ['ecosystem' => 'npm', 'name' => '@particle-academy/fancy-chat-js', 'target' => 'fixture'],
         'fancy-chat-ui' => ['ecosystem' => 'npm', 'name' => '@particle-academy/fancy-chat-ui', 'target' => 'fixture'],
+        'prism-graph' => ['ecosystem' => 'packagist', 'name' => 'particle-academy/prism-graph', 'target' => 'optional-host'],
     ];
 
     /** @return array<string, array{ecosystem:string, name:string, target:string}> */

@@ -177,7 +177,7 @@ final class CliSurfaces
                     'globs' => ['cowork-python*.json', 'passkeys-python-*.json']],
                 // An agent-chat lane (App\Lab\AgentChat\AgentChatRunner) writes here too.
                 'agent-chat' => ['label' => 'Agent chat run: every scenario the browser drove, the host\'s log (requests, ChatTurnSettled, ChatTurnParking, the scripted agent\'s streams and resumes, undo hooks), the host and worker output, the migration, and the seeded knowledge store',
-                    'globs' => ['agent-chat-result.json', 'chat-events.log', 'migrate.log', 'server.log', 'worker.log', 'knowledge.sqlite']],
+                    'globs' => ['agent-chat-result.json', 'chat-events.log', 'migrate.log', 'server.log', 'worker.log', 'knowledge.sqlite', 'graph-execution.ndjson']],
                 'gate' => ['label' => 'Agent chat gates: where the scripted agent paused (.reached) and when the driver let it go on (.open)', 'globs' => ['gates/*.reached', 'gates/*.open']],
                 // A cli lane (App\Lab\Cli\CliRunner) writes here too.
                 'cli' => ['label' => 'fancy-cli run: every step the candidate CLI ran in the scratch app, what it printed, and what the snapshot and the disk said must happen; and the job handed to the driver',
@@ -326,6 +326,7 @@ final class CliSurfaces
             'page' => 'records/kit-host',
             'types' => [
                 'host-record' => ['label' => 'Agent chat host record (.agent-chat-host.json): the fancy-chat-php candidate', 'globs' => ['hosts/*/.agent-chat-host.json']],
+                'graph-provenance' => ['label' => 'Selected knowledge candidate lock evidence', 'globs' => ['hosts/*/graph-base.lock', 'hosts/*/graph-lock-difference.json']],
                 'build-log' => ['label' => 'Agent chat host and fixture build log', 'globs' => ['hosts/*/build.log', 'fixture/*/build.log']],
                 'candidates' => ['label' => 'The candidates the host loads', 'globs' => ['hosts/*/lab-candidates.json']],
                 'database' => ['label' => 'The build\'s scratch database (empty)', 'globs' => ['hosts/*/database/build.sqlite']],

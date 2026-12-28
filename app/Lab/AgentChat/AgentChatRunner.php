@@ -56,6 +56,7 @@ class AgentChatRunner
     public const FILES = [
         'agent-chat-job.json', 'agent-chat-result.json', 'chat-events.log', 'driver.log', 'classes.log', 'migrate.log',
         'host.sqlite', 'knowledge.sqlite', 'server.log', 'worker.log', 'storage/logs/laravel.log',
+        'graph-execution.ndjson',
     ];
 
     /** The repos a run must load, or it measured nothing about them. */
@@ -97,10 +98,14 @@ class AgentChatRunner
         }
         $fixtureDir = (string) $fixture['dir'];
         $hostDir = (string) $host['dir'];
+        $graph = $host['graph_candidate'] ?? null;
         $stack += ['fixture' => $fixture['key'], 'host' => $host['key'], 'starter' => $host['starter_commit']];
         $detail += ['project_dir' => $hostDir,
             'fixture' => ['key' => $fixture['key'], 'built_at' => $fixture['built_at'], 'candidates' => $fixture['candidates'], 'react_fancy' => $fixture['react_fancy'] ?? null],
             'host' => ['key' => $host['key'], 'starter_commit' => $host['starter_commit'], 'built_at' => $host['built_at'], 'candidates' => $host['candidates']]];
+        if ($graph !== null) {
+            $detail += ['graph_candidate' => AgentChatGraphCandidate::fingerprint($graph), 'graph_lock_difference' => $host['graph_lock_difference']];
+        }
 
         $runDir = rtrim((string) config('lab.kit_site.root'), '/\\').'/runs/lane-'.$laneId;
         File::deleteDirectory($runDir);
@@ -114,7 +119,7 @@ class AgentChatRunner
 
         $driver = ['scenarios' => [], 'errors' => []];
         try {
-            $env = $this->env($runDir, $hostDir);
+            $env = $this->env($runDir, $hostDir, $graph !== null);
             $this->migrate($hostDir, $env, $runDir);
             $t = microtime(true);
             $driver = $this->drive($runDir, $this->job($runDir, $fixtureDir, $hostDir, $env));
@@ -143,6 +148,12 @@ class AgentChatRunner
                 ...UsedPackages::projectUsage($hostDir, $php['loaded'])['used'],
                 ...$this->npmUsed($fixtureDir, $browser, $fixture['react_fancy_candidate'] ?? null),
             ];
+            if ($graph !== null) {
+                AgentChatGraphCandidate::assertCurrent($graph);
+                $detail['graph_provenance'] = AgentChatGraphProvenance::execution($hostDir, $runDir.'/graph-execution.ndjson', $graph,
+                    (array) config('lab.agent_chat.graph_execution'));
+                $used = AgentChatGraphProvenance::verifyReceipt($detail + ['run_dir' => $runDir], $used);
+            }
         } catch (RuntimeException $e) {
             $used = [];
             $failures[] = ['check' => 'lockfile', 'step' => null, 'detail' => 'fails closed: '.$e->getMessage()];
@@ -186,9 +197,16 @@ class AgentChatRunner
      *
      * @return array<string,string|false>
      */
-    private function env(string $runDir, string $hostDir): array
+    private function env(string $runDir, string $hostDir, bool $selectedGraph = false): array
     {
-        return KitProcessEnv::make($runDir.'/host.sqlite', [
+        $graph = $selectedGraph ? ['AC_GRAPH_EXECUTION' => $runDir.'/graph-execution.ndjson',
+            'AC_GRAPH_OBSERVER' => app_path('Lab/AgentChat/GraphExecutionStatement.php'),
+            'AC_GRAPH_BYTES' => (string) config('lab.agent_chat.graph_execution.bytes'),
+            'AC_GRAPH_EVENTS' => (string) config('lab.agent_chat.graph_execution.events'),
+            'AC_GRAPH_TRACE_DEPTH' => (string) config('lab.agent_chat.graph_execution.trace_depth')]
+            : array_fill_keys(['AC_GRAPH_EXECUTION', 'AC_GRAPH_OBSERVER', 'AC_GRAPH_BYTES', 'AC_GRAPH_EVENTS', 'AC_GRAPH_TRACE_DEPTH'], false);
+
+        return KitProcessEnv::make($runDir.'/host.sqlite', $graph + [
             'LARAVEL_STORAGE_PATH' => $runDir.'/storage', 'APP_DEBUG' => 'true', 'LOG_STACK' => 'single',
             'SESSION_DRIVER' => 'file', 'CACHE_STORE' => 'file', 'QUEUE_CONNECTION' => 'database',
             'AC_EVENTS' => $runDir.'/chat-events.log', 'AC_GATES' => $runDir.'/gates', 'AC_KNOWLEDGE_DB' => $runDir.'/knowledge.sqlite',

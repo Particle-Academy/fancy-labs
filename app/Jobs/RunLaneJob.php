@@ -6,6 +6,7 @@ namespace App\Jobs;
 
 use App\Lab\Advisor\AdvisorProvenance;
 use App\Lab\Advisor\AdvisorRunner;
+use App\Lab\AgentChat\AgentChatGraphProvenance;
 use App\Lab\AgentChat\AgentChatRunner;
 use App\Lab\AgentFlo\AgentFloRunner;
 use App\Lab\Audio\AudioRunner;
@@ -961,6 +962,9 @@ final class RunLaneJob implements ShouldQueue
                     $credit = AdvisorProvenance::assertReceipt($project, $summary['candidate_provenance'] ?? [], $projectUsed,
                         $summary['candidate_provenance_shutdown'] ?? []);
                     $projectUsed = $credit['used'];
+                }
+                if (($stack['instrument'] ?? null) === AgentChatRunner::KIND) {
+                    $projectUsed = AgentChatGraphProvenance::verifyReceipt($summary, $projectUsed);
                 }
                 $used = [...$used, ...$projectUsed];
             }

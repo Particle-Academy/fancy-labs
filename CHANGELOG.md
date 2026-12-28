@@ -13,6 +13,13 @@
   unchanged. Consumers can install the desired commit with
   `lab:install-candidate` and restore its exact retained predecessor.
 
+- The existing zero-paid agent-chat reference can select a retained prism-graph
+  candidate. Its isolated host preserves the normal dependency constraint,
+  refuses unrelated lock changes and verifies the exact installed bytes.
+  Successful SQL operations in the selected store, existing scoped knowledge
+  checks and a revalidated receipt are required for candidate credit. A plain
+  run keeps using the released package; no test definition or paid policy moves.
+
 - A zero-paid saved-screen template reference runs the selected PHP and Node
   implementations, compares their trees and renders text, markdown and a
   labeled chart gap with the real kit. Unsafe tokens refuse before rendering;

@@ -394,6 +394,11 @@ return [
     'agent_chat' => [
         'root' => env('FLABS_AGENT_CHAT_ROOT', storage_path('app/agent-chat')),
         'timeout' => (int) env('FLABS_AGENT_CHAT_TIMEOUT', 900),
+        'graph_execution' => [
+            'bytes' => (int) env('FLABS_AGENT_CHAT_GRAPH_BYTES', 4194304),
+            'events' => (int) env('FLABS_AGENT_CHAT_GRAPH_EVENTS', 4096),
+            'trace_depth' => (int) env('FLABS_AGENT_CHAT_GRAPH_TRACE_DEPTH', 64),
+        ],
     ],
 
     /*

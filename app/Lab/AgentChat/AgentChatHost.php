@@ -82,6 +82,9 @@ class AgentChatHost
                 $out[$repo] = $c;
             }
         }
+        if (($graph = AgentChatGraphCandidate::selected()) !== null) {
+            $out[AgentChatGraphCandidate::REPO] = $graph;
+        }
 
         return $out;
     }
@@ -92,6 +95,9 @@ class AgentChatHost
         $out = [];
         foreach ($this->candidates() as $repo => $c) {
             $out[$repo] = ['name' => (string) $c['name'], 'kind' => 'composer', 'commit' => strtolower((string) $c['commit']), 'path' => (string) $c['path']];
+            if ($repo === AgentChatGraphCandidate::REPO) {
+                $out[$repo]['tree_sha256'] = $c['tree_sha256'];
+            }
         }
 
         return $out;
@@ -136,6 +142,9 @@ class AgentChatHost
             $dir = $this->dir();
             $info = is_file($dir.'/'.self::MARKER) ? json_decode((string) file_get_contents($dir.'/'.self::MARKER), true) : null;
             if (is_array($info)) {
+                if (($graph = AgentChatGraphCandidate::selected()) !== null) {
+                    AgentChatGraphProvenance::host($dir, $info, $graph);
+                }
                 LabGc::touch($dir);
 
                 return $info + ['dir' => $dir, 'built_now' => false];
@@ -152,6 +161,7 @@ class AgentChatHost
     private function build(string $dir, callable $say): array
     {
         $starter = (new KitSiteHost)->starter();
+        $graph = AgentChatGraphCandidate::selected();
         $records = $this->labCandidatesRecord();
         $tmp = $dir.'.building';
         File::deleteDirectory($tmp);
@@ -181,6 +191,9 @@ class AgentChatHost
 
         $require = [];
         foreach ($records as $repo => $record) {
+            if ($repo === AgentChatGraphCandidate::REPO) {
+                continue;
+            }
             $repository = json_encode(['type' => 'path', 'url' => str_replace('\\', '/', $record['path']),
                 'options' => ['symlink' => false, 'versions' => [$record['name'] => self::VERSIONS[$repo]]]], JSON_UNESCAPED_SLASHES);
             $step("candidate repository {$repo}", [$composer, 'config', 'repositories.lab-'.$repo, (string) $repository]);
@@ -190,12 +203,32 @@ class AgentChatHost
             $require[] = $name.':'.$constraint;
         }
         $step('candidate require', [$composer, 'require', '--no-interaction', '--no-progress', '--with-all-dependencies', ...$require]);
+        $graphInfo = [];
+        if ($graph !== null) {
+            $before = json_decode(File::get($tmp.'/composer.lock'), true, flags: JSON_THROW_ON_ERROR);
+            File::copy($tmp.'/composer.lock', $tmp.'/graph-base.lock');
+            $step('graph candidate repository', [$composer, 'config', 'repositories.lab-prism-graph',
+                json_encode(AgentChatGraphCandidate::repository($graph), JSON_THROW_ON_ERROR | JSON_UNESCAPED_SLASHES)]);
+            $step('graph candidate resolve', [$composer, 'update', AgentChatGraphCandidate::NAME, '--minimal-changes',
+                '--no-install', '--no-interaction', '--no-progress', '--no-scripts', '--no-plugins']);
+            $difference = AgentChatGraphCandidate::lockDifference($before, json_decode(File::get($tmp.'/composer.lock'), true, flags: JSON_THROW_ON_ERROR));
+            File::put($tmp.'/graph-lock-difference.json', json_encode($difference, JSON_THROW_ON_ERROR | JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));
+            $step('graph candidate install', [$composer, 'install', '--no-interaction', '--no-progress', '--prefer-dist', '--no-scripts', '--no-plugins']);
+            AgentChatGraphCandidate::assertCurrent($graph);
+            AgentChatGraphProvenance::installed($tmp, $graph);
+            $hashes = [];
+            foreach (['composer.json', 'composer.lock', 'graph-base.lock', 'graph-lock-difference.json'] as $file) {
+                $hashes[$file] = hash_file('sha256', $tmp.'/'.$file);
+            }
+            $graphInfo = ['graph_candidate' => $graph, 'graph_lock_difference' => $difference,
+                'graph_host_sha256' => $hashes];
+        }
         File::put($tmp.'/lab-candidates.json', json_encode($records, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES)."\n");
 
         File::copy($tmp.'/.env.example', $tmp.'/.env');
         $step('key', [$php, 'artisan', 'key:generate', '--force', '--no-interaction']);
 
-        $info = [
+        $info = $graphInfo + [
             'key' => basename($dir),
             'starter_commit' => $starter['commit'],
             'starter_version' => $starter['version'],
@@ -211,7 +244,8 @@ class AgentChatHost
             throw new RuntimeException("Built the agent-chat host but could not move it into place at {$dir}.");
         }
         foreach (glob($this->root().'/hosts/*', GLOB_ONLYDIR) ?: [] as $old) {
-            if ($old !== $dir && ! str_ends_with($old, '.building')) {
+            $oldInfo = is_file($old.'/'.self::MARKER) ? json_decode((string) file_get_contents($old.'/'.self::MARKER), true) : null;
+            if ($graph === null && ! isset($oldInfo['graph_candidate']) && $old !== $dir && ! str_ends_with($old, '.building')) {
                 File::deleteDirectory($old);
             }
         }

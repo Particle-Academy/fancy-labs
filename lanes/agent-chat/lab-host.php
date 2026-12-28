@@ -29,6 +29,7 @@
 
 declare(strict_types=1);
 
+use App\Lab\AgentChat\GraphExecutionStatement;
 use FancyChat\Backend\AgentBackend;
 use FancyChat\Backend\CancelOutcome;
 use FancyChat\Backend\TurnInput;
@@ -359,10 +360,24 @@ function lab_chat_actor(Request $request): ?array
 
 function lab_chat_graph(): Graph
 {
+    return new Graph(new PdoGraphStore(lab_chat_knowledge_pdo()));
+}
+
+function lab_chat_knowledge_pdo(): PDO
+{
     $pdo = new PDO('sqlite:'.getenv('AC_KNOWLEDGE_DB'));
     $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+    if (is_string(getenv('AC_GRAPH_EXECUTION')) && getenv('AC_GRAPH_EXECUTION') !== '') {
+        $observer = getenv('AC_GRAPH_OBSERVER');
+        if (! is_string($observer) || ! is_file($observer)) {
+            throw new RuntimeException('Selected graph execution observer is missing.');
+        }
+        require_once $observer;
+        $pdo->setAttribute(PDO::ATTR_STATEMENT_CLASS, [GraphExecutionStatement::class,
+            [getenv('AC_GRAPH_EXECUTION'), (int) getenv('AC_GRAPH_BYTES'), (int) getenv('AC_GRAPH_EVENTS'), (int) getenv('AC_GRAPH_TRACE_DEPTH')]]);
+    }
 
-    return new Graph(new PdoGraphStore($pdo));
+    return $pdo;
 }
 
 $app->afterBootstrapping(LoadConfiguration::class, static function ($app): void {
@@ -474,8 +489,7 @@ $app->booted(static function () use ($app): void {
     Route::post('/lab/knowledge/seed', static function () {
         $db = (string) getenv('AC_KNOWLEDGE_DB');
         @unlink($db);
-        $pdo = new PDO('sqlite:'.$db);
-        $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+        $pdo = lab_chat_knowledge_pdo();
         foreach (BaseSchema::statements('sqlite') as $sql) {
             $pdo->exec($sql);
         }
