@@ -30,7 +30,7 @@ try {
         'text' => ['host' => ['<Text data-observed-title>{children}</Text>', '<Text data-observed-title>planted text</Text>']],
         'markdown' => ['host' => ['dangerouslySetInnerHTML={{ __html: renderMarkdown(value) }} />', '>{value}</div>']],
         'chart-gap' => ['host' => ["value === '-' ? null : value", "value === '-' ? 0 : value"]],
-        'refused-field' => ['php' => ['    \\FancyTemplate\\Template::render($input->template, $input->data, $options);', '    // Planted: the unsafe scenario was never exercised.']],
+        'refused-field' => ['php' => ['    Template::render($input->template, $input->data, $options);', '    // Planted: the unsafe scenario was never exercised.']],
         'browser-health' => ['host' => ["const response = await fetch('/filled.json');", "console.error('planted browser error');\nconst response = await fetch('/filled.json');"]],
     ];
     $results = [];
