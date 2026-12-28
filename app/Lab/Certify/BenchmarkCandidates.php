@@ -59,6 +59,8 @@ use App\Lab\Pixel\PixelPackages;
 use App\Lab\Pwa\PwaPackages;
 use App\Lab\Screens\ScreensCandidate;
 use App\Lab\Screens\ScreensPackages;
+use App\Lab\ScreensTemplate\ScreensTemplateFixture;
+use App\Lab\ScreensTemplate\ScreensTemplateRunner;
 use App\Lab\Sidecar\SidecarBriefs;
 use App\Lab\Sidecar\SidecarHost;
 use App\Lab\Sidecar\SidecarPackages;
@@ -282,6 +284,15 @@ final class BenchmarkCandidates
             'tui-consumer' => [TuiPackages::REPO => static fn (): bool => self::retained(TuiPackages::REPO, TuiPackages::find(TuiPackages::REPO), 'fixture-tarball')],
             'audio-consumer' => [AudioPackages::REPO => static fn (): bool => self::retained(AudioPackages::REPO, AudioPackages::find(AudioPackages::REPO), 'fixture-tarball')],
             'pwa-lifecycle' => [PwaPackages::REPO => static fn (): bool => self::retained(PwaPackages::REPO, PwaPackages::find(PwaPackages::REPO), 'fixture-tarball')],
+            ScreensTemplateRunner::KIND => ['fancy-template' => static function (): bool {
+                try {
+                    ScreensTemplateFixture::selected();
+
+                    return true;
+                } catch (RuntimeException) {
+                    return false;
+                }
+            }],
             'devtools-panel' => [DevtoolsPackages::REPO => static fn (): bool => self::retained(DevtoolsPackages::REPO, DevtoolsPackages::find(DevtoolsPackages::REPO), 'fixture-tarball')],
             'heuristics-collector' => [CollectorPackages::REPO => static fn (): bool => self::retained(CollectorPackages::REPO, CollectorPackages::find(CollectorPackages::REPO), 'fixture-tarball')],
             'heuristics-python' => [HeuristicsPackages::REPO => static fn (): bool => self::retained(HeuristicsPackages::REPO, HeuristicsPackages::find(HeuristicsPackages::REPO), 'isolated-python')],
