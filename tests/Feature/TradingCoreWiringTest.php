@@ -8,6 +8,7 @@ use App\Jobs\RunLaneJob;
 use App\Lab\Certify\CandidateInstaller;
 use App\Lab\Certify\CoverageApplicability;
 use App\Lab\Certify\UsedPackages;
+use App\Lab\KitSite\KitManifest;
 use App\Lab\Lanes\LabRuns;
 use App\Lab\Lanes\LaneCatalog;
 use App\Lab\Tests\LabTests;
@@ -26,6 +27,13 @@ final class TradingCoreWiringTest extends TestCase
     {
         $this->assertSame(['ecosystem' => 'npm', 'name' => '@particle-academy/fancy-trading', 'repo' => 'fancy-trading-js'],
             (new CandidateInstaller)->resolve('fancy-trading-js'));
+    }
+
+    public function test_the_whole_kit_site_can_measure_an_unreleased_trading_engine(): void
+    {
+        // fancy-trading-ui runs on it there, so its certificate needs the whole
+        // kit test, and a candidate has to be a package the site host installs.
+        $this->assertContains('@particle-academy/fancy-trading', KitManifest::read()['npm']);
     }
 
     public function test_the_core_consumer_reference_is_explicitly_zero_paid(): void
