@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+### Security
+
+- Update `egulias/email-validator` to 4.0.6 and `league/commonmark` to 2.12.0
+  for their published security fixes. No application configuration change is
+  needed.
+
 ### Added
 
 - Retained candidates for `fancy-sockets`, `fancy-ws` and `fancy-json-rs`
