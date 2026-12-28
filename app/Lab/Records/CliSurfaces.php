@@ -118,6 +118,8 @@ final class CliSurfaces
                         'postgres-text/job.json', 'postgres-text/retained-anchor.json', 'postgres-text/*.out', 'postgres-text/*.err',
                         'postgres-json/job.json', 'postgres-json/retained-anchor.json', 'postgres-json/*.out', 'postgres-json/*.err',
                         'postgres-jsonb/job.json', 'postgres-jsonb/retained-anchor.json', 'postgres-jsonb/*.out', 'postgres-jsonb/*.err']],
+                'trading-core' => ['label' => 'Trading consumer observations, selected bytes and native own-execution proof',
+                    'globs' => ['trading-core-*.json', 'trading-core-*.log', 'fixture/package.json', 'fixture/package-lock.json', 'fixture/install.log']],
                 'flow-mcp-node' => ['label' => 'External MCP protocol receipts, native execution and selected artifact identity',
                     'globs' => ['flow-mcp-*.json', 'flow-mcp-*.log', 'coverage/*.json', 'fixture/package.json', 'fixture/package-lock.json', 'fixture/install.log']],
                 'catalog-python' => ['label' => 'Python catalog HTTP requests, consumer observations and exact execution provenance',

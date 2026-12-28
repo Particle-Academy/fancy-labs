@@ -90,3 +90,15 @@ executes the required database operations. Existing scoped knowledge checks
 must pass for certification.
 Use `--restore` to return to the exact previous selection, without re-resolving
 shared dependencies. With no selection, the existing released host is used.
+
+For the trading core reference, select `fancy-trading-js` with
+`lab:install-candidate fancy-trading-js <commit>`, then run its approved
+`trading-core-reference-v1` definition with `--review-policy=checks --no-learnings`.
+It uses a private plain Node host and makes no model or network calls. The PHP
+lane is the orchestrator. The report checks decimals, approval, cumulative order
+state, timestamps and position arithmetic; it does not cover a venue, strategy,
+the UI order book or general inverse-contract parity. The candidate must run its
+own functions from the exact retained bytes. Imports, versions and dependency
+closures earn no credit. `--restore` verifies and returns the exact predecessor
+entry and artifact without reinstalling shared dependencies. Existing whole-kit
+test requirements and paid-run policy are unchanged.

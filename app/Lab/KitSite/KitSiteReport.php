@@ -46,6 +46,7 @@ final readonly class KitSiteReport
                 'fun-lab' => 'A scripted gamification season: no semantic verdict applies. The structural checks are the whole judgement.',
                 'sign' => 'A scripted signing ceremony in a headless browser: no semantic verdict applies. The structural checks are the whole judgement.',
                 'pixel' => 'A scripted embed in a headless browser: no semantic verdict applies. The structural checks are the whole judgement.',
+                'trading-core' => 'A plain Node public-API consumer with deterministic decimal, order and position checks; no model is called.',
                 'flow-mcp-node' => 'A separate Node MCP server and an external stdio client: deterministic protocol and workflow checks; no model is called.',
                 'catalog-python' => 'The installed Python catalog and a loopback HTTP Stripe stand-in; deterministic checks decide, with no model calls.',
                 'features-python' => 'The installed Python features and a loopback HTTP consumer app; deterministic checks decide, with no model calls.',

@@ -20,6 +20,7 @@ use App\Lab\Heuristics\HeuristicsRunner;
 use App\Lab\Pwa\PwaRunner;
 use App\Lab\ScreensTemplate\ScreensTemplateRunner;
 use App\Lab\Tests\TestSpec;
+use App\Lab\TradingCore\TradingCoreRunner;
 use App\Lab\Tui\TuiRunner;
 
 /**
@@ -101,6 +102,7 @@ final class LaneCatalog
             // A language-twins test (kind `language-twins`): one family of packages
             // in every language it ships in (App\Lab\LanguageTwins).
             'language-twins-v1' => 'language-twins: one family of packages doing the same job in PHP, Node and Python, each held to the same hand-written answers (zero paid, certifies packages)',
+            TradingCoreRunner::REFERENCE => 'Trading core: exact money, approvals, order lifecycle and position arithmetic (zero paid)',
             FlowMcpRunner::REFERENCE => 'Node MCP: external stdio authoring, execution and exact candidate bytes (zero paid)',
             CatalogRunner::REFERENCE => 'Python catalog: money, immutable prices and checkout over HTTP (zero paid)',
             FeaturesRunner::REFERENCE => 'Python features: metered-resource gating over HTTP (zero paid)',
@@ -213,7 +215,7 @@ final class LaneCatalog
      * these is zero-paid, and an agent may approve it (owner, 2026-11-15,
      * q_0c6611d8). A test equal to the catalogue's "(zero paid" labels.
      */
-    public const ZERO_PAID_REFERENCES = [AudioRunner::REFERENCE, TuiRunner::REFERENCE, CatalogHttpRunner::REFERENCES[CatalogHttpRunner::PHP_KIND], CatalogHttpRunner::REFERENCES[CatalogHttpRunner::NODE_KIND], FeaturesRunner::REFERENCE, ChatRunner::REFERENCE, CatalogRunner::REFERENCE, FlowMcpRunner::REFERENCE, PwaRunner::REFERENCE, ScreensTemplateRunner::REFERENCE, DevtoolsRunner::REFERENCE, HashChainRunner::REFERENCE, CollectorRunner::REFERENCE, HeuristicsRunner::REFERENCE, AgentFloBriefs::REFERENCE, 'terminal-host-v1', 'terminal-pty-v1', FlowUxReference::NAME, 'kit-v1', 'copilot-v1', 'sidecar-v1', 'passkeys-v1', 'cowork-v1', 'agent-chat-v1', 'cli-v1', 'fun-lab-v1', 'sign-v1', 'template-v1', 'pixel-v1', 'graph-v1', 'map-v1', 'screens-v1', 'template-builder-v1', 'http-guard-v1', 'git-adapter-v1', 'laravel-jobs-v1', 'audit-log-v1', 'fancy-seo-v1', 'laravel-courses-v1', 'fancy-mlm-v1', 'fancy-live-v1', 'fancy-x-files-v1', 'connector-forward-v1', 'inertia-server-v1', 'inertia-server-js-v1', 'language-twins-v1'];
+    public const ZERO_PAID_REFERENCES = [AudioRunner::REFERENCE, TuiRunner::REFERENCE, CatalogHttpRunner::REFERENCES[CatalogHttpRunner::PHP_KIND], CatalogHttpRunner::REFERENCES[CatalogHttpRunner::NODE_KIND], FeaturesRunner::REFERENCE, ChatRunner::REFERENCE, CatalogRunner::REFERENCE, TradingCoreRunner::REFERENCE, FlowMcpRunner::REFERENCE, PwaRunner::REFERENCE, ScreensTemplateRunner::REFERENCE, DevtoolsRunner::REFERENCE, HashChainRunner::REFERENCE, CollectorRunner::REFERENCE, HeuristicsRunner::REFERENCE, AgentFloBriefs::REFERENCE, 'terminal-host-v1', 'terminal-pty-v1', FlowUxReference::NAME, 'kit-v1', 'copilot-v1', 'sidecar-v1', 'passkeys-v1', 'cowork-v1', 'agent-chat-v1', 'cli-v1', 'fun-lab-v1', 'sign-v1', 'template-v1', 'pixel-v1', 'graph-v1', 'map-v1', 'screens-v1', 'template-builder-v1', 'http-guard-v1', 'git-adapter-v1', 'laravel-jobs-v1', 'audit-log-v1', 'fancy-seo-v1', 'laravel-courses-v1', 'fancy-mlm-v1', 'fancy-live-v1', 'fancy-x-files-v1', 'connector-forward-v1', 'inertia-server-v1', 'inertia-server-js-v1', 'language-twins-v1'];
 
     public function __construct(
         private readonly RuntimeExecutors $executors = new RuntimeExecutors,
@@ -247,6 +249,10 @@ final class LaneCatalog
         $runtime = (string) ($lane['runtime'] ?? '');
         $builder = (string) ($lane['builder'] ?? self::BUILDER_MODEL);
 
+        if ((($test['kind'] ?? null) === TradingCoreRunner::KIND || ($lane['reference'] ?? null) === TradingCoreRunner::REFERENCE)
+            && ! ($lab === TestSpec::LAB_SITES && ($test['kind'] ?? null) === TradingCoreRunner::KIND && $runtime === 'php' && $builder === self::BUILDER_REFERENCE && ($lane['model'] ?? null) === null && ($lane['reference'] ?? null) === TradingCoreRunner::REFERENCE)) {
+            $errors[] = 'The trading core accepts only its named zero-paid reference wrapper and no model.';
+        }
         if ((($test['kind'] ?? null) === FlowMcpRunner::KIND || ($lane['reference'] ?? null) === FlowMcpRunner::REFERENCE)
             && ! ($lab === TestSpec::LAB_SITES && ($test['kind'] ?? null) === FlowMcpRunner::KIND && $runtime === 'php' && $builder === self::BUILDER_REFERENCE && ($lane['model'] ?? null) === null && ($lane['reference'] ?? null) === FlowMcpRunner::REFERENCE)) {
             $errors[] = 'The Node MCP test accepts only its named zero-paid reference wrapper and no model.';

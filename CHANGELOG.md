@@ -10,6 +10,14 @@
 
 ### Added
 
+- A zero-paid trading core reference drives the selected packed package through
+  its public Node API: exact decimals, human approval, cumulative order reports,
+  timestamps and position arithmetic. Credit requires the original completed
+  receipts, exact installed bytes and measured own-function execution after
+  startup. This adds a definition awaiting approval; existing test definitions
+  and paid-run gates are unchanged. It covers one inverse close, with no venue,
+  strategy or UI order-book claim.
+
 - Retained candidates for `fancy-sockets`, `fancy-ws` and `fancy-json-rs`
   run in isolated consumer hosts. Socket credit requires functions executed
   during the request window; Rust JSON credit requires parsing and writing

@@ -9,6 +9,13 @@ flow-authoring MCP tools) and the **Documents lab** (a workbook, deck or
 document, from the holy-sheet, dark-slide and last-word writers). The
 **Websites lab**, at `/sites`, runs published Charlotte over fancy-cms pages.
 
+Deterministic consumer references also exercise selected package candidates
+without model calls. The trading core reference imports the packed public Node
+API and checks exact decimals, order approval, cumulative reports, timestamps
+and position arithmetic. Its commit credit requires original completed receipts,
+verified installed bytes and functions measured executing after startup. It has
+no venue, strategy or UI order-book coverage, and covers one inverse close.
+
 The lab IS the site. `routes/web.php` puts it on `/` rather than behind a
 starter-kit welcome page, and it runs as the Genie-managed site `flabs.gen`.
 

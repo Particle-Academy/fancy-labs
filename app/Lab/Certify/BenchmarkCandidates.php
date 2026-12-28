@@ -74,6 +74,7 @@ use App\Lab\Template\TemplateHost;
 use App\Lab\Template\TemplatePackages;
 use App\Lab\Terminal\TerminalCandidates;
 use App\Lab\Tests\TestSpec;
+use App\Lab\TradingCore\TradingCorePackages;
 use App\Lab\Tui\TuiPackages;
 use Closure;
 use RuntimeException;
@@ -275,6 +276,7 @@ final class BenchmarkCandidates
             // The advisor snapshots committed showcase source and its own lock;
             // installed lab release candidates are deliberately untouched.
             'advisor' => [],
+            'trading-core' => [TradingCorePackages::REPO => static fn (): bool => self::retained(TradingCorePackages::REPO, TradingCorePackages::find(TradingCorePackages::REPO), 'fixture-tarball')],
             'flow-mcp-node' => [FlowMcpPackages::REPO => static fn (): bool => self::retained(FlowMcpPackages::REPO, FlowMcpPackages::find(FlowMcpPackages::REPO), 'fixture-tarball')],
             'catalog-python' => [CatalogPackages::REPO => static fn (): bool => self::retained(CatalogPackages::REPO, CatalogPackages::find(CatalogPackages::REPO), 'isolated-python')],
             'features-python' => [FeaturesPackages::REPO => static fn (): bool => self::retained(FeaturesPackages::REPO, FeaturesPackages::find(FeaturesPackages::REPO), 'isolated-python')],

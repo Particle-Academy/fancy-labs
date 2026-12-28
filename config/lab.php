@@ -448,6 +448,16 @@ return [
 
     // Retained Node MCP artifacts and finite stdio bounds. Run receipts use
     // kit_site.root so the existing artifact pages serve them.
+    'trading_core' => [
+        'root' => env('FLABS_TRADING_CORE_ROOT', storage_path('app/trading-core')),
+        'install_timeout' => (int) env('FLABS_TRADING_CORE_INSTALL_TIMEOUT', 180),
+        'timeout' => (int) env('FLABS_TRADING_CORE_TIMEOUT', 60),
+        'max_result_bytes' => (int) env('FLABS_TRADING_CORE_RESULT_BYTES', 2097152),
+        'max_error_chars' => (int) env('FLABS_TRADING_CORE_ERROR_CHARS', 2048),
+        'max_sources' => (int) env('FLABS_TRADING_CORE_SOURCES', 32),
+        'max_functions' => (int) env('FLABS_TRADING_CORE_FUNCTIONS', 1024),
+    ],
+
     'flow_mcp' => [
         'root' => env('FLABS_FLOW_MCP_ROOT', storage_path('app/flow-mcp-node')),
         'timeout' => (int) env('FLABS_FLOW_MCP_TIMEOUT', 180),

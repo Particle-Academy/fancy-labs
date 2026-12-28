@@ -18,6 +18,7 @@ use App\Lab\Heuristics\HeuristicsRunner;
 use App\Lab\Pwa\PwaRunner;
 use App\Lab\ScreensTemplate\ScreensTemplateRunner;
 use App\Lab\Tests\LabTests;
+use App\Lab\TradingCore\TradingCoreRunner;
 use App\Lab\Tui\TuiRunner;
 use Illuminate\Support\Facades\DB;
 use RuntimeException;
@@ -192,6 +193,7 @@ final class TestLanes
             $starter = match ($test['kind'] ?? null) {
                 HashChainRunner::KIND => ['runtime' => 'php', 'builder' => 'reference', 'model' => null, 'reference' => HashChainRunner::REFERENCE],
                 AgentFloBriefs::KIND => ['runtime' => 'php', 'builder' => 'reference', 'model' => null, 'reference' => AgentFloBriefs::REFERENCE],
+                TradingCoreRunner::KIND => ['runtime' => 'php', 'builder' => 'reference', 'model' => null, 'reference' => TradingCoreRunner::REFERENCE],
                 FlowMcpRunner::KIND => ['runtime' => 'php', 'builder' => 'reference', 'model' => null, 'reference' => FlowMcpRunner::REFERENCE],
                 CatalogRunner::KIND => ['runtime' => 'php', 'builder' => 'reference', 'model' => null, 'reference' => CatalogRunner::REFERENCE],
                 FeaturesRunner::KIND => ['runtime' => 'php', 'builder' => 'reference', 'model' => null, 'reference' => FeaturesRunner::REFERENCE],

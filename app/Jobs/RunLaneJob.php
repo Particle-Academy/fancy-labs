@@ -83,6 +83,8 @@ use App\Lab\Template\TemplateRunner;
 use App\Lab\Terminal\TerminalRunner;
 use App\Lab\Terminal\TerminalUsage;
 use App\Lab\Tests\LabTest;
+use App\Lab\TradingCore\TradingCoreRunner;
+use App\Lab\TradingCore\TradingCoreUsage;
 use App\Lab\Tui\TuiRunner;
 use App\Lab\Tui\TuiUsage;
 use App\Lab\WatchedBuild;
@@ -134,7 +136,7 @@ final class RunLaneJob implements ShouldQueue
      * Persist that result: looking it up again in shared node_modules would
      * describe a different installation, possibly installed after the run.
      */
-    public const SELF_CREDITING_NPM = [AudioRunner::KIND, TuiRunner::KIND, CatalogHttpRunner::PHP_KIND, CatalogHttpRunner::NODE_KIND, FeaturesRunner::KIND, ChatRunner::KIND, CatalogRunner::KIND, FlowMcpRunner::KIND, PwaRunner::KIND, ScreensTemplateRunner::KIND, DevtoolsRunner::KIND, CollectorRunner::KIND, HeuristicsRunner::KIND, SidecarRunner::KIND, HttpGuardRunner::KIND, PasskeysRunner::KIND, CoworkRunner::KIND, AgentChatRunner::KIND, FunLabRunner::KIND, SignRunner::KIND, PixelRunner::KIND, GraphRunner::KIND, MapRunner::KIND, ScreensRunner::KIND, TemplateRunner::KIND, GitAdapterRunner::KIND, LaravelJobsRunner::KIND, ConnectorForwardRunner::KIND, InertiaServerRunner::KIND, TwinRunner::KIND];
+    public const SELF_CREDITING_NPM = [AudioRunner::KIND, TuiRunner::KIND, CatalogHttpRunner::PHP_KIND, CatalogHttpRunner::NODE_KIND, FeaturesRunner::KIND, ChatRunner::KIND, CatalogRunner::KIND, TradingCoreRunner::KIND, FlowMcpRunner::KIND, PwaRunner::KIND, ScreensTemplateRunner::KIND, DevtoolsRunner::KIND, CollectorRunner::KIND, HeuristicsRunner::KIND, SidecarRunner::KIND, HttpGuardRunner::KIND, PasskeysRunner::KIND, CoworkRunner::KIND, AgentChatRunner::KIND, FunLabRunner::KIND, SignRunner::KIND, PixelRunner::KIND, GraphRunner::KIND, MapRunner::KIND, ScreensRunner::KIND, TemplateRunner::KIND, GitAdapterRunner::KIND, LaravelJobsRunner::KIND, ConnectorForwardRunner::KIND, InertiaServerRunner::KIND, TwinRunner::KIND];
 
     public function __construct(
         public readonly int $laneId,
@@ -343,6 +345,12 @@ final class RunLaneJob implements ShouldQueue
             return;
         }
 
+        if ($test->kind === TradingCoreRunner::KIND) {
+            $report = app(TradingCoreRunner::class)->run($this->laneId, $test, $log);
+            $this->markFinished($report->isClean(), $report->toArray(), $report->stack, control: true);
+
+            return;
+        }
         if ($test->kind === FlowMcpRunner::KIND) {
             $report = app(FlowMcpRunner::class)->run($this->laneId, $test, $log);
             $this->markFinished($report->isClean(), $report->toArray(), $report->stack, control: true);
@@ -870,6 +878,9 @@ final class RunLaneJob implements ShouldQueue
         try {
             if (($stack['instrument'] ?? null) === CoworkRunner::KIND) {
                 SocketCandidates::verifyReceipt($summary, $stack);
+            }
+            if (($stack['instrument'] ?? null) === TradingCoreRunner::KIND) {
+                return TradingCoreUsage::collect($summary);
             }
             if (($stack['instrument'] ?? null) === FlowMcpRunner::KIND) {
                 return FlowMcpUsage::collect($summary);
