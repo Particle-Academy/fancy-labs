@@ -118,6 +118,7 @@ final class CoverageApplicability
                 'laravel-host' => LaravelHostPackages::references(),
                 'inertia-server' => InertiaServerPackages::referencesFor((string) ($test['slug'] ?? '')),
                 'template' => ['template-v1', 'template-builder-v1'],
+                'trading-core' => ['trading-core-reference-v1'],
                 default => [$kind.'-v1'],
             };
             if ($lane['builder'] !== 'reference' || ! in_array($lane['reference'] ?? null, $references, true)) {

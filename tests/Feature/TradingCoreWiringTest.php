@@ -6,6 +6,7 @@ namespace Tests\Feature;
 
 use App\Jobs\RunLaneJob;
 use App\Lab\Certify\CandidateInstaller;
+use App\Lab\Certify\CoverageApplicability;
 use App\Lab\Certify\UsedPackages;
 use App\Lab\Lanes\LabRuns;
 use App\Lab\Lanes\LaneCatalog;
@@ -41,6 +42,19 @@ final class TradingCoreWiringTest extends TestCase
             $this->assertNotEmpty(LaneCatalog::errors(array_replace($lane, $change), $test));
         }
         $this->assertNotEmpty(LaneCatalog::errors($lane, array_replace($test, ['kind' => 'site'])));
+    }
+
+    public function test_the_certificate_gate_finds_its_reference_lane_and_no_other(): void
+    {
+        $test = ['id' => 155, 'lab' => TestSpec::LAB_SITES, 'kind' => TradingCoreRunner::KIND, 'slug' => TradingCoreRunner::REFERENCE];
+        $lane = ['runtime' => 'php', 'builder' => 'reference', 'model' => null, 'reference' => TradingCoreRunner::REFERENCE];
+        $reader = new CoverageApplicability;
+        $this->assertTrue($reader->assess('fancy-trading-js', $test, [$lane])['can_load']);
+        foreach ([['model' => 'sonnet'], ['runtime' => 'node'], ['reference' => 'trading-core-v1'], ['builder' => 'model']] as $change) {
+            $this->assertFalse($reader->assess('fancy-trading-js', $test, [array_replace($lane, $change)])['can_load']);
+        }
+        $this->assertFalse($reader->assess('fancy-trading-js', array_replace($test, ['slug' => 'other']), [$lane])['can_load']);
+        $this->assertFalse($reader->assess('react-fancy', $test, [$lane])['can_load']);
     }
 
     public function test_package_metadata_without_original_execution_cannot_persist_credit(): void
