@@ -49,6 +49,11 @@ Keep changes scoped by path. Do not commit another person's edits, local
 deployment data, generated run notes, keys, credentials or test artifacts.
 Do not add attribution trailers or generated-by lines to commits or handoffs.
 
+The site inspector observes empty-submit validation before entering valid data.
+Its deadline is `lab.kit_site.diagnostics.validation_timeout_ms`, default 5000,
+configured with `FLABS_KIT_SITE_VALIDATION_TIMEOUT_MS`. It still requires visible
+and accessible errors, no stored empty submission and one stored valid one.
+
 ## Publication and security
 
 The source may be public while the running application remains a trusted local

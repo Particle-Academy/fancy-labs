@@ -1,5 +1,5 @@
 const channels = ['console', 'pageErrors', 'failed', 'offOrigin', 'dialogs'];
-const defaults = { max_entries: 100, max_text_chars: 600, summary_entries: 3, hydration_timeout_ms: 5000 };
+const defaults = { max_entries: 100, max_text_chars: 600, summary_entries: 3, hydration_timeout_ms: 5000, validation_timeout_ms: 5000 };
 
 export function diagnosticOptions(input = {}) {
   const options = { ...defaults, ...input };

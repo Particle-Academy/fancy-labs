@@ -26,7 +26,14 @@ form.addEventListener('submit', async event => {
   if (!form.elements.email.value && endpoint === '/form-wrong-422') await fetch('/unrelated-validation', {method:'POST'}).then(response=>response.json());
   const response = await fetch(endpoint, {method:'POST',headers:{'Content-Type':'application/json','X-Fixture-Mounted':'yes'},body:JSON.stringify({email:form.elements.email.value})});
   await response.json(); // Complete this fixture's response before navigating.
-  if(response.status===422){form.elements.email.setAttribute('aria-invalid','true');const error=document.getElementById('error');error.setAttribute('role','alert');error.textContent='Email is required';}
+  if(response.status===422){
+    if(endpoint==='/form-delayed') await new Promise(resolve=>setTimeout(resolve,2100));
+    if(endpoint!=='/form-no-error') {
+      const error=document.getElementById('error');
+      if(endpoint!=='/form-unexposed') {form.elements.email.setAttribute('aria-invalid','true');error.setAttribute('role','alert');}
+      error.textContent='Email is required';
+    }
+  }
   else {
     if(endpoint==='/form-aborted') {
       const pending = await fetch('/cancel-body'); // Headers are a barrier: the real response is in flight.
@@ -61,12 +68,15 @@ const server = createServer(async (request, response) => {
   }
   if (path === '/actual-500') return send(response, 500, '{}', 'application/json');
   if (path === '/disconnect') { request.socket.destroy(); return; }
-  if (['/form-broken','/form-healthy','/form-wrong-422','/form-aborted','/form-http-500','/form-disconnected'].includes(path)) {
+  if (['/form-broken','/form-healthy','/form-wrong-422','/form-aborted','/form-http-500','/form-disconnected','/form-delayed','/form-no-error','/form-unexposed','/form-stores-empty'].includes(path)) {
     if (request.method === 'GET') return send(response, 200, form(path));
     let body = ''; for await (const chunk of request) body += chunk;
     const data = request.headers['content-type']?.includes('application/json') ? JSON.parse(body) : Object.fromEntries(new URLSearchParams(body));
     state.actions.push({ path, empty: !data.email, mounted: request.headers['x-fixture-mounted'] === 'yes' });
-    if (!data.email) return send(response, 422, path === '/form-broken' ? form(path, true) : '{}', path === '/form-broken' ? 'text/html' : 'application/json');
+    if (!data.email) {
+      if(path==='/form-stores-empty') state.submissions++;
+      return send(response, 422, path === '/form-broken' ? form(path, true) : '{}', path === '/form-broken' ? 'text/html' : 'application/json');
+    }
     state.submissions++;
     if (path === '/form-broken') { response.writeHead(303, { Location: '/thanks' }); return response.end(); }
     return send(response, 201, '{}', 'application/json');
@@ -93,6 +103,7 @@ try {
     { id: 'healthy-form', type: 'form', page: '/form-healthy', form: 'contact', valid: { email: 'native@example.test' }, success: '/thanks' },
     { id: 'wrong-422-form', type: 'form', page: '/form-wrong-422', form: 'contact', valid: { email: 'native@example.test' }, success: '/thanks' },
     ...['aborted','http-500','disconnected'].map(kind=>({id:`form-${kind}`,type:'form',page:`/form-${kind}`,form:'contact',valid:{email:'native@example.test'},success:'/thanks'})),
+    ...['delayed','no-error','unexposed','stores-empty'].map(kind=>({id:`form-${kind}`,type:'form',page:`/form-${kind}`,form:'contact',valid:{email:'native@example.test'},success:'/thanks'})),
     ...['missing', 'empty', 'present'].map(kind => ({ id: `island-${kind}`, type: 'island', page: `/island-${kind}`, island: 'fixture:Unknown' })),
     {id:'island-exception',type:'island',page:'/island-present',island:'fixture:Invalid"]'},
     ...['missing', 'present'].map(kind => ({ id: `consent-${kind}`, type: 'consent', page: `/consent-${kind}` })),
@@ -100,7 +111,7 @@ try {
   ];
   const job = { origin, hostDir: join(output, 'host'), playwright, pages: [{route:'/burst',facts:[]}], widths: [1280], acceptance,
     axe:join(root,'resources/kit-site/axe/axe.min.js'),screenshots:join(output,'screenshots'),
-    diagnostics: { max_entries: 3, max_text_chars: 80, summary_entries: 2, hydration_timeout_ms: 500 }, hiddenIslands: {} };
+    diagnostics: { max_entries: 3, max_text_chars: 80, summary_entries: 2, hydration_timeout_ms: 500, validation_timeout_ms: 3500 }, hiddenIslands: {} };
   writeFileSync(join(output, 'job.json'), JSON.stringify(job, null, 2));
   child = spawn(process.execPath, [join(root, 'lanes/node/kit-site/inspect.mjs'), join(output, 'job.json'), join(output, 'inspection.json')], { cwd: root, env: process.env, windowsHide: true, stdio: ['ignore', 'pipe', 'pipe'] });
   let log = ''; child.stdout.on('data', data => { log += data; }); child.stderr.on('data', data => { log += data; });
@@ -149,6 +160,34 @@ try {
       { path: '/form-wrong-422', empty: true, mounted: true }, { path: '/form-wrong-422', empty: false, mounted: true },
     ]);
   });
+  check('delayed accessible validation is observed before valid data is entered',()=>{
+    const row=rows['form-delayed'];
+    assert.equal(row.pass,true,row.detail);
+    assert.ok(row.errorShown && row.errorExposed);
+    assert.deepEqual(state.actions.filter(action=>action.path==='/form-delayed'),[
+      {path:'/form-delayed',empty:true,mounted:true},{path:'/form-delayed',empty:false,mounted:true},
+    ]);
+  });
+  check('a missing validation message still fails within its configured bound',()=>{
+    const row=rows['form-no-error'];
+    assert.equal(row.pass,false);
+    assert.equal(row.errorShown,false);
+    assert.equal(row.errorExposed,false);
+    assert.match(row.detail,/empty submit refused with NO error shown/);
+  });
+  check('a visible but inaccessible validation message still fails',()=>{
+    const row=rows['form-unexposed'];
+    assert.equal(row.pass,false);
+    assert.equal(row.errorShown,true);
+    assert.equal(row.errorExposed,false);
+    assert.match(row.detail,/NOT exposed/);
+  });
+  check('storing an empty submission still fails after visible accessible validation',()=>{
+    const row=rows['form-stores-empty'];
+    assert.equal(row.pass,false);
+    assert.ok(row.errorShown && row.errorExposed);
+    assert.match(row.detail,/empty submit NOT refused/);
+  });
   check('a valid submit keeps its cancelled request visible without failing the item',()=>{
     assert.equal(cancelled.pass,true,cancelled.detail);
     const expected=cancelled.diagnostics.expected.failed.find(item=>item.index===cancelledIndex);
@@ -195,7 +234,7 @@ try {
     assert.ok(diagnostics.text_truncated?.console>0);
     assert.ok(diagnostics.pageErrors.some(message=>message.includes('burst-page-error')));
   });
-  Object.assign(result, { failures, inspection: 'inspection.json', observations: state, assertions: 15, inspector_exit: exit });
+  Object.assign(result, { failures, inspection: 'inspection.json', observations: state, assertions: 19, inspector_exit: exit });
 } finally {
   if (child && child.exitCode === null) child.kill();
   server.closeAllConnections?.();

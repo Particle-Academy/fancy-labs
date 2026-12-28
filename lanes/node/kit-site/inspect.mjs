@@ -513,7 +513,17 @@ async function formItem(item) {
     if (validation.origin === origin) s.diagnostics.expectValidation(validation.href);
     await submit.focus();
     await s.page.keyboard.press('Enter');
-    await s.page.waitForTimeout(1500);
+    let validationObserved = false;
+    try {
+      await s.page.waitForFunction(({ name, before }) => {
+        const form = [...document.querySelectorAll('[data-kit-form]')].find(element => element.getAttribute('data-kit-form') === name);
+        return form && form.innerText.length > before.length && form.innerText !== before
+          && form.querySelector('[aria-invalid="true"], [role="alert"], [aria-live="assertive"]') !== null;
+      }, { name: item.form, before: textBefore }, { timeout: s.diagnostics.options.validation_timeout_ms });
+      validationObserved = true;
+    } catch (error) {
+      if (error?.name !== 'TimeoutError') throw error;
+    }
     const afterEmpty = await counts();
     const stayed = new URL(s.page.url()).pathname === item.page;
     const textAfter = await form.innerText();
@@ -542,8 +552,8 @@ async function formItem(item) {
     const landed = new URL(s.page.url()).pathname === item.success;
     const stored = after.submissions - afterEmpty.submissions;
 
-    const pass = refused && errorShown && errorExposed && landed && stored === 1 && s.log.pageErrors.length === 0;
-    return s.diagnostics.finish({ pass, hydrated, errorShown, errorExposed, detail: `empty submit ${refused ? 'refused' : 'NOT refused'}${errorShown ? ' with an error shown' : ' with NO error shown'}${errorShown && !errorExposed ? ' but NOT exposed to assistive technology (no aria-invalid, no alert)' : ''}; valid submit stored ${stored} row(s) and ${landed ? `landed on ${item.success}` : `stayed on ${new URL(s.page.url()).pathname}`}${s.log.pageErrors.length ? `; page errors: ${s.log.pageErrors.slice(0, s.diagnostics.options.summary_entries).join(' | ')}` : ''}` });
+    const pass = validationObserved && refused && errorShown && errorExposed && landed && stored === 1 && s.log.pageErrors.length === 0;
+    return s.diagnostics.finish({ pass, hydrated, validationObserved, errorShown, errorExposed, detail: `empty submit ${refused ? 'refused' : 'NOT refused'}${errorShown ? ' with an error shown' : ' with NO error shown'}${errorShown && !errorExposed ? ' but NOT exposed to assistive technology (no aria-invalid, no alert)' : ''}${validationObserved ? '' : `; validation not observed within ${s.diagnostics.options.validation_timeout_ms} ms`}; valid submit stored ${stored} row(s) and ${landed ? `landed on ${item.success}` : `stayed on ${new URL(s.page.url()).pathname}`}${s.log.pageErrors.length ? `; page errors: ${s.log.pageErrors.slice(0, s.diagnostics.options.summary_entries).join(' | ')}` : ''}` });
   } catch (error) {
     s.diagnostics.append('pageErrors', error?.message ?? error);
     return s.diagnostics.finish({ pass: false, detail: 'form inspection failed' });

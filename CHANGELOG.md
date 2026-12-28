@@ -49,6 +49,9 @@
 
 ### Fixed
 
+- The site inspector waits for visible, accessible empty-submit validation
+  before entering valid data, instead of assuming the response finishes in
+  1.5 seconds. Missing errors and stored empty submissions still fail.
 - The storage dry run measures files about 3.5 times faster and runs every six
   hours, not every hour. It used a processor core for a quarter of every hour.
   The daily clean-up and the ten-minute disk guard are unchanged.
