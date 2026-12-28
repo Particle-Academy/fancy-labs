@@ -14,7 +14,7 @@ use Throwable;
  * The page reads; it never sweeps or measures. Measuring the storage walks
  * every file (half a gigabyte of node_modules per golden host), so usage and
  * the next sweep's plan come from the latest dry run, which the scheduler runs
- * hourly, and the page says when that was. Free space is read live.
+ * every six hours, and the page says when that was. Free space is read live.
  */
 final class StorageRecord
 {

@@ -137,11 +137,15 @@ final class SafePaths
                 continue;
             }
             $child = $dir.'/'.$name;
-            if (self::isLink($child, $dir)) {
+            if (is_link($child)) {
                 continue;
             }
             if (is_dir($child)) {
-                self::walk($child, $visit);
+                // Only a directory can be a junction, and resolving a path is the
+                // slow part: over a million files, so ask it of directories alone.
+                if (! self::isLink($child, $dir)) {
+                    self::walk($child, $visit);
+                }
             } elseif (is_file($child)) {
                 $visit($child);
             }

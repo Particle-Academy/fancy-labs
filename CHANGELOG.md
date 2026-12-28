@@ -49,6 +49,9 @@
 
 ### Fixed
 
+- The storage dry run measures files about 3.5 times faster and runs every six
+  hours, not every hour. It used a processor core for a quarter of every hour.
+  The daily clean-up and the ten-minute disk guard are unchanged.
 - The Rust flow lane uses the corrected router and subflow runtime, injects the same offline first-route explanation as the other lanes, and compares smart-routing and composed references against PHP instead of retaining their old divergence exceptions. Every Rust run reports its runtime, crate version and locked commit in the run response and saved report; a missing or mismatched identity is refused. Engine selection is proved without depending on a different graph answer from PHP.
 
 - Include bounded observation proof and both server-log metadata snapshots when

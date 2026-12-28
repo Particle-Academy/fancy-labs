@@ -7,6 +7,7 @@ use App\Lab\Gc\DiskSpace;
 use App\Lab\Gc\LabGc;
 use App\Lab\Gc\SafePaths;
 use App\Lab\Gc\StorageAttention;
+use Illuminate\Console\Scheduling\Schedule;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\File;
@@ -555,4 +556,21 @@ it('shows usage, the next sweep and past sweeps on Records > Storage, from the m
         ->has('disk.free')
         ->where('settings.keep_latest_runs', 2)
         ->where('labMenu.sections', fn ($sections): bool => collect($sections)->contains(fn ($s): bool => $s['key'] === 'storage' && $s['active'] === true)));
+});
+
+it('measures a tree without following a junction in it', function (): void {
+    $tree = storage_path('app/lanes/tmp/measured');
+    gcFile($tree.'/a.txt', 10, 1);
+    gcFile($tree.'/deep/b.txt', 5, 1);
+    if (! gcLink($this->outside, $tree.'/deep/escape')) {
+        $this->markTestSkipped('This machine can make neither a symlink nor a junction.');
+    }
+
+    expect(SafePaths::measure($tree))->toBe([2, 15]);
+});
+
+it('runs the dry run every six hours, not every hour', function (): void {
+    $dry = collect(app(Schedule::class)->events())->filter(fn ($e): bool => str_contains((string) $e->command, 'lab:gc --dry-run'));
+
+    expect($dry->map->expression->values()->all())->toBe(['17 */6 * * *']);
 });

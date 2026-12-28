@@ -117,7 +117,7 @@ return [
     */
     /*
     | Garbage collection (App\Lab\Gc\LabGc, `lab:gc`; owner 2026-11-15, the
-    | day the C: drive filled to 0 bytes). Daily sweep, hourly dry run, and a
+    | day the C: drive filled to 0 bytes). Daily sweep, dry run every six hours, and a
     | disk guard every ten minutes (routes/console.php). Every limit here is a
     | setting; the urgent sweep the guard runs uses `urgent.*` instead.
     |
@@ -141,7 +141,7 @@ return [
         'urgent_cooldown_minutes' => (int) env('FLABS_GC_URGENT_COOLDOWN_MINUTES', 60),
         // The banner says so when the last sweep is older than this.
         'stale_sweep_hours' => (float) env('FLABS_GC_STALE_SWEEP_HOURS', 48),
-        // Dry-run reports kept (the hourly preview); real sweeps are kept forever.
+        // Dry-run reports kept (the preview every six hours); real sweeps are kept forever.
         'keep_reports' => (int) env('FLABS_GC_KEEP_REPORTS', 48),
     ],
 

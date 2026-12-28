@@ -192,7 +192,7 @@ export default function Storage({ disk, settings, urgentSettings, categories, re
 
             {report === null ? (
                 <Callout color="zinc" className="mb-4">
-                    No dry run yet. The scheduler runs one hourly; <code>php artisan lab:gc --dry-run</code> runs one now.
+                    No dry run yet. The scheduler runs one every six hours; <code>php artisan lab:gc --dry-run</code> runs one now.
                 </Callout>
             ) : (
                 <>
@@ -225,7 +225,7 @@ export default function Storage({ disk, settings, urgentSettings, categories, re
                         <h2 className="mb-1 text-sm font-semibold">What the next sweep would remove</h2>
                         {previewStale && (
                             <Callout color="amber" className="mb-2 text-sm">
-                                A sweep has run since this dry run, so some of this is already gone. The next hourly dry run refreshes it.
+                                A sweep has run since this dry run, so some of this is already gone. The next dry run refreshes it.
                             </Callout>
                         )}
                         <div className="mb-2 flex flex-wrap gap-2">
