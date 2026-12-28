@@ -58,6 +58,8 @@ final class ScreensTemplateFixture
         $expression = $fixture['expression'] ?? null;
         ExpressionCandidate::verifySelection($expression);
         if ($expression !== null) {
+            // Installation identity only. This metadata check earns no usage;
+            // the approved saved document never calls the expression evaluator.
             $used = UsedPackages::projectUsage($fixture['dir'].'/php', [ExpressionCandidate::COMPOSER])['used'];
             ExpressionCandidate::verifyPhp($fixture['dir'].'/php', $used, $expression);
             ExpressionCandidate::verifyNpm($fixture['dir'].'/source', $expression);

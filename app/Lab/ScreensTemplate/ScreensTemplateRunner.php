@@ -7,7 +7,6 @@ namespace App\Lab\ScreensTemplate;
 use App\Lab\KitSite\KitProcessEnv;
 use App\Lab\KitSite\KitSiteReport;
 use App\Lab\RunLog;
-use App\Lab\Template\ExpressionCandidate;
 use App\Lab\Tests\LabTest;
 use App\Lab\Verdict;
 use Illuminate\Support\Facades\DB;
@@ -122,29 +121,9 @@ class ScreensTemplateRunner
 
         $used = [['repo' => 'fancy-template', 'name' => 'particle-academy/fancy-template', 'ecosystem' => 'packagist', 'version' => $candidate['version'], 'reference' => $candidate['commit']],
             ['repo' => 'fancy-template', 'name' => '@particle-academy/fancy-template', 'ecosystem' => 'npm', 'version' => $candidate['version'], 'reference' => $candidate['commit']]];
-        if (($expression = $fixture['expression'] ?? null) !== null) {
-            $file = $fixture['dir'].'/php/vendor/particle-academy/fancy-expr/php/src/Expr.php';
-            $php = $result['php']['expression'] ?? [];
-            if (realpath((string) ($php['file'] ?? '')) !== realpath($file) || ($php['sha256'] ?? null) !== hash_file('sha256', $file)) {
-                throw new RuntimeException('The PHP fill did not load the selected fancy-expr runtime.');
-            }
-            $node = $result['node']['expression'] ?? [];
-            if (! is_array($node) || $node === []) {
-                throw new RuntimeException('The Node fill did not execute selected fancy-expr code.');
-            }
-            $root = realpath($fixture['dir'].'/source/node_modules/'.ExpressionCandidate::NPM);
-            foreach ($node as $hit) {
-                $actual = realpath((string) ($hit['file'] ?? ''));
-                if ($root === false || $actual === false || ! str_starts_with($actual, $root.DIRECTORY_SEPARATOR)
-                    || ($hit['sha256'] ?? null) !== hash_file('sha256', $actual) || ! is_array($hit['functions'] ?? null) || $hit['functions'] === []) {
-                    throw new RuntimeException('The Node fill executed a different fancy-expr runtime.');
-                }
-            }
-            foreach (['packagist' => ExpressionCandidate::COMPOSER, 'npm' => ExpressionCandidate::NPM] as $ecosystem => $name) {
-                $used[] = ['repo' => ExpressionCandidate::REPO, 'name' => $name, 'ecosystem' => $ecosystem,
-                    'version' => $expression['version'], 'reference' => $expression['commit']];
-            }
-        }
+        // The reviewed saved document has no expression directive. Import
+        // diagnostics and declared classes cannot manufacture execution credit.
+        // verify() still requires every selected dependency's installed bytes.
 
         return $used;
     }

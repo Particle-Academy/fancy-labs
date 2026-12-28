@@ -119,11 +119,12 @@ final class ScreensTemplateUsageTest extends TestCase
 
     public static function expressionReceipts(): array
     {
-        return ['selected runtimes' => ['selected'], 'import only' => ['unexecuted'], 'another PHP copy' => ['php'], 'another Node copy' => ['node'], 'changed Node bytes' => ['tampered']];
+        return ['selected runtimes' => ['selected'], 'import only' => ['unexecuted'], 'PHP class diagnostic' => ['php'],
+            'Node import diagnostic' => ['node'], 'changed Node bytes' => ['tampered'], 'changed PHP bytes' => ['php-tampered']];
     }
 
     #[DataProvider('expressionReceipts')]
-    public function test_expression_credit_needs_both_selected_runtimes_and_executed_node_functions(string $mode): void
+    public function test_expression_bytes_are_checked_without_crediting_import_or_class_diagnostics(string $mode): void
     {
         [$root, $capture, $summary] = $this->fixture(true);
         try {
@@ -139,15 +140,17 @@ final class ScreensTemplateUsageTest extends TestCase
                 }
             } elseif ($mode === 'tampered') {
                 File::append($capture['node']['expression'][0]['file'], '// changed');
+            } elseif ($mode === 'php-tampered') {
+                File::append($capture['php']['expression']['file'], '// changed');
             }
             File::put($summary['run_dir'].'/screens-template-result.json', json_encode($capture, JSON_THROW_ON_ERROR));
-            if ($mode !== 'selected') {
+            if (in_array($mode, ['tampered', 'php-tampered'], true)) {
                 $this->expectException(RuntimeException::class);
             }
             $used = ScreensTemplateRunner::used($summary);
-            $expression = array_values(array_filter($used, static fn (array $entry): bool => $entry['repo'] === 'fancy-expr'));
-            $this->assertSame(['packagist', 'npm'], array_column($expression, 'ecosystem'));
-            $this->assertSame([str_repeat('e', 40), str_repeat('e', 40)], array_column($expression, 'reference'));
+            $this->assertSame(['packagist', 'npm'], array_column($used, 'ecosystem'));
+            $this->assertSame(['fancy-template', 'fancy-template'], array_column($used, 'repo'));
+            $this->assertSame([str_repeat('a', 40), str_repeat('a', 40)], array_column($used, 'reference'));
         } finally {
             File::deleteDirectory($root);
         }

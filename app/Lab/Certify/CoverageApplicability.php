@@ -163,7 +163,7 @@ final class CoverageApplicability
             return ($test['slug'] ?? null) === 'pwa-lifecycle-v1' && $lane['runtime'] === 'php' && $lane['builder'] === 'reference' && ($lane['model'] ?? null) === null && ($lane['reference'] ?? null) === 'pwa-lifecycle-v1' ? ['fancy-pwa'] : [];
         }
         if ($kind === 'screens-template') {
-            return ($test['slug'] ?? null) === 'screens-template-v1' && $lane['runtime'] === 'php' && $lane['builder'] === 'reference' && ($lane['model'] ?? null) === null && ($lane['reference'] ?? null) === 'screens-template-v1' ? ['fancy-template', 'fancy-expr'] : [];
+            return ($test['slug'] ?? null) === 'screens-template-v1' && $lane['runtime'] === 'php' && $lane['builder'] === 'reference' && ($lane['model'] ?? null) === null && ($lane['reference'] ?? null) === 'screens-template-v1' ? ['fancy-template'] : [];
         }
         if ($kind === 'devtools-panel') {
             return ($test['slug'] ?? null) === 'devtools-panel-v1' && $lane['runtime'] === 'php' && $lane['builder'] === 'reference' && ($lane['model'] ?? null) === null && ($lane['reference'] ?? null) === 'devtools-panel-v1' ? ['fancy-devtools'] : [];

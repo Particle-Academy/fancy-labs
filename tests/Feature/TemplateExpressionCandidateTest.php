@@ -162,11 +162,11 @@ final class TemplateExpressionCandidateTest extends TestCase
         ExpressionCandidate::verifyNpm($host, $selected);
     }
 
-    public function test_the_saved_screen_loading_contract_includes_measured_expression_code(): void
+    public function test_the_saved_screen_contract_cannot_require_an_import_only_expression_dependency(): void
     {
         $result = (new CoverageApplicability)->assess('fancy-expr',
             ['lab' => 'sites', 'kind' => 'screens-template', 'slug' => 'screens-template-v1'],
             [['runtime' => 'php', 'builder' => 'reference', 'reference' => 'screens-template-v1', 'model' => null]]);
-        $this->assertTrue($result['can_load'], $result['reason']);
+        $this->assertFalse($result['can_load'], 'The saved document never calls the expression evaluator; imports cannot create a requirement.');
     }
 }

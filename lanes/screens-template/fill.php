@@ -20,6 +20,7 @@ try {
     $refused = ['code' => $error->errorCode, 'path' => $error->path];
 }
 $loaded = (new ReflectionClass(Template::class))->getFileName();
+// Diagnostic class loading only; this is never treated as executed-package usage.
 $expression = class_exists(Expr::class, false) ? (new ReflectionClass(Expr::class))->getFileName() : null;
 file_put_contents($argv[2], json_encode(['document' => $document, 'refused' => $refused, 'rendered_unsafe' => $rendered,
     'expression' => $expression === null ? null : ['file' => $expression, 'sha256' => hash_file('sha256', $expression)],

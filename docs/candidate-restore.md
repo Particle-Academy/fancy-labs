@@ -15,7 +15,10 @@ Host and fixture cache keys include their selections. Composer locks, installed
 metadata and copied bytes must agree; npm ledgers and every packed file must
 agree. Runtime class logs and browser/Node execution coverage determine credit.
 The saved-screen Node recorder resets coverage after importing, so a dependency
-that was only imported earns nothing. Selection and bytes are rechecked before
+that was only imported earns nothing. Its saved document has no expression
+directive: the installed expression bytes are verified, but neither runtime is
+credited for that dependency. A loaded PHP class is also not execution proof.
+Selection and bytes are rechecked before
 the worker persists usage. A missing, changed or released copy fails closed.
 
 `php artisan lab:install-candidate <repo> <commit>` preserves the previously
