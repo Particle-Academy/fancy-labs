@@ -172,7 +172,7 @@ final class CliSurfaces
                 'tls' => ['label' => 'The run\'s throwaway self-signed certificate (passkeys.test, or 127.0.0.1 for a git-adapter lane; loopback only)', 'globs' => ['tls/cert.pem', 'tls/key.pem']],
                 // A cowork lane (App\Lab\Cowork\CoworkRunner) writes here too.
                 'cowork' => ['label' => 'Co-work run: every scenario the two browser peers drove, the host\'s request log, cowork:doctor on the unbound host, and the last scenario bindings',
-                    'globs' => ['cowork-result.json', 'cowork-events.log', 'doctor.log', 'scenario.json']],
+                    'globs' => ['cowork-result.json', 'cowork-events.log', 'doctor.log', 'scenario.json', 'sockets-execution.json', 'sockets-window.json']],
                 'python-host' => ['label' => 'What a co-work or passkeys Python host executed while it answered: each package\'s functions and source hashes, and the commit it was installed from, per process',
                     'globs' => ['cowork-python*.json', 'passkeys-python-*.json']],
                 // An agent-chat lane (App\Lab\AgentChat\AgentChatRunner) writes here too.
@@ -533,6 +533,7 @@ final class CliSurfaces
         'families.json' => 'read: fancy-cms-ui\'s kit package families beside its catalogue (KitCatalogue), never written by a run',
         'template.sqlite' => 'internal: the migrated database template each served site is copied from; site.sqlite is the artifact',
         '.built.json' => 'internal: the marker SocketServer writes last in a fancy-sockets build tree (storage/app/cowork/sockets/<sha>), never in a run directory',
+        '.socket-host.json' => 'internal: the isolated socket host cache checkpoint contains selection and byte provenance; it is never a run artifact or public certificate field',
         '.peer-runtime.json' => 'internal: the job-board peer fixture cache records its source candidate, packed react-fancy peer and installed runtime hash under storage/app/laravel-jobs/fixture/<key>, never in a run directory; measured package usage is persisted on the lane',
         '.graph-adapter.json' => 'internal: the immutable graph peer fixture records its verified parent, selected core/adapter and runtime hash under storage/app/graph/fixture/<key>; measured package usage is persisted on the lane, never as this cache file',
         'fancy-ws-candidate.json' => 'read: fancy-sockets\' tracked pin of the fancy-ws commit its lockfile resolves to before fancy-ws is on npm (SocketServer::dependencies), never written by a run',

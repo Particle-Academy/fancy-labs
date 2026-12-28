@@ -122,12 +122,15 @@ final class CoworkBenchmarkTest extends TestCase
 
     // --------------------------------------------------------- the candidates
 
-    public function test_only_the_server_legs_are_routed_and_the_client_comes_from_the_kit_site_project(): void
+    public function test_backend_and_socket_packages_are_routed_and_the_client_comes_from_the_kit_site_project(): void
     {
         // fancy-cowork-js: the Node leg (cowork-node-v1, CoworkNodeLaneTest), packed only.
         // fancy-cowork-py: the Python leg (cowork-python-v1, PythonHostLanesTest).
-        $this->assertSame(['fancy-cowork-php', 'fancy-cowork-js', 'fancy-cowork-py'], array_keys(CoworkPackages::all()));
+        $this->assertSame(['fancy-cowork-php', 'fancy-cowork-js', 'fancy-cowork-py', 'fancy-sockets', 'fancy-ws'], array_keys(CoworkPackages::all()));
         $this->assertSame(['ecosystem' => 'packagist', 'name' => 'particle-academy/fancy-cowork', 'repo' => 'fancy-cowork-php'], (new CandidateInstaller)->resolve('fancy-cowork-php'));
+        foreach (['fancy-sockets', 'fancy-ws'] as $repo) {
+            $this->assertSame(['ecosystem' => 'npm', 'name' => '@particle-academy/'.$repo, 'target' => 'fixture'], CoworkPackages::find($repo));
+        }
         // agent-integrations is also certified by human-plus-copilot from the kit
         // site host, so both benchmarks must read ONE candidate record: it is never
         // re-routed away from the site project.
