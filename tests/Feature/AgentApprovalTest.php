@@ -123,7 +123,7 @@ final class AgentApprovalTest extends TestCase
                 FlowUxReference::NAME => $this->awaitingFlowUx(),
                 AgentFloBriefs::REFERENCE => (new LabTests)->findBySlug(AgentFloBriefs::SLUG),
                 HashChainRunner::REFERENCE => (new LabTests)->findBySlug(HashChainBrief::SLUG),
-                'flow-mcp-node-v1', 'catalog-python-v1', 'features-python-v1', 'chat-python-v1', 'catalog-node-v1', 'catalog-laravel-v1', 'audio-consumer-v1', 'tui-consumer-v1', 'pwa-lifecycle-v1', 'devtools-panel-v1', 'heuristics-collector-v1', 'terminal-host-v1', 'terminal-pty-v1', 'heuristics-python-v1' => (new LabTests)->findBySlug($reference),
+                'screens-template-v1', 'flow-mcp-node-v1', 'catalog-python-v1', 'features-python-v1', 'chat-python-v1', 'catalog-node-v1', 'catalog-laravel-v1', 'audio-consumer-v1', 'tui-consumer-v1', 'pwa-lifecycle-v1', 'devtools-panel-v1', 'heuristics-collector-v1', 'terminal-host-v1', 'terminal-pty-v1', 'heuristics-python-v1' => (new LabTests)->findBySlug($reference),
                 default => $this->awaiting([['runtime' => 'php', 'builder' => 'reference', 'model' => null, 'reference' => $reference]], $reference),
             };
             $this->assertSame('approved', (new LabTests)->approveAsAgent($test['id'], 'agent', 'n')['status'], $reference);
