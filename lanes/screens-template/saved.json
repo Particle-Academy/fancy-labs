@@ -1,0 +1,35 @@
+{
+  "template": {
+    "fancyTemplate": 1,
+    "writer": "fancy-screens",
+    "variables": {
+      "title": {"type": "string"},
+      "note": {"type": "string"},
+      "rows": {"type": "array", "items": {"type": "object", "properties": {
+        "label": {"type": "string"}, "rate": {"type": "number"}
+      }}}
+    },
+    "document": {"type": "Section", "children": [
+      {"type": "Text", "children": ["{{ title }}"]},
+      {"type": "Markdown", "props": {"value": "**Saved screen** {{ note }}"}},
+      {"type": "LineChart", "props": {
+        "labels": [{"$each": "rows", "$as": "row", "$value": "{{ row.label }}"}],
+        "series": [{"label": "Visits", "data": [{"$each": "rows", "$as": "row", "$value": "{{ row.rate | default:\"-\" }}"}]}]
+      }}
+    ]}
+  },
+  "data": {"title": "A saved screen", "note": "<not markup> *literal*", "rows": [
+    {"label": "Alpha", "rate": 4}, {"label": "Missing"}, {"label": "Zero", "rate": 0}, {"label": "Delta", "rate": 8}
+  ]},
+  "options": {"screenFields": {
+    "Text": [{"path": "children.*", "encode": "text"}, {"path": "props.*", "encode": "text"}],
+    "Markdown": [{"path": "props.value", "encode": "markdown"}],
+    "LineChart": [{"path": "props.labels.*", "encode": "value"}, {"path": "props.series.*.data.*", "encode": "value"}]
+  }},
+  "expected": {"type": "Section", "children": [
+    {"type": "Text", "children": ["A saved screen"]},
+    {"type": "Markdown", "props": {"value": "**Saved screen** \\<not markup\\> \\*literal\\*"}},
+    {"type": "LineChart", "props": {"labels": ["Alpha", "Missing", "Zero", "Delta"], "series": [{"label": "Visits", "data": [4, "-", 0, 8]}]}}
+  ]},
+  "peers": {"@particle-academy/fancy-screens": "0.7.3", "@particle-academy/react-fancy": "6.36.0", "react": "19.2.8", "react-dom": "19.2.8", "zustand": "5.0.14"}
+}

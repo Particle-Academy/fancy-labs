@@ -648,6 +648,16 @@ php artisan lab:run sign-quote-v1 --review-policy=checks
 - A fresh Ed25519 seal key is made per run; the host and the driver run in
   KitProcessEnv's scrubbed environment.
 
+### Saved screen templates (`screens-template`)
+
+The zero-paid `screens-template-v1` reference fills a saved schema through both
+the selected PHP and built Node template runtimes, then renders both with the
+real kit. It checks tree parity, text, escaped markdown, a labeled chart gap
+beside a real zero, unsafe-field refusal and browser health. Loaded runtime
+bytes must match the candidate before it earns coverage. See
+[the saved-screen reference](docs/saved-screen-templates.md) for bounds,
+artifacts and native planted controls.
+
 ### Document templates and the builder (`template`)
 
 Two zero-paid tests of kind `template`, each on its own reference:

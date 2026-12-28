@@ -20,10 +20,9 @@ namespace App\Lab\Template;
  * It remains optional, so certifying fancy-template does not require installing
  * a writer candidate. Only loaded code is credited to either package.
  *
- * The TypeScript and Python legs are not run here: the npm leg would need a
- * packed Node fixture, and the Python leg is not on PyPI and needs fancy-expr's
- * unpublished Python package beside it. Their parity with PHP is held by
- * fancy-template's own cross-leg suite (php/tests/parity.php).
+ * The saved-screen reference separately builds the Node leg from this same
+ * retained candidate tree and checks it beside PHP in a real kit browser.
+ * Python parity remains held by fancy-template's cross-leg suite.
  */
 final class TemplatePackages
 {

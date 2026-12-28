@@ -535,6 +535,17 @@ return [
         'max_requests' => (int) env('FLABS_PWA_MAX_REQUESTS', 1000),
     ],
 
+    'screens_template' => [
+        'build_timeout' => (int) env('FLABS_SCREENS_TEMPLATE_BUILD_TIMEOUT', 600),
+        'timeout' => (int) env('FLABS_SCREENS_TEMPLATE_TIMEOUT', 180),
+        'ready_timeout' => (int) env('FLABS_SCREENS_TEMPLATE_READY_TIMEOUT', 20000),
+        'width' => (int) env('FLABS_SCREENS_TEMPLATE_WIDTH', 1280),
+        'height' => (int) env('FLABS_SCREENS_TEMPLATE_HEIGHT', 1000),
+        'max_console_entries' => (int) env('FLABS_SCREENS_TEMPLATE_MAX_CONSOLE_ENTRIES', 100),
+        'geometry_tolerance' => (float) env('FLABS_SCREENS_TEMPLATE_GEOMETRY_TOLERANCE', 1),
+        'path_samples' => (int) env('FLABS_SCREENS_TEMPLATE_PATH_SAMPLES', 17),
+    ],
+
     'devtools' => [
         'root' => env('FLABS_DEVTOOLS_ROOT', storage_path('app/devtools')),
         'timeout' => (int) env('FLABS_DEVTOOLS_TIMEOUT', 300),

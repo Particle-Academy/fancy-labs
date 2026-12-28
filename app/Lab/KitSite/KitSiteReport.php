@@ -54,6 +54,7 @@ final readonly class KitSiteReport
                 'tui-consumer' => 'The installed Fancy TUI in a real owned pseudo-terminal with its external MCP bridge; deterministic checks, no model calls.',
                 'audio-consumer' => 'The installed Fancy Audio in a generated-signal browser host; deterministic checks, no model calls.',
                 'pwa-lifecycle' => 'Production builds, real service workers and one finite headless browser; no model is called.',
+                'screens-template' => 'Both template runtimes and one real kit browser; deterministic checks decide and no model is called.',
                 'devtools-panel' => 'One real browser and the packed diagnostics consumer in both host themes; no model is called.',
                 'heuristics-collector' => 'One real browser, the installed PHP collector and private SQLite: raw request and stored-row controls decide. No model is called.',
                 'heuristics-python' => 'A real browser and Python ASGI app through a small test bridge: the stored-state and transport checks are the whole judgement. No model is called.',

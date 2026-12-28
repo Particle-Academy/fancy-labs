@@ -16,6 +16,7 @@ use App\Lab\HashChain\HashChainRunner;
 use App\Lab\Heuristics\CollectorRunner;
 use App\Lab\Heuristics\HeuristicsRunner;
 use App\Lab\Pwa\PwaRunner;
+use App\Lab\ScreensTemplate\ScreensTemplateRunner;
 use App\Lab\Tests\LabTests;
 use App\Lab\Tui\TuiRunner;
 use Illuminate\Support\Facades\DB;
@@ -200,6 +201,7 @@ final class TestLanes
                 TuiRunner::KIND => ['runtime' => 'php', 'builder' => 'reference', 'model' => null, 'reference' => TuiRunner::REFERENCE],
                 AudioRunner::KIND => ['runtime' => 'php', 'builder' => 'reference', 'model' => null, 'reference' => AudioRunner::REFERENCE],
                 PwaRunner::KIND => ['runtime' => 'php', 'builder' => 'reference', 'model' => null, 'reference' => PwaRunner::REFERENCE],
+                ScreensTemplateRunner::KIND => ['runtime' => 'php', 'builder' => 'reference', 'model' => null, 'reference' => ScreensTemplateRunner::REFERENCE],
                 DevtoolsRunner::KIND => ['runtime' => 'php', 'builder' => 'reference', 'model' => null, 'reference' => DevtoolsRunner::REFERENCE],
                 CollectorRunner::KIND => ['runtime' => 'php', 'builder' => 'reference', 'model' => null, 'reference' => CollectorRunner::REFERENCE],
                 HeuristicsRunner::KIND => ['runtime' => 'php', 'builder' => 'reference', 'model' => null, 'reference' => HeuristicsRunner::REFERENCE],

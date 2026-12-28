@@ -4,6 +4,12 @@
 
 ### Added
 
+- A zero-paid saved-screen template reference runs the selected PHP and Node
+  implementations, compares their trees and renders text, markdown and a
+  labeled chart gap with the real kit. Unsafe tokens refuse before rendering;
+  byte provenance, original receipts and six native planted controls keep
+  package credit tied to the code that ran. No model call is made.
+
 - The free heuristics collector reference runs all five shared browser cases
   in fresh Chromium contexts against both built entries. Published fixture
   expectations, raw request bodies, per-row execution proof, explicit row

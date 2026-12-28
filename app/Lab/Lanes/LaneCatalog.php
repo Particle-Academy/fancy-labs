@@ -18,6 +18,7 @@ use App\Lab\HashChain\HashChainRunner;
 use App\Lab\Heuristics\CollectorRunner;
 use App\Lab\Heuristics\HeuristicsRunner;
 use App\Lab\Pwa\PwaRunner;
+use App\Lab\ScreensTemplate\ScreensTemplateRunner;
 use App\Lab\Tests\TestSpec;
 use App\Lab\Tui\TuiRunner;
 
@@ -109,6 +110,7 @@ final class LaneCatalog
             TuiRunner::REFERENCE => 'Fancy TUI: real keyboard, scrollback, themes and external MCP (zero paid)',
             AudioRunner::REFERENCE => 'Fancy Audio: generated tones, real worklet and analysis (zero paid)',
             PwaRunner::REFERENCE => 'PWA: production worker first control, accepted updates, multiple tabs and offline app shell (zero paid)',
+            ScreensTemplateRunner::REFERENCE => 'Saved screen: selected PHP and Node template runtimes in the real kit (zero paid)',
             DevtoolsRunner::REFERENCE => 'Devtools panel: packed consumer diagnostics, Human+ bridge and token colours in light and dark hosts (zero paid)',
             CollectorRunner::REFERENCE => 'Heuristics collector: browser consent, navigation, address policy and stored analytics (zero paid)',
             HashChainRunner::REFERENCE => 'Hash chains: isolated database persistence, streaming integrity and retained anchors (zero paid)',
@@ -211,7 +213,7 @@ final class LaneCatalog
      * these is zero-paid, and an agent may approve it (owner, 2026-11-15,
      * q_0c6611d8). A test equal to the catalogue's "(zero paid" labels.
      */
-    public const ZERO_PAID_REFERENCES = [AudioRunner::REFERENCE, TuiRunner::REFERENCE, CatalogHttpRunner::REFERENCES[CatalogHttpRunner::PHP_KIND], CatalogHttpRunner::REFERENCES[CatalogHttpRunner::NODE_KIND], FeaturesRunner::REFERENCE, ChatRunner::REFERENCE, CatalogRunner::REFERENCE, FlowMcpRunner::REFERENCE, PwaRunner::REFERENCE, DevtoolsRunner::REFERENCE, HashChainRunner::REFERENCE, CollectorRunner::REFERENCE, HeuristicsRunner::REFERENCE, AgentFloBriefs::REFERENCE, 'terminal-host-v1', 'terminal-pty-v1', FlowUxReference::NAME, 'kit-v1', 'copilot-v1', 'sidecar-v1', 'passkeys-v1', 'cowork-v1', 'agent-chat-v1', 'cli-v1', 'fun-lab-v1', 'sign-v1', 'template-v1', 'pixel-v1', 'graph-v1', 'map-v1', 'screens-v1', 'template-builder-v1', 'http-guard-v1', 'git-adapter-v1', 'laravel-jobs-v1', 'audit-log-v1', 'fancy-seo-v1', 'laravel-courses-v1', 'fancy-mlm-v1', 'fancy-live-v1', 'fancy-x-files-v1', 'connector-forward-v1', 'inertia-server-v1', 'inertia-server-js-v1', 'language-twins-v1'];
+    public const ZERO_PAID_REFERENCES = [AudioRunner::REFERENCE, TuiRunner::REFERENCE, CatalogHttpRunner::REFERENCES[CatalogHttpRunner::PHP_KIND], CatalogHttpRunner::REFERENCES[CatalogHttpRunner::NODE_KIND], FeaturesRunner::REFERENCE, ChatRunner::REFERENCE, CatalogRunner::REFERENCE, FlowMcpRunner::REFERENCE, PwaRunner::REFERENCE, ScreensTemplateRunner::REFERENCE, DevtoolsRunner::REFERENCE, HashChainRunner::REFERENCE, CollectorRunner::REFERENCE, HeuristicsRunner::REFERENCE, AgentFloBriefs::REFERENCE, 'terminal-host-v1', 'terminal-pty-v1', FlowUxReference::NAME, 'kit-v1', 'copilot-v1', 'sidecar-v1', 'passkeys-v1', 'cowork-v1', 'agent-chat-v1', 'cli-v1', 'fun-lab-v1', 'sign-v1', 'template-v1', 'pixel-v1', 'graph-v1', 'map-v1', 'screens-v1', 'template-builder-v1', 'http-guard-v1', 'git-adapter-v1', 'laravel-jobs-v1', 'audit-log-v1', 'fancy-seo-v1', 'laravel-courses-v1', 'fancy-mlm-v1', 'fancy-live-v1', 'fancy-x-files-v1', 'connector-forward-v1', 'inertia-server-v1', 'inertia-server-js-v1', 'language-twins-v1'];
 
     public function __construct(
         private readonly RuntimeExecutors $executors = new RuntimeExecutors,
@@ -280,6 +282,10 @@ final class LaneCatalog
         if ((($test['kind'] ?? null) === PwaRunner::KIND || ($lane['reference'] ?? null) === PwaRunner::REFERENCE)
             && ! ($lab === TestSpec::LAB_SITES && ($test['kind'] ?? null) === PwaRunner::KIND && $runtime === 'php' && $builder === self::BUILDER_REFERENCE && ($lane['model'] ?? null) === null && ($lane['reference'] ?? null) === PwaRunner::REFERENCE)) {
             $errors[] = 'The PWA test accepts only its zero-paid PHP reference wrapper and no model.';
+        }
+        if ((($test['kind'] ?? null) === ScreensTemplateRunner::KIND || ($lane['reference'] ?? null) === ScreensTemplateRunner::REFERENCE)
+            && ! ($lab === TestSpec::LAB_SITES && ($test['kind'] ?? null) === ScreensTemplateRunner::KIND && $runtime === 'php' && $builder === self::BUILDER_REFERENCE && ($lane['model'] ?? null) === null && ($lane['reference'] ?? null) === ScreensTemplateRunner::REFERENCE)) {
+            $errors[] = 'Only the named zero-paid saved-screen reference is supported.';
         }
         if ((($test['kind'] ?? null) === DevtoolsRunner::KIND || ($lane['reference'] ?? null) === DevtoolsRunner::REFERENCE)
             && ! ($lab === TestSpec::LAB_SITES && ($test['kind'] ?? null) === DevtoolsRunner::KIND && $runtime === 'php' && $builder === self::BUILDER_REFERENCE && ($lane['model'] ?? null) === null && ($lane['reference'] ?? null) === DevtoolsRunner::REFERENCE)) {
