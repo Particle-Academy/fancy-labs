@@ -407,6 +407,7 @@ final class FixtureCandidateRestoreTest extends TestCase
     {
         config(['lab.agent_chat.root' => $this->root.'/agent-chat']);
         $this->writeState(['untouched-package' => ['commit' => self::OLD]]);
+        $original = File::get($this->root.'/lab-candidates.json');
         $this->fakeInstall(self::OLD, 'particle-academy/prism-graph');
         $installer = new CandidateInstaller($this->root);
         $installer->install('prism-graph', self::OLD);
@@ -434,6 +435,8 @@ final class FixtureCandidateRestoreTest extends TestCase
         $this->assertFileExists($current['path'].'/new-code.php');
         $installer->restore('prism-graph');
         $this->assertSame(['untouched-package' => ['commit' => self::OLD]], $installer->state());
+        $this->assertSame($original, File::get($this->root.'/lab-candidates.json'));
+        Process::assertNotRan(static fn (PendingProcess $process): bool => str_contains(strtolower((string) ((array) $process->command)[0]), 'composer'));
     }
 
     private function fakeInstall(string $commit = self::NEXT, string $name = 'particle-academy/fancy-sign'): void
