@@ -197,6 +197,15 @@ final class SharedNpmCandidateTest extends TestCase
         $this->assertSame([], SharedNpmCandidates::selected());
     }
 
+    public function test_the_archive_reader_itself_refuses_changed_bytes_before_consulting_mutable_state(): void
+    {
+        $core = $this->core('a');
+        File::append($core['tarball'], 'changed outside the registry');
+        $this->expectException(\RuntimeException::class);
+        $this->expectExceptionMessage('archive is absent or changed');
+        SharedNpmCandidates::verify($core);
+    }
+
     public static function browserRunners(): array
     {
         return [[AgentChatRunner::class], [TemplateBuilderRunner::class]];
