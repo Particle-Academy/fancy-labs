@@ -4,6 +4,10 @@
 
 ### Security
 
+- Raise the Prism minimum to 0.156.4 and update the locked version to prevent approved tool replay after request validation refusal (GHSA-2xfh-c4m7-6pwg). No other locked package changes; no consumer configuration change is required.
+
+### Security
+
 - Update Prism to 0.156.3, Prism Harness to 0.26.12 and Nette Utils to 4.1.7
   for their published security fixes. Before deploying, finish pending tool
   approvals under the old harness and stop its workers before the new harness
