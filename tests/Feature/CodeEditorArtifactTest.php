@@ -63,6 +63,26 @@ final class CodeEditorArtifactTest extends TestCase
         $this->assertCount(3, CodeEditorFixture::modules($this->root.'/consumer', $this->candidate));
     }
 
+    public function test_a_selected_tarball_changed_after_recording_is_refused(): void
+    {
+        $this->assertSame($this->candidate, CodeEditorFixture::selected());
+        File::append($this->candidate['tarball'], 'changed after recording');
+        $this->expectException(RuntimeException::class);
+        $this->expectExceptionMessage('Select an exact fancy-code candidate');
+        CodeEditorFixture::selected();
+    }
+
+    public function test_a_bundle_cannot_load_a_module_with_different_package_bytes(): void
+    {
+        $directory = $this->root.'/consumer';
+        $modules = CodeEditorFixture::modules($directory, $this->candidate);
+        File::ensureDirectoryExists($directory.'/dist');
+        File::put($directory.'/dist/code-editor-modules.json', json_encode(['dist/index.js' => str_repeat('0', 64)]));
+        $this->expectException(RuntimeException::class);
+        $this->expectExceptionMessage('outside the verified candidate bytes');
+        CodeEditorFixture::loadedModules($directory, $modules);
+    }
+
     public static function tampering(): array
     {
         return ['changed module' => ['module'], 'removed packed helper' => ['missing'], 'rewritten exports' => ['manifest'], 'changed installed integrity' => ['integrity']];
@@ -116,6 +136,27 @@ final class CodeEditorArtifactTest extends TestCase
         $this->assertSame(str_repeat('a', 40), CodeEditorUsage::collect($summary)[0]['reference']);
         File::put($this->root.'/consumer/dist/assets/app.js', 'different browser code');
         $this->expectException(RuntimeException::class);
+        CodeEditorUsage::collect($summary);
+    }
+
+    public function test_a_failed_run_with_an_intact_capture_earns_no_credit(): void
+    {
+        $summary = $this->receipt();
+        $this->assertCount(1, CodeEditorUsage::collect($summary));
+        $summary['structural']['outcome'] = 'fail';
+        $this->assertSame([], CodeEditorUsage::collect($summary));
+    }
+
+    public function test_a_failing_capture_labelled_as_a_pass_cannot_earn_credit(): void
+    {
+        $summary = $this->receipt();
+        $this->assertCount(1, CodeEditorUsage::collect($summary));
+        $file = $this->root.'/run/code-editor-result.json';
+        $capture = json_decode(File::get($file), true, flags: JSON_THROW_ON_ERROR);
+        $capture['browsers']['chromium']['edits']['enter']['undo']['text'] = 'wrong undo text';
+        File::put($file, json_encode($capture));
+        $this->expectException(RuntimeException::class);
+        $this->expectExceptionMessage('no complete execution');
         CodeEditorUsage::collect($summary);
     }
 
