@@ -22,7 +22,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Queue;
-use Illuminate\Support\Facades\Storage;
+use Tests\Support\IsolatedSiteStorage;
 use Tests\Support\SiteCaptureFixtures;
 use Tests\Support\SiteFontFixtures;
 use Tests\TestCase;
@@ -116,7 +116,7 @@ test('plain-v3 stays plain: layout only, no colour, type or decoration', functio
 
 test('the eight v3 reference lanes under the checks policy each pass for fancy-cms', function () {
     Queue::fake();
-    Storage::fake('local');
+    IsolatedSiteStorage::fake($this->beforeApplicationDestroyed(...));
     Http::preventStrayRequests();
     SiteFontFixtures::approved();
     (new SiteAssets)->import(SiteBriefImages::manifest(ReferencePages::IMAGE_BRIEF), SiteBriefImages::directory(ReferencePages::IMAGE_BRIEF));

@@ -20,8 +20,8 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Queue;
-use Illuminate\Support\Facades\Storage;
 use Tests\Support\CalibratedSiteModelFixture;
+use Tests\Support\IsolatedSiteStorage;
 use Tests\Support\SiteCaptureFixtures;
 use Tests\Support\SiteFontFixtures;
 use Tests\TestCase;
@@ -97,7 +97,7 @@ final class SiteImageReferenceV3Test extends TestCase
     public function test_default_proof_queues_v3_and_retains_v2_rows_and_inspection(): void
     {
         Queue::fake();
-        Storage::fake('local');
+        IsolatedSiteStorage::fake($this->beforeApplicationDestroyed(...));
         SiteFontFixtures::approved();
         Http::preventStrayRequests();
         config(['lab.site_reviewer_model' => 'claude-sonnet-5-5']);
