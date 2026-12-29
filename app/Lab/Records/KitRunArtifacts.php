@@ -27,7 +27,7 @@ final class KitRunArtifacts
     {
         $lane = DB::table('lab_lanes')->find($laneId);
         $report = $lane?->report === null ? null : json_decode((string) $lane->report, true);
-        if (! is_array($report) || ! in_array($report['kind'] ?? null, ['audio-consumer', 'tui-consumer', 'catalog-node', 'catalog-laravel', 'features-python', 'chat-python', 'catalog-python', 'trading-core', 'flow-mcp-node', 'pwa-lifecycle', 'screens-template', 'devtools-panel', 'heuristics-collector', 'chart-mail', 'hash-chain', 'kit-site', 'kit-copilot', 'sidecar-auth', 'passkeys', 'cowork', 'agent-chat', 'agent-flo', 'terminal-host', 'terminal-pty', 'cli', 'fun-lab', 'sign', 'template', 'pixel', 'graph', 'map', 'screens', 'http-guard', 'git-adapter', 'laravel-jobs', 'laravel-host', 'connector-forward', 'advisor', 'inertia-server', 'language-twins'], true)) {
+        if (! is_array($report) || ! in_array($report['kind'] ?? null, ['audio-consumer', 'tui-consumer', 'catalog-node', 'catalog-laravel', 'features-python', 'chat-python', 'catalog-python', 'trading-core', 'flow-mcp-node', 'pwa-lifecycle', 'screens-template', 'devtools-panel', 'code-editor', 'heuristics-collector', 'chart-mail', 'hash-chain', 'kit-site', 'kit-copilot', 'sidecar-auth', 'passkeys', 'cowork', 'agent-chat', 'agent-flo', 'terminal-host', 'terminal-pty', 'cli', 'fun-lab', 'sign', 'template', 'pixel', 'graph', 'map', 'screens', 'http-guard', 'git-adapter', 'laravel-jobs', 'laravel-host', 'connector-forward', 'advisor', 'inertia-server', 'language-twins'], true)) {
             return null;
         }
 

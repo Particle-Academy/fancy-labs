@@ -1,0 +1,102 @@
+{
+  "edits": [
+    {
+      "id": "enter",
+      "text": "  a\nb",
+      "selection": [
+        3,
+        3
+      ],
+      "key": "Enter",
+      "after": "  a\n  \nb",
+      "after_selection": [
+        6,
+        6
+      ]
+    },
+    {
+      "id": "tab",
+      "text": "ab",
+      "selection": [
+        1,
+        1
+      ],
+      "key": "Tab",
+      "after": "a  b",
+      "after_selection": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "shift-tab",
+      "text": "x\n  a",
+      "selection": [
+        5,
+        5
+      ],
+      "key": "Shift+Tab",
+      "after": "x\na",
+      "after_selection": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "tab-selection",
+      "text": "x\na\nb\ny",
+      "selection": [
+        2,
+        5
+      ],
+      "key": "Tab",
+      "after": "x\n  a\n  b\ny",
+      "after_selection": [
+        4,
+        9
+      ]
+    },
+    {
+      "id": "shift-tab-selection",
+      "text": "x\n  a\n b\ny",
+      "selection": [
+        4,
+        8
+      ],
+      "key": "Shift+Tab",
+      "after": "x\na\nb\ny",
+      "after_selection": [
+        2,
+        5
+      ]
+    },
+    {
+      "id": "enter-selection",
+      "text": "x\na\nb\ny",
+      "selection": [
+        2,
+        5
+      ],
+      "key": "Enter",
+      "after": "x\n\n\ny",
+      "after_selection": [
+        3,
+        3
+      ]
+    }
+  ],
+  "browsers": [
+    "chromium",
+    "webkit"
+  ],
+  "not_tested": {
+    "firefox": "Not installed in the hosted browser inventory."
+  },
+  "large_bytes": 1048576,
+  "peer_dependencies": {
+    "@particle-academy/react-fancy": ">=6.34.0 <7",
+    "react": "^19.2.8",
+    "react-dom": "^19.2.8"
+  }
+}
+

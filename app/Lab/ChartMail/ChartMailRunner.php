@@ -45,6 +45,7 @@ class ChartMailRunner
                 return new KitSiteReport($test, Verdict::fail('Queued chart mail failed its independent checks.', array_column($judged['failures'], 'detail')), $detail, $stack, self::KIND);
             }
             $detail['used_packages'] = ChartMailUsage::collect($detail);
+            $detail['version_floor_review'] = ChartMailHost::floorReview($detail['used_packages']);
 
             return new KitSiteReport($test, Verdict::pass('Queued inline chart PNGs, missing-data gaps, numeric fallbacks and refusals passed.'), $detail, $stack, self::KIND);
         } catch (Throwable $error) {

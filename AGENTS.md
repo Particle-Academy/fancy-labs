@@ -134,3 +134,15 @@ and dependency closures earn nothing. Open the PNGs and captured MIME on the
 run page. Configure host versions, sizes, deadlines and checker bounds under
 `lab.chart_mail` (`FLABS_CHART_MAIL_*`). Restore candidates through the usual
 exact-restore path; do not edit a registry or shared vendor by hand.
+## Editor browser reference
+
+Select fancy-code with `lab:install-candidate fancy-code <commit> --into=site-project`.
+After approval, run the `code-editor-browser-v1` reference with
+`--review-policy=checks --no-learnings`. It uses an isolated built React consumer
+and real keys in hosted Chromium and WebKit. The original selected tarball,
+installed modules, bundle inputs and browser receipts must agree before credit.
+Firefox is explicitly not tested. Open/edit/undo timings for a 1 MiB plain-text
+file are recorded as observations, without performance thresholds. The reference
+requires no provider keys and makes no model calls. Configure its operational
+bounds under `lab.code_editor` (`FLABS_CODE_EDITOR_*`). Restore the site-project
+selection through the existing exact-restore route.

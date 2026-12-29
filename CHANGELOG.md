@@ -2,6 +2,14 @@
 
 ## [Unreleased]
 
+### Added
+
+- Add a zero-paid packed-candidate editor reference for real keyboard undo/redo, visible caret checks and recorded megabyte timings in Chromium and WebKit. Firefox is explicitly not tested.
+
+### Fixed
+
+- Reject every image MIME type in chart refusal mail and record an advisory when configured or loaded versions advance beyond the chart API floors. Existing chart-image minimum versions are unchanged.
+
 ### Security
 
 - Raise the Prism minimum to 0.156.4 and update the locked version to prevent approved tool replay after request validation refusal (GHSA-2xfh-c4m7-6pwg). No other locked package changes; no consumer configuration change is required.

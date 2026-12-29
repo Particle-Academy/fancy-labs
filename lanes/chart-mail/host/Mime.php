@@ -23,7 +23,7 @@ final class Mime
         $parts = [];
         self::parts($raw, $parts, $settings);
         $html = array_values(array_filter($parts, static fn (array $p): bool => $p['type'] === 'text/html'));
-        $images = array_values(array_filter($parts, static fn (array $p): bool => $p['type'] === 'image/png'));
+        $images = array_values(array_filter($parts, static fn (array $p): bool => str_starts_with($p['type'], 'image/')));
         if (count($html) !== 1 || count($images) !== ($png === null ? 0 : 1)) {
             throw new RuntimeException('Sent mail lacks its single HTML body or expected inline PNG part.');
         }
@@ -58,7 +58,7 @@ final class Mime
         if ($png !== null) {
             $image = $images[0];
             $tag = $tags->item(0);
-            if ($image['body'] !== $png || ! str_starts_with(strtolower($image['headers']['content-disposition'] ?? ''), 'inline')
+            if ($image['type'] !== 'image/png' || $image['body'] !== $png || ! str_starts_with(strtolower($image['headers']['content-disposition'] ?? ''), 'inline')
                 || trim($image['headers']['content-id'] ?? '', '<> ') === ''
                 || $tag->getAttribute('src') !== 'cid:'.trim($image['headers']['content-id'], '<> ')
                 || $tag->getAttribute('alt') !== $alt || $tag->getAttribute('width') !== (string) $settings['width']

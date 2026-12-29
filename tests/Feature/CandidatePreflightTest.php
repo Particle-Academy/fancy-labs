@@ -126,6 +126,7 @@ test('every benchmark kind declares its requirements, and exactly these', functi
     'laravel-host' => ['laravel-host', ['fancy-audit-log', 'fancy-live', 'fancy-mlm-php', 'fancy-seo', 'fancy-x-files', 'laravel-courses', 'laravel-feature-management-system']],
     'connector-forward' => ['connector-forward', ['fancy-connector-core']],
     'inertia-server' => ['inertia-server', ['fancy-inertia-server', 'fancy-inertia-server-js']],
+    'code-editor' => ['code-editor', ['fancy-code']],
     'devtools-panel' => ['devtools-panel', ['fancy-devtools']],
     'advisor' => ['advisor', []],
 ]);

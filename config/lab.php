@@ -575,6 +575,17 @@ return [
         'path_samples' => (int) env('FLABS_SCREENS_TEMPLATE_PATH_SAMPLES', 17),
     ],
 
+    'code_editor' => [
+        'root' => env('FLABS_CODE_EDITOR_ROOT', storage_path('app/code-editor')),
+        'timeout' => (int) env('FLABS_CODE_EDITOR_TIMEOUT', 900),
+        'ready_timeout' => (int) env('FLABS_CODE_EDITOR_READY_TIMEOUT', 120000),
+        'width' => (int) env('FLABS_CODE_EDITOR_WIDTH', 1000),
+        'height' => (int) env('FLABS_CODE_EDITOR_HEIGHT', 600),
+        'long_lines' => (int) env('FLABS_CODE_EDITOR_LONG_LINES', 180),
+        'max_console_entries' => (int) env('FLABS_CODE_EDITOR_MAX_CONSOLE_ENTRIES', 100),
+        'caret_tolerance_px' => (float) env('FLABS_CODE_EDITOR_CARET_TOLERANCE_PX', 4),
+    ],
+
     'devtools' => [
         'root' => env('FLABS_DEVTOOLS_ROOT', storage_path('app/devtools')),
         'timeout' => (int) env('FLABS_DEVTOOLS_TIMEOUT', 300),

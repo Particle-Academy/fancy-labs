@@ -11,6 +11,7 @@ use App\Lab\CatalogPython\CatalogRunner;
 use App\Lab\ChartMail\ChartMailRunner;
 use App\Lab\ChatPython\ChatRunner;
 use App\Lab\Devtools\DevtoolsRunner;
+use App\Lab\CodeEditor\CodeEditorRunner;
 use App\Lab\FeaturesPython\FeaturesRunner;
 use App\Lab\FlowMcp\FlowMcpRunner;
 use App\Lab\HashChain\HashChainRunner;
@@ -206,6 +207,7 @@ final class TestLanes
                 AudioRunner::KIND => ['runtime' => 'php', 'builder' => 'reference', 'model' => null, 'reference' => AudioRunner::REFERENCE],
                 PwaRunner::KIND => ['runtime' => 'php', 'builder' => 'reference', 'model' => null, 'reference' => PwaRunner::REFERENCE],
                 ScreensTemplateRunner::KIND => ['runtime' => 'php', 'builder' => 'reference', 'model' => null, 'reference' => ScreensTemplateRunner::REFERENCE],
+                CodeEditorRunner::KIND => ['runtime' => 'php', 'builder' => 'reference', 'model' => null, 'reference' => CodeEditorRunner::REFERENCE],
                 DevtoolsRunner::KIND => ['runtime' => 'php', 'builder' => 'reference', 'model' => null, 'reference' => DevtoolsRunner::REFERENCE],
                 CollectorRunner::KIND => ['runtime' => 'php', 'builder' => 'reference', 'model' => null, 'reference' => CollectorRunner::REFERENCE],
                 HeuristicsRunner::KIND => ['runtime' => 'php', 'builder' => 'reference', 'model' => null, 'reference' => HeuristicsRunner::REFERENCE],

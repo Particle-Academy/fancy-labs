@@ -119,6 +119,7 @@ final class CoverageApplicability
                 'inertia-server' => InertiaServerPackages::referencesFor((string) ($test['slug'] ?? '')),
                 'template' => ['template-v1', 'template-builder-v1'],
                 'trading-core' => ['trading-core-reference-v1'],
+                'code-editor' => ['code-editor-browser-v1'],
                 'chart-mail' => ['chart-image-mail-v1'],
                 default => [$kind.'-v1'],
             };
@@ -169,6 +170,9 @@ final class CoverageApplicability
         }
         if ($kind === 'screens-template') {
             return ($test['slug'] ?? null) === 'screens-template-v1' && $lane['runtime'] === 'php' && $lane['builder'] === 'reference' && ($lane['model'] ?? null) === null && ($lane['reference'] ?? null) === 'screens-template-v1' ? ['fancy-template'] : [];
+        }
+        if ($kind === 'code-editor') {
+            return ($test['slug'] ?? null) === 'code-editor-browser-v1' && $lane['runtime'] === 'php' && $lane['builder'] === 'reference' && ($lane['model'] ?? null) === null && ($lane['reference'] ?? null) === 'code-editor-browser-v1' ? ['fancy-code'] : [];
         }
         if ($kind === 'devtools-panel') {
             return ($test['slug'] ?? null) === 'devtools-panel-v1' && $lane['runtime'] === 'php' && $lane['builder'] === 'reference' && ($lane['model'] ?? null) === null && ($lane['reference'] ?? null) === 'devtools-panel-v1' ? ['fancy-devtools'] : [];

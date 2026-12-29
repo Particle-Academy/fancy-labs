@@ -21,6 +21,7 @@ use App\Lab\Cowork\CoworkNodeHost;
 use App\Lab\Cowork\CoworkPackages;
 use App\Lab\Cowork\CoworkRunner;
 use App\Lab\Devtools\DevtoolsPackages;
+use App\Lab\CodeEditor\CodeEditorFixture;
 use App\Lab\FeaturesPython\FeaturesPackages;
 use App\Lab\FlowMcp\FlowMcpPackages;
 use App\Lab\FunLab\FunLabFixture;
@@ -291,6 +292,13 @@ final class BenchmarkCandidates
                     ScreensTemplateFixture::selected();
 
                     return true;
+                } catch (RuntimeException) {
+                    return false;
+                }
+            }],
+            'code-editor' => ['fancy-code' => static function (): bool {
+                try {
+                    return CodeEditorFixture::selected() !== [];
                 } catch (RuntimeException) {
                     return false;
                 }

@@ -1,0 +1,105 @@
+import {readFile, writeFile, stat} from 'node:fs/promises';
+import {createServer} from 'node:http';
+import {createHash} from 'node:crypto';
+import path from 'node:path';
+import {pathToFileURL} from 'node:url';
+
+const job = JSON.parse(await readFile(process.argv[2], 'utf8'));
+const spec = JSON.parse(await readFile(job.scenarios, 'utf8'));
+const result = {browsers: {}, not_tested: spec.not_tested, console_errors: [], external_requests: [], errors: []};
+function diagnostic(key, message) {
+  if (result[key].length < job.max_console_entries) result[key].push(message);
+  else if (!result.errors.includes('Browser diagnostics exceeded the configured entry bound.')) result.errors.push('Browser diagnostics exceeded the configured entry bound.');
+}
+let server;
+const browserHandles = [];
+const root = path.resolve(job.fixture.dir, 'dist');
+const frames = page => page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+const snapshot = page => page.locator('textarea').evaluate(ta => ({text: ta.value, selection: [ta.selectionStart, ta.selectionEnd]}));
+const compact = value => ({bytes: Buffer.byteLength(value.text), sha256: createHash('sha256').update(value.text).digest('hex'), selection: value.selection});
+try {
+  server = createServer(async (req, res) => {
+    try {
+      const pathname = decodeURIComponent(new URL(req.url, 'http://127.0.0.1').pathname);
+      if (pathname === '/favicon.ico') { res.writeHead(204); res.end(); return; }
+      const file = path.resolve(root, pathname === '/' ? 'index.html' : '.' + pathname);
+      if (!file.startsWith(root + path.sep) || !(await stat(file)).isFile()) { res.writeHead(404); res.end(); return; }
+      res.writeHead(200, {'Content-Type': {'.html':'text/html', '.js':'text/javascript', '.css':'text/css', '.json':'application/json'}[path.extname(file)] ?? 'application/octet-stream', 'Cache-Control':'no-store'});
+      res.end(await readFile(file));
+    } catch { res.writeHead(404); res.end(); }
+  });
+  await new Promise((resolve, reject) => { server.once('error', reject); server.listen(0, '127.0.0.1', resolve); });
+  const origin = 'http://127.0.0.1:' + server.address().port;
+  const playwright = await import(pathToFileURL(job.playwright).href);
+  for (const engine of spec.browsers) {
+    const browser = await playwright[engine].launch({headless: true});
+    browserHandles.push(browser);
+    const context = await browser.newContext({viewport: {width: job.width, height: job.height}});
+    const observed = result.browsers[engine] = {edits: {}, caret: {}, large: {}};
+    try {
+      await context.route('**/*', async route => {
+        if (new URL(route.request().url()).origin === origin) await route.continue();
+        else { diagnostic('external_requests', route.request().url()); await route.abort(); }
+      });
+      const page = await context.newPage();
+      page.setDefaultTimeout(job.ready_timeout);
+      page.on('pageerror', error => diagnostic('console_errors', engine + ': ' + error.message));
+      page.on('console', msg => { if (msg.type() === 'error') diagnostic('console_errors', engine + ': ' + msg.text()); });
+      await page.goto(origin);
+      await page.waitForFunction(() => window.__editor);
+      async function open(text, wrap = false) {
+        await page.evaluate(input => window.__editor.open(input), {text, wrap});
+        await page.waitForFunction(text => document.querySelector('textarea')?.value === text, text);
+        await frames(page);
+      }
+      for (const item of spec.edits) {
+        await open(item.text.slice(0, -1));
+        await page.locator('textarea').focus();
+        await page.keyboard.press('Control+End');
+        await page.keyboard.type(item.text.slice(-1));
+        await frames(page);
+        await page.locator('textarea').evaluate((ta, selection) => { ta.focus(); ta.setSelectionRange(...selection); }, item.selection);
+        const states = {before: await snapshot(page)};
+        await page.keyboard.press(item.key); await frames(page); states.after = await snapshot(page);
+        await page.keyboard.press('Control+z'); await frames(page); states.undo = await snapshot(page);
+        await page.keyboard.press(engine === 'webkit' ? 'Control+Shift+Z' : 'Control+y'); await frames(page); states.redo = await snapshot(page);
+        observed.edits[item.id] = states;
+      }
+      const long = Array.from({length: job.long_lines}, (_, i) => 'line ' + i + ' ' + 'a long tail '.repeat(25)).join('\n');
+      for (const wrap of [false, true]) for (const operation of ['enter', 'tab']) {
+        await open(long, wrap);
+        await page.locator('textarea').focus();
+        await page.keyboard.press('Control+End');
+        await page.keyboard.type('x');
+        for (let i = 0; i < (operation === 'enter' ? 6 : 2); i++) await page.keyboard.press(operation === 'enter' ? 'Enter' : 'Tab');
+        await frames(page);
+        observed.caret[(wrap ? 'wrap' : 'nowrap') + '-' + operation] = await page.locator('textarea').evaluate(ta => {
+          const panel = document.querySelector('[data-fancy-code-panel]');
+          const gutter = document.querySelector('[data-fancy-code-gutter]');
+          const cs = getComputedStyle(ta), mirror = document.createElement('div'), marker = document.createElement('span');
+          for (const key of ['font', 'lineHeight', 'padding', 'whiteSpace', 'overflowWrap', 'letterSpacing', 'tabSize']) mirror.style[key] = cs[key];
+          Object.assign(mirror.style, {position:'absolute', top:'0', left:'0', width:ta.offsetWidth+'px', visibility:'hidden', boxSizing:'border-box'});
+          mirror.append(ta.value.slice(0, ta.selectionEnd)); marker.textContent = '\u200b'; mirror.append(marker, ta.value.slice(ta.selectionEnd) + '\n');
+          ta.parentNode.append(mirror);
+          const r = marker.getBoundingClientRect(), b = panel.getBoundingClientRect(); mirror.remove();
+          return {marker:{top:r.top,bottom:r.bottom,left:r.left}, visible:{top:Math.max(0,b.top),bottom:Math.min(innerHeight,b.bottom),left:b.left+(gutter?.offsetWidth??0),right:Math.min(innerWidth,b.right)},
+            selection:[ta.selectionStart,ta.selectionEnd], scroll:{top:panel.scrollTop,left:panel.scrollLeft}, wrap:cs.whiteSpace};
+        });
+      }
+      const block = 'plain text line 0123456789\n';
+      const text = block.repeat(Math.ceil(spec.large_bytes / block.length)).slice(0, spec.large_bytes);
+      let start = performance.now(); await open(text); observed.large.timings_ms = {open: performance.now() - start};
+      await page.locator('textarea').focus(); await page.keyboard.press('Control+End'); await frames(page);
+      observed.large.before = compact(await snapshot(page));
+      start = performance.now(); await page.keyboard.press('Enter'); await frames(page); observed.large.after = compact(await snapshot(page)); observed.large.timings_ms.enter = performance.now() - start;
+      start = performance.now(); await page.keyboard.press('Control+z'); await frames(page); observed.large.undo = compact(await snapshot(page)); observed.large.timings_ms.undo = performance.now() - start;
+      observed.browser_version = browser.version();
+    } finally { await context.close(); await browser.close(); browserHandles.pop(); }
+  }
+} catch (error) { result.errors.push(error.stack ?? String(error)); process.exitCode = 1; }
+finally {
+  for (const browser of browserHandles) await browser.close().catch(error => { result.errors.push('Browser shutdown: ' + error.message); process.exitCode = 1; });
+  if (server) await new Promise(resolve => server.close(resolve));
+  await writeFile(process.argv[3], JSON.stringify(result, null, 2), {flag:'wx'});
+}
+

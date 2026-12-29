@@ -16,7 +16,25 @@ use Symfony\Component\Process\Process;
 /** A minimal Laravel app; canonical checkouts, vendors and candidate registries are read-only. */
 class ChartMailHost
 {
+    public const MINIMUM_VERSIONS = ['fancy-cms' => '0.13.0', 'fine-print' => '0.10.0'];
+
     public const PACKAGES = ['fancy-cms' => 'particle-academy/fancy-cms', 'fine-print' => 'particle-academy/fine-print'];
+
+    /** Advisory only: a new release/candidate prompts review, without changing API floors. */
+    public static function floorReview(array $used): array
+    {
+        $versions = array_column($used, 'version', 'repo');
+        $review = [];
+        foreach (self::MINIMUM_VERSIONS as $repo => $floor) {
+            $configured = (string) config('lab.chart_mail.'.($repo === 'fancy-cms' ? 'cms_version' : 'fine_print_version'));
+            $selected = $versions[$repo] ?? null;
+            $review[$repo] = ['minimum' => $floor, 'configured' => $configured, 'loaded' => $selected,
+                'review_required' => version_compare(ltrim($configured, 'v'), $floor, '>')
+                    || (is_string($selected) && version_compare(ltrim($selected, 'v'), $floor, '>'))];
+        }
+
+        return $review;
+    }
 
     public static function overlay(): string
     {
@@ -35,7 +53,7 @@ class ChartMailHost
             self::PACKAGES['fine-print'] => (string) config('lab.chart_mail.fine_print_version')];
         $repos = [];
         foreach ($records as $repo => $record) {
-            $floor = $repo === 'fancy-cms' ? '0.13.0' : '0.10.0';
+            $floor = self::MINIMUM_VERSIONS[$repo] ?? '0.0.0';
             $range = '>='.$floor.' <2.0';
             $package = $packages[$repo] ?? [];
             if (! isset(self::PACKAGES[$repo]) || ($record['name'] ?? null) !== self::PACKAGES[$repo]

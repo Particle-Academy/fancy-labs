@@ -26,7 +26,9 @@ use App\Lab\ConnectorForward\ConnectorForwardRunner;
 use App\Lab\Cowork\CoworkRunner;
 use App\Lab\Cowork\SocketCandidates;
 use App\Lab\Devtools\DevtoolsRunner;
+use App\Lab\CodeEditor\CodeEditorRunner;
 use App\Lab\Devtools\DevtoolsUsage;
+use App\Lab\CodeEditor\CodeEditorUsage;
 use App\Lab\Docs\Artifacts;
 use App\Lab\Docs\DocLabRunner;
 use App\Lab\Docs\Stack;
@@ -141,7 +143,7 @@ final class RunLaneJob implements ShouldQueue
      * Persist that result: looking it up again in shared node_modules would
      * describe a different installation, possibly installed after the run.
      */
-    public const SELF_CREDITING_NPM = [AudioRunner::KIND, TuiRunner::KIND, CatalogHttpRunner::PHP_KIND, CatalogHttpRunner::NODE_KIND, FeaturesRunner::KIND, ChatRunner::KIND, CatalogRunner::KIND, TradingCoreRunner::KIND, FlowMcpRunner::KIND, PwaRunner::KIND, ScreensTemplateRunner::KIND, DevtoolsRunner::KIND, CollectorRunner::KIND, HeuristicsRunner::KIND, SidecarRunner::KIND, HttpGuardRunner::KIND, PasskeysRunner::KIND, CoworkRunner::KIND, AgentChatRunner::KIND, FunLabRunner::KIND, SignRunner::KIND, PixelRunner::KIND, GraphRunner::KIND, MapRunner::KIND, ScreensRunner::KIND, TemplateRunner::KIND, GitAdapterRunner::KIND, LaravelJobsRunner::KIND, ConnectorForwardRunner::KIND, InertiaServerRunner::KIND, TwinRunner::KIND];
+    public const SELF_CREDITING_NPM = [CodeEditorRunner::KIND, AudioRunner::KIND, TuiRunner::KIND, CatalogHttpRunner::PHP_KIND, CatalogHttpRunner::NODE_KIND, FeaturesRunner::KIND, ChatRunner::KIND, CatalogRunner::KIND, TradingCoreRunner::KIND, FlowMcpRunner::KIND, PwaRunner::KIND, ScreensTemplateRunner::KIND, DevtoolsRunner::KIND, CollectorRunner::KIND, HeuristicsRunner::KIND, SidecarRunner::KIND, HttpGuardRunner::KIND, PasskeysRunner::KIND, CoworkRunner::KIND, AgentChatRunner::KIND, FunLabRunner::KIND, SignRunner::KIND, PixelRunner::KIND, GraphRunner::KIND, MapRunner::KIND, ScreensRunner::KIND, TemplateRunner::KIND, GitAdapterRunner::KIND, LaravelJobsRunner::KIND, ConnectorForwardRunner::KIND, InertiaServerRunner::KIND, TwinRunner::KIND];
 
     public function __construct(
         public readonly int $laneId,
@@ -416,6 +418,13 @@ final class RunLaneJob implements ShouldQueue
 
             return;
         }
+        if ($test->kind === CodeEditorRunner::KIND) {
+            $report = app(CodeEditorRunner::class)->run($this->laneId, $test, $log);
+            $this->markFinished($report->isClean(), $report->toArray(), $report->stack, control: true);
+
+            return;
+        }
+
         if ($test->kind === DevtoolsRunner::KIND) {
             $report = app(DevtoolsRunner::class)->run($this->laneId, $test, $log);
             $this->markFinished($report->isClean(), $report->toArray(), $report->stack, control: true);
@@ -800,7 +809,7 @@ final class RunLaneJob implements ShouldQueue
         }
         $stack = $operations->apply($stack);
         $used = $this->used($stack, $summary);
-        $candidateError = in_array($stack['instrument'] ?? null, ['advisor', ChartMailRunner::KIND, HashChainRunner::KIND, AgentFloRunner::KIND, ...TerminalRunner::KINDS], true)
+        $candidateError = in_array($stack['instrument'] ?? null, ['advisor', CodeEditorRunner::KIND, ChartMailRunner::KIND, HashChainRunner::KIND, AgentFloRunner::KIND, ...TerminalRunner::KINDS], true)
             && is_string($used['error'] ?? null) ? $used['error'] : null;
         $primaryError = $candidateError;
         if ($candidateError !== null) {
@@ -819,6 +828,7 @@ final class RunLaneJob implements ShouldQueue
             $summary['provenance_original_structural'] ??= $summary['structural'] ?? null;
             if (($summary['structural']['outcome'] ?? null) !== 'fail') {
                 $label = match (true) {
+                    ($stack['instrument'] ?? null) === CodeEditorRunner::KIND => 'Editor',
                     ($stack['instrument'] ?? null) === ChartMailRunner::KIND => 'Chart mail',
                     ($stack['instrument'] ?? null) === HashChainRunner::KIND => 'Hash-chain',
                     ($stack['instrument'] ?? null) === AgentFloRunner::KIND => 'Agent-flo',
@@ -924,6 +934,9 @@ final class RunLaneJob implements ShouldQueue
             }
             if (($stack['instrument'] ?? null) === ScreensTemplateRunner::KIND) {
                 return ScreensTemplateRunner::used($summary);
+            }
+            if (($stack['instrument'] ?? null) === CodeEditorRunner::KIND) {
+                return CodeEditorUsage::collect($summary);
             }
             if (($stack['instrument'] ?? null) === DevtoolsRunner::KIND) {
                 return DevtoolsUsage::collect($summary);
