@@ -81,7 +81,8 @@ final class SitesLabPageTest extends TestCase
                 // and the Node workflow MCP stdio consumer, awaiting its own approval.
                 // and the saved screen template consumer, awaiting its own approval.
                 // and the isolated trading core consumer, awaiting its own approval.
-                ->where('tests', fn ($tests): bool => collect($tests)->where('lab', 'sites')->count() === 104
+                ->where('tests', fn ($tests): bool => collect($tests)->where('lab', 'sites')->count() === 105
+                    && collect($tests)->where('slug', 'chart-image-mail-v1')->where('kind', 'chart-mail')->where('status', 'awaiting_approval')->count() === 1
                     && collect($tests)->where('slug', 'fms-laravel-http-v1')->where('kind', 'laravel-host')->where('status', 'awaiting_approval')->count() === 1
                     && collect($tests)->where('slug', 'trading-core-reference-v1')->where('kind', 'trading-core')->where('status', 'awaiting_approval')->count() === 1
                     && collect($tests)->where('slug', 'screens-template-v1')->where('kind', 'screens-template')->where('status', 'awaiting_approval')->count() === 1
