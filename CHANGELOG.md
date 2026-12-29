@@ -2,16 +2,6 @@
 
 ## [Unreleased]
 
-### Fixed
-
-- Transitive npm cores can be selected with plain `lab:install-candidate` for
-  the existing agent-chat, job-board and template-builder references. This
-  includes `fancy-file-commons`, `fancy-doc-commons` and `fancy-auto-common`.
-  Exact packed bytes, all physical copies, both npm ledgers and the captured
-  selection are checked before measured execution earns candidate credit.
-  Restore selects the exact retained predecessor without changing shared
-  dependencies or website selections. No test definition or paid gate changes.
-
 ### Security
 
 - Update Prism to 0.156.3, Prism Harness to 0.26.12 and Nette Utils to 4.1.7
@@ -110,6 +100,14 @@
   with no model calls and Vite 8.3.8 in the consumer fixture.
 
 ### Fixed
+
+- Transitive npm cores can be selected with plain `lab:install-candidate` for
+  the existing agent-chat, job-board and template-builder references. This
+  includes `fancy-file-commons`, `fancy-doc-commons` and `fancy-auto-common`.
+  Exact packed bytes, all physical copies, both npm ledgers and the captured
+  selection are checked before measured execution earns candidate credit.
+  Restore selects the exact retained predecessor without changing shared
+  dependencies or website selections. No test definition or paid gate changes.
 
 - Template consumers honor selected expression candidates in Composer and npm.
   The courses host also honors the selected template, alongside fine-print.
