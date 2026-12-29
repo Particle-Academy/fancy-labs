@@ -42,7 +42,7 @@ final class AgentFloChecks
                     $add($backend, 'candidate', 'Loaded selected source bytes were not proved: '.$file.'.');
                 }
             }
-            foreach (['particle-academy/prism' => '0.156.2', 'particle-academy/prism-harness' => '0.26.11'] as $name => $floor) {
+            foreach (['particle-academy/prism' => '0.156.4', 'particle-academy/prism-harness' => '0.26.12'] as $name => $floor) {
                 $version = $proof['dependencies'][$name] ?? '';
                 if (! is_string($version) || preg_match('/^v?\d+\.\d+\.\d+$/D', $version) !== 1
                     || version_compare(ltrim($version, 'v'), $floor, '<')) {

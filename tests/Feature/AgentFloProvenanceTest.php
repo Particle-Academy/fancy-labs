@@ -41,8 +41,8 @@ final class AgentFloProvenanceTest extends TestCase
         $package = ['name' => $record['name'], 'version' => $record['version'],
             'dist' => ['type' => 'path', 'url' => $record['path'], 'reference' => $record['commit']]];
         $lock = ['packages' => [$package,
-            ['name' => 'particle-academy/prism', 'version' => 'v0.156.2'],
-            ['name' => 'particle-academy/prism-harness', 'version' => 'v0.26.11']]];
+            ['name' => 'particle-academy/prism', 'version' => 'v0.156.4'],
+            ['name' => 'particle-academy/prism-harness', 'version' => 'v0.26.12']]];
         File::put($this->root.'/composer.lock', json_encode($lock, JSON_THROW_ON_ERROR));
         File::put($this->root.'/vendor/composer/installed.json', json_encode($lock, JSON_THROW_ON_ERROR));
 
@@ -54,8 +54,8 @@ final class AgentFloProvenanceTest extends TestCase
         $record = $this->fixture();
         $proof = Provenance::installed($this->root, $record);
         $this->assertSame($record['commit'], $proof['commit']);
-        $this->assertSame('v0.156.2', $proof['dependencies']['particle-academy/prism']);
-        $this->assertSame('v0.26.11', $proof['dependencies']['particle-academy/prism-harness']);
+        $this->assertSame('v0.156.4', $proof['dependencies']['particle-academy/prism']);
+        $this->assertSame('v0.26.12', $proof['dependencies']['particle-academy/prism-harness']);
     }
 
     public function test_a_different_installed_commit_refuses_before_dispatch(): void
@@ -89,10 +89,12 @@ final class AgentFloProvenanceTest extends TestCase
     public function test_an_old_security_floor_cannot_be_used_by_the_reference(): void
     {
         $record = $this->fixture();
-        $file = $this->root.'/composer.lock';
-        File::put($file, str_replace('v0.156.2', 'v0.156.1', File::get($file)));
+        foreach (['composer.lock', 'vendor/composer/installed.json'] as $relative) {
+            $file = $this->root.'/'.$relative;
+            File::put($file, str_replace('v0.156.4', 'v0.156.3', File::get($file)));
+        }
         $this->expectException(RuntimeException::class);
-        $this->expectExceptionMessage('prism must resolve at least 0.156.2');
+        $this->expectExceptionMessage('prism must resolve at least 0.156.4');
         Provenance::installed($this->root, $record);
     }
 

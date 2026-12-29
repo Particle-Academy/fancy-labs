@@ -45,7 +45,7 @@ class AgentFloHost
 
         return ['name' => 'flabs/agent-flo-host', 'type' => 'project',
             'require' => ['php' => '^8.4', 'laravel/framework' => '^13.30', self::NAME => $record['version'],
-                'particle-academy/prism' => '>=0.156.2 <1.0', 'particle-academy/prism-harness' => '>=0.26.11 <1.0'],
+                'particle-academy/prism' => '>=0.156.4 <1.0', 'particle-academy/prism-harness' => '>=0.26.12 <1.0'],
             'repositories' => [['type' => 'package', 'package' => $package]],
             'autoload' => ['psr-4' => ['LabAgentFlo\\' => 'app/']],
             'config' => ['allow-plugins' => false], 'prefer-stable' => true];

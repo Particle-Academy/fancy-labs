@@ -151,6 +151,8 @@ Name the affected table in preservation errors and compare cache/session rows on
 
 ### Security
 
+- Require the fixed Prism and harness security floors in the agent-flo consumer, its receipt checks and the lab manifest. Locked package bytes do not change.
+
 - Raise the Prism minimum to 0.156.4 and update the locked version to prevent approved tool replay after request validation refusal (GHSA-2xfh-c4m7-6pwg). No other locked package changes; no consumer configuration change is required.
 
 - Update Prism to 0.156.3, Prism Harness to 0.26.12 and Nette Utils to 4.1.7

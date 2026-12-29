@@ -12,7 +12,7 @@ final class Provenance
 {
     public const NAME = 'particle-academy/agent-flo';
 
-    public const FLOORS = ['particle-academy/prism' => '0.156.2', 'particle-academy/prism-harness' => '0.26.11'];
+    public const FLOORS = ['particle-academy/prism' => '0.156.4', 'particle-academy/prism-harness' => '0.26.12'];
 
     public static function key(array $record, string $lock, string $driver): string
     {

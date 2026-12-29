@@ -20,7 +20,7 @@ final class AgentFloChecksTest extends TestCase
             $checks[$name] = ['pass' => true, 'observed' => ['native' => $name]];
         }
         $proof = ['name' => $expected['name'], 'commit' => $expected['commit'], 'loaded_files' => $files,
-            'dependencies' => ['particle-academy/prism' => 'v0.156.2', 'particle-academy/prism-harness' => 'v0.26.11']];
+            'dependencies' => ['particle-academy/prism' => 'v0.156.4', 'particle-academy/prism-harness' => 'v0.26.12']];
         $effects = [];
         $before = array_fill_keys(['proposals', 'delegations', 'threads', 'tasks', 'jobs', 'messages', 'outcome_rows', 'outcomes', 'flow_creates', 'flow_saves'], 0);
         foreach (['bind' => ['delegations' => 1], 'parent-parked' => ['threads' => 1, 'messages' => 2],
@@ -56,6 +56,15 @@ final class AgentFloChecksTest extends TestCase
         $judged = AgentFloChecks::evaluate($matrix, $candidate, 0);
         $this->assertSame([], $judged['failures']);
         $this->assertCount(20, $judged['steps']);
+    }
+
+    public function test_an_affected_prism_receipt_is_refused_on_each_store(): void
+    {
+        foreach (['memory', 'sqlite'] as $backend) {
+            [$matrix, $candidate] = $this->fixture();
+            $matrix['captures'][$backend]['candidate']['dependencies']['particle-academy/prism'] = 'v0.156.3';
+            $this->assertContains('dependencies', array_column(AgentFloChecks::evaluate($matrix, $candidate, 0)['failures'], 'check'));
+        }
     }
 
     public function test_a_nonzero_driver_cannot_reuse_a_complete_result(): void

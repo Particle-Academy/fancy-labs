@@ -66,8 +66,8 @@ final class AgentFloHostTest extends TestCase
             'autoload' => ['psr-4' => ['AgentFlo\\' => 'src/']]];
         $manifest = AgentFloHost::manifest($record, $package);
         $this->assertSame('0.1.0', $manifest['require']['particle-academy/agent-flo']);
-        $this->assertSame('>=0.156.2 <1.0', $manifest['require']['particle-academy/prism']);
-        $this->assertSame('>=0.26.11 <1.0', $manifest['require']['particle-academy/prism-harness']);
+        $this->assertSame('>=0.156.4 <1.0', $manifest['require']['particle-academy/prism']);
+        $this->assertSame('>=0.26.12 <1.0', $manifest['require']['particle-academy/prism-harness']);
         $resolved = $manifest['repositories'][0]['package'];
         $this->assertSame($record['commit'], $resolved['dist']['reference']);
         $this->assertSame($record['path'], $resolved['dist']['url']);
