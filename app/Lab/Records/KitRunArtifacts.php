@@ -27,7 +27,7 @@ final class KitRunArtifacts
     {
         $lane = DB::table('lab_lanes')->find($laneId);
         $report = $lane?->report === null ? null : json_decode((string) $lane->report, true);
-        if (! is_array($report) || ! in_array($report['kind'] ?? null, ['audio-consumer', 'tui-consumer', 'catalog-node', 'catalog-laravel', 'features-python', 'chat-python', 'catalog-python', 'trading-core', 'flow-mcp-node', 'pwa-lifecycle', 'screens-template', 'devtools-panel', 'heuristics-collector', 'hash-chain', 'kit-site', 'kit-copilot', 'sidecar-auth', 'passkeys', 'cowork', 'agent-chat', 'agent-flo', 'terminal-host', 'terminal-pty', 'cli', 'fun-lab', 'sign', 'template', 'pixel', 'graph', 'map', 'screens', 'http-guard', 'git-adapter', 'laravel-jobs', 'laravel-host', 'connector-forward', 'advisor', 'inertia-server', 'language-twins'], true)) {
+        if (! is_array($report) || ! in_array($report['kind'] ?? null, ['audio-consumer', 'tui-consumer', 'catalog-node', 'catalog-laravel', 'features-python', 'chat-python', 'catalog-python', 'trading-core', 'flow-mcp-node', 'pwa-lifecycle', 'screens-template', 'devtools-panel', 'heuristics-collector', 'chart-mail', 'hash-chain', 'kit-site', 'kit-copilot', 'sidecar-auth', 'passkeys', 'cowork', 'agent-chat', 'agent-flo', 'terminal-host', 'terminal-pty', 'cli', 'fun-lab', 'sign', 'template', 'pixel', 'graph', 'map', 'screens', 'http-guard', 'git-adapter', 'laravel-jobs', 'laravel-host', 'connector-forward', 'advisor', 'inertia-server', 'language-twins'], true)) {
             return null;
         }
 
@@ -76,6 +76,8 @@ final class KitRunArtifacts
             'used' => is_array($used) && array_is_list($used) ? $used : null,
             'candidate_withheld' => array_filter(is_array($report['candidate_withheld'] ?? null) ? $report['candidate_withheld'] : [], 'is_string'),
             'candidate_provenance_error' => is_string($report['candidate_provenance_error'] ?? null) ? $report['candidate_provenance_error'] : $usedError,
+            'images' => array_values(array_map(static fn (array $file): array => ['label' => basename($file['path'], '.png'), 'url' => $base.rawurlencode($file['path'])],
+                array_filter($listing['files'], static fn (array $file): bool => $file['type'] === 'chart-image'))),
             'screenshots' => $screenshots,
             'pages' => $pages,
             'steps' => $copilot['steps'] ?? $report['steps'] ?? [],

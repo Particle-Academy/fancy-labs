@@ -35,6 +35,7 @@ final readonly class KitSiteReport
             'kind' => $this->kind,
             'structural' => $shape($this->structural),
             'semantic' => $shape(Verdict::unknown(match ($this->kind) {
+                'chart-mail' => 'A real SQLite mail queue and local transport; independent PNG and MIME checks decide. No browser or model is called.',
                 'hash-chain' => 'Separate PHP processes write and verify a real database stream: deterministic checks decide; no model is called.',
                 'terminal-host', 'terminal-pty' => 'A scripted real Node terminal consumer: structural checks decide; no model or paid semantic reviewer is used.',
                 'advisor' => 'Scripted HTTP checks of a real model-backed advisor; no paid semantic judge is used. Model costs are recorded explicitly.',

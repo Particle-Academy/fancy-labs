@@ -17,6 +17,8 @@ use App\Lab\CatalogPython\CatalogRunner;
 use App\Lab\CatalogPython\CatalogUsage;
 use App\Lab\Certify\CandidateInstaller;
 use App\Lab\Certify\UsedPackages;
+use App\Lab\ChartMail\ChartMailRunner;
+use App\Lab\ChartMail\ChartMailUsage;
 use App\Lab\ChatPython\ChatRunner;
 use App\Lab\ChatPython\ChatUsage;
 use App\Lab\Cli\CliRunner;
@@ -273,6 +275,12 @@ final class RunLaneJob implements ShouldQueue
 
     private function sites(LabTest $test, RunLog $log): void
     {
+        if ($test->kind === ChartMailRunner::KIND) {
+            $report = app(ChartMailRunner::class)->run($this->laneId, $test, $log);
+            $this->markFinished($report->isClean(), $report->toArray(), $report->stack, control: true);
+
+            return;
+        }
         if ($test->kind === HashChainRunner::KIND) {
             $report = app(HashChainRunner::class)->run($this->laneId, $test, $log);
             $this->markFinished($report->isClean(), $report->toArray(), $report->stack, control: true);
@@ -792,7 +800,7 @@ final class RunLaneJob implements ShouldQueue
         }
         $stack = $operations->apply($stack);
         $used = $this->used($stack, $summary);
-        $candidateError = in_array($stack['instrument'] ?? null, ['advisor', HashChainRunner::KIND, AgentFloRunner::KIND, ...TerminalRunner::KINDS], true)
+        $candidateError = in_array($stack['instrument'] ?? null, ['advisor', ChartMailRunner::KIND, HashChainRunner::KIND, AgentFloRunner::KIND, ...TerminalRunner::KINDS], true)
             && is_string($used['error'] ?? null) ? $used['error'] : null;
         $primaryError = $candidateError;
         if ($candidateError !== null) {
@@ -811,6 +819,7 @@ final class RunLaneJob implements ShouldQueue
             $summary['provenance_original_structural'] ??= $summary['structural'] ?? null;
             if (($summary['structural']['outcome'] ?? null) !== 'fail') {
                 $label = match (true) {
+                    ($stack['instrument'] ?? null) === ChartMailRunner::KIND => 'Chart mail',
                     ($stack['instrument'] ?? null) === HashChainRunner::KIND => 'Hash-chain',
                     ($stack['instrument'] ?? null) === AgentFloRunner::KIND => 'Agent-flo',
                     in_array($stack['instrument'] ?? null, TerminalRunner::KINDS, true) => 'Terminal',
@@ -921,6 +930,9 @@ final class RunLaneJob implements ShouldQueue
             }
             if (($stack['instrument'] ?? null) === CollectorRunner::KIND) {
                 return CollectorUsage::collect($summary);
+            }
+            if (($stack['instrument'] ?? null) === ChartMailRunner::KIND) {
+                return ($summary['structural']['outcome'] ?? null) === 'pass' ? ChartMailUsage::collect($summary) : [];
             }
             if (($stack['instrument'] ?? null) === HashChainRunner::KIND) {
                 if (($summary['structural']['outcome'] ?? null) !== 'pass') {

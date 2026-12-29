@@ -121,3 +121,16 @@ credit. Three serial writes exhaust the allowance without removing entitlement.
 This is not sign-in, CSRF, billing, atomic `tryIncrement` or concurrency coverage.
 Use `--restore` for exact predecessor restoration; shared dependencies are not
 reinstalled. No model calls are made.
+
+The `chart-image-mail-v1` reference queues real mail in a private Laravel/SQLite
+consumer. After its definition is approved, use `--review-policy=checks
+--no-learnings`; it makes no model, browser or external mail calls. Select
+fancy-cms and fine-print through their existing candidate routes before running
+it. Only these two selections affect the host; an unselected package uses its
+configured released version. Candidate constraints must support the chart-image
+API. The worker's verified source bytes and the actual sent MIME, decoded PNG
+bar ratios, missing line gap and refusal/table checks decide coverage. Imports
+and dependency closures earn nothing. Open the PNGs and captured MIME on the
+run page. Configure host versions, sizes, deadlines and checker bounds under
+`lab.chart_mail` (`FLABS_CHART_MAIL_*`). Restore candidates through the usual
+exact-restore path; do not edit a registry or shared vendor by hand.

@@ -119,6 +119,7 @@ final class CoverageApplicability
                 'inertia-server' => InertiaServerPackages::referencesFor((string) ($test['slug'] ?? '')),
                 'template' => ['template-v1', 'template-builder-v1'],
                 'trading-core' => ['trading-core-reference-v1'],
+                'chart-mail' => ['chart-image-mail-v1'],
                 default => [$kind.'-v1'],
             };
             if ($lane['builder'] !== 'reference' || ! in_array($lane['reference'] ?? null, $references, true)) {
@@ -177,6 +178,11 @@ final class CoverageApplicability
         }
         if ($kind === 'heuristics-python') {
             return ($test['slug'] ?? null) === 'heuristics-python-v1' && $lane['runtime'] === 'php' && ($lane['model'] ?? null) === null ? ['fancy-heuristics-py'] : [];
+        }
+        if ($kind === 'chart-mail') {
+            return ($test['slug'] ?? null) === 'chart-image-mail-v1' && $lane['runtime'] === 'php'
+                && $lane['builder'] === 'reference' && ($lane['model'] ?? null) === null
+                && ($lane['reference'] ?? null) === 'chart-image-mail-v1' ? ['fancy-cms', 'fine-print'] : [];
         }
         if ($kind === 'hash-chain') {
             return ($test['slug'] ?? null) === 'hash-chain-storage-v1' && $lane['runtime'] === 'php'

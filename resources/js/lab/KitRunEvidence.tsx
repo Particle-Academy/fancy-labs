@@ -33,7 +33,7 @@ type Step = { index: number; call: string; human?: boolean; by?: string; pass: b
 /** A step field as text: the driver writes strings for some steps and objects for others. */
 const asText = (v: unknown): string => (v === undefined || v === null ? '' : typeof v === 'string' ? v : JSON.stringify(v));
 export type KitArtifacts = {
-    kind: 'kit-site' | 'kit-copilot' | 'sidecar-auth' | 'passkeys' | 'cowork' | 'agent-chat' | 'cli' | 'fun-lab' | 'sign' | 'template' | 'pixel' | 'graph' | 'map' | 'screens' | 'http-guard' | 'git-adapter' | 'laravel-jobs' | 'laravel-host' | 'connector-forward' | 'inertia-server' | 'language-twins' | 'advisor';
+    kind: 'chart-mail' | 'kit-site' | 'kit-copilot' | 'sidecar-auth' | 'passkeys' | 'cowork' | 'agent-chat' | 'cli' | 'fun-lab' | 'sign' | 'template' | 'pixel' | 'graph' | 'map' | 'screens' | 'http-guard' | 'git-adapter' | 'laravel-jobs' | 'laravel-host' | 'connector-forward' | 'inertia-server' | 'language-twins' | 'advisor';
     run_dir_exists: boolean;
     host: { key: string; starter_commit: string; built_at: string } | null;
     timing: Record<string, number | null> | null;
@@ -43,6 +43,7 @@ export type KitArtifacts = {
     used: Used[] | null;
     candidate_withheld?: Record<string, string>;
     candidate_provenance_error?: string | null;
+    images?: { label: string; url: string }[];
     screenshots: { page: string; width: number; url: string }[];
     pages: PageChecks[];
     steps: Step[];
@@ -142,6 +143,17 @@ export function KitRunEvidenceContent({ laneId, data }: { laneId: number; data: 
                         ))}
                     </ul>
                 </Callout>
+            )}
+
+            {(data.images?.length ?? 0) > 0 && (
+                <section aria-label="Chart images" className="grid gap-3 sm:grid-cols-2">
+                    {data.images?.map((image) => (
+                        <a key={image.url} href={image.url} target="_blank" rel="noreferrer" className="rounded border p-2">
+                            <img src={image.url} alt={`${image.label} chart image`} loading="lazy" className="h-auto max-w-full" />
+                            <span className="text-xs">{image.label} original PNG</span>
+                        </a>
+                    ))}
+                </section>
             )}
 
             {data.screenshots.length > 0 && (

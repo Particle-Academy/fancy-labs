@@ -748,6 +748,30 @@ return [
     | SQLite file or generated PostgreSQL database. The maintenance transport
     | never becomes a Laravel application connection or a saved report field.
     */
+    'chart_mail' => [
+        'root' => env('FLABS_CHART_MAIL_ROOT', storage_path('app/chart-mail')),
+        'cms_version' => env('FLABS_CHART_MAIL_CMS_VERSION', '0.13.0'),
+        'fine_print_version' => env('FLABS_CHART_MAIL_FINE_PRINT_VERSION', '0.10.0'),
+        'laravel_version' => env('FLABS_CHART_MAIL_LARAVEL_VERSION', '^13.0'),
+        'width' => (int) env('FLABS_CHART_MAIL_WIDTH', 420),
+        'height' => (int) env('FLABS_CHART_MAIL_HEIGHT', 280),
+        'density' => (float) env('FLABS_CHART_MAIL_DENSITY', 2),
+        'refusal_pixels' => (int) env('FLABS_CHART_MAIL_REFUSAL_PIXELS', 1000),
+        'refusal_points' => (int) env('FLABS_CHART_MAIL_REFUSAL_POINTS', 3),
+        'timeout' => (int) env('FLABS_CHART_MAIL_TIMEOUT', 180),
+        'worker_timeout' => (int) env('FLABS_CHART_MAIL_WORKER_TIMEOUT', 90),
+        'max_artifact_bytes' => (int) env('FLABS_CHART_MAIL_MAX_ARTIFACT_BYTES', 8388608),
+        'max_decode_pixels' => (int) env('FLABS_CHART_MAIL_MAX_DECODE_PIXELS', 4000000),
+        'max_header_bytes' => (int) env('FLABS_CHART_MAIL_MAX_HEADER_BYTES', 32768),
+        'mime_depth' => (int) env('FLABS_CHART_MAIL_MIME_DEPTH', 8),
+        'mime_parts' => (int) env('FLABS_CHART_MAIL_MIME_PARTS', 32),
+        'min_bar_height_px' => (int) env('FLABS_CHART_MAIL_MIN_BAR_HEIGHT_PX', 16),
+        'min_bar_width_px' => (int) env('FLABS_CHART_MAIL_MIN_BAR_WIDTH_PX', 16),
+        'ratio_tolerance' => (float) env('FLABS_CHART_MAIL_RATIO_TOLERANCE', 0.035),
+        'slot_tolerance' => (float) env('FLABS_CHART_MAIL_SLOT_TOLERANCE', 0.1),
+        'baseline_tolerance_px' => (int) env('FLABS_CHART_MAIL_BASELINE_TOLERANCE_PX', 3),
+    ],
+
     'hash_chain' => [
         'root' => env('FLABS_HASH_CHAIN_ROOT', storage_path('app/hash-chain')),
         'package_repos' => env('FLABS_HASH_CHAIN_PACKAGE_REPOS', base_path('..')),

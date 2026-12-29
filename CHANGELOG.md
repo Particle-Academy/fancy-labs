@@ -15,6 +15,14 @@
 
 ### Added
 
+- A free queued-mail reference for chart images uses an isolated Laravel app,
+  private SQLite queue and local mail transport. It checks the sent inline PNG,
+  alt text and numeric table, independently measures bar heights and missing
+  line gaps, and covers unsupported text/type and configured size refusals.
+  Run artifacts include the PNGs and MIME. Both fancy-cms and fine-print receive
+  credit only for the verified package commits used by the worker. The new
+  definition awaits approval; existing tests and paid-run rules are unchanged.
+
 - A zero-paid FMS HTTP reference installs the exact selected Composer candidate
   in a private Laravel host. It checks real feature middleware, two subjects
   and serial app-persisted quota, including entitlement at zero allowance.

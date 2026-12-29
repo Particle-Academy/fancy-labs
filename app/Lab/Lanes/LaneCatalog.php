@@ -8,6 +8,7 @@ use App\Lab\AgentFlo\AgentFloBriefs;
 use App\Lab\Audio\AudioRunner;
 use App\Lab\CatalogHttp\CatalogRunner as CatalogHttpRunner;
 use App\Lab\CatalogPython\CatalogRunner;
+use App\Lab\ChartMail\ChartMailRunner;
 use App\Lab\ChatPython\ChatRunner;
 use App\Lab\Devtools\DevtoolsRunner;
 use App\Lab\FeaturesPython\FeaturesRunner;
@@ -116,6 +117,7 @@ final class LaneCatalog
             ScreensTemplateRunner::REFERENCE => 'Saved screen: selected PHP and Node template runtimes in the real kit (zero paid)',
             DevtoolsRunner::REFERENCE => 'Devtools panel: packed consumer diagnostics, Human+ bridge and token colours in light and dark hosts (zero paid)',
             CollectorRunner::REFERENCE => 'Heuristics collector: browser consent, navigation, address policy and stored analytics (zero paid)',
+            ChartMailRunner::REFERENCE => 'Chart images: real queued Laravel mail, inline PNGs and numeric fallbacks (zero paid)',
             HashChainRunner::REFERENCE => 'Hash chains: isolated database persistence, streaming integrity and retained anchors (zero paid)',
             AgentFloBriefs::REFERENCE => 'agent-flo: scoped proposals, persistence and native tool replay in a scripted PHP consumer (zero paid)',
             'showcase-advisor-v1' => 'Package advisor: real showcase chat and model (PAID; separate owner run approval required)',
@@ -217,7 +219,7 @@ final class LaneCatalog
      * these is zero-paid, and an agent may approve it (owner, 2026-11-15,
      * q_0c6611d8). A test equal to the catalogue's "(zero paid" labels.
      */
-    public const ZERO_PAID_REFERENCES = [FmsHttpRunner::REFERENCE, AudioRunner::REFERENCE, TuiRunner::REFERENCE, CatalogHttpRunner::REFERENCES[CatalogHttpRunner::PHP_KIND], CatalogHttpRunner::REFERENCES[CatalogHttpRunner::NODE_KIND], FeaturesRunner::REFERENCE, ChatRunner::REFERENCE, CatalogRunner::REFERENCE, TradingCoreRunner::REFERENCE, FlowMcpRunner::REFERENCE, PwaRunner::REFERENCE, ScreensTemplateRunner::REFERENCE, DevtoolsRunner::REFERENCE, HashChainRunner::REFERENCE, CollectorRunner::REFERENCE, HeuristicsRunner::REFERENCE, AgentFloBriefs::REFERENCE, 'terminal-host-v1', 'terminal-pty-v1', FlowUxReference::NAME, 'kit-v1', 'copilot-v1', 'sidecar-v1', 'passkeys-v1', 'cowork-v1', 'agent-chat-v1', 'cli-v1', 'fun-lab-v1', 'sign-v1', 'template-v1', 'pixel-v1', 'graph-v1', 'map-v1', 'screens-v1', 'template-builder-v1', 'http-guard-v1', 'git-adapter-v1', 'laravel-jobs-v1', 'audit-log-v1', 'fancy-seo-v1', 'laravel-courses-v1', 'fancy-mlm-v1', 'fancy-live-v1', 'fancy-x-files-v1', 'connector-forward-v1', 'inertia-server-v1', 'inertia-server-js-v1', 'language-twins-v1'];
+    public const ZERO_PAID_REFERENCES = [ChartMailRunner::REFERENCE, FmsHttpRunner::REFERENCE, AudioRunner::REFERENCE, TuiRunner::REFERENCE, CatalogHttpRunner::REFERENCES[CatalogHttpRunner::PHP_KIND], CatalogHttpRunner::REFERENCES[CatalogHttpRunner::NODE_KIND], FeaturesRunner::REFERENCE, ChatRunner::REFERENCE, CatalogRunner::REFERENCE, TradingCoreRunner::REFERENCE, FlowMcpRunner::REFERENCE, PwaRunner::REFERENCE, ScreensTemplateRunner::REFERENCE, DevtoolsRunner::REFERENCE, HashChainRunner::REFERENCE, CollectorRunner::REFERENCE, HeuristicsRunner::REFERENCE, AgentFloBriefs::REFERENCE, 'terminal-host-v1', 'terminal-pty-v1', FlowUxReference::NAME, 'kit-v1', 'copilot-v1', 'sidecar-v1', 'passkeys-v1', 'cowork-v1', 'agent-chat-v1', 'cli-v1', 'fun-lab-v1', 'sign-v1', 'template-v1', 'pixel-v1', 'graph-v1', 'map-v1', 'screens-v1', 'template-builder-v1', 'http-guard-v1', 'git-adapter-v1', 'laravel-jobs-v1', 'audit-log-v1', 'fancy-seo-v1', 'laravel-courses-v1', 'fancy-mlm-v1', 'fancy-live-v1', 'fancy-x-files-v1', 'connector-forward-v1', 'inertia-server-v1', 'inertia-server-js-v1', 'language-twins-v1'];
 
     public function __construct(
         private readonly RuntimeExecutors $executors = new RuntimeExecutors,
@@ -314,6 +316,14 @@ final class LaneCatalog
                 || $runtime !== 'php' || $builder !== self::BUILDER_REFERENCE || ($lane['model'] ?? null) !== null || ($lane['reference'] ?? null) !== HeuristicsRunner::REFERENCE) {
                 $errors[] = 'Python heuristics runs only its own named zero-paid reference.';
             }
+        }
+
+        if ((($test['kind'] ?? null) === 'chart-mail' || ($lane['reference'] ?? null) === 'chart-image-mail-v1')
+            && ! ($lab === TestSpec::LAB_SITES && ($test['kind'] ?? null) === 'chart-mail'
+                && (($test['status'] ?? null) === 'draft' || ($test['slug'] ?? null) === 'chart-image-mail-v1')
+                && ($lane['runtime'] ?? null) === 'php' && ($lane['builder'] ?? null) === 'reference'
+                && ($lane['model'] ?? null) === null && ($lane['reference'] ?? null) === 'chart-image-mail-v1')) {
+            $errors[] = 'The chart-mail reference belongs only to its reviewed zero-paid PHP consumer.';
         }
 
         if ((($test['kind'] ?? null) === HashChainRunner::KIND || ($lane['reference'] ?? null) === HashChainRunner::REFERENCE)

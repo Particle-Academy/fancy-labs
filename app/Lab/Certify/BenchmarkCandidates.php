@@ -272,7 +272,7 @@ final class BenchmarkCandidates
             'terminal-host' => ['fancy-term-host' => static fn (): bool => (new TerminalCandidates)->selected('host') !== []],
             'terminal-pty' => ['fancy-pty' => static fn (): bool => (new TerminalCandidates)->selected('pty') !== []],
             // A page or kit site builds from the configured starter when no candidate is set.
-            'page', 'site', 'copilot' => [],
+            'page', 'site', 'copilot', 'chart-mail' => [],
             // The advisor snapshots committed showcase source and its own lock;
             // installed lab release candidates are deliberately untouched.
             'advisor' => [],

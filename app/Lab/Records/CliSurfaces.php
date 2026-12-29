@@ -112,6 +112,9 @@ final class CliSurfaces
             'root' => 'storage/app/kit-site/runs/lane-{id}',
             'page' => 'runs/{id}',
             'types' => [
+                'chart-image' => ['label' => 'Rendered chart PNG', 'globs' => ['images/chart.png', 'images/echart.png']],
+                'chart-mail' => ['label' => 'Queued chart mail, actual sent MIME and private SQLite evidence',
+                    'globs' => ['chart-mail-*.json', 'chart-mail-*.log', 'chart-mail-error.txt', 'case-*.json', 'mail/*.eml', 'queue.sqlite']],
                 'hash-chain' => ['label' => 'Hash-chain database matrix, retained anchors, selected bytes, native process logs and exact PostgreSQL cleanup',
                     'globs' => ['hash-chain-job.json', 'hash-chain-result.json', 'hash-chain-postgres.json', 'hash-chain-error.json', 'hash-chain-driver.log',
                         'sqlite-text/job.json', 'sqlite-text/retained-anchor.json', 'sqlite-text/chain.sqlite', 'sqlite-text/*.out', 'sqlite-text/*.err',

@@ -103,3 +103,20 @@ test('the actual artifact view keeps valid package counts and nullable evidence 
     assert.match(render(base), /Packages this run used \(0\)/);
     assert.match(render({ ...base, used: [{ repo: 'fixture', name: 'fixture/package', ecosystem: 'packagist', version: '1.0.0', reference: 'a'.repeat(40) }] }), /Packages this run used \(1\)/);
 });
+
+test('the artifact view shows chart PNGs as images linked to their original artifact', () => {
+    const url = '/lab/lanes/9/artifacts/file?f=images%2Fchart.png';
+    const data: KitArtifacts = {
+        kind: 'chart-mail', run_dir_exists: true, host: null, timing: null,
+        acceptance: [], failures: [], contrast_crosscheck: [], used: [], screenshots: [],
+        images: [{ label: 'chart', url }], pages: [], steps: [], files: [], unclassified: [], scratch: 0,
+    };
+    const html = renderToStaticMarkup(createElement(
+        view.KitRunEvidenceContent as ComponentType<{ laneId: number; data: KitArtifacts }>,
+        { laneId: 9, data },
+    ));
+    assert.match(html, /aria-label="Chart images"/);
+    assert.ok(html.includes(`href="${url}"`));
+    assert.ok(html.includes(`src="${url}"`));
+    assert.match(html, /alt="chart chart image"/);
+});

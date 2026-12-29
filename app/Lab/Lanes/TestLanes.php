@@ -8,6 +8,7 @@ use App\Lab\AgentFlo\AgentFloBriefs;
 use App\Lab\Audio\AudioRunner;
 use App\Lab\CatalogHttp\CatalogRunner as CatalogHttpRunner;
 use App\Lab\CatalogPython\CatalogRunner;
+use App\Lab\ChartMail\ChartMailRunner;
 use App\Lab\ChatPython\ChatRunner;
 use App\Lab\Devtools\DevtoolsRunner;
 use App\Lab\FeaturesPython\FeaturesRunner;
@@ -191,6 +192,7 @@ final class TestLanes
         if (! DB::table('lab_test_lanes')->where('test_id', $testId)->exists()) {
             $test = (new LabTests)->find($testId);
             $starter = match ($test['kind'] ?? null) {
+                ChartMailRunner::KIND => ['runtime' => 'php', 'builder' => 'reference', 'model' => null, 'reference' => ChartMailRunner::REFERENCE],
                 HashChainRunner::KIND => ['runtime' => 'php', 'builder' => 'reference', 'model' => null, 'reference' => HashChainRunner::REFERENCE],
                 AgentFloBriefs::KIND => ['runtime' => 'php', 'builder' => 'reference', 'model' => null, 'reference' => AgentFloBriefs::REFERENCE],
                 TradingCoreRunner::KIND => ['runtime' => 'php', 'builder' => 'reference', 'model' => null, 'reference' => TradingCoreRunner::REFERENCE],
