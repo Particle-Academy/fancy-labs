@@ -26,6 +26,7 @@ final class AdvisorCandidates
             return [];
         }
         $records = [];
+        $comparisons = [];
         foreach ([(string) config('lab.certify.candidates'), rtrim((string) config('lab.kit_site.root'), '/\\').'/candidates.json'] as $file) {
             if (! is_file($file)) {
                 continue;
@@ -80,13 +81,16 @@ final class AdvisorCandidates
                     throw new RuntimeException("Advisor candidate {$name} has no verifiable release version for the showcase constraints.");
                 }
                 $files = self::files($path);
+                $links = [];
                 if ($gitSource !== null) {
-                    self::assertSource($path, $gitSource, $commit, $files);
+                    $links = self::assertSource($path, $gitSource, $commit, $files);
                 }
                 $record = ['name' => $name, 'kind' => 'composer', 'commit' => $commit, 'path' => str_replace('\\', '/', (string) realpath($path)),
                     'version' => $version, 'files' => $files, 'prefixes' => array_keys($manifest['autoload']['psr-4'] ?? []),
                     'tree_sha256' => hash('sha256', json_encode($files, JSON_THROW_ON_ERROR))];
-                $records = self::mergeVerified($records, $repo, $record);
+                $comparison = array_replace($files, $links);
+                $records = self::mergeVerified($records, $repo, $record, $comparisons, $comparison);
+                $comparisons[$repo] = $comparison;
             }
         }
         foreach ($names as $name) {
@@ -100,14 +104,16 @@ final class AdvisorCandidates
     }
 
     /** Paths may differ; each source has already passed its own provenance checks. */
-    private static function mergeVerified(array $records, string $repo, array $record): array
+    private static function mergeVerified(array $records, string $repo, array $record, array $comparisons = [], ?array $comparison = null): array
     {
         foreach ($records as $knownRepo => $other) {
             if ($knownRepo !== $repo && $other['name'] !== $record['name']) {
                 continue;
             }
             foreach (['name' => 'package', 'commit' => 'commit', 'version' => 'version', 'files' => 'file bytes'] as $field => $label) {
-                if ($other[$field] !== $record[$field]) {
+                $left = $field === 'files' ? ($comparisons[$knownRepo] ?? $other['files']) : $other[$field];
+                $right = $field === 'files' ? ($comparison ?? $record['files']) : $record[$field];
+                if ($left !== $right) {
                     throw new RuntimeException("Conflicting advisor selections for {$repo}: {$label} differs.");
                 }
             }
@@ -178,8 +184,13 @@ final class AdvisorCandidates
         return $records;
     }
 
-    /** Verify an installed Composer distribution against its read-only Git objects, not vendor's claimed reference alone. */
-    public static function assertSource(string $path, string $source, string $commit, array $files): void
+    /**
+     * Verify bytes against Git, returning comparison hashes only for proven Git links.
+     * The returned map never changes the actual file hashes retained for snapshots.
+     *
+     * @return array<string,string>
+     */
+    public static function assertSource(string $path, string $source, string $commit, array $files): array
     {
         if (preg_match('/^[0-9a-f]{40}$/D', $commit) !== 1) {
             throw new RuntimeException('Advisor candidate needs a full source commit.');
@@ -192,6 +203,7 @@ final class AdvisorCandidates
             throw new RuntimeException("Advisor candidate source commit {$commit} is unavailable in {$source}.");
         }
         $tree = [];
+        $links = [];
         foreach (explode("\0", $process->getOutput()) as $row) {
             if ($row === '') {
                 continue;
@@ -212,6 +224,9 @@ final class AdvisorCandidates
             }
             $data = is_link($file) ? readlink($file) : file_get_contents($file);
             $bytes = is_link($file) ? file_get_contents($file) : $data;
+            if (is_link($file) && $object[0] !== '120000') {
+                throw new RuntimeException("Advisor candidate source link differs for {$relative} at {$commit}.");
+            }
             if ($expectedHash !== null && (! is_string($bytes) || hash('sha256', $bytes) !== $expectedHash)) {
                 throw new RuntimeException("Advisor candidate source bytes changed during verification for {$relative} at {$commit}.");
             }
@@ -228,6 +243,7 @@ final class AdvisorCandidates
                 if (! self::sameLinkTarget($file, $data, $link->getOutput())) {
                     throw new RuntimeException("Advisor candidate source link differs for {$relative} at {$commit}.");
                 }
+                $links[$relative] = hash('sha256', $link->getOutput());
 
                 continue;
             }
@@ -236,7 +252,12 @@ final class AdvisorCandidates
                 && (str_contains($data, "\0") || $object[0] === '120000' || $blob(str_replace("\r\n", "\n", $data)) !== $object[2]))) {
                 throw new RuntimeException("Advisor candidate source bytes differ for {$relative} at {$commit}.");
             }
+            if ($object[0] === '120000') {
+                $links[$relative] = hash('sha256', $data);
+            }
         }
+
+        return $links;
     }
 
     /** Windows PHP may expand a relative link to an absolute readlink() result. */

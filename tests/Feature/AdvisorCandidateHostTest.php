@@ -306,6 +306,79 @@ final class AdvisorCandidateHostTest extends TestCase
         return $site;
     }
 
+    public function test_only_a_committed_link_target_has_an_equivalent_plain_file_representation(): void
+    {
+        $entry = $this->candidate();
+        $source = $this->root.'/sources/'.$this->repoName;
+        File::put($source.'/GUIDE.md', "fixture guidance\n");
+        File::put($source.'/ALIAS.md', 'GUIDE.md');
+        File::put($source.'/REGULAR.md', 'GUIDE.md');
+        $this->git($source, ['add', '--', 'GUIDE.md', 'REGULAR.md']);
+        $blob = trim($this->git($source, ['hash-object', '-w', '--', 'ALIAS.md']));
+        $this->git($source, ['update-index', '--add', '--cacheinfo', '120000,'.$blob.',ALIAS.md']);
+        $this->git($source, ['-c', 'user.name=fixture', '-c', 'user.email=fixture@example.test', 'commit', '-q', '-m', 'committed link target']);
+        $commit = trim($this->git($source, ['rev-parse', 'HEAD']));
+        $files = ['ALIAS.md' => hash('sha256', 'GUIDE.md'), 'GUIDE.md' => hash_file('sha256', $source.'/GUIDE.md')];
+        $links = AdvisorCandidates::assertSource($source, $source, $commit, $files);
+        $this->assertSame(['ALIAS.md' => hash('sha256', 'GUIDE.md')], $links);
+        $merge = new ReflectionMethod(AdvisorCandidates::class, 'mergeVerified');
+        $record = ['name' => $this->packageName, 'commit' => $commit, 'version' => '1.2.0', 'path' => $source, 'files' => $files];
+        $linked = array_replace($record, ['files' => array_replace($files, ['ALIAS.md' => hash('sha256', "fixture guidance\n")])]);
+        $this->assertSame([$this->repoName => $linked], $merge->invoke(null, [$this->repoName => $linked], $this->repoName,
+            $record, [$this->repoName => array_replace($linked['files'], $links)], array_replace($files, $links)));
+
+        $archive = $this->root.'/linked-source.tar';
+        $extracted = $this->root.'/linked-source';
+        File::ensureDirectoryExists($extracted);
+        $this->git($source, ['-c', 'core.autocrlf=false', '-c', 'core.eol=lf', '-c', 'core.attributesFile=', 'archive', '--format=tar', '--output='.$archive, $commit]);
+        (new Process(['tar', '-xf', $archive, '-C', $extracted], $this->root, timeout: 30))->mustRun();
+        $this->assertTrue(is_link($extracted.'/ALIAS.md'), 'The fixture must exercise a real Git symlink.');
+        $walk = new ReflectionMethod(AdvisorCandidates::class, 'files');
+        $this->assertSame($links, AdvisorCandidates::assertSource($extracted, $source, $commit, $walk->invoke(null, $extracted)));
+        $actual = ['kind' => 'composer', 'name' => $entry['name'], 'path' => $extracted, 'commit' => $commit, 'version' => $entry['version']];
+        File::put($this->root.'/selected.json', json_encode([$this->repoName => $actual], JSON_THROW_ON_ERROR));
+        $single = AdvisorCandidates::selected([$this->repoName]);
+        $plainFiles = $walk->invoke(null, $source);
+        $linkedFiles = $single[$this->repoName]['files'];
+        $this->assertSame(array_replace($plainFiles, AdvisorCandidates::assertSource($source, $source, $commit, $plainFiles)),
+            array_replace($linkedFiles, AdvisorCandidates::assertSource($extracted, $source, $commit, $linkedFiles)));
+        File::ensureDirectoryExists($this->root.'/site');
+        File::put($this->root.'/site/candidates.json', json_encode([$this->repoName => array_replace($actual, ['path' => $source])], JSON_THROW_ON_ERROR));
+        $this->assertSame($single, AdvisorCandidates::selected([$this->repoName]));
+        $snapshot = AdvisorCandidates::snapshot($single, $this->root.'/verified-snapshot');
+        $this->assertSame("fixture guidance\n", File::get($snapshot[$this->repoName]['path'].'/ALIAS.md'));
+        $this->assertSame($single[$this->repoName]['files'], $snapshot[$this->repoName]['files']);
+
+        unlink($extracted.'/REGULAR.md');
+        rename($extracted.'/ALIAS.md', $extracted.'/REGULAR.md');
+        $error = null;
+        try {
+            AdvisorCandidates::assertSource($extracted, $source, $commit, ['REGULAR.md' => hash('sha256', "fixture guidance\n")]);
+        } catch (RuntimeException $failure) {
+            $error = $failure;
+        }
+        $this->assertInstanceOf(RuntimeException::class, $error);
+        $this->assertSame('Advisor candidate source link differs for REGULAR.md at '.$commit.'.', $error->getMessage());
+
+        File::put($source.'/ALIAS.md', "GUIDE.md\n");
+        foreach ([$files, array_replace($files, ['ALIAS.md' => hash_file('sha256', $source.'/ALIAS.md')])] as $index => $tampered) {
+            $error = null;
+            try {
+                AdvisorCandidates::assertSource($source, $source, $commit, $tampered);
+            } catch (RuntimeException $failure) {
+                $error = $failure;
+            }
+            $this->assertInstanceOf(RuntimeException::class, $error);
+            $this->assertSame('Advisor candidate source bytes '.($index === 0 ? 'changed during verification' : 'differ').' for ALIAS.md at '.$commit.'.', $error->getMessage());
+        }
+    }
+
+    public function test_a_regular_committed_file_has_no_link_equivalence(): void
+    {
+        [$source, $commit] = $this->showcase();
+        $this->assertSame([], AdvisorCandidates::assertSource($source, $source, $commit, ['composer.json' => hash_file('sha256', $source.'/composer.json')]));
+    }
+
     public function test_a_site_kit_composer_candidate_is_verified_against_the_package_repository(): void
     {
         $entry = $this->siteKitCandidate();

@@ -53,6 +53,7 @@ final class CertificateGit
             'GIT_CONFIG' => false, 'GIT_QUARANTINE_PATH' => false,
             'GIT_CEILING_DIRECTORIES' => self::normalise(dirname($root)),
             'GIT_DISCOVERY_ACROSS_FILESYSTEM' => '0',
+            'GIT_ATTR_NOSYSTEM' => '1',
         ];
     }
 
@@ -136,7 +137,8 @@ final class CertificateGit
     private function prefix(): array
     {
         return [$this->binary, '--git-dir='.$this->metadataPath(), '--work-tree='.$this->root,
-            '-c', 'maintenance.auto=false', '-c', 'gc.auto=0'];
+            '-c', 'maintenance.auto=false', '-c', 'gc.auto=0',
+            '-c', 'core.autocrlf=false', '-c', 'core.eol=lf', '-c', 'core.attributesFile='];
     }
 
     private function metadataPath(): string

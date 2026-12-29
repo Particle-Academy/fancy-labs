@@ -7,6 +7,7 @@ namespace Tests\Feature;
 use App\Lab\Certify\CertificateGit;
 use App\Lab\Certify\CertificatePublisher;
 use App\Lab\Certify\SourceGit;
+use App\Lab\ScriptFreeNpmPack;
 use Illuminate\Contracts\Process\ProcessResult as ResultContract;
 use Illuminate\Process\PendingProcess;
 use Illuminate\Process\ProcessResult;
@@ -239,6 +240,47 @@ final class CertificateGitScopeTest extends TestCase
         $this->assertSame('preserved.txt', file_get_contents($target->root().'/LINK.md'), 'the bytes git stores for the link');
         $this->expectException(RuntimeException::class);
         $target->checkoutWithLinksAsFiles('main');
+    }
+
+    public function test_candidate_checkouts_and_the_real_npm_pack_keep_git_blob_bytes_despite_global_settings(): void
+    {
+        File::put($this->parent.'/plain.txt', "first\nsecond\n");
+        File::put($this->parent.'/forced.txt', "first\nsecond\n");
+        File::put($this->parent.'/explicit.txt', "first\nsecond\n");
+        File::put($this->parent.'/.gitattributes', "explicit.txt text\n");
+        File::put($this->parent.'/package.json', json_encode(['name' => 'candidate-byte-fixture', 'version' => '1.0.0',
+            'files' => ['plain.txt', 'forced.txt', 'explicit.txt']], JSON_THROW_ON_ERROR)."\n");
+        $this->pinned($this->parent, ['add', '--', '.gitattributes', 'plain.txt', 'forced.txt', 'explicit.txt', 'package.json']);
+        $this->pinned($this->parent, ['commit', '--quiet', '-m', 'committed fixture bytes']);
+        $commit = trim($this->pinned($this->parent, ['rev-parse', 'HEAD']));
+        File::put($this->root.'/global-attributes', "forced.txt text eol=crlf\n");
+        File::put($this->root.'/global-config', "[core]\n autocrlf = true\n eol = crlf\n attributesFile = ".str_replace('\\', '/', $this->root)."/global-attributes\n");
+        $run = function (array $command, string $cwd, array $environment): string {
+            return (new NativeProcess($command, $cwd, array_replace($this->fixtureEnvironment(),
+                ['GIT_CONFIG_GLOBAL' => $this->root.'/global-config'], $environment), timeout: 30))->mustRun()->getOutput();
+        };
+        foreach (['composer', 'npm'] as $route) {
+            $target = new CertificateGit($this->root.'/'.$route.'-bytes');
+            $target->cloneFrom($this->parent, $run);
+            $command = $route === 'composer' ? $target->checkoutWithLinksAsFiles($commit)
+                : $target->command(['checkout', '--quiet', '--detach', $commit]);
+            $run($command, $target->root(), $target->environment());
+            foreach (['plain.txt', 'forced.txt', 'explicit.txt', 'package.json'] as $file) {
+                $blob = $this->pinned($this->parent, ['show', $commit.':'.$file]);
+                $this->assertSame($blob, File::get($target->root().'/'.$file), $route.' checkout changed '.$file);
+            }
+            $this->assertSame('1', $target->environment()['GIT_ATTR_NOSYSTEM'] ?? null);
+            if ($route === 'npm') {
+                $destination = $this->root.'/packed';
+                File::ensureDirectoryExists($destination);
+                $packed = ScriptFreeNpmPack::run((string) config('lab.kit_site.npm'), $destination,
+                    fn (array $args): string => $run($args, $target->root(), $target->environment()));
+                $archive = new \PharData($destination.'/'.$packed[0]['filename']);
+                foreach (['plain.txt', 'forced.txt', 'explicit.txt', 'package.json'] as $file) {
+                    $this->assertSame($this->pinned($this->parent, ['show', $commit.':'.$file]), $archive['package/'.$file]->getContent(), 'Packed bytes differ: '.$file);
+                }
+            }
+        }
     }
 
     private function assertMetadataRefused(CertificateGit $repository): void

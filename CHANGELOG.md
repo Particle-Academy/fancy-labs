@@ -2,12 +2,6 @@
 
 ## [Unreleased]
 
-### Fixed
-
-- Independently verified Composer selections for the same package, commit,
-  version and bytes can share a host even when retained at different paths.
-  Conflicting identities still refuse and name the differing field.
-
 ### Security
 
 - Update Prism to 0.156.3, Prism Harness to 0.26.12 and Nette Utils to 4.1.7
@@ -114,6 +108,15 @@
   with no model calls and Vite 8.3.8 in the consumer fixture.
 
 ### Fixed
+
+- Private candidate Git checkouts keep committed line endings independently of
+  global conversion and attributes settings. Verified Git symlinks and their
+  exact target-text file representation may identify the same selection;
+  snapshots still retain and verify their actual bytes.
+
+- Independently verified Composer selections for the same package, commit,
+  version and bytes can share a host even when retained at different paths.
+  Conflicting identities still refuse and name the differing field.
 
 - Transitive npm cores can be selected with plain `lab:install-candidate` for
   the existing agent-chat, job-board and template-builder references. This
