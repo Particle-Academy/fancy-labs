@@ -11,17 +11,17 @@ import { resolve } from 'node:path';
 
 const appRoot = process.env.TB_APP_ROOT;
 const manifest = appRoot ? JSON.parse(readFileSync(resolve(appRoot, '../package.json'), 'utf8')) : {};
-// Keep selected transitive cores in the same verified fixture as the consumer.
-const aliases = Object.entries(manifest.overrides ?? {})
+// Dedupe selected cores without bypassing their root or subpath exports.
+const cores = Object.entries(manifest.overrides ?? {})
     .filter(([name, spec]) => spec === `$${name}` && manifest.dependencies?.[name]?.startsWith('file:'))
-    .map(([name]) => ({ find: name, replacement: resolve(appRoot, '../node_modules', name).replaceAll('\\', '/') }));
+    .map(([name]) => name);
 
 export default defineConfig({
     root: process.env.TB_APP_ROOT,
     base: '/',
     logLevel: 'warn',
     esbuild: { jsx: 'automatic' },
-    resolve: { alias: aliases },
+    resolve: { dedupe: cores },
     build: {
         outDir: process.env.TB_OUT,
         emptyOutDir: true,

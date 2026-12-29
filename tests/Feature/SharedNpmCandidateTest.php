@@ -98,18 +98,39 @@ final class SharedNpmCandidateTest extends TestCase
     public function test_browser_resolution_binds_transitive_imports_to_the_selected_core(string $lane, string $variable): void
     {
         $fixture = $this->root.'/config-'.$lane;
-        File::ensureDirectoryExists($fixture.'/node_modules/vite');
         File::ensureDirectoryExists($fixture.'/app');
-        File::put($fixture.'/node_modules/vite/package.json', '{"type":"module","exports":"./index.js"}');
-        File::put($fixture.'/node_modules/vite/index.js', 'export const defineConfig=x=>x;');
-        File::copy(base_path('lanes/'.$lane.'/vite.config.mjs'), $fixture.'/vite.config.mjs');
-        $entry = $this->core('a');
-        File::put($fixture.'/package.json', json_encode(SharedNpmCandidates::manifest(['private' => true], ['fancy-file-commons' => $entry])));
-        $process = new Process([(string) config('lab.lanes.node'), '--input-type=module', '--eval',
-            'const c=(await import("./vite.config.mjs")).default;process.stdout.write(JSON.stringify(c.resolve?.alias??[]));'],
-            $fixture, [$variable => $fixture.'/app'], null, 20);
-        $process->mustRun();
-        $this->assertSame([['find' => $entry['name'], 'replacement' => str_replace('\\', '/', $fixture).'/node_modules/'.$entry['name']]], json_decode($process->getOutput(), true));
+        $name = '@particle-academy/fancy-auto-common';
+        $root = $fixture.'/node_modules/'.$name;
+        $consumer = $fixture.'/node_modules/fixture-nested-consumer';
+        foreach ([$root => 'selected', $consumer.'/node_modules/'.$name => 'released'] as $dir => $label) {
+            File::ensureDirectoryExists($dir);
+            File::put($dir.'/package.json', json_encode(['name' => $name, 'type' => 'module', 'main' => './root.js',
+                'exports' => ['.' => './root.js', './react' => './react-entry.js']]));
+            File::put($dir.'/root.js', 'export const rootValue=()=>"'.$label.'-root";');
+            File::put($dir.'/react-entry.js', 'export const reactValue=()=>"'.$label.'-react";');
+        }
+        File::put($consumer.'/package.json', '{"name":"fixture-nested-consumer","type":"module","main":"./index.js"}');
+        File::put($consumer.'/index.js', 'import {rootValue} from "'.$name.'";import {reactValue} from "'.$name.'/react";export const values=()=>[rootValue(),reactValue()];');
+        File::put($fixture.'/app/index.html', '<!doctype html><script type="module" src="/main.js"></script>');
+        File::put($fixture.'/app/main.js', 'import {rootValue} from "'.$name.'";import {reactValue} from "'.$name.'/react";import {values} from "fixture-nested-consumer";globalThis.coreValues=[rootValue(),reactValue(),...values()];');
+        $manifest = ['private' => true, 'type' => 'module', 'dependencies' => [$name => 'file:./selected.tgz'], 'overrides' => [$name => '$'.$name]];
+        foreach ([true, false] as $selected) {
+            $manifest['overrides'] = $selected ? [$name => '$'.$name] : [];
+            File::put($fixture.'/package.json', json_encode($manifest));
+            $build = new Process([(string) config('lab.lanes.node'), base_path('node_modules/vite/bin/vite.js'), 'build', '--config', base_path('lanes/'.$lane.'/vite.config.mjs')],
+                base_path(), [$variable => $fixture.'/app', str_replace('APP_ROOT', 'OUT', $variable) => $fixture.'/dist', 'NO_COLOR' => '1'], null, 60);
+            $build->run();
+            $this->assertSame(0, $build->getExitCode(), $build->getErrorOutput().$build->getOutput());
+            $scripts = glob($fixture.'/dist/assets/*.js');
+            $this->assertCount(1, $scripts);
+            // The real client bundle only needs the module-preload feature check;
+            // the fixture's functions themselves are ordinary JavaScript.
+            $probe = new Process([(string) config('lab.lanes.node'), '--input-type=module', '--eval',
+                'import{readFileSync}from"node:fs";import{runInNewContext}from"node:vm";const c={document:{createElement:()=>({relList:{supports:()=>true}})}};runInNewContext(readFileSync(process.argv[1],"utf8"),c);process.stdout.write(JSON.stringify(c.coreValues));', $scripts[0]],
+                $fixture, null, null, 20);
+            $probe->mustRun();
+            $this->assertSame(['selected-root', 'selected-react', $selected ? 'selected-root' : 'released-root', $selected ? 'selected-react' : 'released-react'], json_decode($probe->getOutput(), true));
+        }
     }
 
     public function test_an_import_without_measured_execution_earns_no_core_credit(): void
