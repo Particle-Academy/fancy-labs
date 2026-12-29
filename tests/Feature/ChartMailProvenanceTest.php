@@ -48,7 +48,7 @@ final class ChartMailProvenanceTest extends TestCase
         [$root] = $this->host();
         $package = $root.'/host/vendor/particle-academy/fine-print';
         File::put($package.'/CONTRIBUTING.md', 'Public package guidance.');
-        if (! @symlink('CONTRIBUTING.md', $package.'/CLAUDE.md')) {
+        if (! @symlink($package.'/CONTRIBUTING.md', $package.'/CLAUDE.md')) {
             $this->markTestSkipped('This filesystem cannot create file symlinks; the native released-host capture checks distribution links.');
         }
         $this->assertSame(hash('sha256', 'Public package guidance.'), Provenance::files($package)['CLAUDE.md']);

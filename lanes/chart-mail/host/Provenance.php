@@ -68,7 +68,10 @@ final class Provenance
         foreach (new RecursiveIteratorIterator(new RecursiveDirectoryIterator($root, FilesystemIterator::SKIP_DOTS)) as $file) {
             if ($file->isLink()) {
                 $relative = substr(str_replace('\\', '/', $file->getPathname()), strlen(rtrim(str_replace('\\', '/', $root), '/')) + 1);
-                $links[$relative] = str_replace('\\', '/', $file->getLinkTarget());
+                // SplFileInfo resolves the target to an absolute name on Windows.
+                // Bind its verified package-relative destination so publishing .building is stable.
+                $target = str_replace('\\', '/', (string) realpath($file->getPathname()));
+                $links[$relative] = substr($target, strlen(rtrim(str_replace('\\', '/', $root), '/')) + 1);
             }
         }
         ksort($links);
