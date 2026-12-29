@@ -40,22 +40,47 @@ final class ChartMailEvidence
         return ['nonce' => str_repeat('c', 48), 'producer_pid' => 101, 'worker_pid' => 202, 'queued' => 6, 'remaining' => 0, 'failed_jobs' => 0, 'cases' => $cases];
     }
 
-    public static function png(): string
+    public static function replacePng(string $dir, string $id, string $png): void
     {
-        $image = imagecreatetruecolor(840, 560);
+        $old = File::get($dir.'/images/'.$id.'.png');
+        $mail = File::get($dir.'/mail/'.$id.'.eml');
+        $encoded = chunk_split(base64_encode($old), 76, "\r\n");
+        if (substr_count($mail, $encoded) !== 1) {
+            throw new \LogicException('The authored MIME fixture must contain exactly one PNG body.');
+        }
+        File::put($dir.'/images/'.$id.'.png', $png);
+        File::put($dir.'/mail/'.$id.'.eml', str_replace($encoded, chunk_split(base64_encode($png), 76, "\r\n"), $mail));
+    }
+
+    /** A declared fault changes one geometric fact; expected values remain hand-authored. */
+    public static function png(?string $fault = null): string
+    {
+        $image = imagecreatetruecolor($fault === 'dimensions' ? 30 : 840, $fault === 'dimensions' ? 30 : 560);
         imagefill($image, 0, 0, 0xFFFFFF);
-        foreach ([[180, 40], [340, 80], [660, 160]] as [$x, $height]) {
-            imagefilledrectangle($image, $x - 24, 459 - $height, $x + 24, 459, 0xD12B8A);
+        $bars = [[180, $fault === 'bar-height' ? 80 : 40], [340, 80], [$fault === 'slot-position' ? 500 : 660, 160]];
+        if ($fault === 'bar-count') {
+            $bars[] = [500, 100];
+        }
+        foreach ($bars as $index => [$x, $height]) {
+            $bottom = $fault === 'baseline' && $index === 1 ? 483 : 459;
+            imagefilledrectangle($image, $x - 24, $bottom - $height, $x + 24, $bottom, 0xD12B8A);
         }
         // Only Cedar--Dune is connected. Birch is missing, Amber stands alone.
-        imagefilledellipse($image, 180, 400, 6, 6, 0x168F45);
-        imageline($image, 500, 360, 660, 320, 0x168F45);
-        imagefilledellipse($image, 660, 320, 14, 14, 0x168F45);
+        if ($fault !== 'line-missing') {
+            imagefilledellipse($image, 180, 400, 6, 6, 0x168F45);
+            imageline($image, 500, $fault === 'line-wrong' ? 300 : 360, 660, 320, 0x168F45);
+            imagefilledellipse($image, 660, 320, 14, 14, 0x168F45);
+            if ($fault === 'line-gap') {
+                imageline($image, 180, 400, 500, 360, 0x168F45);
+            } elseif ($fault === 'line-zero') {
+                imagesetpixel($image, 340, 459, 0x168F45);
+            }
+        }
         ob_start();
         imagepng($image);
         $png = ob_get_clean();
         imagedestroy($image);
 
-        return $png;
+        return $fault === 'decode' ? substr($png, 0, 33) : $png;
     }
 }

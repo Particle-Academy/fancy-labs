@@ -6,6 +6,7 @@ namespace Tests\Feature;
 
 use App\Lab\ChartMail\ChartMailChecks;
 use Illuminate\Support\Facades\File;
+use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\Support\ChartMailEvidence;
 use Tests\TestCase;
 
@@ -29,7 +30,9 @@ final class ChartMailChecksTest extends TestCase
 
     public function test_each_missing_or_wrong_contract_fails_without_trusting_the_child_verdict(): void
     {
-        foreach (['exit', 'worker', 'queue', 'inventory', 'reason', 'loaded-only', 'bar-height', 'line-gap', 'dimensions', 'alt', 'inline', 'table', 'png-bytes', 'mime-run'] as $fault) {
+        $expected = ['exit' => 'driver', 'worker' => 'queue', 'queue' => 'queue', 'inventory' => 'inventory', 'reason' => 'gauge.result',
+            'loaded-only' => 'chart.result', 'alt' => 'chart.mail', 'inline' => 'chart.mail', 'table' => 'chart.mail', 'png-bytes' => 'chart.mail', 'mime-run' => 'chart.mail'];
+        foreach ($expected as $fault => $check) {
             [$dir, $result] = $this->fixture();
             $exit = 0;
             match ($fault) {
@@ -41,19 +44,10 @@ final class ChartMailChecksTest extends TestCase
                 'loaded-only' => $result['cases']['chart']['operations'] = [],
                 default => null,
             };
-            if (in_array($fault, ['bar-height', 'line-gap', 'dimensions', 'png-bytes'], true)) {
+            if ($fault === 'png-bytes') {
                 $file = $dir.'/images/chart.png';
                 $image = imagecreatefrompng($file);
-                if ($fault === 'bar-height') {
-                    imagefilledrectangle($image, 156, 400, 204, 419, 0xD12B8A);
-                } elseif ($fault === 'line-gap') {
-                    imageline($image, 180, 390, 500, 340, 0x168F45);
-                } elseif ($fault === 'dimensions') {
-                    imagedestroy($image);
-                    $image = imagecreatetruecolor(30, 30);
-                } else {
-                    imagesetpixel($image, 0, 0, 0x010203);
-                }
+                imagesetpixel($image, 0, 0, 0x010203);
                 imagepng($image, $file);
                 imagedestroy($image);
             }
@@ -68,7 +62,38 @@ final class ChartMailChecksTest extends TestCase
                 };
                 File::put($file, $text);
             }
-            $this->assertNotEmpty(ChartMailChecks::evaluate($dir, $result, $exit)['failures'], $fault.' was not detected');
+            $this->assertContains($check, array_column(ChartMailChecks::evaluate($dir, $result, $exit)['failures'], 'check'), $fault.' did not fail its own check');
         }
+    }
+
+    public static function pixelFaults(): array
+    {
+        $geometry = 'Decoded bar heights or missing category position differ from the authored values.';
+        $gap = 'Missing line value was drawn as zero or connected across its gap.';
+        $line = 'Line values do not share the bar scale, or the real line is absent.';
+
+        return [
+            'dimensions' => ['dimensions', 'chart', 'PNG dimensions/type differ from width times density or exceed the decoding bound.'],
+            'decode' => ['decode', 'chart', 'GD could not decode the chart PNG.'],
+            'bar-count' => ['bar-count', 'chart', 'Expected three nonzero bars and one retained missing slot.'],
+            'bar-height' => ['bar-height', 'chart', $geometry],
+            'slot-position' => ['slot-position', 'chart', $geometry],
+            'baseline' => ['baseline', 'chart', $geometry],
+            'line-missing' => ['line-missing', 'echart', $line],
+            'line-wrong' => ['line-wrong', 'echart', $line],
+            'line-gap' => ['line-gap', 'echart', $gap],
+            'line-zero' => ['line-zero', 'echart', $gap],
+        ];
+    }
+
+    #[DataProvider('pixelFaults')]
+    public function test_a_damaged_png_in_both_places_fails_only_its_pixel_check(string $fault, string $id, string $message): void
+    {
+        [$dir, $result] = $this->fixture();
+        ChartMailEvidence::replacePng($dir, $id, ChartMailEvidence::png($fault));
+        $checks = ChartMailChecks::evaluate($dir, $result, 0);
+        $this->assertSame([['check' => $id.'.pixels', 'detail' => $message]], $checks['failures']);
+        $mail = array_values(array_filter($checks['steps'], static fn (array $step): bool => $step['call'] === $id.'.mail'));
+        $this->assertTrue($mail[0]['pass'], 'The MIME bytes must agree, leaving only the intended geometric refusal.');
     }
 }

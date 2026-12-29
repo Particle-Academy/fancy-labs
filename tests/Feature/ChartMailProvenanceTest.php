@@ -9,6 +9,7 @@ use App\Lab\ChartMail\ChartMailUsage;
 use App\Lab\ConnectorForward\ConnectorForwardPackages;
 use Illuminate\Support\Facades\File;
 use LabChartMail\Provenance;
+use PHPUnit\Framework\Attributes\DataProvider;
 use RuntimeException;
 use Tests\Support\ChartMailEvidence;
 use Tests\TestCase;
@@ -60,23 +61,53 @@ final class ChartMailProvenanceTest extends TestCase
         Provenance::files($package);
     }
 
-    public function test_both_ledgers_and_own_source_bytes_are_rechecked(): void
+    public static function hostFaults(): array
     {
-        foreach (['installed', 'code', 'lock', 'candidate-marker', 'driver'] as $fault) {
-            [$root] = $this->host();
-            $this->assertCount(2, ChartMailHost::verify($root.'/host'));
-            $file = match ($fault) {
-                'installed' => '/host/vendor/composer/installed.json', 'code' => '/host/vendor/particle-academy/fine-print/src/Render/Drawing.php',
-                'lock' => '/host/composer.lock', 'candidate-marker' => '/host/lab-candidates.json', 'driver' => '/host/app/ChartMail.php',
-            };
-            File::put($root.$file, '{}');
-            try {
-                ChartMailHost::verify($root.'/host');
-                $this->fail('Tampering was accepted: '.$fault);
-            } catch (RuntimeException $error) {
-                $this->assertNotSame('', $error->getMessage());
-            }
+        $ledger = 'Chart-mail installed and locked package identity differ: particle-academy/fancy-cms.';
+
+        return [
+            'installed-reference' => ['installed-reference', $ledger],
+            'installed-version' => ['installed-version', $ledger],
+            'installed-missing' => ['installed-missing', 'Chart-mail package identity is missing or repeated: particle-academy/fancy-cms.'],
+            'code' => ['code', 'Chart-mail host source bytes changed after build.'],
+            'manifest' => ['manifest', 'Chart-mail host manifest or lock changed.'],
+            'lock' => ['lock', 'Chart-mail host manifest or lock changed.'],
+            'candidate-marker' => ['candidate-marker', 'Chart-mail candidate marker changed after build.'],
+            'driver' => ['driver', 'Chart-mail consumer driver changed after its build.'],
+        ];
+    }
+
+    #[DataProvider('hostFaults')]
+    public function test_both_ledgers_and_own_source_bytes_are_rechecked(string $fault, string $message): void
+    {
+        [$root, , $packages] = $this->host();
+        $this->assertCount(2, ChartMailHost::verify($root.'/host'));
+        $file = match ($fault) {
+            'installed-reference', 'installed-version', 'installed-missing' => '/host/vendor/composer/installed.json',
+            'code' => '/host/vendor/particle-academy/fine-print/src/Render/Drawing.php', 'manifest' => '/host/composer.json',
+            'lock' => '/host/composer.lock', 'candidate-marker' => '/host/lab-candidates.json', 'driver' => '/host/app/ChartMail.php',
+        };
+        if ($fault === 'installed-reference') {
+            $packages[0]['source']['reference'] = str_repeat('d', 40);
+        } elseif ($fault === 'installed-version') {
+            $packages[0]['version'] = 'v0.99.0';
         }
+        $bytes = match ($fault) {
+            'installed-reference', 'installed-version' => json_encode(['packages' => $packages], JSON_THROW_ON_ERROR),
+            'candidate-marker' => '{"unexpected":true}',
+            'manifest' => '{"changed":true}',
+            default => '{}',
+        };
+        File::put($root.$file, $bytes);
+        $failure = null;
+        try {
+            ChartMailHost::verify($root.'/host');
+        } catch (RuntimeException $error) {
+            $failure = $error;
+        }
+        // Assertions must stay outside the RuntimeException catch: PHPUnit failures inherit it too.
+        $this->assertInstanceOf(RuntimeException::class, $failure, 'Tampering was accepted: '.$fault);
+        $this->assertSame($message, $failure->getMessage());
     }
 
     public function test_a_release_is_never_relabelled_as_a_candidate_even_with_the_same_version(): void
@@ -91,42 +122,91 @@ final class ChartMailProvenanceTest extends TestCase
         Provenance::packages($root.'/host', $selected);
     }
 
-    public function test_settlement_binds_native_processes_nonces_and_both_loaded_operation_files(): void
+    public function test_selected_bytes_are_checked_even_when_both_candidate_ledgers_agree(): void
     {
-        foreach (['clean', 'loaded-only', 'wrong-commit', 'wrong-file', 'nonce', 'worker', 'exit'] as $fault) {
-            [$root, $marker] = $this->host();
-            $dir = $root.'/capture';
-            $result = ChartMailEvidence::write($dir);
-            $result['nonce'] = str_repeat('c', 48);
-            foreach ($result['cases'] as &$case) {
-                $case['nonce'] = $result['nonce'];
-                $case['loaded'] = [];
-                foreach ($marker['packages'] as $repo => $package) {
-                    $file = array_key_first($package['files']);
-                    $case['loaded'][$repo] = ['commit' => $package['commit'], 'file' => $file, 'sha256' => $package['files'][$file]];
+        [$root, $marker, $packages] = $this->host();
+        $selected = [];
+        foreach ($marker['packages'] as $repo => $package) {
+            $selected[$repo] = $package + ['path' => '/fixture/selected/'.$repo];
+            foreach ($packages as &$ledger) {
+                if ($ledger['name'] === $package['name']) {
+                    unset($ledger['source']);
+                    $ledger['version'] = $package['version'];
+                    $ledger['dist'] = ['type' => 'path', 'url' => $selected[$repo]['path'], 'reference' => $package['commit']];
                 }
             }
-            unset($case);
-            match ($fault) {
-                'loaded-only' => $result['cases']['chart']['loaded'] = [],
-                'wrong-commit' => $result['cases']['chart']['loaded']['fine-print']['commit'] = str_repeat('d', 40),
-                'wrong-file' => $result['cases']['chart']['loaded']['fine-print']['file'] = 'src/ServiceProvider.php',
-                'nonce' => $result['cases']['gauge']['nonce'] = 'other',
-                'worker' => $result['worker_pid'] = 404,
-                default => null,
-            };
-            File::put($dir.'/chart-mail-result.json', json_encode($result, JSON_THROW_ON_ERROR));
-            File::put($dir.'/chart-mail-job.json', json_encode(['nonce' => str_repeat('c', 48)], JSON_THROW_ON_ERROR));
-            File::put($dir.'/chart-mail-exit.json', json_encode(['exit' => $fault === 'exit' ? 3 : 0,
-                'processes' => ['produce' => ['pid' => 101, 'exit' => 0], 'work' => ['pid' => 202, 'exit' => 0]]], JSON_THROW_ON_ERROR));
-            try {
-                $used = ChartMailUsage::collect(['project_dir' => $root.'/host', 'run_dir' => $dir, 'driver_exit' => 0]);
-                $this->assertSame('clean', $fault);
-                $this->assertSame(['fancy-cms', 'fine-print'], array_column($used, 'repo'));
-                $this->assertSame([str_repeat('a', 40), str_repeat('b', 40)], array_column($used, 'reference'));
-            } catch (RuntimeException $error) {
-                $this->assertNotSame('clean', $fault, $error->getMessage());
+            unset($ledger);
+        }
+        foreach (['composer.lock', 'vendor/composer/installed.json'] as $file) {
+            File::put($root.'/host/'.$file, json_encode(['packages' => $packages], JSON_THROW_ON_ERROR));
+        }
+        $this->assertCount(2, Provenance::packages($root.'/host', $selected));
+        File::append($root.'/host/vendor/particle-academy/fine-print/src/Render/Drawing.php', ' changed');
+        $this->expectException(RuntimeException::class);
+        $this->expectExceptionMessage('Chart-mail selected package bytes differ: particle-academy/fine-print.');
+        Provenance::packages($root.'/host', $selected);
+    }
+
+    public static function settlementFaults(): array
+    {
+        $process = 'Chart-mail native process, queue or independent evidence is incomplete.';
+        $loaded = 'Chart-mail operation code did not execute from its exact verified install.';
+
+        return [
+            'clean' => ['clean', null],
+            'loaded-only' => ['loaded-only', $loaded],
+            'wrong-commit' => ['wrong-commit', $loaded],
+            'wrong-file' => ['wrong-file', $loaded],
+            'nonce' => ['nonce', 'Chart-mail case belongs to a different queued run.'],
+            'worker' => ['worker', $process],
+            'process-exit' => ['process-exit', $process],
+            'exit' => ['exit', $process],
+            'reported-exit' => ['reported-exit', $process],
+        ];
+    }
+
+    #[DataProvider('settlementFaults')]
+    public function test_settlement_binds_native_processes_nonces_and_both_loaded_operation_files(string $fault, ?string $message): void
+    {
+        [$root, $marker] = $this->host();
+        $dir = $root.'/capture';
+        $result = ChartMailEvidence::write($dir);
+        $result['nonce'] = str_repeat('c', 48);
+        foreach ($result['cases'] as &$case) {
+            $case['nonce'] = $result['nonce'];
+            $case['loaded'] = [];
+            foreach ($marker['packages'] as $repo => $package) {
+                $file = array_key_first($package['files']);
+                $case['loaded'][$repo] = ['commit' => $package['commit'], 'file' => $file, 'sha256' => $package['files'][$file]];
             }
+        }
+        unset($case);
+        match ($fault) {
+            'loaded-only' => $result['cases']['chart']['loaded'] = [],
+            'wrong-commit' => $result['cases']['chart']['loaded']['fine-print']['commit'] = str_repeat('d', 40),
+            'wrong-file' => $result['cases']['chart']['loaded']['fine-print']['file'] = 'src/ServiceProvider.php',
+            'nonce' => $result['cases']['gauge']['nonce'] = 'other',
+            default => null,
+        };
+        $exit = ['exit' => $fault === 'exit' ? 3 : 0, 'processes' => ['produce' => ['pid' => 101, 'exit' => 0],
+            'work' => ['pid' => $fault === 'worker' ? 404 : 202, 'exit' => $fault === 'process-exit' ? 3 : 0]]];
+        File::put($dir.'/chart-mail-result.json', json_encode($result, JSON_THROW_ON_ERROR));
+        File::put($dir.'/chart-mail-job.json', json_encode(['nonce' => str_repeat('c', 48)], JSON_THROW_ON_ERROR));
+        File::put($dir.'/chart-mail-exit.json', json_encode($exit, JSON_THROW_ON_ERROR));
+        $failure = null;
+        $used = null;
+        try {
+            $used = ChartMailUsage::collect(['project_dir' => $root.'/host', 'run_dir' => $dir, 'driver_exit' => $fault === 'reported-exit' ? 9 : 0]);
+        } catch (RuntimeException $error) {
+            $failure = $error;
+        }
+        if ($fault === 'clean') {
+            $this->assertNull($failure, $failure?->getMessage() ?? '');
+            $this->assertSame(['fancy-cms', 'fine-print'], array_column($used, 'repo'));
+            $this->assertSame([str_repeat('a', 40), str_repeat('b', 40)], array_column($used, 'reference'));
+        } else {
+            $this->assertInstanceOf(RuntimeException::class, $failure, 'Settlement accepted fault: '.$fault);
+            $this->assertSame($message, $failure->getMessage());
         }
     }
 }
