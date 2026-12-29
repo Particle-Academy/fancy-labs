@@ -6,7 +6,7 @@ namespace App\Lab\LaravelJobs;
 
 use App\Lab\Certify\CandidateInstaller;
 use App\Lab\Certify\FixtureRuntime;
-use App\Lab\Certify\ReactFancyCandidate;
+use App\Lab\Certify\SharedNpmCandidates;
 use App\Lab\Certify\UsedPackages;
 use App\Lab\KitSite\KitHostBuildFailed;
 use App\Lab\KitSite\KitProcessEnv;
@@ -132,9 +132,10 @@ class LaravelJobsRunner
         $php = LoadedClasses::packages($hostDir, $runDir.'/classes.log');
         $npm = $this->nodeCoverage($runDir, $npmBase);
         try {
+            $selection = JobBoardPeerRuntime::selection($npmBase);
             $used = [
                 ...UsedPackages::projectUsage($hostDir, $php['loaded'])['used'],
-                ...ReactFancyCandidate::usage($npmBase, $npm['packages'], app(CandidateInstaller::class)->state(), JobBoardPeerRuntime::peer($npmBase)),
+                ...SharedNpmCandidates::usage($npmBase, $npm['packages'], app(CandidateInstaller::class)->state(), $selection['cores'], $selection['peer']),
             ];
         } catch (RuntimeException $e) {
             $used = [];

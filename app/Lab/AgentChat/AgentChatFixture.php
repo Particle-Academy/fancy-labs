@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Lab\AgentChat;
 
 use App\Lab\Certify\ReactFancyCandidate;
+use App\Lab\Certify\SharedNpmCandidates;
 use App\Lab\KitSite\KitHostBuildFailed;
 use App\Lab\KitSite\KitProcessEnv;
 use Illuminate\Support\Facades\File;
@@ -101,7 +102,8 @@ class AgentChatFixture
         $candidates = array_map(static fn (array $c): array => ['commit' => $c['commit'], 'integrity' => $c['integrity']], $this->candidates());
 
         return substr(hash('sha256', (string) json_encode(['format' => self::FORMAT, 'candidates' => $candidates,
-            'react_fancy_candidate' => ReactFancyCandidate::fingerprint(ReactFancyCandidate::selected()), 'sources' => $sources])), 0, 12);
+            'react_fancy_candidate' => ReactFancyCandidate::fingerprint(ReactFancyCandidate::selected()),
+            'shared_npm_candidates' => SharedNpmCandidates::fingerprint(SharedNpmCandidates::selected()), 'sources' => $sources])), 0, 12);
     }
 
     public function dir(): string
@@ -132,6 +134,7 @@ class AgentChatFixture
             $info = is_file($dir.'/.fixture.json') ? json_decode((string) file_get_contents($dir.'/.fixture.json'), true) : null;
             if (is_array($info)) {
                 ReactFancyCandidate::verifySelection($dir, $info['react_fancy_candidate'] ?? null);
+                SharedNpmCandidates::verifySelection($dir, $info['shared_npm_candidates'] ?? []);
 
                 return $info + ['dir' => $dir, 'built_now' => false];
             }
@@ -148,6 +151,7 @@ class AgentChatFixture
     {
         $candidates = $this->candidates();
         $peer = ReactFancyCandidate::selected();
+        $cores = SharedNpmCandidates::selected();
         $reactFancy = $this->reactFancy();
         File::deleteDirectory($dir);
         File::ensureDirectoryExists($dir.'/app');
@@ -162,7 +166,7 @@ class AgentChatFixture
             $dependencies[$c['name']] = 'file:'.str_replace('\\', '/', $c['tarball']);
         }
         ksort($dependencies);
-        File::put($dir.'/package.json', json_encode(['name' => 'flabs-agent-chat-fixture', 'private' => true, 'type' => 'module', 'dependencies' => $dependencies],
+        File::put($dir.'/package.json', json_encode(SharedNpmCandidates::manifest(['name' => 'flabs-agent-chat-fixture', 'private' => true, 'type' => 'module', 'dependencies' => $dependencies], $cores),
             JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES)."\n");
 
         $env = KitProcessEnv::make($dir.'/unused.sqlite');
@@ -179,7 +183,8 @@ class AgentChatFixture
             }
         };
 
-        $step('npm install', [(string) config('lab.kit_site.npm'), 'install', '--no-audit', '--no-fund', '--legacy-peer-deps']);
+        $step('npm install', [(string) config('lab.kit_site.npm'), 'install', '--ignore-scripts', '--no-audit', '--no-fund', '--legacy-peer-deps']);
+        SharedNpmCandidates::verifySelection($dir, $cores);
         if ($peer !== null) {
             ReactFancyCandidate::verifyInstalled($dir, $peer);
         }
@@ -206,12 +211,14 @@ class AgentChatFixture
             throw new KitHostBuildFailed('vite build', $dir.'/build.log', 'The build wrote no dist/index.html.');
         }
         ReactFancyCandidate::verifySelection($dir, $peer);
+        SharedNpmCandidates::verifySelection($dir, $cores);
 
         $lock = json_decode((string) @file_get_contents($dir.'/package-lock.json'), true)['packages'] ?? [];
         $info = [
             'key' => basename($dir),
             'candidates' => $candidates,
             'react_fancy_candidate' => $peer,
+            'shared_npm_candidates' => $cores,
             'react_fancy' => ['spec' => $reactFancy, 'version' => $lock['node_modules/'.self::REACT_FANCY]['version'] ?? null, 'resolved' => $lock['node_modules/'.self::REACT_FANCY]['resolved'] ?? null],
             'built_at' => now()->toIso8601String(),
             'timings_s' => $timings,

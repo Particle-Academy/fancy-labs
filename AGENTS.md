@@ -71,6 +71,14 @@ https://ui.particle.academy/packages.
 
 Read [CONTRIBUTING.md](CONTRIBUTING.md) before changing the application.
 
+For transitive `fancy-file-commons`, `fancy-doc-commons` and `fancy-auto-common`
+cores, plain `lab:install-candidate <repo> <sha>` retains a packed selection for
+the existing agent-chat, job-board and template-builder consumers. Website
+selections remain independent. Only measured execution from verified selected
+bytes earns credit; `--restore` returns the exact predecessor. The job-board
+consumer needs its retained candidate and refuses changed core dependencies.
+See [candidate restoration](docs/candidate-restore.md).
+
 For socket-server, WebSocket and Rust JSON candidates, use
 `lab:install-candidate <repo> <sha>` and the existing reference lanes. Selected
 artifacts run in isolated hosts; imports alone earn no credit. See

@@ -5,7 +5,8 @@ declare(strict_types=1);
 namespace App\Lab\AgentChat;
 
 use App\Lab\Certify\CandidateInstaller;
-use App\Lab\Certify\ReactFancyCandidate;
+use App\Lab\Certify\SharedNpmCandidates;
+use App\Lab\Certify\SharedNpmPackages;
 use App\Lab\Certify\UsedPackages;
 use App\Lab\KitSite\BrowserLabel;
 use App\Lab\KitSite\KitHostBuildFailed;
@@ -146,7 +147,7 @@ class AgentChatRunner
         try {
             $used = [
                 ...UsedPackages::projectUsage($hostDir, $php['loaded'])['used'],
-                ...$this->npmUsed($fixtureDir, $browser, $fixture['react_fancy_candidate'] ?? null),
+                ...$this->npmUsed($fixtureDir, $browser, $fixture['react_fancy_candidate'] ?? null, $fixture['shared_npm_candidates'] ?? []),
             ];
             if ($graph !== null) {
                 AgentChatGraphCandidate::assertCurrent($graph);
@@ -265,7 +266,7 @@ class AgentChatRunner
      * @param  list<string>  $names
      * @return list<array{repo:string, name:string, ecosystem:string, version:?string, reference:?string}>
      */
-    private function npmUsed(string $fixtureDir, array $names, ?array $peer = null): array
+    private function npmUsed(string $fixtureDir, array $names, ?array $peer = null, array $cores = []): array
     {
         $lock = json_decode((string) @file_get_contents($fixtureDir.'/package-lock.json'), true)['packages'] ?? [];
         $inFixture = [];
@@ -276,8 +277,8 @@ class AgentChatRunner
         $candidates = app(CandidateInstaller::class)->state();
 
         return [
-            ...ReactFancyCandidate::usage($fixtureDir, $inFixture, $candidates, $peer),
-            ...UsedPackages::fromLabNpm(base_path(), $inLab, $candidates),
+            ...SharedNpmCandidates::usage($fixtureDir, $inFixture, $candidates, $cores, $peer),
+            ...UsedPackages::fromLabNpm(base_path(), $inLab, array_diff_key($candidates, SharedNpmPackages::NAMES)),
         ];
     }
 

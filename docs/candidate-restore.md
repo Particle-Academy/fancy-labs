@@ -1,5 +1,35 @@
 # Restoring fixture candidates
 
+## Transitive npm cores
+
+`lab:install-candidate fancy-file-commons <sha>` retains a privately built,
+script-free packed selection even though the lab does not directly depend on
+that package. The same route supports `fancy-doc-commons` and
+`fancy-auto-common`. Use plain installation for the agent-chat, job-board and
+template-builder fixtures; a website's `--into=site-project` selection remains
+independent and does not silently select a core for these consumers.
+
+Browser fixtures include every selected core in their cache key, install its
+tarball with scripts disabled, override transitive copies and bind Vite's
+imports to that fixture. Every physical copy, its exact file inventory and
+both npm ledgers must match the retained archive. A released substitute,
+stale nested copy or changed selection refuses before candidate credit.
+
+The job-board consumer derives a separate runtime from its retained candidate.
+Install a retained `job-board` candidate first if one is not already selected.
+The derivation replaces only selected core files and ledger entries, preserving
+all other resolved files, nested dependencies and the original runtime. A core
+with changed dependency requirements refuses; this overlay does not re-resolve
+the graph. A compatible selected React peer can be used at the same time.
+
+The existing lanes still measure own execution. A selected package earns
+credit only when that measurement names it; installation or a dependency
+closure earns none. Existing definitions and paid-run policy do not change.
+`--restore` verifies and selects the exact predecessor entry and packed bytes,
+without rebuilding, running npm or changing other selections. Shared lab
+dependencies and website candidates are not changed. The packed store is
+configured by `lab.shared_npm.root` (`FLABS_SHARED_NPM_ROOT`).
+
 ## FMS HTTP consumer
 
 `lab:install-candidate laravel-feature-management-system <sha>` retains its

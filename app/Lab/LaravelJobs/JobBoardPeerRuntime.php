@@ -6,6 +6,7 @@ namespace App\Lab\LaravelJobs;
 
 use App\Lab\Certify\FixtureCandidateHistory;
 use App\Lab\Certify\ReactFancyCandidate;
+use App\Lab\Certify\SharedNpmCandidates;
 use App\Lab\Gc\LabGc;
 use App\Lab\Gc\SafePaths;
 use Illuminate\Support\Facades\File;
@@ -18,9 +19,9 @@ final class JobBoardPeerRuntime
 {
     private const MARKER = '.peer-runtime.json';
 
-    private const FORMAT = 2;
+    private const FORMAT = 3;
 
-    public function ensure(string $source, array $entry, array $peer): string
+    public function ensure(string $source, array $entry, ?array $peer, array $cores = []): string
     {
         $root = rtrim((string) config('lab.laravel_jobs.root'), '/\\');
         $history = new FixtureCandidateHistory($root.'/candidates');
@@ -29,7 +30,8 @@ final class JobBoardPeerRuntime
             || realpath($source) !== realpath($entry['path'].'/runtime')) {
             throw new RuntimeException('The job-board peer fixture requires its verified retained npm candidate; no shared installation was changed.');
         }
-        $key = substr(hash('sha256', json_encode(['format' => self::FORMAT, 'source' => $before, 'peer' => ReactFancyCandidate::fingerprint($peer)], JSON_THROW_ON_ERROR)), 0, 20);
+        $key = substr(hash('sha256', json_encode(['format' => self::FORMAT, 'source' => $before, 'peer' => ReactFancyCandidate::fingerprint($peer),
+            'shared_npm_candidates' => SharedNpmCandidates::fingerprint($cores)], JSON_THROW_ON_ERROR)), 0, 20);
         File::ensureDirectoryExists($root.'/fixture');
         $lock = fopen($root.'/peer-runtime.lock', 'c');
         if ($lock === false || ! flock($lock, LOCK_EX)) {
@@ -38,8 +40,9 @@ final class JobBoardPeerRuntime
         try {
             $dir = $root.'/fixture/'.$key;
             if (is_dir($dir)) {
-                $saved = self::peer($dir.'/runtime');
-                if ($saved === null || ReactFancyCandidate::fingerprint($saved) !== ReactFancyCandidate::fingerprint($peer)) {
+                $saved = self::selection($dir.'/runtime');
+                if (ReactFancyCandidate::fingerprint($saved['peer']) !== ReactFancyCandidate::fingerprint($peer)
+                    || SharedNpmCandidates::fingerprint($saved['cores']) !== SharedNpmCandidates::fingerprint($cores)) {
                     throw new RuntimeException('The cached job-board fixture does not record the selected peer.');
                 }
                 LabGc::touch($dir);
@@ -51,19 +54,28 @@ final class JobBoardPeerRuntime
                 throw new RuntimeException('An unfinished job-board peer fixture remains; inspect it before retrying.');
             }
             File::ensureDirectoryExists($tmp.'/runtime');
-            $resolved = self::resolved($source);
+            $excluded = self::excluded($source, $peer, $cores);
+            $resolved = self::resolved($source, $excluded);
             $this->copy($source, $tmp.'/runtime', $source);
-            $this->replacePeer($tmp.'/runtime', $peer);
-            if (self::resolved($tmp.'/runtime') !== $resolved) {
+            if ($peer !== null) {
+                $this->replacePeer($tmp.'/runtime', $peer);
+            }
+            foreach ($cores as $core) {
+                SharedNpmCandidates::replace($tmp.'/runtime', $core);
+            }
+            if (self::resolved($tmp.'/runtime', $excluded) !== $resolved) {
                 throw new RuntimeException('A nonselected resolved job-board dependency changed; peer fixture refused.');
             }
-            ReactFancyCandidate::verifyInstalled($tmp.'/runtime', $peer);
+            if ($peer !== null) {
+                ReactFancyCandidate::verifyInstalled($tmp.'/runtime', $peer);
+            }
+            SharedNpmCandidates::verifySelection($tmp.'/runtime', $cores);
             $runtimeEntry = ['name' => $entry['name'], 'ecosystem' => 'npm', 'kind' => 'isolated-npm', 'commit' => $entry['commit'], 'path' => $tmp.'/runtime'];
             $runtime = (new FixtureCandidateHistory($tmp))->snapshot($runtimeEntry);
             if ($history->snapshot($entry) !== $before) {
                 throw new RuntimeException('The retained job-board runtime changed during fixture preparation; candidate credit refused.');
             }
-            File::put($tmp.'/'.self::MARKER, json_encode(['format' => self::FORMAT, 'peer' => $peer, 'source' => $before, 'resolved_sha256' => $resolved, 'runtime_sha256' => $runtime['sha256'],
+            File::put($tmp.'/'.self::MARKER, json_encode(['format' => self::FORMAT, 'peer' => $peer, 'cores' => $cores, 'source' => $before, 'resolved_sha256' => $resolved, 'runtime_sha256' => $runtime['sha256'],
                 'job_board' => $entry, 'built_at' => now()->toIso8601String()], JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR));
             if (! rename($tmp, $dir)) {
                 throw new RuntimeException('Could not publish the completed job-board peer fixture.');
@@ -79,12 +91,17 @@ final class JobBoardPeerRuntime
 
     public static function peer(string $base): ?array
     {
+        return self::selection($base)['peer'];
+    }
+
+    public static function selection(string $base): array
+    {
         $file = dirname($base).'/'.self::MARKER;
         if (! is_file($file)) {
-            return null;
+            return ['peer' => null, 'cores' => []];
         }
         $info = json_decode((string) file_get_contents($file), true, flags: JSON_THROW_ON_ERROR);
-        if (($info['format'] ?? null) !== self::FORMAT || self::resolved($base) !== ($info['resolved_sha256'] ?? null)) {
+        if (($info['format'] ?? null) !== self::FORMAT || self::resolved($base, self::excluded($base, $info['peer'] ?? null, $info['cores'] ?? [])) !== ($info['resolved_sha256'] ?? null)) {
             throw new RuntimeException('The job-board peer fixture does not preserve its resolved dependency graph.');
         }
         $entry = ['name' => '@particle-academy/job-board', 'ecosystem' => 'npm', 'kind' => 'isolated-npm',
@@ -93,9 +110,19 @@ final class JobBoardPeerRuntime
         if ($actual['sha256'] !== ($info['runtime_sha256'] ?? null)) {
             throw new RuntimeException('The job-board peer fixture no longer holds its recorded installed bytes.');
         }
-        ReactFancyCandidate::verifyInstalled($base, $info['peer']);
+        if (($info['peer'] ?? null) !== null) {
+            ReactFancyCandidate::verifyInstalled($base, $info['peer']);
+        }
+        foreach ($info['cores'] ?? [] as $core) {
+            SharedNpmCandidates::verifyInstalled($base, $core);
+        }
 
-        return $info['peer'];
+        return ['peer' => $info['peer'] ?? null, 'cores' => $info['cores'] ?? []];
+    }
+
+    private static function excluded(string $base, ?array $peer, array $cores): array
+    {
+        return [...($peer === null ? [] : ['node_modules/'.ReactFancyCandidate::NAME]), ...SharedNpmCandidates::paths($base, $cores)];
     }
 
     private function copy(string $source, string $destination, string $boundary): void
@@ -178,13 +205,18 @@ final class JobBoardPeerRuntime
     }
 
     /** All nonselected files and resolution records, including nested and hidden dependencies. */
-    private static function resolved(string $runtime): string
+    private static function resolved(string $runtime, array $selected): string
     {
         $manifest = [];
-        $selected = 'node_modules/'.ReactFancyCandidate::NAME;
         $walk = function (string $path, string $relative) use (&$walk, &$manifest, $selected): void {
-            if (str_starts_with($relative, $selected.'/') && $relative !== $selected.'/node_modules' && ! str_starts_with($relative, $selected.'/node_modules/')) {
-                return;
+            foreach ($selected as $root) {
+                if ($relative === $root) {
+                    if (is_dir($path.'/node_modules')) {
+                        $walk($path.'/node_modules', $relative.'/node_modules');
+                    }
+
+                    return;
+                }
             }
             if (SafePaths::isLink($path)) {
                 if (! is_link($path) || is_dir($path) || ($target = readlink($path)) === false) {
@@ -205,7 +237,9 @@ final class JobBoardPeerRuntime
             } elseif (is_file($path)) {
                 if (in_array($relative, ['package-lock.json', 'node_modules/.package-lock.json'], true)) {
                     $lock = json_decode((string) file_get_contents($path), true, flags: JSON_THROW_ON_ERROR);
-                    unset($lock['packages'][$selected]);
+                    foreach ($selected as $root) {
+                        unset($lock['packages'][$root]);
+                    }
                     $manifest[$relative] = ['ledger', $lock];
                 } else {
                     $hash = hash_file('sha256', $path);

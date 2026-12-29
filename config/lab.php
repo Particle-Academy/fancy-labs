@@ -5,6 +5,9 @@ use App\Support\OfficeBinary;
 use ChangeCouncil\StepUp\OwnerAction;
 
 return [
+    'shared_npm' => [
+        'root' => env('FLABS_SHARED_NPM_ROOT', storage_path('app/shared-npm')),
+    ],
     /*
     | The model that BUILDS. Sonnet is the default because the lab's subject is
     | the tools and the engine, not the frontier of model capability -- a

@@ -20,12 +20,17 @@ final class FixtureRuntime
         $entry = $this->isolated($repo, 'isolated-npm');
 
         $base = $entry === null ? ($this->base ?? base_path()) : $entry['path'].'/runtime';
-        if ($repo === 'job-board' && ($peer = ReactFancyCandidate::selected()) !== null) {
+        if ($repo === 'job-board') {
+            $peer = ReactFancyCandidate::selected();
+            $cores = SharedNpmCandidates::selected();
+            if ($peer === null && $cores === []) {
+                return $base;
+            }
             if ($entry === null) {
-                throw new RuntimeException('Install a retained job-board candidate before running its react-fancy peer candidate; shared-module fallback refused.');
+                throw new RuntimeException('Install a retained job-board candidate before running its selected npm peers; shared-module fallback refused.');
             }
 
-            return (new JobBoardPeerRuntime)->ensure($base, $entry, $peer);
+            return (new JobBoardPeerRuntime)->ensure($base, $entry, $peer, $cores);
         }
 
         return $base;

@@ -251,6 +251,10 @@ class CandidateInstaller
     /** A package a retained fixture or document runtime loads, never the lab itself. */
     private static function isFixturePackage(string $repo): bool
     {
+        if (SharedNpmPackages::find($repo) !== null) {
+            return true;
+        }
+
         return TradingCorePackages::find($repo) !== null || FlowMcpPackages::find($repo) !== null || CatalogPackages::find($repo) !== null || FeaturesPackages::find($repo) !== null || ChatPackages::find($repo) !== null || CatalogHttpPackages::find($repo) !== null || AudioPackages::find($repo) !== null || TuiPackages::find($repo) !== null || PwaPackages::find($repo) !== null || DevtoolsPackages::find($repo) !== null || CollectorPackages::find($repo) !== null || HashChainPackages::find($repo) !== null || HeuristicsPackages::find($repo) !== null || TerminalPackages::find($repo) !== null || AgentFloPackages::find($repo) !== null || SidecarPackages::find($repo) !== null || PasskeysPackages::find($repo) !== null || CoworkPackages::find($repo) !== null || CliPackages::find($repo) !== null
             || AgentChatPackages::find($repo) !== null || FunLabPackages::find($repo) !== null || SignPackages::find($repo) !== null
             || TemplatePackages::find($repo) !== null || PixelPackages::find($repo) !== null || GraphPackages::find($repo) !== null || MapPackages::find($repo) !== null || ScreensPackages::find($repo) !== null || InertiaServerPackages::find($repo) !== null || HttpGuardPackages::find($repo) !== null
@@ -388,6 +392,9 @@ class CandidateInstaller
      */
     public function resolve(string $repo): array
     {
+        if (($shared = SharedNpmPackages::find($repo)) !== null) {
+            return ['ecosystem' => $shared['ecosystem'], 'name' => $shared['name'], 'repo' => $repo];
+        }
         if (($rust = RustPackages::find($repo)) !== null) {
             return ['ecosystem' => $rust['ecosystem'], 'name' => $rust['name'], 'repo' => $repo];
         }

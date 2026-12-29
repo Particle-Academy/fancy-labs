@@ -7,13 +7,23 @@
 //
 //   AC_APP_ROOT=<fixture>/app AC_OUT=<fixture>/dist vite build --config lanes/agent-chat/vite.config.mjs
 import { defineConfig } from 'vite';
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+
+const appRoot = process.env.AC_APP_ROOT;
+const manifest = appRoot ? JSON.parse(readFileSync(resolve(appRoot, '../package.json'), 'utf8')) : {};
+// A file override binds transitive imports to the verified fixture, even when
+// another copy is available beside the lab's Vite installation.
+const aliases = Object.entries(manifest.overrides ?? {})
+    .filter(([name, spec]) => spec === `$${name}` && manifest.dependencies?.[name]?.startsWith('file:'))
+    .map(([name]) => ({ find: name, replacement: resolve(appRoot, '../node_modules', name).replaceAll('\\', '/') }));
 
 export default defineConfig({
     root: process.env.AC_APP_ROOT,
     base: '/',
     logLevel: 'warn',
     // One React: the fixture's packages and the app must share the lab's copy.
-    resolve: { dedupe: ['react', 'react-dom'] },
+    resolve: { dedupe: ['react', 'react-dom'], alias: aliases },
     build: {
         outDir: process.env.AC_OUT,
         emptyOutDir: true,

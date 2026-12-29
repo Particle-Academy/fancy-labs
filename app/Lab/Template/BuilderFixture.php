@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Lab\Template;
 
 use App\Lab\Certify\ReactFancyCandidate;
+use App\Lab\Certify\SharedNpmCandidates;
 use App\Lab\KitSite\KitHostBuildFailed;
 use App\Lab\KitSite\KitProcessEnv;
 use Illuminate\Support\Facades\File;
@@ -79,6 +80,7 @@ class BuilderFixture
         return substr(hash('sha256', (string) json_encode(['format' => self::FORMAT, 'releases' => self::RELEASES,
             'candidate' => $c === null ? null : ['commit' => $c['commit'], 'integrity' => $c['integrity']],
             'react_fancy_candidate' => ReactFancyCandidate::fingerprint(ReactFancyCandidate::selected()),
+            'shared_npm_candidates' => SharedNpmCandidates::fingerprint(SharedNpmCandidates::selected()),
             'expression_candidate' => ExpressionCandidate::fingerprint(ExpressionCandidate::selected()), 'sources' => $sources])), 0, 12);
     }
 
@@ -104,6 +106,7 @@ class BuilderFixture
             $info = is_file($dir.'/.fixture.json') ? json_decode((string) file_get_contents($dir.'/.fixture.json'), true) : null;
             if (is_array($info)) {
                 ReactFancyCandidate::verifySelection($dir, $info['react_fancy_candidate'] ?? null);
+                SharedNpmCandidates::verifySelection($dir, $info['shared_npm_candidates'] ?? []);
                 ExpressionCandidate::verifySelection($info['expression_candidate'] ?? null);
                 if (($info['expression_candidate'] ?? null) !== null) {
                     ExpressionCandidate::verifyNpm($dir, $info['expression_candidate']);
@@ -124,8 +127,12 @@ class BuilderFixture
     {
         $candidate = (array) $this->candidate();
         $peer = ReactFancyCandidate::selected();
+        $cores = SharedNpmCandidates::selected();
         $expression = ExpressionCandidate::selected();
         $releases = self::RELEASES;
+        foreach ($cores as $core) {
+            unset($releases[$core['name']]);
+        }
         if ($peer !== null) {
             unset($releases[ReactFancyCandidate::NAME]);
         }
@@ -143,8 +150,8 @@ class BuilderFixture
                 File::copy(base_path('lanes/template-builder/'.$source), $dir.'/'.$source);
             }
         }
-        File::put($dir.'/package.json', json_encode(['name' => 'flabs-template-builder-fixture', 'private' => true, 'type' => 'module',
-            'dependencies' => $dependencies], JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES)."\n");
+        File::put($dir.'/package.json', json_encode(SharedNpmCandidates::manifest(['name' => 'flabs-template-builder-fixture', 'private' => true, 'type' => 'module',
+            'dependencies' => $dependencies], $cores), JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES)."\n");
 
         $env = KitProcessEnv::make($dir.'/unused.sqlite');
         $timings = [];
@@ -160,7 +167,8 @@ class BuilderFixture
             }
         };
 
-        $step('npm install', [(string) config('lab.kit_site.npm'), 'install', '--no-audit', '--no-fund', '--legacy-peer-deps']);
+        $step('npm install', [(string) config('lab.kit_site.npm'), 'install', '--ignore-scripts', '--no-audit', '--no-fund', '--legacy-peer-deps']);
+        SharedNpmCandidates::verifySelection($dir, $cores);
         if ($peer !== null) {
             ReactFancyCandidate::verifyInstalled($dir, $peer);
         }
@@ -188,9 +196,10 @@ class BuilderFixture
             throw new KitHostBuildFailed('vite build', $dir.'/build.log', 'The build wrote no dist/index.html.');
         }
         ReactFancyCandidate::verifySelection($dir, $peer);
+        SharedNpmCandidates::verifySelection($dir, $cores);
 
         $info = ['key' => basename($dir), 'candidate' => $candidate, 'releases' => $releases, 'react_fancy_candidate' => $peer,
-            'expression_candidate' => $expression, 'built_at' => now()->toIso8601String(), 'timings_s' => $timings];
+            'expression_candidate' => $expression, 'shared_npm_candidates' => $cores, 'built_at' => now()->toIso8601String(), 'timings_s' => $timings];
         File::put($dir.'/.fixture.json', json_encode($info, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES)."\n");
         foreach (glob($this->root().'/fixture/*', GLOB_ONLYDIR) ?: [] as $old) {
             if ($old !== $dir) {
