@@ -100,6 +100,8 @@
 
 ### Fixed
 
+- Test the shell directory deadline with a controlled clock after startup, so CPU scheduling cannot exhaust the fixture allowance first. Runtime deadlines are unchanged.
+
 - Reject every image MIME type in chart refusal mail and record an advisory when configured or loaded versions advance beyond the chart API floors. Existing chart-image minimum versions are unchanged.
 
 - Private candidate Git checkouts keep committed line endings independently of

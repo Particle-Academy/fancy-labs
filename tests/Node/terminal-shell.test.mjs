@@ -68,14 +68,34 @@ test('the shell check requires generated startup files and an actual reported di
     } finally { remove(f.run); }
 });
 
-test('lost directory reports fail while an unavailable shell remains explicitly not run', async () => {
+test('lost directory reports fail while an unavailable shell remains explicitly not run', async t => {
+    t.mock.timers.enable({ apis: ['Date'] });
     const { driveShell } = await import(modulePath);
     const f = fixture();
     try {
         const args = { ...f, id: 'owned-shell383', env: {},
             shell: { kind: 'powershell', command: 'powershell.exe', args: [] },
             timeoutMs: 20, pollMs: 1, maxBytes: 4096, maxStartupFiles: 8 };
-        await assert.rejects(driveShell(backend(f, { ignoreCwd: true }), args), /directory/);
+        const api = backend(f, { ignoreCwd: true });
+        let settled = false;
+        const checked = assert.rejects(driveShell(api, args), /deadline exceeded waiting for the new reported directory/)
+            .finally(() => { settled = true; });
+        checked.catch(() => {}); // The assertion is awaited below, after controlled clock advancement.
+        // Startup uses fake time: CPU scheduling cannot exhaust the deadline under test.
+        for (let turn = 0; turn < 10 && !api.writes.some(text => text.startsWith('Set-Location')); turn++) {
+            await new Promise(resolve => setTimeout(resolve, 2));
+        }
+        assert.ok(api.writes.some(text => text.startsWith('Set-Location')), 'The shell PID must be known before the short directory deadline is advanced.');
+        t.mock.timers.tick(args.timeoutMs - 1);
+        await new Promise(resolve => setTimeout(resolve, 2));
+        assert.equal(settled, false, 'The directory wait must last until its deadline.');
+        t.mock.timers.tick(1);
+        await new Promise(resolve => setTimeout(resolve, 2));
+        if (!settled) {
+            api.emit('error', new Error('The fixture deadline was not enforced.'));
+            await new Promise(resolve => setTimeout(resolve, 2));
+        }
+        await checked;
         const unused = backend(f);
         const result = await driveShell(unused, { ...args, shell: null });
         assert.equal(result.status, 'not_run');
