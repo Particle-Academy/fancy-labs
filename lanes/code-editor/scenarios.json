@@ -99,6 +99,13 @@
     "react": "^19.2.8",
     "react-dom": "^19.2.8"
   },
+  "colour": {
+    "lines": 20000,
+    "panel_height": 669.5,
+    "zooms": [1, 0.9, 1.1],
+    "highlight_lines": [1, 9999, 10000, 10001, 20000],
+    "tolerance_css_px": 2
+  },
   "gutter": {
     "panel_height": 669.5,
     "lines": 200000,

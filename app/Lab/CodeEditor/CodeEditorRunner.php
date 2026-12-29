@@ -99,7 +99,7 @@ class CodeEditorRunner
             throw new RuntimeException('Existing code-editor capture evidence is preserved.');
         }
         $job = ['nonce' => bin2hex(random_bytes(24)), 'driver_sha256' => hash_file('sha256', base_path('lanes/code-editor/driver.mjs')), 'fixture' => $fixture, 'playwright' => (string) config('lab.kit_site.playwright'), 'scenarios' => base_path('lanes/code-editor/scenarios.json')];
-        foreach (['ready_timeout', 'width', 'height', 'max_console_entries', 'long_lines', 'gutter_viewport_height', 'max_gutter_rows'] as $key) {
+        foreach (['ready_timeout', 'width', 'height', 'max_console_entries', 'long_lines', 'gutter_viewport_height', 'max_gutter_rows', 'max_colour_nodes'] as $key) {
             $job[$key] = (int) config('lab.code_editor.'.$key);
             if ($job[$key] < 1) {
                 throw new RuntimeException('Invalid code-editor driver bound: '.$key);

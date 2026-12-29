@@ -8,6 +8,15 @@ final class CodeEditorBrief
 {
     public static function get(): array
     {
+        $brief = self::gutter();
+        $brief['brief'] .= ' In Chromium, also render 20,000 JavaScript lines with highlight bands at the start, around the middle and at the end. At root CSS zoom 1, 0.9 and 1.1, scroll to the start, middle and end. Actual syntax-coloured text and each authored highlight band must align within 2 CSS px of its own native textarea row.';
+        $brief['structural'] .= ' For the JavaScript case, measure actual coloured text DOM ranges and highlight rectangles against independently derived native rows. Every complete visible row must contain the exact authored text in at least two visible syntax colours. Compare the text range centre and both highlight edges to the native row, never another editor layer. Missing, transparent or uncoloured layers fail.';
+
+        return $brief;
+    }
+
+    public static function gutter(): array
+    {
         $brief = self::legacy();
         $brief['brief'] .= ' Also open 200,000 plain-text lines at a fractional 669.5 px panel height. At lines 1, 50,000, 99,900, 150,000 and the end, every visible row must have its correct gutter number within 2 CSS px of the native textarea row. Check Chromium and WebKit at 100%, plus Chromium at root CSS zoom 0.9 and 1.1. Zoomed WebKit checks use 20,000 lines at the equivalent five positions; its native textarea becomes uneven beyond that, which is explicitly not tested rather than passed.';
         $brief['structural'] .= ' Derive row height from textarea scrollHeight at height 0, minus its measured vertical padding, divided by the authored line count; never use computed line-height. Independently derive every visible row from the textarea and clipping rectangles, verify labels, coverage and alignment at every required position and zoom, and report the WebKit limit.';

@@ -49,8 +49,8 @@ try {
       page.on('console', msg => { if (msg.type() === 'error') diagnostic('console_errors', engine + ': ' + msg.text()); });
       await page.goto(origin);
       await page.waitForFunction(() => window.__editor);
-      async function open(text, wrap = false, height = 400) {
-        const stamp = await page.evaluate(input => window.__editor.open(input), {text, wrap, height});
+      async function open(text, wrap = false, height = 400, options = {}) {
+        const stamp = await page.evaluate(input => window.__editor.open(input), {...options, text, wrap, height});
         await page.waitForFunction(({text, stamp}) => document.querySelector('[data-editor-generation]')?.dataset.editorGeneration === String(stamp) && document.querySelector('textarea')?.value === text, {text, stamp});
         await frames(page);
       }
@@ -176,6 +176,84 @@ try {
         }
         observed.gutter[id] = {...geometry, text_bytes: text.bytes, text_sha256: text.sha256, stops};
         process.stdout.write(JSON.stringify({browser: engine, phase: 'gutter', case: id, lines, stops: stops.length}) + '\n');
+      }
+      if (engine === 'chromium') {
+        observed.colour = {};
+        const lines = spec.colour.lines;
+        const text = Array.from({length: lines}, (_, i) => 'const line' + String(i + 1).padStart(5, '0') + ' = "blue";').join('\n');
+        for (const zoom of spec.colour.zooms) {
+          await page.evaluate(zoom => { document.documentElement.style.zoom = String(zoom); }, zoom);
+          await open(text, false, spec.colour.panel_height, {language: 'javascript', highlightLines: spec.colour.highlight_lines});
+          await page.waitForFunction(() => document.querySelector('pre code span[style*="color"]'));
+          const content = compact(await snapshot(page));
+          const geometry = await page.locator('textarea').evaluate(ta => {
+            const panel = document.querySelector('[data-fancy-code-panel]'), style = getComputedStyle(ta);
+            const height = ta.style.height, minimum = ta.style.minHeight;
+            let extent;
+            try { ta.style.minHeight = '0'; ta.style.height = '0'; extent = ta.scrollHeight; }
+            finally { ta.style.height = height; ta.style.minHeight = minimum; }
+            const zoom = Number(getComputedStyle(document.documentElement).zoom);
+            return {zoom, panel_height: panel.getBoundingClientRect().height / zoom, padding_top: parseFloat(style.paddingTop),
+              padding_bottom: parseFloat(style.paddingBottom), extent_at_zero_height: extent, wrap: style.whiteSpace, lines: ta.value.split('\n').length};
+          });
+          const row = (geometry.extent_at_zero_height - geometry.padding_top - geometry.padding_bottom) / lines;
+          const stops = [];
+          for (const target of [1, lines / 2, lines]) {
+            await page.evaluate(({target, lines, row}) => {
+              const panel = document.querySelector('[data-fancy-code-panel]');
+              panel.scrollTop = target === lines ? panel.scrollHeight : Math.max(0, (target - 17) * row);
+            }, {target, lines, row});
+            await frames(page);
+            stops.push(await page.locator('textarea').evaluate((ta, {target, limit, nodeLimit}) => {
+              const panel = document.querySelector('[data-fancy-code-panel]'), rect = panel.getBoundingClientRect();
+              const zoom = Number(getComputedStyle(document.documentElement).zoom), panelStyle = getComputedStyle(panel);
+              const visible_top = Math.max(0, rect.top + parseFloat(panelStyle.borderTopWidth) * zoom);
+              const visible_bottom = Math.min(innerHeight, rect.bottom - parseFloat(panelStyle.borderBottomWidth) * zoom);
+              const code = panel.querySelector('pre code');
+              if (!code) throw new Error('The syntax-coloured code layer is missing.');
+              const walker = document.createTreeWalker(code, NodeFilter.SHOW_TEXT), text = [];
+              let node, count = 0, parts = [], value = '';
+              function record() {
+                if (value.trim()) {
+                  const match = /^const line(\d{5}) = "blue";$/.exec(value);
+                  const range = document.createRange();
+                  range.setStart(parts[0].node, parts[0].start); range.setEnd(parts.at(-1).node, parts.at(-1).end);
+                  const box = range.getBoundingClientRect();
+                  if (box.bottom > visible_top && box.top < visible_bottom) {
+                    text.push({line: match ? String(Number(match[1])) : '', text: value, top: box.top, bottom: box.bottom,
+                      colors: [...new Set(parts.filter(part => part.chunk.trim()).map(part => getComputedStyle(part.node.parentElement).color))]});
+                    if (text.length > limit) throw new Error('Coloured row diagnostics exceed the configured bound.');
+                  }
+                  range.detach();
+                }
+                parts = []; value = '';
+              }
+              while ((node = walker.nextNode())) {
+                if (++count > nodeLimit) throw new Error('Coloured DOM traversal exceeds the configured bound.');
+                let start = 0;
+                for (let i = 0; i <= node.data.length; i++) {
+                  if (i === node.data.length || node.data[i] === '\n') {
+                    if (i > start) { const chunk = node.data.slice(start, i); parts.push({node, start, end: i, chunk}); value += chunk; }
+                    if (i < node.data.length) record();
+                    start = i + 1;
+                  }
+                }
+              }
+              record();
+              const elements = [...panel.querySelectorAll('[data-fancy-code-highlight-line]')];
+              if (elements.length > limit) throw new Error('Highlight diagnostics exceed the configured bound.');
+              const bands = elements.map(element => {
+                const box = element.getBoundingClientRect(), style = getComputedStyle(element);
+                return {line: element.getAttribute('data-fancy-code-highlight-line'), top: box.top, bottom: box.bottom,
+                  background: style.backgroundColor, opacity: Number(style.opacity)};
+              });
+              return {target, textarea_top: ta.getBoundingClientRect().top, visible_top, visible_bottom, text, bands};
+            }, {target, limit: job.max_gutter_rows, nodeLimit: job.max_colour_nodes}));
+          }
+          const id = zoom === 1 ? 'normal' : 'zoom-' + zoom;
+          observed.colour[id] = {...geometry, language: 'javascript', text_bytes: content.bytes, text_sha256: content.sha256, stops};
+          process.stdout.write(JSON.stringify({browser: engine, phase: 'colour', case: id, lines, stops: stops.length}) + '\n');
+        }
       }
       observed.browser_version = browser.version();
     } finally { await context.close(); await browser.close(); browserHandles.pop(); }

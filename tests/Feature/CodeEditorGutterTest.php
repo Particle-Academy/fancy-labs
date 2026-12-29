@@ -25,7 +25,7 @@ final class CodeEditorGutterTest extends TestCase
         $capture = $this->capture();
         $judged = CodeEditorChecks::evaluate($capture, 0);
         $this->assertSame([], $judged['failures']);
-        $this->assertCount(12, $judged['steps']);
+        $this->assertCount(15, $judged['steps']);
     }
 
     public function test_an_old_capture_without_any_gutter_measurement_cannot_pass(): void

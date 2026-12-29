@@ -144,6 +144,15 @@ and real keys in hosted Chromium and WebKit. The original selected tarball,
 installed modules, bundle inputs and browser receipts must agree before credit.
 Gutter coverage and alignment are measured against native textarea rows at five positions in 200,000-line files, with a 669.5 px panel and root CSS zoom 1/0.9/1.1. Zoomed WebKit uses 20,000 lines; beyond that native textarea rows are uneven and the larger zoomed case is explicitly not tested. The supported amendment keeps the original approved words, digest and runs, and asks for approval of the stronger revision.
 
+Chromium also measures 20,000 syntax-coloured JavaScript lines at CSS zoom
+1/0.9/1.1, at the start, middle and end. Actual text-range centres in every
+complete visible row and both edges of each authored highlight band must be
+within 2 CSS px of their native textarea row. Plain, missing or transparent
+layers cannot pass. Row height comes from the textarea's zero-height scroll
+extent, not computed line-height or another editor layer. The stronger revision
+preserves the gutter revision's approval and runs. DOM traversal is bounded by
+`lab.code_editor.max_colour_nodes` (`FLABS_CODE_EDITOR_MAX_COLOUR_NODES`).
+
 Firefox is explicitly not tested. Open/edit/undo timings for a 1 MiB plain-text
 file are recorded as observations, without performance thresholds. Chromium also records renderer process memory before and after 100 Enters in an indented 1 MiB file, when the platform exposes it; WebKit reports this metric as unsupported. The reference
 requires no provider keys and makes no model calls. Configure its operational

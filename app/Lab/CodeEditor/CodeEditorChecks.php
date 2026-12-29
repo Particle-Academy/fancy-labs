@@ -8,7 +8,7 @@ use App\Lab\LaravelHost\StepBook;
 
 final class CodeEditorChecks
 {
-    public const STEPS = ['inventory', 'chromium.undo', 'chromium.caret', 'chromium.large', 'webkit.undo', 'webkit.caret', 'webkit.large', 'browser-health', 'chromium.gutter', 'chromium.gutter-zoom', 'webkit.gutter', 'webkit.gutter-zoom'];
+    public const STEPS = ['inventory', 'chromium.undo', 'chromium.caret', 'chromium.large', 'webkit.undo', 'webkit.caret', 'webkit.large', 'browser-health', 'chromium.gutter', 'chromium.gutter-zoom', 'webkit.gutter', 'webkit.gutter-zoom', 'chromium.colour', 'chromium.colour-0.9', 'chromium.colour-1.1'];
 
     public static function evaluate(array $capture, int $exit): array
     {
@@ -19,6 +19,7 @@ final class CodeEditorChecks
         }
         $book->is('inventory', 'browsers', array_keys(is_array($capture['browsers'] ?? null) ? $capture['browsers'] : []), $spec['browsers'], 'both required browser engines ran');
         $book->is('inventory', 'not tested', $capture['not_tested'] ?? null, $spec['not_tested'], 'Firefox was not tested');
+        CodeEditorColourChecks::apply($book, $capture['browsers']['chromium'] ?? [], $spec['colour']);
         foreach ($spec['browsers'] as $browser) {
             if (! is_array($capture['browsers'][$browser] ?? null)) {
                 $book->problem('inventory', $browser.' was not tested');
