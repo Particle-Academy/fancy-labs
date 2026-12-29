@@ -49,9 +49,9 @@ try {
       page.on('console', msg => { if (msg.type() === 'error') diagnostic('console_errors', engine + ': ' + msg.text()); });
       await page.goto(origin);
       await page.waitForFunction(() => window.__editor);
-      async function open(text, wrap = false) {
-        await page.evaluate(input => window.__editor.open(input), {text, wrap});
-        await page.waitForFunction(text => document.querySelector('textarea')?.value === text, text);
+      async function open(text, wrap = false, height = 400) {
+        const stamp = await page.evaluate(input => window.__editor.open(input), {text, wrap, height});
+        await page.waitForFunction(({text, stamp}) => document.querySelector('[data-editor-generation]')?.dataset.editorGeneration === String(stamp) && document.querySelector('textarea')?.value === text, {text, stamp});
         await frames(page);
       }
       for (const item of spec.edits) {
@@ -135,6 +135,47 @@ try {
         } catch {
           observed.renderer_memory = {status: 'unavailable', reason: 'Renderer process measurement was unavailable; this observation does not decide the verdict.'};
         } finally { if (cdp) await cdp.detach().catch(() => {}); if (browserCdp) await browserCdp.detach().catch(() => {}); }
+      }
+      observed.gutter = {};
+      await page.setViewportSize({width: job.width, height: job.gutter_viewport_height});
+      for (const zoom of spec.gutter.zooms) {
+        const lines = engine === 'webkit' && zoom !== 1 ? spec.gutter.webkit_zoom_lines : spec.gutter.lines;
+        const id = zoom === 1 ? 'normal' : 'zoom-' + zoom;
+        await page.evaluate(zoom => { document.documentElement.style.zoom = String(zoom); }, zoom);
+        await open('a\n'.repeat(lines - 1) + 'a', false, spec.gutter.panel_height);
+        const text = compact(await snapshot(page));
+        const geometry = await page.locator('textarea').evaluate(ta => {
+          const panel = document.querySelector('[data-fancy-code-panel]'), cs = getComputedStyle(ta);
+          const height = ta.style.height, minimum = ta.style.minHeight;
+          let extent;
+          try { ta.style.minHeight = '0'; ta.style.height = '0'; extent = ta.scrollHeight; }
+          finally { ta.style.height = height; ta.style.minHeight = minimum; }
+          const zoom = Number(getComputedStyle(document.documentElement).zoom);
+          return {zoom, panel_height: panel.getBoundingClientRect().height / zoom,
+            padding_top: parseFloat(cs.paddingTop), padding_bottom: parseFloat(cs.paddingBottom), extent_at_zero_height: extent,
+            wrap: cs.whiteSpace, lines: ta.value.split('\n').length};
+        });
+        const row = (geometry.extent_at_zero_height - geometry.padding_top - geometry.padding_bottom) / lines;
+        const stops = [];
+        for (const target of [1, lines / 4, lines / 2 - 100, 3 * lines / 4, lines]) {
+          await page.evaluate(({target, lines, row}) => {
+            const panel = document.querySelector('[data-fancy-code-panel]');
+            panel.scrollTop = target === lines ? panel.scrollHeight : Math.max(0, (target - 17) * row);
+          }, {target, lines, row});
+          await frames(page);
+          stops.push(await page.locator('textarea').evaluate((ta, {target, limit}) => {
+            const panel = document.querySelector('[data-fancy-code-panel]'), rect = panel.getBoundingClientRect();
+            const zoom = Number(getComputedStyle(document.documentElement).zoom), style = getComputedStyle(panel);
+            const cells = [...document.querySelectorAll('[data-fancy-code-gutter-line]')];
+            if (cells.length > limit) throw new Error('Gutter diagnostics exceed the configured row bound.');
+            return {target, textarea_top: ta.getBoundingClientRect().top,
+              visible_top: Math.max(0, rect.top + parseFloat(style.borderTopWidth) * zoom),
+              visible_bottom: Math.min(innerHeight, rect.bottom - parseFloat(style.borderBottomWidth) * zoom),
+              numbers: cells.map(cell => ({line: cell.getAttribute('data-fancy-code-gutter-line'), text: cell.textContent.trim(), top: cell.getBoundingClientRect().top}))};
+          }, {target, limit: job.max_gutter_rows}));
+        }
+        observed.gutter[id] = {...geometry, text_bytes: text.bytes, text_sha256: text.sha256, stops};
+        process.stdout.write(JSON.stringify({browser: engine, phase: 'gutter', case: id, lines, stops: stops.length}) + '\n');
       }
       observed.browser_version = browser.version();
     } finally { await context.close(); await browser.close(); browserHandles.pop(); }

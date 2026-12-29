@@ -4,6 +4,8 @@
 
 ### Added
 
+- Extend the free editor reference with independently measured line-number coverage and alignment in long plaintext files at fractional panel height and CSS zoom. Preserve the earlier approved revision and explicitly report the native WebKit limit.
+
 - Add a zero-paid packed-candidate editor reference for real keyboard undo/redo, visible caret checks and recorded megabyte timings in Chromium and WebKit, plus an observational Chromium renderer-memory sample after 100 indented edits. Firefox is explicitly not tested. The reference appears with the website definitions awaiting its own approval.
 
 - A free queued-mail reference for chart images uses an isolated Laravel app,

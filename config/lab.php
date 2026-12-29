@@ -583,6 +583,8 @@ return [
         'height' => (int) env('FLABS_CODE_EDITOR_HEIGHT', 600),
         'long_lines' => (int) env('FLABS_CODE_EDITOR_LONG_LINES', 180),
         'max_console_entries' => (int) env('FLABS_CODE_EDITOR_MAX_CONSOLE_ENTRIES', 100),
+        'gutter_viewport_height' => (int) env('FLABS_CODE_EDITOR_GUTTER_VIEWPORT_HEIGHT', 900),
+        'max_gutter_rows' => (int) env('FLABS_CODE_EDITOR_MAX_GUTTER_ROWS', 256),
         'caret_tolerance_px' => (float) env('FLABS_CODE_EDITOR_CARET_TOLERANCE_PX', 4),
     ],
 

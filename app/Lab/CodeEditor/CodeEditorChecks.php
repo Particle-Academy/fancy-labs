@@ -8,7 +8,7 @@ use App\Lab\LaravelHost\StepBook;
 
 final class CodeEditorChecks
 {
-    public const STEPS = ['inventory', 'chromium.undo', 'chromium.caret', 'chromium.large', 'webkit.undo', 'webkit.caret', 'webkit.large', 'browser-health'];
+    public const STEPS = ['inventory', 'chromium.undo', 'chromium.caret', 'chromium.large', 'webkit.undo', 'webkit.caret', 'webkit.large', 'browser-health', 'chromium.gutter', 'chromium.gutter-zoom', 'webkit.gutter', 'webkit.gutter-zoom'];
 
     public static function evaluate(array $capture, int $exit): array
     {
@@ -24,6 +24,7 @@ final class CodeEditorChecks
                 $book->problem('inventory', $browser.' was not tested');
             }
             $observed = $capture['browsers'][$browser] ?? [];
+            CodeEditorGutterChecks::apply($book, $browser, is_array($observed) ? $observed : [], $spec['gutter']);
             $book->is($browser.'.undo', 'case inventory', array_keys($observed['edits'] ?? []), array_column($spec['edits'], 'id'), 'every authored edit ran');
             foreach ($spec['edits'] as $case) {
                 foreach (['before' => ['text' => $case['text'], 'selection' => $case['selection']],

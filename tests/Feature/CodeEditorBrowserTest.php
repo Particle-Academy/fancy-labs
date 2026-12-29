@@ -7,6 +7,7 @@ namespace Tests\Feature;
 use App\Lab\CodeEditor\CodeEditorChecks;
 use App\Lab\CodeEditor\CodeEditorRunner;
 use PHPUnit\Framework\Attributes\DataProvider;
+use Tests\Support\CodeEditorGutterFixture;
 use Tests\TestCase;
 
 final class CodeEditorBrowserTest extends TestCase
@@ -104,7 +105,7 @@ final class CodeEditorBrowserTest extends TestCase
             $text = substr($text, 0, $spec['large_bytes']);
             $before = ['bytes' => strlen($text), 'sha256' => hash('sha256', $text), 'selection' => [strlen($text), strlen($text)]];
             $after = ['bytes' => strlen($text) + 1, 'sha256' => hash('sha256', $text."\n"), 'selection' => [strlen($text) + 1, strlen($text) + 1]];
-            $out['browsers'][$browser] = ['edits' => $edits, 'caret' => $caret, 'large' => ['before' => $before, 'after' => $after, 'undo' => $before, 'timings_ms' => ['open' => 1, 'enter' => 1, 'undo' => 1]]];
+            $out['browsers'][$browser] = ['gutter' => CodeEditorGutterFixture::cases($browser), 'edits' => $edits, 'caret' => $caret, 'large' => ['before' => $before, 'after' => $after, 'undo' => $before, 'timings_ms' => ['open' => 1, 'enter' => 1, 'undo' => 1]]];
         }
 
         return $out;

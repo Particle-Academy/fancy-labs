@@ -142,6 +142,8 @@ After approval, run the `code-editor-browser-v1` reference with
 `--review-policy=checks --no-learnings`. It uses an isolated built React consumer
 and real keys in hosted Chromium and WebKit. The original selected tarball,
 installed modules, bundle inputs and browser receipts must agree before credit.
+Gutter coverage and alignment are measured against native textarea rows at five positions in 200,000-line files, with a 669.5 px panel and root CSS zoom 1/0.9/1.1. Zoomed WebKit uses 20,000 lines; beyond that native textarea rows are uneven and the larger zoomed case is explicitly not tested. The supported amendment keeps the original approved words, digest and runs, and asks for approval of the stronger revision.
+
 Firefox is explicitly not tested. Open/edit/undo timings for a 1 MiB plain-text
 file are recorded as observations, without performance thresholds. Chromium also records renderer process memory before and after 100 Enters in an indented 1 MiB file, when the platform exposes it; WebKit reports this metric as unsupported. The reference
 requires no provider keys and makes no model calls. Configure its operational

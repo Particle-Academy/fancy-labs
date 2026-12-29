@@ -90,13 +90,24 @@
     "webkit"
   ],
   "not_tested": {
-    "firefox": "Not installed in the hosted browser inventory."
+    "firefox": "Not installed in the hosted browser inventory.",
+    "webkit_zoomed_200000_lines": "Not tested: beyond 20,000 lines at CSS zoom 0.9/1.1, WebKit native textarea rows are uneven. Zoomed WebKit checks cover 20,000 lines only."
   },
   "large_bytes": 1048576,
   "peer_dependencies": {
     "@particle-academy/react-fancy": ">=6.34.0 <7",
     "react": "^19.2.8",
     "react-dom": "^19.2.8"
+  },
+  "gutter": {
+    "panel_height": 669.5,
+    "lines": 200000,
+    "webkit_zoom_lines": 20000,
+    "zooms": [
+      1,
+      0.9,
+      1.1
+    ],
+    "tolerance_css_px": 2
   }
 }
-
