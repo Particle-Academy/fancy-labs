@@ -146,12 +146,13 @@ Gutter coverage and alignment are measured against native textarea rows at five 
 
 Chromium also measures 20,000 syntax-coloured JavaScript lines at CSS zoom
 1/0.9/1.1, at the start, middle and end. Actual text-range centres in every
-complete visible row and both edges of each authored highlight band must be
+complete visible row and both edges of each visible authored highlight band must be
 within 2 CSS px of their native textarea row. Plain, missing or transparent
 layers cannot pass. Row height comes from the textarea's zero-height scroll
 extent, not computed line-height or another editor layer. The stronger revision
 preserves the gutter revision's approval and runs. DOM traversal is bounded by
 `lab.code_editor.max_colour_nodes` (`FLABS_CODE_EDITOR_MAX_COLOUR_NODES`).
+Offscreen initial band estimates do not decide the verdict.
 
 Firefox is explicitly not tested. Open/edit/undo timings for a 1 MiB plain-text
 file are recorded as observations, without performance thresholds. Chromium also records renderer process memory before and after 100 Enters in an indented 1 MiB file, when the platform exposes it; WebKit reports this metric as unsupported. The reference

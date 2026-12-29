@@ -9,8 +9,8 @@ final class CodeEditorBrief
     public static function get(): array
     {
         $brief = self::gutter();
-        $brief['brief'] .= ' In Chromium, also render 20,000 JavaScript lines with highlight bands at the start, around the middle and at the end. At root CSS zoom 1, 0.9 and 1.1, scroll to the start, middle and end. Actual syntax-coloured text and each authored highlight band must align within 2 CSS px of its own native textarea row.';
-        $brief['structural'] .= ' For the JavaScript case, measure actual coloured text DOM ranges and highlight rectangles against independently derived native rows. Every complete visible row must contain the exact authored text in at least two visible syntax colours. Compare the text range centre and both highlight edges to the native row, never another editor layer. Missing, transparent or uncoloured layers fail.';
+        $brief['brief'] .= ' In Chromium, also render 20,000 JavaScript lines with highlight bands at the start, around the middle and at the end. At root CSS zoom 1, 0.9 and 1.1, scroll to the start, middle and end. Actual syntax-coloured text and each visible authored highlight band must align within 2 CSS px of its own native textarea row.';
+        $brief['structural'] .= ' For the JavaScript case, measure actual coloured text DOM ranges and visible highlight rectangles against independently derived native rows. Every complete visible row must contain the exact authored text in at least two visible syntax colours. Compare the text range centre and both visible highlight edges to the native row, never another editor layer. Missing, transparent or uncoloured layers fail. Offscreen initial estimates are observations, not verdicts.';
 
         return $brief;
     }

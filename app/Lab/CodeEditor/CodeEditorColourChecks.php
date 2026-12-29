@@ -93,8 +93,10 @@ final class CodeEditorColourChecks
                         $book->problem($step, $id.' coloured text line '.$line.' is misaligned with its native textarea row');
                     }
                 }
-                $book->is($step, $id.' highlight inventory', array_column($bands, 'line'), array_map(strval(...), $spec['highlight_lines']), 'every authored highlight band was measured');
-                foreach ($bands as $band) {
+                $visibleBands = array_values(array_filter($bands, static fn ($band): bool => is_array($band) && (int) ($band['line'] ?? 0) >= $first && (int) ($band['line'] ?? 0) <= $last));
+                $wantedBands = array_values(array_filter($spec['highlight_lines'], static fn (int $line): bool => $line >= $first && $line <= $last));
+                $book->is($step, $id.' highlight inventory', array_column($visibleBands, 'line'), array_map(strval(...), $wantedBands), 'every visible authored highlight band was measured');
+                foreach ($visibleBands as $band) {
                     $line = (int) ($band['line'] ?? 0);
                     if (! in_array($line, $spec['highlight_lines'], true) || ! self::finite($band['top'] ?? null) || ! self::finite($band['bottom'] ?? null)
                         || $band['bottom'] <= $band['top'] || ! self::finite($band['opacity'] ?? null) || $band['opacity'] <= 0 || $band['opacity'] > 1

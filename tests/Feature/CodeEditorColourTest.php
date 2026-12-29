@@ -45,6 +45,15 @@ final class CodeEditorColourTest extends TestCase
         $this->assertSame([], CodeEditorChecks::evaluate($capture, 0)['failures']);
     }
 
+    public function test_an_offscreen_initial_estimate_is_not_a_visible_band_verdict(): void
+    {
+        $capture = $this->capture();
+        $case = &$capture['browsers']['chromium']['colour']['zoom-0.9'];
+        $case['stops'][0]['bands'][4]['top'] += 69 * $case['zoom'];
+        $case['stops'][0]['bands'][4]['bottom'] += 69 * $case['zoom'];
+        $this->assertSame([], CodeEditorChecks::evaluate($capture, 0)['failures']);
+    }
+
     public function test_each_broken_coloured_layer_fails_only_its_own_zoom_case(): void
     {
         foreach (['normal' => 'chromium.colour', 'zoom-0.9' => 'chromium.colour-0.9', 'zoom-1.1' => 'chromium.colour-1.1'] as $case => $step) {
