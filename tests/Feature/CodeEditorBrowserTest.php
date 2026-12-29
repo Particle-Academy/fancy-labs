@@ -5,9 +5,6 @@ declare(strict_types=1);
 namespace Tests\Feature;
 
 use App\Lab\CodeEditor\CodeEditorChecks;
-use App\Lab\CodeEditor\CodeEditorRunner;
-use App\Lab\Lanes\LaneCatalog;
-use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\TestCase;
 
@@ -29,6 +26,9 @@ final class CodeEditorBrowserTest extends TestCase
             'wrong redo text' => [['browsers', 'webkit', 'edits', 'enter', 'redo', 'text'], 'wrong', 'webkit.undo'],
             'wrong redo selection' => [['browsers', 'chromium', 'edits', 'tab-selection', 'redo', 'selection'], [0, 0], 'chromium.undo'],
             'wrong edit' => [['browsers', 'chromium', 'edits', 'shift-tab', 'after', 'text'], 'wrong', 'chromium.undo'],
+            'caret checked without an edit' => [['browsers', 'webkit', 'caret', 'wrap-tab', 'edit', 'sha256'], str_repeat('0', 64), 'webkit.caret'],
+            'wrap fixture stayed off' => [['browsers', 'chromium', 'caret', 'wrap-enter', 'wrap'], 'pre', 'chromium.caret'],
+            'long file was only one viewport' => [['browsers', 'webkit', 'caret', 'nowrap-tab', 'scroll_height'], 400, 'webkit.caret'],
             'missing selected case' => [['browsers', 'webkit', 'edits', 'enter-selection'], null, 'webkit.undo'],
             'hidden caret wrap off' => [['browsers', 'chromium', 'caret', 'nowrap-enter', 'marker', 'top'], 900, 'chromium.caret'],
             'hidden caret wrap on' => [['browsers', 'webkit', 'caret', 'wrap-tab', 'marker', 'left'], 1000, 'webkit.caret'],
@@ -82,13 +82,21 @@ final class CodeEditorBrowserTest extends TestCase
                 'marker' => ['top' => 300, 'bottom' => 320, 'left' => 120],
                 'visible' => ['top' => 20, 'bottom' => 420, 'left' => 60, 'right' => 900],
             ]);
+            $lines = (int) config('lab.code_editor.long_lines', 180);
+            $seed = implode("\n", array_map(static fn (int $i): string => 'line '.$i.' '.str_repeat('a long tail ', 25), range(0, $lines - 1))).'x';
+            foreach ($caret as $id => &$geometry) {
+                $text = $seed.(str_ends_with($id, 'enter') ? str_repeat("\n", 6) : '    ');
+                $geometry += ['edit' => ['bytes' => strlen($text), 'sha256' => hash('sha256', $text), 'selection' => [strlen($text), strlen($text)]],
+                    'wrap' => str_starts_with($id, 'wrap-') ? 'pre-wrap' : 'pre', 'scroll_height' => 4000, 'client_height' => 400];
+            }
+            unset($geometry);
             $text = str_repeat("plain text line 0123456789\n", 40330);
             $text = substr($text, 0, $spec['large_bytes']);
             $before = ['bytes' => strlen($text), 'sha256' => hash('sha256', $text), 'selection' => [strlen($text), strlen($text)]];
             $after = ['bytes' => strlen($text) + 1, 'sha256' => hash('sha256', $text."\n"), 'selection' => [strlen($text) + 1, strlen($text) + 1]];
             $out['browsers'][$browser] = ['edits' => $edits, 'caret' => $caret, 'large' => ['before' => $before, 'after' => $after, 'undo' => $before, 'timings_ms' => ['open' => 1, 'enter' => 1, 'undo' => 1]]];
         }
+
         return $out;
     }
 }
-

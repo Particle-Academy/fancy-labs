@@ -6,7 +6,7 @@ import {pathToFileURL} from 'node:url';
 
 const job = JSON.parse(await readFile(process.argv[2], 'utf8'));
 const spec = JSON.parse(await readFile(job.scenarios, 'utf8'));
-const result = {browsers: {}, not_tested: spec.not_tested, console_errors: [], external_requests: [], errors: []};
+const result = {nonce: job.nonce, candidate: job.fixture.candidate, driver_sha256: createHash('sha256').update(await readFile(new URL(import.meta.url))).digest('hex'), browsers: {}, not_tested: spec.not_tested, console_errors: [], external_requests: [], errors: []};
 function diagnostic(key, message) {
   if (result[key].length < job.max_console_entries) result[key].push(message);
   else if (!result.errors.includes('Browser diagnostics exceeded the configured entry bound.')) result.errors.push('Browser diagnostics exceeded the configured entry bound.');
@@ -83,8 +83,9 @@ try {
           ta.parentNode.append(mirror);
           const r = marker.getBoundingClientRect(), b = panel.getBoundingClientRect(); mirror.remove();
           return {marker:{top:r.top,bottom:r.bottom,left:r.left}, visible:{top:Math.max(0,b.top),bottom:Math.min(innerHeight,b.bottom),left:b.left+(gutter?.offsetWidth??0),right:Math.min(innerWidth,b.right)},
-            selection:[ta.selectionStart,ta.selectionEnd], scroll:{top:panel.scrollTop,left:panel.scrollLeft}, wrap:cs.whiteSpace};
+            selection:[ta.selectionStart,ta.selectionEnd], scroll:{top:panel.scrollTop,left:panel.scrollLeft}, wrap:cs.whiteSpace, scroll_height:panel.scrollHeight, client_height:panel.clientHeight};
         });
+        observed.caret[(wrap ? 'wrap' : 'nowrap') + '-' + operation].edit = compact(await snapshot(page));
       }
       const block = 'plain text line 0123456789\n';
       const text = block.repeat(Math.ceil(spec.large_bytes / block.length)).slice(0, spec.large_bytes);

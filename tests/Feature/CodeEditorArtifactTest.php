@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace Tests\Feature;
 
-use App\Lab\KitSite\SiteCandidateHistory;
 use App\Lab\CodeEditor\CodeEditorFixture;
 use App\Lab\CodeEditor\CodeEditorUsage;
+use App\Lab\KitSite\SiteCandidateHistory;
 use App\Lab\Records\CliSurfaces;
 use Illuminate\Support\Facades\File;
 use PHPUnit\Framework\Attributes\DataProvider;
@@ -86,21 +86,56 @@ final class CodeEditorArtifactTest extends TestCase
         CodeEditorFixture::modules($this->root.'/consumer', $this->candidate);
     }
 
+    private function receipt(): array
+    {
+        $dir = $this->root.'/consumer';
+        File::ensureDirectoryExists($dir.'/dist/assets');
+        File::put($dir.'/dist/index.html', '<script src="assets/app.js"></script>');
+        File::put($dir.'/dist/assets/app.js', 'original browser code');
+        $modules = CodeEditorFixture::modules($dir, $this->candidate);
+        File::put($dir.'/dist/code-editor-modules.json', json_encode($modules));
+        $fixture = ['dir' => $dir, 'candidate' => $this->candidate, 'modules' => $modules, 'bundles' => CodeEditorFixture::bundles($dir)];
+        $capture = CodeEditorBrowserTest::good() + ['nonce' => str_repeat('c', 48), 'candidate' => $this->candidate,
+            'driver_sha256' => hash_file('sha256', base_path('lanes/code-editor/driver.mjs'))];
+        $run = $this->root.'/run';
+        File::ensureDirectoryExists($run);
+        File::put($run.'/code-editor-fixture.json', json_encode($fixture));
+        File::put($run.'/code-editor-result.json', json_encode($capture));
+        File::put($run.'/code-editor-job.json', json_encode(['nonce' => str_repeat('c', 48), 'fixture' => $fixture,
+            'driver_sha256' => $capture['driver_sha256']]));
+        File::put($run.'/code-editor-exit.json', json_encode(['exit' => 0, 'pid' => 42]));
+
+        return ['structural' => ['outcome' => 'pass'], 'run_dir' => $run, 'code_editor_fixture' => $fixture, 'driver_exit' => 0];
+    }
+
     public function test_tampered_browser_bundle_cannot_reuse_a_plausible_success_receipt(): void
     {
-        File::ensureDirectoryExists($this->root.'/consumer/dist/assets');
-        File::put($this->root.'/consumer/dist/index.html', '<script src="assets/app.js"></script>');
-        File::put($this->root.'/consumer/dist/assets/app.js', 'original browser code');
-        File::put($this->root.'/consumer/dist/code-editor-modules.json', json_encode(CodeEditorFixture::modules($this->root.'/consumer', $this->candidate)));
-        $fixture = ['dir' => $this->root.'/consumer', 'candidate' => $this->candidate,
-            'modules' => CodeEditorFixture::modules($this->root.'/consumer', $this->candidate),
-            'bundles' => CodeEditorFixture::bundles($this->root.'/consumer')];
-        File::ensureDirectoryExists($this->root.'/run');
-        File::put($this->root.'/run/code-editor-fixture.json', json_encode($fixture));
-        File::put($this->root.'/run/code-editor-result.json', json_encode(CodeEditorBrowserTest::good()));
-        $summary = ['structural' => ['outcome' => 'pass'], 'run_dir' => $this->root.'/run', 'code_editor_fixture' => $fixture, 'driver_exit' => 0];
+        $summary = $this->receipt();
         $this->assertSame(str_repeat('a', 40), CodeEditorUsage::collect($summary)[0]['reference']);
         File::put($this->root.'/consumer/dist/assets/app.js', 'different browser code');
+        $this->expectException(RuntimeException::class);
+        CodeEditorUsage::collect($summary);
+    }
+
+    public static function staleReceipts(): array
+    {
+        return [['nonce'], ['candidate'], ['driver'], ['exit'], ['missing-job']];
+    }
+
+    #[DataProvider('staleReceipts')]
+    public function test_a_success_from_another_job_driver_or_unfinished_process_cannot_earn_credit(string $fault): void
+    {
+        $summary = $this->receipt();
+        $file = $this->root.'/run/code-editor-result.json';
+        $capture = json_decode(File::get($file), true, flags: JSON_THROW_ON_ERROR);
+        match ($fault) {
+            'nonce' => $capture['nonce'] = str_repeat('d', 48),
+            'candidate' => $capture['candidate']['commit'] = str_repeat('d', 40),
+            'driver' => $capture['driver_sha256'] = str_repeat('0', 64),
+            'exit' => File::put($this->root.'/run/code-editor-exit.json', '{"exit":7,"pid":42}'),
+            'missing-job' => File::delete($this->root.'/run/code-editor-job.json'),
+        };
+        File::put($file, json_encode($capture));
         $this->expectException(RuntimeException::class);
         CodeEditorUsage::collect($summary);
     }

@@ -6,27 +6,6 @@
 
 - Add a zero-paid packed-candidate editor reference for real keyboard undo/redo, visible caret checks and recorded megabyte timings in Chromium and WebKit. Firefox is explicitly not tested.
 
-### Fixed
-
-- Reject every image MIME type in chart refusal mail and record an advisory when configured or loaded versions advance beyond the chart API floors. Existing chart-image minimum versions are unchanged.
-
-### Security
-
-- Raise the Prism minimum to 0.156.4 and update the locked version to prevent approved tool replay after request validation refusal (GHSA-2xfh-c4m7-6pwg). No other locked package changes; no consumer configuration change is required.
-
-### Security
-
-- Update Prism to 0.156.3, Prism Harness to 0.26.12 and Nette Utils to 4.1.7
-  for their published security fixes. Before deploying, finish pending tool
-  approvals under the old harness and stop its workers before the new harness
-  serves the same sessions. Existing application limits remain unchanged.
-
-- Update `egulias/email-validator` to 4.0.7 for stricter malformed-address
-  handling, and `league/commonmark` to 2.12.0 for its published security fixes.
-  No application configuration change is needed.
-
-### Added
-
 - A free queued-mail reference for chart images uses an isolated Laravel app,
   private SQLite queue and local mail transport. It checks the sent inline PNG,
   alt text and numeric table, independently measures bar heights and missing
@@ -121,6 +100,8 @@
 
 ### Fixed
 
+- Reject every image MIME type in chart refusal mail and record an advisory when configured or loaded versions advance beyond the chart API floors. Existing chart-image minimum versions are unchanged.
+
 - Private candidate Git checkouts keep committed line endings independently of
   global conversion and attributes settings. Verified Git symlinks and their
   exact target-text file representation may identify the same selection;
@@ -165,3 +146,18 @@
 - Name the kit Fancy Dev Kit in current application and maintainer prose.
 - Keep template amendment audit checks aligned with the public review wording.
 - Remove abbreviated inbox references while retaining the policy rulings.
+
+Name the affected table in preservation errors and compare cache/session rows only while admission is down.
+
+### Security
+
+- Raise the Prism minimum to 0.156.4 and update the locked version to prevent approved tool replay after request validation refusal (GHSA-2xfh-c4m7-6pwg). No other locked package changes; no consumer configuration change is required.
+
+- Update Prism to 0.156.3, Prism Harness to 0.26.12 and Nette Utils to 4.1.7
+  for their published security fixes. Before deploying, finish pending tool
+  approvals under the old harness and stop its workers before the new harness
+  serves the same sessions. Existing application limits remain unchanged.
+
+- Update `egulias/email-validator` to 4.0.7 for stricter malformed-address
+  handling, and `league/commonmark` to 2.12.0 for its published security fixes.
+  No application configuration change is needed.

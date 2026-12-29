@@ -7,10 +7,12 @@ namespace Tests\Feature;
 use App\Lab\ChartMail\ChartMailHost;
 use App\Lab\ChartMail\ChartMailUsage;
 use App\Lab\ConnectorForward\ConnectorForwardPackages;
+use App\Lab\KitSite\KitProcessEnv;
 use Illuminate\Support\Facades\File;
 use LabChartMail\Provenance;
 use PHPUnit\Framework\Attributes\DataProvider;
 use RuntimeException;
+use Symfony\Component\Process\Process;
 use Tests\Support\ChartMailEvidence;
 use Tests\TestCase;
 
@@ -208,5 +210,19 @@ final class ChartMailProvenanceTest extends TestCase
             $this->assertInstanceOf(RuntimeException::class, $failure, 'Settlement accepted fault: '.$fault);
             $this->assertSame($message, $failure->getMessage());
         }
+    }
+
+    public function test_a_loaded_operation_class_outside_the_verified_package_is_refused_in_a_real_process(): void
+    {
+        [$root] = $this->host();
+        File::put($root.'/outside.php', '<?php namespace FancyCms\Charts; final class ChartImage {}');
+        $code = 'require '.var_export(ChartMailHost::overlay().'/Provenance.php', true).'; require '.var_export($root.'/outside.php', true).';'
+            .'try { \LabChartMail\Provenance::loaded('.var_export($root.'/host', true).', false); }'
+            .'catch (\RuntimeException $error) { echo $error->getMessage(); exit(2); }';
+        $process = new Process([PHP_BINARY, '-r', $code], $root,
+            KitProcessEnv::make($root.'/unused.sqlite'), null, 20);
+        $process->run();
+        $this->assertSame(2, $process->getExitCode(), $process->getErrorOutput());
+        $this->assertSame('Chart-mail loaded operation came from outside the verified package bytes.', $process->getOutput());
     }
 }

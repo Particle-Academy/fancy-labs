@@ -44,7 +44,8 @@ class CodeEditorRunner
             $used = CodeEditorUsage::collect($summary);
             $verdict = $judged['failures'] === [] ? Verdict::pass('Real key edits, undo/redo, visible caret and megabyte correctness passed in Chromium and WebKit.')
                 : Verdict::fail('Editor browser controls failed.', array_column($judged['failures'], 'detail'));
-            $detail = array_replace($detail, $summary, ['steps' => $judged['steps'], 'failures' => $judged['failures'], 'used_packages' => $used]);
+            $detail = array_replace($detail, $summary, ['steps' => $judged['steps'], 'failures' => $judged['failures'], 'used_packages' => $used, 'not_tested' => $capture['result']['not_tested'] ?? [],
+                'browser_timings_ms' => array_map(static fn (array $o): array => $o['large']['timings_ms'] ?? [], $capture['result']['browsers'] ?? [])]);
             unset($detail['structural']);
         } catch (Throwable $error) {
             $verdict = Verdict::fail('The editor instrument did not finish.', [$error->getMessage()]);
@@ -57,25 +58,38 @@ class CodeEditorRunner
 
     public function execute(array $fixture, string $directory): array
     {
+        if (($fixture['candidate'] ?? null) !== CodeEditorFixture::selected()
+            || CodeEditorFixture::modules($fixture['dir'], $fixture['candidate']) !== ($fixture['modules'] ?? null)
+            || CodeEditorFixture::bundles($fixture['dir']) !== ($fixture['bundles'] ?? null)) {
+            throw new RuntimeException('Editor candidate bytes changed before the browser started.');
+        }
         File::ensureDirectoryExists($directory);
         if (file_exists($directory.'/code-editor-result.json')) {
             throw new RuntimeException('Existing code-editor capture evidence is preserved.');
         }
-        $job = ['fixture' => $fixture, 'playwright' => (string) config('lab.kit_site.playwright'), 'scenarios' => base_path('lanes/code-editor/scenarios.json')];
+        $job = ['nonce' => bin2hex(random_bytes(24)), 'driver_sha256' => hash_file('sha256', base_path('lanes/code-editor/driver.mjs')), 'fixture' => $fixture, 'playwright' => (string) config('lab.kit_site.playwright'), 'scenarios' => base_path('lanes/code-editor/scenarios.json')];
         foreach (['ready_timeout', 'width', 'height', 'max_console_entries', 'long_lines'] as $key) {
             $job[$key] = (int) config('lab.code_editor.'.$key);
             if ($job[$key] < 1) {
                 throw new RuntimeException('Invalid code-editor driver bound: '.$key);
             }
         }
-        if (config('lab.kit_site.executable')) {
-            $job['executablePath'] = (string) config('lab.kit_site.executable');
-        }
+
         File::put($directory.'/code-editor-fixture.json', json_encode($fixture, JSON_THROW_ON_ERROR | JSON_UNESCAPED_SLASHES));
         File::put($directory.'/code-editor-job.json', json_encode($job, JSON_THROW_ON_ERROR | JSON_UNESCAPED_SLASHES));
         $process = new Process([(string) config('lab.lanes.node'), base_path('lanes/code-editor/driver.mjs'), $directory.'/code-editor-job.json', $directory.'/code-editor-result.json'],
             base_path(), KitProcessEnv::make($directory.'/unused.sqlite'), null, (int) config('lab.code_editor.timeout'));
-        $process->run();
+        $pid = null;
+        try {
+            $process->start();
+            $pid = $process->getPid();
+            $process->wait();
+        } finally {
+            if ($process->isRunning()) {
+                $process->stop(0);
+            }
+            File::put($directory.'/code-editor-exit.json', json_encode(['exit' => $process->getExitCode() ?? -1, 'pid' => $pid], JSON_THROW_ON_ERROR));
+        }
         File::put($directory.'/code-editor-driver.log', 'exit '.var_export($process->getExitCode(), true)."\n".$process->getOutput().$process->getErrorOutput());
         $result = is_file($directory.'/code-editor-result.json') ? json_decode(File::get($directory.'/code-editor-result.json'), true, flags: JSON_THROW_ON_ERROR) : null;
         if (! is_array($result)) {

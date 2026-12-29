@@ -146,3 +146,9 @@ file are recorded as observations, without performance thresholds. The reference
 requires no provider keys and makes no model calls. Configure its operational
 bounds under `lab.code_editor` (`FLABS_CODE_EDITOR_*`). Restore the site-project
 selection through the existing exact-restore route.
+
+Chart-mail reports include `version_floor_review`: newer configured or loaded
+versions flag an API-floor review without refusing an otherwise compatible
+candidate. MIME refusal mail rejects every image type, including unused parts.
+Cutover scripts can use `App\Lab\Preservation\TableComparison`: cache and sessions
+are compared only while the application is down; row mismatches name the table.

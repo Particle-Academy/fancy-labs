@@ -36,6 +36,17 @@ final class CodeEditorChecks
             $book->is($browser.'.caret', 'case inventory', array_keys($observed['caret'] ?? []), ['nowrap-enter', 'nowrap-tab', 'wrap-enter', 'wrap-tab'], 'both edits ran with wrap on and off');
             foreach (['nowrap-enter', 'nowrap-tab', 'wrap-enter', 'wrap-tab'] as $id) {
                 $o = $observed['caret'][$id] ?? [];
+                $wrap = str_starts_with($id, 'wrap-');
+                $book->is($browser.'.caret', $id.' wrap mode', in_array($o['wrap'] ?? null, $wrap ? ['pre-wrap', 'break-spaces'] : ['pre', 'nowrap'], true), true, 'the actual textarea uses the requested wrap mode');
+                $seed = self::longText().(str_ends_with($id, 'enter') ? str_repeat("\n", 6) : '    ');
+                $length = strlen($seed);
+                $book->is($browser.'.caret', $id.' edit', $o['edit'] ?? null, ['bytes' => $length, 'sha256' => hash('sha256', $seed), 'selection' => [$length, $length]], 'the real key edits happened at the long-file end');
+                $height = $o['scroll_height'] ?? null;
+                $client = $o['client_height'] ?? null;
+                if (! is_numeric($height) || ! is_numeric($client) || ! is_finite((float) $height) || ! is_finite((float) $client) || $client <= 0 || $height <= $client) {
+                    $book->problem($browser.'.caret', $id.' did not exercise a file taller than the editor viewport');
+                }
+
                 $numbers = [];
                 foreach (['marker' => ['top', 'bottom', 'left'], 'visible' => ['top', 'bottom', 'left', 'right']] as $part => $keys) {
                     foreach ($keys as $key) {
@@ -51,6 +62,11 @@ final class CodeEditorChecks
                     $m = $numbers['marker'];
                     $v = $numbers['visible'];
                     $t = (float) config('lab.code_editor.caret_tolerance_px', 4);
+                    if (! is_finite($t) || $t < 0) {
+                        $book->problem($browser.'.caret', 'Invalid configured caret tolerance.');
+
+                        continue;
+                    }
                     if ($m['bottom'] <= $m['top'] || $v['bottom'] <= $v['top'] || $v['right'] <= $v['left']
                         || $m['top'] < $v['top'] - $t || $m['bottom'] > $v['bottom'] + $t || $m['left'] < $v['left'] - $t || $m['left'] > $v['right'] + $t) {
                         $book->problem($browser.'.caret', $id.' cursor line is outside the visible editor');
@@ -75,7 +91,17 @@ final class CodeEditorChecks
         $book->is('browser-health', 'driver exit', $exit, 0, 'the finite driver finished');
         $book->is('browser-health', 'console', $capture['console_errors'] ?? null, [], 'no browser errors');
         $book->is('browser-health', 'external requests', $capture['external_requests'] ?? null, [], 'only the isolated loopback host was used');
+
         return $book->result((array) ($capture['errors'] ?? []));
     }
-}
 
+    public static function longText(): string
+    {
+        $lines = [];
+        for ($i = 0; $i < (int) config('lab.code_editor.long_lines', 180); $i++) {
+            $lines[] = 'line '.$i.' '.str_repeat('a long tail ', 25);
+        }
+
+        return implode("\n", $lines).'x';
+    }
+}

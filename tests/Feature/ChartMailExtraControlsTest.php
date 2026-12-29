@@ -7,6 +7,8 @@ namespace Tests\Feature;
 use App\Lab\ChartMail\ChartMailChecks;
 use App\Lab\ChartMail\ChartMailHost;
 use Illuminate\Support\Facades\File;
+use LabChartMail\Cases;
+use LabChartMail\Mime;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\Support\ChartMailEvidence;
 use Tests\TestCase;
@@ -17,6 +19,7 @@ final class ChartMailExtraControlsTest extends TestCase
     {
         $dir = storage_path('framework/testing/chart-mail-extra-'.bin2hex(random_bytes(6)));
         $this->beforeApplicationDestroyed(static fn () => File::deleteDirectory($dir));
+
         return [$dir, ChartMailEvidence::write($dir)];
     }
 
@@ -53,6 +56,17 @@ final class ChartMailExtraControlsTest extends TestCase
         $this->assertContains($key === 'mime_parts' ? 'chart.mail' : 'gauge.mail', array_column(ChartMailChecks::evaluate($dir, $capture, 0)['failures'], 'check'));
     }
 
+    #[DataProvider('limits')]
+    public function test_the_mime_reader_enforces_its_limits_independently_of_the_outer_file_reader(string $key, int $limit): void
+    {
+        [$dir] = $this->fixture();
+        require_once ChartMailHost::overlay().'/Cases.php';
+        require_once ChartMailHost::overlay().'/Mime.php';
+        $this->expectException(\RuntimeException::class);
+        Mime::inspect(File::get($dir.'/mail/chart.eml'), File::get($dir.'/images/chart.png'),
+            Cases::alt('chart'), array_replace((array) config('lab.chart_mail'), [$key => $limit]));
+    }
+
     public function test_invalid_base64_and_a_false_png_content_type_are_refused(): void
     {
         foreach (['base64', 'format'] as $fault) {
@@ -79,4 +93,3 @@ final class ChartMailExtraControlsTest extends TestCase
         $this->assertTrue(ChartMailHost::floorReview([])['fine-print']['review_required']);
     }
 }
-
