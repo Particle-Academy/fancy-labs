@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 namespace LabChartMail;
 
+use FilesystemIterator;
+use RecursiveDirectoryIterator;
+use RecursiveIteratorIterator;
 use ReflectionClass;
 use RuntimeException;
 
@@ -35,14 +38,16 @@ final class Provenance
                 $key = $relative.$name;
                 $file = $root.'/'.$key;
                 $real = realpath($file);
-                if ($real === false || ! str_starts_with($normal($real), $normal($root).'/') || is_link($file)
-                    || (is_dir($file) && $normal($real) !== $normal($file))) {
+                if ($real === false || ! str_starts_with($normal($real), $normal($root).'/')
+                    || (is_dir($file) && (is_link($file) || $normal($real) !== $normal($file)))) {
                     throw new RuntimeException('Chart-mail package source is missing, linked or escaping.');
                 }
                 if (is_dir($file)) {
                     $walk($key.'/');
-                } else {
+                } elseif (is_file($file)) {
                     $files[$key] = hash_file('sha256', $file);
+                } else {
+                    throw new RuntimeException('Chart-mail package source contains a special file.');
                 }
             }
         };
@@ -53,6 +58,22 @@ final class Provenance
         ksort($files);
 
         return $files;
+    }
+
+    /** Preserve distribution file-link topology in addition to target content hashes. */
+    public static function links(string $root): array
+    {
+        self::files($root);
+        $links = [];
+        foreach (new RecursiveIteratorIterator(new RecursiveDirectoryIterator($root, FilesystemIterator::SKIP_DOTS)) as $file) {
+            if ($file->isLink()) {
+                $relative = substr(str_replace('\\', '/', $file->getPathname()), strlen(rtrim(str_replace('\\', '/', $root), '/')) + 1);
+                $links[$relative] = str_replace('\\', '/', $file->getLinkTarget());
+            }
+        }
+        ksort($links);
+
+        return $links;
     }
 
     /** Seal only after Composer succeeded; selected records are compared, never relabelled. */
@@ -83,7 +104,7 @@ final class Provenance
                 }
             }
             $packages[$repo] = ['name' => $name, 'version' => ltrim($lock['version'], 'v'), 'commit' => $reference,
-                'selected' => isset($selected[$repo]), 'files' => $files];
+                'selected' => isset($selected[$repo]), 'files' => $files, 'links' => self::links($host.'/vendor/'.$name)];
         }
 
         return $packages;

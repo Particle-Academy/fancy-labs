@@ -43,6 +43,23 @@ final class ChartMailProvenanceTest extends TestCase
         return [$root, $marker, $packages];
     }
 
+    public function test_internal_distribution_file_links_are_fingerprinted_but_never_escape(): void
+    {
+        [$root] = $this->host();
+        $package = $root.'/host/vendor/particle-academy/fine-print';
+        File::put($package.'/CONTRIBUTING.md', 'Public package guidance.');
+        if (! @symlink('CONTRIBUTING.md', $package.'/CLAUDE.md')) {
+            $this->markTestSkipped('This filesystem cannot create file symlinks; the native released-host capture checks distribution links.');
+        }
+        $this->assertSame(hash('sha256', 'Public package guidance.'), Provenance::files($package)['CLAUDE.md']);
+        $this->assertSame(['CLAUDE.md' => 'CONTRIBUTING.md'], Provenance::links($package));
+        unlink($package.'/CLAUDE.md');
+        File::put($root.'/outside.txt', 'Outside package.');
+        $this->assertTrue(symlink($root.'/outside.txt', $package.'/CLAUDE.md'));
+        $this->expectException(RuntimeException::class);
+        Provenance::files($package);
+    }
+
     public function test_both_ledgers_and_own_source_bytes_are_rechecked(): void
     {
         foreach (['installed', 'code', 'lock', 'candidate-marker', 'driver'] as $fault) {
