@@ -93,6 +93,7 @@ final class CodeEditorColourChecks
                         $book->problem($step, $id.' coloured text line '.$line.' is misaligned with its native textarea row');
                     }
                 }
+                // Offscreen bands keep their first estimate until scrolling; that same frame corrects them as they enter view.
                 $visibleBands = array_values(array_filter($bands, static fn ($band): bool => is_array($band) && (int) ($band['line'] ?? 0) >= $first && (int) ($band['line'] ?? 0) <= $last));
                 $wantedBands = array_values(array_filter($spec['highlight_lines'], static fn (int $line): bool => $line >= $first && $line <= $last));
                 $book->is($step, $id.' highlight inventory', array_column($visibleBands, 'line'), array_map(strval(...), $wantedBands), 'every visible authored highlight band was measured');
