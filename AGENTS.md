@@ -134,6 +134,7 @@ and dependency closures earn nothing. Open the PNGs and captured MIME on the
 run page. Configure host versions, sizes, deadlines and checker bounds under
 `lab.chart_mail` (`FLABS_CHART_MAIL_*`). Restore candidates through the usual
 exact-restore path; do not edit a registry or shared vendor by hand.
+
 ## Editor browser reference
 
 Select fancy-code with `lab:install-candidate fancy-code <commit> --into=site-project`.

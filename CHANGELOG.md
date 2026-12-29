@@ -151,7 +151,7 @@
 - Keep template amendment audit checks aligned with the public review wording.
 - Remove abbreviated inbox references while retaining the policy rulings.
 
-Name the affected table in preservation errors and compare cache/session rows only while admission is down.
+- Name the affected table in preservation errors and compare cache/session rows only while admission is down.
 
 ### Security
 

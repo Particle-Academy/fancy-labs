@@ -18,7 +18,7 @@ function remove(root) {
     assert.ok(fs.realpathSync(root).startsWith(fs.realpathSync(os.tmpdir()) + path.sep));
     fs.rmSync(root, { recursive: true, force: true });
 }
-function backend(f, { ignoreCwd = false } = {}) {
+function backend(f, { ignoreCwd = false, startupDelayMs = 0 } = {}) {
     const engine = new EventEmitter();
     engine.writes = [];
     engine.creates = 0;
@@ -27,7 +27,8 @@ function backend(f, { ignoreCwd = false } = {}) {
         engine.options = options;
         fs.mkdirSync(path.join(f.temp, 'generated'));
         fs.writeFileSync(path.join(f.temp, 'generated/osc7-profile.ps1'), 'unit fixture only');
-        queueMicrotask(() => engine.emit('cwd', options.id, f.run));
+        const ready = () => engine.emit('cwd', options.id, f.run);
+        if (startupDelayMs) setTimeout(ready, startupDelayMs); else queueMicrotask(ready);
         return { pid: 4567 };
     };
     engine.write = (id, text) => {
@@ -70,30 +71,34 @@ test('the shell check requires generated startup files and an actual reported di
 
 test('lost directory reports fail while an unavailable shell remains explicitly not run', async t => {
     t.mock.timers.enable({ apis: ['Date'] });
+    const readClock = Date.now.bind(Date);
+    const clock = t.mock.method(Date, 'now', readClock);
+    const waitFor = async condition => {
+        const deadline = performance.now() + 10_000;
+        while (!condition() && performance.now() < deadline) await new Promise(resolve => setTimeout(resolve, 2));
+        return condition();
+    };
     const { driveShell } = await import(modulePath);
     const f = fixture();
     try {
         const args = { ...f, id: 'owned-shell383', env: {},
             shell: { kind: 'powershell', command: 'powershell.exe', args: [] },
             timeoutMs: 20, pollMs: 1, maxBytes: 4096, maxStartupFiles: 8 };
-        const api = backend(f, { ignoreCwd: true });
+        const api = backend(f, { ignoreCwd: true, startupDelayMs: 300 });
         let settled = false;
         const checked = assert.rejects(driveShell(api, args), /deadline exceeded waiting for the new reported directory/)
             .finally(() => { settled = true; });
         checked.catch(() => {}); // The assertion is awaited below, after controlled clock advancement.
         // Startup uses fake time: CPU scheduling cannot exhaust the deadline under test.
-        for (let turn = 0; turn < 10 && !api.writes.some(text => text.startsWith('Set-Location')); turn++) {
-            await new Promise(resolve => setTimeout(resolve, 2));
-        }
-        assert.ok(api.writes.some(text => text.startsWith('Set-Location')), 'The shell PID must be known before the short directory deadline is advanced.');
+        assert.ok(await waitFor(() => api.writes.some(text => text.startsWith('Set-Location'))), 'The shell PID must be known before the short directory deadline is advanced.');
         t.mock.timers.tick(args.timeoutMs - 1);
-        await new Promise(resolve => setTimeout(resolve, 2));
+        const reads = clock.mock.callCount();
+        assert.ok(await waitFor(() => settled || clock.mock.callCount() > reads), 'The driver must poll one millisecond before the deadline.');
         assert.equal(settled, false, 'The directory wait must last until its deadline.');
         t.mock.timers.tick(1);
-        await new Promise(resolve => setTimeout(resolve, 2));
-        if (!settled) {
+        if (!await waitFor(() => settled)) {
             api.emit('error', new Error('The fixture deadline was not enforced.'));
-            await new Promise(resolve => setTimeout(resolve, 2));
+            assert.ok(await waitFor(() => settled), 'The sentinel must settle a broken deadline.');
         }
         await checked;
         const unused = backend(f);
