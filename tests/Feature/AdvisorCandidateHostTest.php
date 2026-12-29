@@ -28,6 +28,8 @@ use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Queue;
+use ReflectionMethod;
+use RuntimeException;
 use Symfony\Component\Process\Process;
 use Tests\TestCase;
 
@@ -56,7 +58,7 @@ final class AdvisorCandidateHostTest extends TestCase
     {
         File::put($this->root.'/CONTRIBUTING.md', 'committed instructions');
         File::put($this->root.'/OTHER.md', 'other instructions');
-        $method = new \ReflectionMethod(AdvisorCandidates::class, 'sameLinkTarget');
+        $method = new ReflectionMethod(AdvisorCandidates::class, 'sameLinkTarget');
         $link = $this->root.'/CLAUDE.md';
         $this->assertTrue($method->invoke(null, $link, $this->root.'/CONTRIBUTING.md', 'CONTRIBUTING.md'));
         $this->assertTrue($method->invoke(null, $link, 'CONTRIBUTING.md', 'CONTRIBUTING.md'));
@@ -140,7 +142,7 @@ final class AdvisorCandidateHostTest extends TestCase
                     File::append($entry['path'].'/src/Subject.php', ' /* changed after selection */');
                 }
             }, [$this->repoName => $entry['commit']]);
-        } catch (\RuntimeException $e) {
+        } catch (RuntimeException $e) {
             $this->fail('An edit to the original source must not change or break the verified snapshot: '.$e->getMessage());
         }
         $this->assertSame($original, File::get($host['dir'].'/vendor/'.$this->packageName.'/src/Subject.php'));
@@ -206,7 +208,7 @@ final class AdvisorCandidateHostTest extends TestCase
         try {
             (new AdvisorHost($source, $this->root.'/hosts'))->ensure(null, ['advisor-fixture' => $entry['commit']]);
             $this->fail('An incompatible candidate must not be aliased into the showcase range.');
-        } catch (\RuntimeException $e) {
+        } catch (RuntimeException $e) {
             $this->assertStringContainsString('particle-academy/advisor-fixture', $e->getMessage());
             $this->assertStringContainsString('^2.0', $e->getMessage());
         }
@@ -244,8 +246,64 @@ final class AdvisorCandidateHostTest extends TestCase
         File::put($this->root.'/selected.json', json_encode(['advisor-fixture' => $a], JSON_THROW_ON_ERROR));
         File::ensureDirectoryExists($this->root.'/site');
         File::put($this->root.'/site/candidates.json', json_encode(['advisor-fixture' => $b], JSON_THROW_ON_ERROR));
-        $this->expectExceptionMessage('Conflicting advisor selections');
+        $this->expectExceptionMessage('Conflicting advisor selections for advisor-fixture: commit differs.');
         AdvisorCandidates::selected(['advisor-fixture']);
+    }
+
+    public function test_byte_equal_selected_records_at_different_paths_merge_after_both_sources_are_verified(): void
+    {
+        $entry = $this->candidate();
+        File::put($this->root.'/selected.json', json_encode([$this->repoName => $entry], JSON_THROW_ON_ERROR));
+        $single = AdvisorCandidates::selected([$this->repoName]);
+        $site = $this->duplicateSiteRecord($entry);
+        $merged = AdvisorCandidates::selected([$this->repoName]);
+        $this->assertSame($single, $merged, 'The verified first record and every single-record field stay unchanged.');
+        $this->assertNotSame($entry['path'], $site['path']);
+        $this->assertCount(1, $merged);
+    }
+
+    public function test_a_duplicate_with_changed_source_bytes_is_verified_before_it_can_merge(): void
+    {
+        $entry = $this->candidate();
+        File::put($this->root.'/selected.json', json_encode([$this->repoName => $entry], JSON_THROW_ON_ERROR));
+        $site = $this->duplicateSiteRecord($entry);
+        File::append($site['path'].'/src/Subject.php', ' /* not the selected commit */');
+        $this->expectException(RuntimeException::class);
+        $this->expectExceptionMessage('src/Subject.php');
+        AdvisorCandidates::selected([$this->repoName]);
+    }
+
+    /** Pure identity defence is checked separately from the source verifier's own invariants. */
+    public function test_verified_duplicate_identity_names_every_conflicting_field(): void
+    {
+        $merge = new ReflectionMethod(AdvisorCandidates::class, 'mergeVerified');
+        $record = ['name' => $this->packageName, 'commit' => str_repeat('a', 40), 'version' => '1.2.0',
+            'path' => '/fixture/first', 'kind' => 'composer', 'files' => ['src/Subject.php' => str_repeat('a', 64)]];
+        $equal = array_replace($record, ['path' => '/fixture/second']);
+        $this->assertSame([$this->repoName => $record], $merge->invoke(null, [], $this->repoName, $record));
+        $this->assertSame([$this->repoName => $record], $merge->invoke(null, [$this->repoName => $record], $this->repoName, $equal));
+        foreach (['name' => ['particle-academy/other-fixture', 'package'], 'commit' => [str_repeat('b', 40), 'commit'],
+            'version' => ['1.3.0', 'version'], 'files' => [['src/Subject.php' => str_repeat('b', 64)], 'file bytes']] as $field => [$value, $label]) {
+            $error = null;
+            try {
+                $merge->invoke(null, [$this->repoName => $record], $this->repoName, array_replace($equal, [$field => $value]));
+            } catch (RuntimeException $failure) {
+                $error = $failure;
+            }
+            $this->assertInstanceOf(RuntimeException::class, $error, 'Duplicate '.$field.' mismatch was accepted.');
+            $this->assertSame('Conflicting advisor selections for advisor-fixture: '.$label.' differs.', $error->getMessage());
+        }
+    }
+
+    private function duplicateSiteRecord(array $entry): array
+    {
+        $path = $this->root.'/duplicate-source';
+        File::copyDirectory($entry['path'], $path);
+        $site = ['name' => $entry['name'], 'kind' => 'composer', 'commit' => $entry['commit'], 'path' => $path, 'version' => $entry['version']];
+        File::ensureDirectoryExists($this->root.'/site');
+        File::put($this->root.'/site/candidates.json', json_encode([$this->repoName => $site], JSON_THROW_ON_ERROR));
+
+        return $site;
     }
 
     public function test_a_site_kit_composer_candidate_is_verified_against_the_package_repository(): void
@@ -350,7 +408,7 @@ final class AdvisorCandidateHostTest extends TestCase
             try {
                 AdvisorProvenance::assertReceipt($host, $proof, $used);
                 $this->fail('Missing measured loaded-code provenance must refuse credit.');
-            } catch (\RuntimeException $e) {
+            } catch (RuntimeException $e) {
                 $this->assertStringContainsString('Missing measured', $e->getMessage());
             }
         }
@@ -513,7 +571,7 @@ final class AdvisorCandidateHostTest extends TestCase
         try {
             AdvisorCandidates::assertSource($source, $source, $commit, ['extra.php']);
             $this->fail('Untracked installed code cannot be credited to a commit.');
-        } catch (\RuntimeException $e) {
+        } catch (RuntimeException $e) {
             $this->assertStringContainsString('source provenance is missing', $e->getMessage());
         }
         $this->expectExceptionMessage('source commit');
@@ -549,7 +607,7 @@ final class AdvisorCandidateHostTest extends TestCase
 
     public function test_loaded_path_containment_uses_the_platform_case_rules_and_a_directory_boundary(): void
     {
-        $method = new \ReflectionMethod(AdvisorProvenance::class, 'within');
+        $method = new ReflectionMethod(AdvisorProvenance::class, 'within');
         $this->assertFalse($method->invoke(null, '/tmp/root-other/Subject.php', '/tmp/root'));
         $this->assertSame(DIRECTORY_SEPARATOR === '\\', $method->invoke(null, '/tmp/Root/Subject.php', '/tmp/root'));
     }
@@ -607,7 +665,7 @@ final class AdvisorCandidateHostTest extends TestCase
         $lanes = (new TestLanes)->replace($row['id'], [['runtime' => 'php', 'builder' => 'reference', 'reference' => AdvisorPlan::REFERENCE]]);
         $run = (new LabRuns)->runLane($lanes[0]['id'], reviewPolicy: 'checks');
         $provider = \Mockery::mock(AdvisorHost::class);
-        $provider->shouldReceive('ensure')->once()->andThrow(new \RuntimeException('controlled host build failure'));
+        $provider->shouldReceive('ensure')->once()->andThrow(new RuntimeException('controlled host build failure'));
         config(['advisor_lab.paid_approval' => 'q_fixture_host_failure', 'advisor_lab.approval_root' => $this->root.'/grants']);
         $report = (new AdvisorRunner($provider))->run($run['lanes'][0]['id'], LabTest::fromRow($row));
         $this->assertFalse($report->isClean());
@@ -662,7 +720,7 @@ final class AdvisorCandidateHostTest extends TestCase
         try {
             (new AdvisorHost($source, $this->root.'/hosts'))->ensure(null, ['not-in-showcase' => $entry['commit']]);
             $this->fail('A selected unused package must be refused, not added to the host.');
-        } catch (\RuntimeException $e) {
+        } catch (RuntimeException $e) {
             $this->assertStringContainsString('particle-academy/not-in-showcase is not in the showcase runtime lock', $e->getMessage());
         }
         $this->assertFileDoesNotExist($source.'/vendor/autoload.php');
@@ -679,7 +737,7 @@ final class AdvisorCandidateHostTest extends TestCase
         $this->git($source, ['-c', 'user.name=fixture', '-c', 'user.email=fixture@example.test', 'commit', '-q', '-m', 'ordered named repository list']);
         try {
             $host = (new AdvisorHost($source, $this->root.'/hosts'))->ensure(null, ['advisor-fixture' => $entry['commit']]);
-        } catch (\RuntimeException $e) {
+        } catch (RuntimeException $e) {
             $this->fail('Composer must accept the unchanged named repository list in both solves: '.$e->getMessage());
         }
         $derived = json_decode(File::get($host['dir'].'/composer.json'), true);
@@ -739,7 +797,7 @@ final class AdvisorCandidateHostTest extends TestCase
         try {
             (new LabRuns)->queue($row->id, null, '', 'model', ['advisor-fixture']);
             $this->fail('Advisor selection cannot silently affect another instrument.');
-        } catch (\RuntimeException $e) {
+        } catch (RuntimeException $e) {
             $this->assertStringContainsString('only for advisor', $e->getMessage());
         }
         $this->assertSame(0, DB::table('lab_runs')->count());
@@ -806,7 +864,7 @@ final class AdvisorCandidateHostTest extends TestCase
         $host = (new AdvisorHost($source, $this->root.'/hosts'))->ensure(null, ['advisor-fixture' => $entry['commit']]);
         $before = json_decode(File::get($host['dir'].'/showcase-composer.lock'), true);
         $old = array_values(array_filter($before['packages'], static fn (array $p): bool => $p['name'] === 'fixture/shared'))[0];
-        $method = new \ReflectionMethod(AdvisorHost::class, 'requiresChange');
+        $method = new ReflectionMethod(AdvisorHost::class, 'requiresChange');
         $this->assertFalse($method->invoke(new AdvisorHost, $host['dir'], AdvisorProvenance::installed($host['dir']), 'fixture/shared', $old));
         // PHP tries to open "update" as a script and exits1. An execution error
         // is never dependency-conflict evidence and must not allow movement.
@@ -826,7 +884,7 @@ final class AdvisorCandidateHostTest extends TestCase
             try {
                 AdvisorLockChanges::verify($old, $new, [['name' => $candidate['name']]], static fn (): bool => true);
                 $this->fail('A failed solver probe does not excuse an unrelated lock move.');
-            } catch (\RuntimeException $e) {
+            } catch (RuntimeException $e) {
                 $this->assertStringContainsString('Unrelated advisor lock change: fixture/unrelated', $e->getMessage());
             }
         }
@@ -864,7 +922,7 @@ final class AdvisorCandidateHostTest extends TestCase
 
                     return $ids === ['PKSA-test-block-one'];
                 }, ['fixture/security' => ['PKSA-test-block-one']]);
-        } catch (\RuntimeException $e) {
+        } catch (RuntimeException $e) {
             $this->fail('An actual advisory-block proof must explain the security update: '.$e->getMessage());
         }
         $this->assertSame([['fixture/security', '1.0.0', ['PKSA-test-block-one']]], $calls);
@@ -895,7 +953,7 @@ final class AdvisorCandidateHostTest extends TestCase
 
                     return true;
                 }, ['fixture/security' => ['PKSA-test-block-one']]);
-        } catch (\RuntimeException $e) {
+        } catch (RuntimeException $e) {
             $this->fail('A required dependency of a proven security fix must be allowed: '.$e->getMessage());
         }
         $this->assertSame(['fixture/helper', 'fixture/security'], array_column($diff, 'name'));
@@ -934,7 +992,7 @@ final class AdvisorCandidateHostTest extends TestCase
         File::put($host.'/composer.json', '{"require":{"fixture/security":"^1.0"}}');
         File::put($host.'/composer.lock', '{"packages":[]}');
         config(['lab.kit_site.composer' => PHP_BINARY]);
-        $method = new \ReflectionMethod(AdvisorHost::class, 'requiresChange');
+        $method = new ReflectionMethod(AdvisorHost::class, 'requiresChange');
         $old = ['name' => 'fixture/security', 'version' => '1.0.0'];
         $prefix = 'Your requirements could not be resolved to an installable set of packages. ';
         foreach ([$prefix.'An unrelated package conflicts.', $prefix.'PKSA-test-block-one conflicts with another constraint.',
@@ -975,7 +1033,7 @@ final class AdvisorCandidateHostTest extends TestCase
         File::ensureDirectoryExists($host);
         File::put($host.'/showcase-composer.lock', '{"packages":[]}');
         config(['lab.kit_site.composer' => PHP_BINARY]);
-        $method = new \ReflectionMethod(AdvisorHost::class, 'audit');
+        $method = new ReflectionMethod(AdvisorHost::class, 'audit');
         $entry = ['advisoryId' => 'PKSA-test-block-one', 'packageName' => 'fixture/security'];
         $cases = [[0, ['advisories' => ['fixture/security' => [$entry]]]], [1, ['advisories' => []]],
             [1, ['advisories' => ['fixture/security' => null]]], [1, ['advisories' => ['fixture/security' => ['bad-entry']]]],
@@ -987,7 +1045,7 @@ final class AdvisorCandidateHostTest extends TestCase
             $refused = false;
             try {
                 $method->invoke(new AdvisorHost, $host);
-            } catch (\RuntimeException $e) {
+            } catch (RuntimeException $e) {
                 $this->assertStringContainsString('audit', $e->getMessage());
                 $refused = true;
             }
@@ -1088,7 +1146,7 @@ final class AdvisorCandidateHostTest extends TestCase
             try {
                 AdvisorProvenance::assertReceipt($host['dir'], array_diff_key($proof, [$missing => true]), $used);
                 $this->fail('Every selected candidate needs measured provenance.');
-            } catch (\RuntimeException $e) {
+            } catch (RuntimeException $e) {
                 $this->assertStringContainsString('Missing measured advisor candidate receipt for '.$missing, $e->getMessage());
             }
         }

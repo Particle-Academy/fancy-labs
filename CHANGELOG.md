@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+### Fixed
+
+- Independently verified Composer selections for the same package, commit,
+  version and bytes can share a host even when retained at different paths.
+  Conflicting identities still refuse and name the differing field.
+
 ### Security
 
 - Update Prism to 0.156.3, Prism Harness to 0.26.12 and Nette Utils to 4.1.7

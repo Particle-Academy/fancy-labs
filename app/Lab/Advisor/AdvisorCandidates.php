@@ -86,15 +86,7 @@ final class AdvisorCandidates
                 $record = ['name' => $name, 'kind' => 'composer', 'commit' => $commit, 'path' => str_replace('\\', '/', (string) realpath($path)),
                     'version' => $version, 'files' => $files, 'prefixes' => array_keys($manifest['autoload']['psr-4'] ?? []),
                     'tree_sha256' => hash('sha256', json_encode($files, JSON_THROW_ON_ERROR))];
-                foreach ($records as $other) {
-                    if ($other['name'] === $name && $other !== $record) {
-                        throw new RuntimeException("Conflicting advisor selections for {$name}.");
-                    }
-                }
-                if (isset($records[$repo]) && $records[$repo] !== $record) {
-                    throw new RuntimeException("Conflicting advisor selections for {$repo}.");
-                }
-                $records[$repo] = $record;
+                $records = self::mergeVerified($records, $repo, $record);
             }
         }
         foreach ($names as $name) {
@@ -103,6 +95,25 @@ final class AdvisorCandidates
             }
         }
         ksort($records);
+
+        return $records;
+    }
+
+    /** Paths may differ; each source has already passed its own provenance checks. */
+    private static function mergeVerified(array $records, string $repo, array $record): array
+    {
+        foreach ($records as $knownRepo => $other) {
+            if ($knownRepo !== $repo && $other['name'] !== $record['name']) {
+                continue;
+            }
+            foreach (['name' => 'package', 'commit' => 'commit', 'version' => 'version', 'files' => 'file bytes'] as $field => $label) {
+                if ($other[$field] !== $record[$field]) {
+                    throw new RuntimeException("Conflicting advisor selections for {$repo}: {$label} differs.");
+                }
+            }
+            $record = $other;
+        }
+        $records[$repo] = $record;
 
         return $records;
     }
