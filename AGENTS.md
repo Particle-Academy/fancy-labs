@@ -142,7 +142,7 @@ After approval, run the `code-editor-browser-v1` reference with
 and real keys in hosted Chromium and WebKit. The original selected tarball,
 installed modules, bundle inputs and browser receipts must agree before credit.
 Firefox is explicitly not tested. Open/edit/undo timings for a 1 MiB plain-text
-file are recorded as observations, without performance thresholds. The reference
+file are recorded as observations, without performance thresholds. Chromium also records renderer process memory before and after 100 Enters in an indented 1 MiB file, when the platform exposes it; WebKit reports this metric as unsupported. The reference
 requires no provider keys and makes no model calls. Configure its operational
 bounds under `lab.code_editor` (`FLABS_CODE_EDITOR_*`). Restore the site-project
 selection through the existing exact-restore route.

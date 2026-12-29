@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Tests\Feature;
 
 use App\Lab\CodeEditor\CodeEditorChecks;
+use App\Lab\CodeEditor\CodeEditorRunner;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\TestCase;
 
@@ -58,6 +59,15 @@ final class CodeEditorBrowserTest extends TestCase
     {
         $capture = self::good();
         $capture['browsers']['webkit']['large']['timings_ms'] = ['open' => 9999999, 'enter' => 9999999, 'undo' => 9999999];
+        $this->assertSame([], CodeEditorChecks::evaluate($capture, 0)['failures']);
+    }
+
+    public function test_renderer_memory_is_reported_without_a_performance_verdict(): void
+    {
+        $capture = self::good();
+        $memory = ['status' => 'recorded', 'edits' => 100, 'before_bytes' => 1, 'after_bytes' => 9999999999];
+        $capture['browsers']['chromium']['renderer_memory'] = $memory;
+        $this->assertSame($memory, CodeEditorRunner::observations($capture)['renderer_memory']['chromium']);
         $this->assertSame([], CodeEditorChecks::evaluate($capture, 0)['failures']);
     }
 

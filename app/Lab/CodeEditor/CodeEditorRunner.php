@@ -34,9 +34,10 @@ class CodeEditorRunner
             || $lane->reference !== self::REFERENCE || $lane->model !== null || $run->review_policy !== 'checks') {
             return new KitSiteReport($test, Verdict::unknown('Refused: only the named zero-paid code-editor reference with checks is supported.'), $detail, $stack, self::KIND);
         }
-        $directory = rtrim((string) config('lab.code_editor.root'), '/\\').'/runs/lane-'.$laneId;
+        $directory = self::directory($laneId);
         try {
-            $fixture = (new CodeEditorFixture)->prepare($directory.'/fixture');
+            $fixture = (new CodeEditorFixture)->prepare(rtrim((string) config('lab.code_editor.root'), '/\\').'/hosts/lane-'.$laneId.'/fixture');
+            self::publishFixture($fixture, $directory);
             $capture = $this->execute($fixture, $directory);
             $judged = CodeEditorChecks::evaluate($capture['result'], $capture['exit']);
             $summary = ['code_editor_fixture' => $fixture, 'run_dir' => $directory, 'driver_exit' => $capture['exit'],
@@ -45,7 +46,7 @@ class CodeEditorRunner
             $verdict = $judged['failures'] === [] ? Verdict::pass('Real key edits, undo/redo, visible caret and megabyte correctness passed in Chromium and WebKit.')
                 : Verdict::fail('Editor browser controls failed.', array_column($judged['failures'], 'detail'));
             $detail = array_replace($detail, $summary, ['steps' => $judged['steps'], 'failures' => $judged['failures'], 'used_packages' => $used, 'not_tested' => $capture['result']['not_tested'] ?? [],
-                'browser_timings_ms' => array_map(static fn (array $o): array => $o['large']['timings_ms'] ?? [], $capture['result']['browsers'] ?? [])]);
+                ...self::observations($capture['result'])]);
             unset($detail['structural']);
         } catch (Throwable $error) {
             $verdict = Verdict::fail('The editor instrument did not finish.', [$error->getMessage()]);
@@ -54,6 +55,36 @@ class CodeEditorRunner
         $log?->append('structural', ['outcome' => $verdict->outcome->value, 'evidence' => $verdict->evidence]);
 
         return new KitSiteReport($test, $verdict, $detail, $stack, self::KIND);
+    }
+
+    public static function observations(array $capture): array
+    {
+        $browsers = $capture['browsers'] ?? [];
+
+        return [
+            'browser_timings_ms' => array_map(static fn (array $o): array => $o['large']['timings_ms'] ?? [], $browsers),
+            'renderer_memory' => array_map(static fn (array $o): array => $o['renderer_memory'] ?? ['status' => 'not_recorded'], $browsers),
+        ];
+    }
+
+    public const FIXTURE_RECEIPTS = ['index.html', 'main.jsx', 'vite.config.mjs', 'package.json', 'package-lock.json', 'install.log', 'build.log', 'dist/code-editor-modules.json'];
+
+    public static function directory(int $laneId): string
+    {
+        return rtrim((string) config('lab.kit_site.root'), '/\\').'/runs/lane-'.$laneId;
+    }
+
+    public static function publishFixture(array $fixture, string $directory): void
+    {
+        foreach (self::FIXTURE_RECEIPTS as $relative) {
+            $source = $fixture['dir'].'/'.$relative;
+            if (! is_file($source) || is_link($source)) {
+                throw new RuntimeException('The editor consumer is missing an original receipt: '.$relative);
+            }
+            $target = $directory.'/fixture/'.$relative;
+            File::ensureDirectoryExists(dirname($target));
+            File::copy($source, $target);
+        }
     }
 
     public function execute(array $fixture, string $directory): array

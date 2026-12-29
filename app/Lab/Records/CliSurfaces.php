@@ -145,7 +145,7 @@ final class CliSurfaces
                         'fixture/build-*/index.html', 'fixture/build-*/sw.js', 'fixture/build-*/manifest.webmanifest',
                         'fixture/build-*/assets/*.js', 'fixture/build-*/assets/*.css', 'fixture/build-*/assets/*.map']],
                 'code-editor' => ['label' => 'Editor: Chromium/WebKit edits, caret rectangles, megabyte timings and candidate byte provenance',
-                    'globs' => ['code-editor-*.json', 'code-editor-*.log', 'fixture/index.html', 'fixture/main.jsx', 'fixture/package.json', 'fixture/package-lock.json', 'fixture/install.log', 'fixture/build.log', 'fixture/dist/code-editor-modules.json']],
+                    'globs' => ['code-editor-*.json', 'code-editor-*.log', 'fixture/index.html', 'fixture/main.jsx', 'fixture/vite.config.mjs', 'fixture/package.json', 'fixture/package-lock.json', 'fixture/install.log', 'fixture/build.log', 'fixture/dist/code-editor-modules.json']],
                 'devtools-panel' => ['label' => 'Devtools packed consumer, browser observations, computed styles and measured package bytes',
                     'globs' => ['devtools-*.json', 'devtools-*.log', 'fixture/index.html', 'fixture/app.jsx', 'fixture/vite.config.mjs',
                         'fixture/package.json', 'fixture/package-lock.json', 'fixture/install.log', 'fixture/build.log',

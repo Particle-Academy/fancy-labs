@@ -1,6 +1,8 @@
 import {readFile, writeFile, stat} from 'node:fs/promises';
 import {createServer} from 'node:http';
 import {createHash} from 'node:crypto';
+import {execFile} from 'node:child_process';
+import {promisify} from 'node:util';
 import path from 'node:path';
 import {pathToFileURL} from 'node:url';
 
@@ -94,6 +96,46 @@ try {
       observed.large.before = compact(await snapshot(page));
       start = performance.now(); await page.keyboard.press('Enter'); await frames(page); observed.large.after = compact(await snapshot(page)); observed.large.timings_ms.enter = performance.now() - start;
       start = performance.now(); await page.keyboard.press('Control+z'); await frames(page); observed.large.undo = compact(await snapshot(page)); observed.large.timings_ms.undo = performance.now() - start;
+      observed.renderer_memory = {status: 'not_supported', reason: 'Renderer process memory is observed through Chromium CDP; WebKit has no equivalent here.'};
+      if (engine === 'chromium') {
+        let cdp, browserCdp;
+        try {
+          cdp = await context.newCDPSession(page);
+          browserCdp = await browser.newBrowserCDPSession();
+          async function memory() {
+            await cdp.send('HeapProfiler.collectGarbage');
+            const processes = (await browserCdp.send('SystemInfo.getProcessInfo')).processInfo.filter(item => item.type === 'renderer');
+            if (!processes.length || processes.some(item => !Number.isSafeInteger(item.id) || item.id <= 0)) throw new Error('Renderer process ids unavailable.');
+            const ids = processes.map(item => item.id);
+            let values, metric;
+            if (process.platform === 'win32') {
+              const shell = path.join(process.env.SystemRoot, 'System32/WindowsPowerShell/v1.0/powershell.exe');
+              const output = await promisify(execFile)(shell, ['-NoProfile', '-NonInteractive', '-Command', '(Get-Process -Id ' + ids.join(',') + ' -ErrorAction Stop).PrivateMemorySize64'], {windowsHide: true, timeout: job.ready_timeout});
+              values = output.stdout.trim().split(/\s+/).map(Number); metric = 'private_bytes';
+            } else if (process.platform === 'linux') {
+              values = await Promise.all(ids.map(async id => {
+                const status = await readFile('/proc/' + id + '/status', 'utf8');
+                return Number(status.match(/^VmRSS:\s+(\d+) kB$/m)?.[1]) * 1024;
+              })); metric = 'resident_bytes';
+            } else throw new Error('Renderer process metric unavailable on this platform.');
+            if (values.length !== ids.length || values.some(value => !Number.isFinite(value) || value <= 0)) throw new Error('Renderer process metric unavailable.');
+            return {metric, bytes: values.reduce((sum, value) => sum + value, 0), processes: ids.map((pid, i) => ({pid, bytes: values[i]}))};
+          }
+          const line = ' '.repeat(40) + 'const value = compute(one, two, three);\n';
+          const text = line.repeat(Math.ceil(spec.large_bytes / line.length)).slice(0, spec.large_bytes);
+          await open(text);
+          await page.locator('textarea').evaluate(ta => { ta.focus(); ta.setSelectionRange(60, 60); });
+          await page.keyboard.type('q'); await frames(page);
+          const before = await memory(), started = performance.now();
+          for (let i = 0; i < 100; i++) await page.keyboard.press('Enter');
+          await frames(page);
+          const elapsed = performance.now() - started, after = await memory();
+          observed.renderer_memory = {status: 'recorded', source_bytes: spec.large_bytes, indent_spaces: 40, edits: 100, key: 'Enter', metric: before.metric,
+            before_bytes: before.bytes, after_bytes: after.bytes, delta_bytes: after.bytes - before.bytes, before_processes: before.processes, after_processes: after.processes, elapsed_ms: elapsed};
+        } catch {
+          observed.renderer_memory = {status: 'unavailable', reason: 'Renderer process measurement was unavailable; this observation does not decide the verdict.'};
+        } finally { if (cdp) await cdp.detach().catch(() => {}); if (browserCdp) await browserCdp.detach().catch(() => {}); }
+      }
       observed.browser_version = browser.version();
     } finally { await context.close(); await browser.close(); browserHandles.pop(); }
   }

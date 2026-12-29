@@ -5,9 +5,11 @@ declare(strict_types=1);
 namespace Tests\Feature;
 
 use App\Lab\CodeEditor\CodeEditorFixture;
+use App\Lab\CodeEditor\CodeEditorRunner;
 use App\Lab\CodeEditor\CodeEditorUsage;
 use App\Lab\KitSite\SiteCandidateHistory;
 use App\Lab\Records\CliSurfaces;
+use App\Lab\Records\KitRunArtifacts;
 use Illuminate\Support\Facades\File;
 use PHPUnit\Framework\Attributes\DataProvider;
 use RuntimeException;
@@ -115,6 +117,24 @@ final class CodeEditorArtifactTest extends TestCase
         File::put($this->root.'/consumer/dist/assets/app.js', 'different browser code');
         $this->expectException(RuntimeException::class);
         CodeEditorUsage::collect($summary);
+    }
+
+    public function test_browser_host_dependencies_stay_outside_the_public_run_artifact_directory(): void
+    {
+        $host = $this->root.'/built-host';
+        foreach (CodeEditorRunner::FIXTURE_RECEIPTS as $relative) {
+            File::ensureDirectoryExists(dirname($host.'/'.$relative));
+            File::put($host.'/'.$relative, 'Synthetic public receipt');
+        }
+        File::ensureDirectoryExists($host.'/node_modules');
+        File::put($host.'/node_modules/private.txt', 'Not a run artifact');
+        $run = CodeEditorRunner::directory(42);
+        CodeEditorRunner::publishFixture(['dir' => $host], $run);
+        File::put($run.'/code-editor-result.json', '{}');
+        $listing = KitRunArtifacts::dir(42)->listing();
+        $this->assertContains('code-editor-result.json', array_column($listing['files'], 'path'));
+        $this->assertSame([], $listing['unclassified']);
+        $this->assertFileDoesNotExist($run.'/fixture/node_modules/private.txt');
     }
 
     public static function staleReceipts(): array
