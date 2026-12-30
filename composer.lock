@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "5d5d08dbe1a99060e7051817d2bf1379",
+    "content-hash": "2a755c893728568fa8b988efca1fc280",
     "packages": [
         {
             "name": "bacon/bacon-qr-code",
@@ -4088,21 +4088,22 @@
         },
         {
             "name": "particle-academy/prism-mcp",
-            "version": "v0.3.0",
+            "version": "v0.3.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Particle-Academy/prism-mcp.git",
-                "reference": "1de314c3859628dbd04629b80d8e81dbbad67323"
+                "reference": "3a02cdc9fc18d0d9b87fca17d51b9d9dc0104d72"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Particle-Academy/prism-mcp/zipball/1de314c3859628dbd04629b80d8e81dbbad67323",
-                "reference": "1de314c3859628dbd04629b80d8e81dbbad67323",
+                "url": "https://api.github.com/repos/Particle-Academy/prism-mcp/zipball/3a02cdc9fc18d0d9b87fca17d51b9d9dc0104d72",
+                "reference": "3a02cdc9fc18d0d9b87fca17d51b9d9dc0104d72",
                 "shasum": ""
             },
             "require": {
                 "ext-json": "*",
                 "ext-mbstring": "*",
+                "guzzlehttp/guzzle": "^7.8.2|^8.0",
                 "laravel/framework": "^12.69.0|^13.30.0",
                 "particle-academy/prism": ">=0.114 <1.0",
                 "php": "^8.2",
@@ -4159,10 +4160,10 @@
             ],
             "support": {
                 "issues": "https://github.com/Particle-Academy/prism-mcp/issues",
-                "source": "https://github.com/Particle-Academy/prism-mcp/tree/v0.3.0"
+                "source": "https://github.com/Particle-Academy/prism-mcp/tree/v0.3.1"
             },
-            "time": "2026-11-05T22:32:13+00:00",
-            "published-time": "2026-11-05T22:33:41+00:00"
+            "time": "2026-12-23T07:30:59+00:00",
+            "published-time": "2026-12-23T16:43:23+00:00"
         },
         {
             "name": "phpdocumentor/reflection-common",

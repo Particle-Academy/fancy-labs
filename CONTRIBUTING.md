@@ -56,6 +56,15 @@ and accessible errors, no stored empty submission and one stored valid one.
 
 ## Publication and security
 
+The flow observer adapts the verified Prism MCP 0.3.1 ResultGuard frame.
+Before changing that dependency, review the installed guard's source and update
+the adapter and its version refusal together. Regenerate the committed frame
+fixtures with `php tests/Support/capture-prism-mcp-frames.php` from the reviewed
+distribution, then run `FlowToolPayloadTest`, the wire round trips and the full
+gate. Escaped body data is decoded once for observation; the original frame stays
+unchanged in model history. Do not relax the unknown-version refusal to make an
+unreviewed SDK resolve.
+
 The source may be public while the running application remains a trusted local
 management tool. Web requests deliberately act as the configured owner; do not
 expose the management interface to an untrusted network.

@@ -10,12 +10,13 @@ use Composer\InstalledVersions;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Prism\Mcp\Trust\ResultGuard;
+use ReflectionProperty;
 
 final class FlowToolPayloadTest extends TestCase
 {
     public function test_the_internal_frame_adapter_is_reverified_when_the_sdk_changes(): void
     {
-        self::assertSame('0.3.0', ltrim((string) InstalledVersions::getPrettyVersion('particle-academy/prism-mcp'), 'v'),
+        self::assertSame('0.3.1', ltrim((string) InstalledVersions::getPrettyVersion('particle-academy/prism-mcp'), 'v'),
             'Re-verify FlowToolPayload against the installed ResultGuard before upgrading prism-mcp: its frame format is internal.');
     }
 
@@ -31,10 +32,71 @@ final class FlowToolPayloadTest extends TestCase
         self::assertSame(['nodes' => [], 'edges' => []], FlowToolPayload::exported(['nodes' => [], 'edges' => []]));
     }
 
+    public static function unverifiedVersions(): array
+    {
+        return [['0.3.0'], ['0.3.2'], ['dev-main']];
+    }
+
+    public function test_the_installed_guard_body_is_unescaped_once_without_rewriting_literal_entities(): void
+    {
+        $payload = ['schema' => ['graph' => ['nodes' => [], 'edges' => []]],
+            'text' => "A&B <node> &#65; &quot; \u{2028}\u{202E} 😀"];
+        $frame = (new ResultGuard(262144))->guard('flow', 'export_workflow', json_encode($payload, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE));
+        self::assertSame($payload, FlowToolPayload::decode($frame, 'export_workflow', true));
+    }
+
+    public function test_the_captured_installed_frames_still_match_their_guard_and_authored_data(): void
+    {
+        $path = __DIR__.'/../Fixtures/prism-mcp-result-guard.json';
+        self::assertFileExists($path);
+        $fixture = json_decode(file_get_contents($path), true, flags: JSON_THROW_ON_ERROR);
+        $source = (new \ReflectionClass(ResultGuard::class))->getFileName();
+        self::assertSame('0.3.1', $fixture['version']);
+        self::assertSame($fixture['guard_sha256_lf'], hash('sha256', str_replace("\r\n", "\n", file_get_contents($source))));
+        self::assertCount(3, $fixture['cases']);
+        foreach ($fixture['cases'] as $case) {
+            self::assertSame($case['payload'], FlowToolPayload::decode($case['frame'], $case['tool'], true), $case['name']);
+            $fresh = (new ResultGuard(262144))->guard('flow', $case['tool'], json_encode($case['payload'], JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_LINE_TERMINATORS));
+            self::assertSame($case['payload'], FlowToolPayload::decode($fresh, $case['tool'], true), $case['name']);
+        }
+    }
+
+    public function test_literal_entities_are_data_rather_than_a_second_decoding_pass(): void
+    {
+        $payload = ['text' => '&lt; &#65;'];
+        $frame = (new ResultGuard(262144))->guard('flow', 'export_workflow', json_encode($payload, JSON_THROW_ON_ERROR));
+        self::assertSame($payload, FlowToolPayload::decode($frame, 'export_workflow', true));
+    }
+
+    #[DataProvider('unverifiedVersions')]
+    public function test_an_unverified_sdk_version_refuses_wire_frames_without_changing_native_json(string $version): void
+    {
+        $frame = (new ResultGuard(262144))->guard('flow', 'export_workflow', '{"nodes":[]}');
+        $original = InstalledVersions::getRawData();
+        $vendorLookup = new ReflectionProperty(InstalledVersions::class, 'canGetVendors');
+        $lookupBefore = $vendorLookup->getValue();
+        $changed = $original;
+        $changed['versions']['particle-academy/prism-mcp']['pretty_version'] = $version;
+        try {
+            // reload() alone does not override a registered loader's cached metadata.
+            $vendorLookup->setValue(null, false);
+            InstalledVersions::reload($changed);
+            self::assertSame($version, InstalledVersions::getPrettyVersion('particle-academy/prism-mcp'));
+            self::assertSame(['nodes' => []], FlowToolPayload::decode('{"nodes":[]}', 'export_workflow', false));
+            $this->expectException(LabBuildError::class);
+            $this->expectExceptionMessage('unverified prism-mcp ResultGuard version');
+            FlowToolPayload::decode($frame, 'export_workflow', true);
+        } finally {
+            InstalledVersions::reload($original);
+            $vendorLookup->setValue(null, $lookupBefore);
+        }
+    }
+
     public static function malformedFrames(): array
     {
         return array_map(static fn (string $case): array => [$case], array_combine(
-            $cases = ['source', 'tool', 'nonce', 'footer', 'leading', 'trailing', 'preamble', 'unframed', 'json', 'non-object'], $cases));
+            $cases = ['source', 'tool', 'nonce', 'footer', 'leading', 'trailing', 'preamble', 'unframed', 'json', 'non-object',
+                'unknown-body-entity', 'raw-body-markup', 'raw-body-ampersand', 'noncanonical-body-control'], $cases));
     }
 
     #[DataProvider('malformedFrames')]
@@ -55,6 +117,15 @@ final class FlowToolPayloadTest extends TestCase
             'unframed' => '{"nodes":[]}',
             'json' => $guard->guard('flow', 'export_workflow', '{broken'),
             'non-object' => $guard->guard('flow', 'export_workflow', '[]'),
+            'unknown-body-entity' => $guard->guard('flow', 'export_workflow', '{"text":"A"}'),
+            'raw-body-markup', 'raw-body-ampersand', 'noncanonical-body-control' => $guard->guard('flow', 'export_workflow', '{"text":"A"}'),
+        };
+        $frame = match ($case) {
+            'unknown-body-entity' => str_replace('"text":"A"', '"text":"&bogus;"', $frame),
+            'raw-body-markup' => str_replace('"text":"A"', '"text":"<node>"', $frame),
+            'raw-body-ampersand' => str_replace('"text":"A"', '"text":"A&B"', $frame),
+            'noncanonical-body-control' => str_replace('"text":"A"', '"text":"&#08238;"', $frame),
+            default => $frame,
         };
         $this->expectException(LabBuildError::class);
         $this->expectExceptionMessage('flow tool observer');
