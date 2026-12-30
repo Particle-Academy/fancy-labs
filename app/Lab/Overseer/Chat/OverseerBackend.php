@@ -122,7 +122,7 @@ final class OverseerBackend implements AgentBackend
         foreach ($this->harness->stream($prompt, $images) as $event) {
             yield from $events->map($event);
         }
-        yield from $events->flush();
+        yield from $events->finish();
 
         if ($events->failure() !== null) {
             throw $events->failure();

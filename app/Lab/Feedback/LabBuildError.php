@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Lab\Feedback;
 
+use App\Lab\ProviderFinish;
 use Prism\Prism\Enums\FinishReason;
 use RuntimeException;
 
@@ -28,7 +29,7 @@ final class LabBuildError extends RuntimeException
             $reason = in_array($stopReason, ['max_tokens', 'model_context_window_exceeded'], true) ? '; stop_reason='.$stopReason : '';
             throw new self("Lab infrastructure failure: model output was truncated (finish_reason=length{$reason}; output cap={$cap} tokens per call, thinking included). No build verdict was produced.");
         }
-        if (in_array($finish, [FinishReason::Error, FinishReason::Unknown, FinishReason::ContentFilter], true)) {
+        if (! ProviderFinish::canJudge($finish)) {
             throw self::fromStream('finish_reason', $finish->value);
         }
     }

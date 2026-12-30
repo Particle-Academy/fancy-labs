@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { StdioClient } from '../../lanes/flow-mcp-node/client.mjs';
+import { startFixture } from '../Support/flow-mcp-fixture.mjs';
 
 const options = { timeout_ms: 2000, stop_timeout_ms: 2000, max_frame_bytes: 8192, max_exchanges: 20 };
 const echo = `process.stdin.setEncoding('utf8'); let pending=''; process.stdin.on('data',chunk=>{ pending+=chunk;
@@ -11,8 +12,16 @@ const echo = `process.stdin.setEncoding('utf8'); let pending=''; process.stdin.o
     if(message.id !== undefined) process.stdout.write(JSON.stringify({jsonrpc:'2.0',id:message.id,result:{method:message.method}})+'\\n');
   }});`;
 
+test('fixture startup does not consume the two-second response budget', async () => {
+    const client = await startFixture(`await new Promise(resolve=>setTimeout(resolve,2100)); ${echo}`, options);
+    try { assert.deepEqual(await client.request('initialize', {}, 'slow-init'), { method: 'initialize' }); }
+    finally { await client.close(); }
+    assert.equal(client.exitCode, 0);
+    assert.equal(client.stopped, true);
+});
+
 test('the external client correlates real newline-delimited JSON-RPC replies and stops its child', async () => {
-    const client = new StdioClient([process.execPath, '-e', echo], process.cwd(), process.env, options);
+    const client = await startFixture(echo, options);
     try {
         assert.deepEqual(await client.request('initialize', { protocolVersion: '2025-11-25' }, 'init'), { method: 'initialize' });
         client.notify('notifications/initialized');
@@ -32,7 +41,7 @@ for (const [name, output] of [
 ]) {
     test(`the client refuses ${name}`, async () => {
         const program = `process.stdin.once('data',()=>process.stdout.write(${JSON.stringify(output + '\n')}));`;
-        const client = new StdioClient([process.execPath, '-e', program], process.cwd(), process.env, options);
+        const client = await startFixture(program, options);
         try { await assert.rejects(client.request('tools/list', {}, 'tools')); }
         finally { await client.close(); }
         assert.equal(client.stopped, true);
@@ -40,7 +49,7 @@ for (const [name, output] of [
 }
 
 test('an exited server cannot masquerade as a successful empty response', async () => {
-    const client = new StdioClient([process.execPath, '-e', 'process.exit(7)'], process.cwd(), process.env, options);
+    const client = await startFixture("process.stdin.once('data',()=>process.exit(7));", options);
     try { await assert.rejects(client.request('tools/list', {}, 'tools')); }
     finally { await client.close(); }
     assert.equal(client.exitCode, 7);
@@ -65,10 +74,14 @@ test('the stdio preload accepts a file URL and blocks real network attempts', as
 });
 
 test('an unresponsive server times out and only the owned child is stopped', async () => {
-    const client = new StdioClient([process.execPath, '-e', 'process.stdin.resume(); setInterval(()=>{},1000)'], process.cwd(), process.env,
+    const client = await startFixture('process.stdin.resume(); setInterval(()=>{},1000)',
         { ...options, timeout_ms: 50, stop_timeout_ms: 50 });
     try { await assert.rejects(client.request('tools/list', {}, 'tools'), /exceeded 50 ms/); }
     finally { await client.close(); }
     assert.equal(client.stopped, true);
     assert.notEqual(client.exitCode, 0);
+});
+
+test('a fixture that exits before readiness is refused and stopped', async () => {
+    await assert.rejects(startFixture('process.exit(7)', options), /before readiness \(exit 7\)/);
 });

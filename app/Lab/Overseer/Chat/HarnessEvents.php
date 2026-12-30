@@ -6,6 +6,7 @@ namespace App\Lab\Overseer\Chat;
 
 use App\Lab\Feedback\GhIssueTracker;
 use App\Lab\Feedback\LabBuildError;
+use App\Lab\ProviderFinish;
 use App\Lab\ToolCallArguments;
 use Closure;
 use Prism\Prism\Enums\FinishReason;
@@ -71,6 +72,8 @@ final class HarnessEvents
 
     private ?LabBuildError $streamFailure = null;
 
+    private FinishReason $lastFinish = FinishReason::Unknown;
+
     /** @var array<string, array{runId: string, held: string, at: int}> thinking by Prism reasoning id */
     private array $thinking = [];
 
@@ -104,6 +107,17 @@ final class HarnessEvents
     public function failure(): ?LabBuildError
     {
         return $this->streamFailure;
+    }
+
+    /** Resolve the final end only after the runtime has finished continuing. */
+    public function finish(): array
+    {
+        $out = $this->flush();
+        if (! ProviderFinish::canJudge($this->lastFinish)) {
+            array_push($out, ...$this->error('finish_reason', $this->lastFinish->value));
+        }
+
+        return $out;
     }
 
     /**
@@ -398,23 +412,29 @@ final class HarnessEvents
     private function end(StreamEndEvent $event): array
     {
         $out = [];
+        $this->lastFinish = $event->finishReason;
         if ($event->usage !== null) {
             $out[] = ['type' => 'usage', 'runId' => $this->runId(), 'data' => [
                 'inputTokens' => $event->usage->promptTokens,
                 'outputTokens' => $event->usage->completionTokens,
             ]];
         }
-        if (in_array($event->finishReason, [FinishReason::Error, FinishReason::Unknown, FinishReason::ContentFilter], true)) {
-            return [...$out, ...$this->error('finish_reason', $event->finishReason->value)];
+        if ($event->finishReason === FinishReason::Pause) {
+            return $out;
+        }
+        if (! ProviderFinish::canJudge($event->finishReason)) {
+            $reason = $event->finishReason === FinishReason::Length
+                ? 'length (reached its token limit; ask it to carry on)'
+                : $event->finishReason->value;
+
+            return [...$out, ...$this->error('finish_reason', $reason)];
         }
         // A turn that stopped at its step ceiling while still calling tools, or
-        // at its token limit, reads like a short answer unless the chat says so.
+        // reads like a short answer unless the chat says so.
         // An approval pause also ends on ToolCalls, and is not a cut-off.
-        $cutOff = $event->finishReason === FinishReason::Length
-            || ($event->finishReason === FinishReason::ToolCalls && $this->approvals === []);
+        $cutOff = $event->finishReason === FinishReason::ToolCalls && $this->approvals === [];
         if ($cutOff) {
-            $limit = $event->finishReason === FinishReason::Length ? 'token' : 'step';
-            $out[] = $this->notice('cut-off', "The Overseer stopped before it finished: it reached its {$limit} limit. Ask it to carry on.");
+            $out[] = $this->notice('cut-off', 'The Overseer stopped before it finished: it reached its step limit. Ask it to carry on.');
         }
 
         return $out;

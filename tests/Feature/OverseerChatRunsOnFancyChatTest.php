@@ -132,11 +132,31 @@ final class OverseerChatRunsOnFancyChatTest extends TestCase
         $this->assertStringContainsString('reached its step limit', end($texts), 'A cut-off turn reads as a short answer unless the chat says so.');
     }
 
+    public function test_a_token_limited_turn_keeps_its_useful_notice_and_fails(): void
+    {
+        $this->script(fn (): iterable => [
+            new TextDeltaEvent('text', time(), 'A partial answer.', 'message'),
+            new StreamEndEvent('end', time(), FinishReason::Length, new Usage(100, 10)),
+        ]);
+        $thread = $this->thread();
+        $this->send($thread, 'hello')->assertCreated();
+        $texts = $this->texts($thread);
+        $this->assertStringContainsString('token limit', end($texts));
+        $this->assertStringContainsString('carry on', end($texts));
+        $this->assertCount(3, $texts);
+        $this->assertSame('failed', end($this->state($thread)['turns'])['outcome']);
+    }
+
     public static function failedProviderStreams(): iterable
     {
+        yield 'refused end' => [[new StreamEndEvent('e2', time(), FinishReason::Refusal, new Usage(100, 10))]];
+        yield 'final pause' => [[new StreamEndEvent('e2', time(), FinishReason::Pause, new Usage(100, 10))]];
+        yield 'other end' => [[new StreamEndEvent('e2', time(), FinishReason::Other, new Usage(100, 10))]];
+        yield 'length end' => [[new StreamEndEvent('e2', time(), FinishReason::Length, new Usage(100, 10))]];
         yield 'error end' => [[new StreamEndEvent('e2', time(), FinishReason::Error, new Usage(100, 10))]];
         yield 'unknown end' => [[new StreamEndEvent('e2', time(), FinishReason::Unknown, new Usage(100, 10))]];
         yield 'content filter' => [[new StreamEndEvent('e2', time(), FinishReason::ContentFilter)]];
+        yield 'no terminal event' => [[]];
         yield 'error without end' => [[new ErrorEvent('e2', time(), 'incomplete_stream', 'Made-up provider failure', false)]];
         yield 'error followed by end' => [[
             new ErrorEvent('e2', time(), 'incomplete_stream', 'Made-up provider failure', false),
@@ -156,6 +176,21 @@ final class OverseerChatRunsOnFancyChatTest extends TestCase
         $this->send($thread, 'hello')->assertCreated();
         $this->assertSame(['hello', 'An answer with a source.'], $this->texts($thread));
         $this->assertSame('completed', end($this->state($thread)['turns'])['outcome']);
+    }
+
+    public function test_a_pause_that_continues_to_stop_is_completed_without_a_failure_notice(): void
+    {
+        $this->script(fn (): iterable => [
+            new TextDeltaEvent('text', time(), 'Working.', 'message'),
+            new StreamEndEvent('pause', time(), FinishReason::Pause, new Usage(100, 10)),
+            new TextDeltaEvent('more', time(), ' Done.', 'message'),
+            new StreamEndEvent('end', time(), FinishReason::Stop, new Usage(100, 10)),
+        ]);
+        $thread = $this->thread();
+        $this->send($thread, 'hello')->assertCreated();
+        $this->assertSame('completed', end($this->state($thread)['turns'])['outcome']);
+        $this->assertCount(3, $this->texts($thread), 'The intermediate end closes one text block; it adds no failure notice.');
+        $this->assertSame('Working. Done.', implode('', array_slice($this->texts($thread), 1)));
     }
 
     #[DataProvider('failedProviderStreams')]

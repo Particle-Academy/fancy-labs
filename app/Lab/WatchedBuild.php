@@ -181,13 +181,17 @@ final class WatchedBuild
                         break;
 
                     case StreamEventType::StreamEnd:
-                        $streamFinish = $event->usage === null && ! in_array($event->finishReason, [FinishReason::Length, FinishReason::Error, FinishReason::ContentFilter], true)
+                        $streamFinish = $event->usage === null && ProviderFinish::canJudge($event->finishReason)
                             ? FinishReason::Unknown : $event->finishReason;
                         $stopReason = $event->additionalContent['stop_reason'] ?? null;
-                        if (in_array($streamFinish, [FinishReason::Error, FinishReason::Unknown, FinishReason::ContentFilter], true)) {
-                            // Drain the SDK generator so it settles and emits
-                            // RunFailed before surfacing this provider failure.
-                            $streamFailure ??= LabBuildError::fromStream('finish_reason', $streamFinish->value);
+                        // The harness can forward a server-tool Pause end and
+                        // continue. Judge that reason only after it is drained.
+                        if ($streamFinish !== FinishReason::Pause) {
+                            try {
+                                LabBuildError::assertProviderFinished($streamFinish, $context->budget->maxOutputTokensPerCall, is_string($stopReason) ? $stopReason : null);
+                            } catch (LabBuildError $failure) {
+                                $streamFailure ??= $failure;
+                            }
                         }
                         break;
 

@@ -8,6 +8,7 @@ use App\Lab\Feedback\LabBuildError;
 use App\Lab\Lanes\LaneRuntime;
 use App\Lab\Lanes\RuntimeExecutors;
 use App\Lab\Outcome;
+use App\Lab\ProviderFinish;
 use App\Lab\RunLog;
 use App\Lab\Tests\LabTest;
 use App\Lab\ToolCallArguments;
@@ -17,8 +18,10 @@ use DateTimeInterface;
 use Illuminate\Database\Eloquent\Model;
 use Prism\Harness\AgentRuntime;
 use Prism\Harness\Facades\PrismHarness;
+use Prism\Prism\Enums\FinishReason;
 use Prism\Prism\Streaming\Events\ErrorEvent;
 use Prism\Prism\Streaming\Events\StepFinishEvent;
+use Prism\Prism\Streaming\Events\StreamEndEvent;
 use Prism\Prism\Streaming\Events\TextDeltaEvent;
 use Prism\Prism\Streaming\Events\ToolCallEvent;
 use Prism\Prism\Streaming\Events\ToolResultEvent;
@@ -442,6 +445,9 @@ final class DocLabRunner
     /** @param list<string> $transcript */
     private function stream(mixed $session, string $prompt, string &$text, array &$transcript): void
     {
+        $finish = FinishReason::Unknown;
+        $failure = null;
+        $stopReason = null;
         foreach (app(AgentRuntime::class)->stream($session, $prompt) as $event) {
             if ($event instanceof ToolCallEvent) {
                 // A malformed call is recorded as such, not read: since prism
@@ -458,12 +464,25 @@ final class DocLabRunner
                 ]);
             } elseif ($event instanceof TextDeltaEvent) {
                 $text .= $event->delta;
-            } elseif ($event instanceof ErrorEvent && ! $event->recoverable) {
+            } elseif ($event instanceof ErrorEvent) {
                 // The provider ended the build. Not "no document was written":
                 // the lab never got to run. See LabBuildError.
                 $this->log?->append('error', ['message' => $event->message]);
 
-                throw LabBuildError::fromStream($event->errorType, $event->message);
+                $failure ??= LabBuildError::fromStream($event->errorType, $event->message);
+            } elseif ($event instanceof StreamEndEvent) {
+                $finish = $event->usage === null && ProviderFinish::canJudge($event->finishReason)
+                    ? FinishReason::Unknown : $event->finishReason;
+                $stopReason = $event->additionalContent['stop_reason'] ?? null;
+                // Pause can be an intermediate end while the runtime resumes
+                // a server tool. All other bad endings remain sticky.
+                if ($finish !== FinishReason::Pause) {
+                    try {
+                        LabBuildError::assertProviderFinished($finish, stopReason: is_string($stopReason) ? $stopReason : null);
+                    } catch (LabBuildError $error) {
+                        $failure ??= $error;
+                    }
+                }
             }
             if ($event instanceof StepFinishEvent && $event->usage instanceof Usage) {
                 $this->buildUsage = self::addUsage($this->buildUsage, $event->usage->toArray());
@@ -474,6 +493,10 @@ final class DocLabRunner
                 $text = '';
             }
         }
+        if ($failure !== null) {
+            throw $failure;
+        }
+        LabBuildError::assertProviderFinished($finish, stopReason: is_string($stopReason) ? $stopReason : null);
     }
 
     /**

@@ -108,6 +108,14 @@
 
 ### Fixed
 
+- Apply one final-provider-finish rule to flow builds, document builds and
+  Overseer chat. Refused, incomplete and unrecognised endings cannot earn a
+  build verdict or complete a chat turn. Server-tool pauses can continue to a
+  normal finish; a final pause fails after the runtime is fully drained.
+- Synchronise stdio test fixtures with their ready signal before starting the
+  reply clock, keeping the transport's two-second deadline unchanged. Expand
+  the negative controls for unmeasured and inverted editor-layer rectangles.
+
 - Judge editor colour-layer visibility from drawn rectangles before row labels,
   so unexpected visible text, highlight bands and extra zoom cases cannot pass.
   Partly clipped rows remain valid and truly offscreen estimates stay unjudged.

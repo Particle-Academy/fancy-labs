@@ -54,6 +54,35 @@ final class CodeEditorColourVisibilityTest extends TestCase
         $this->assertSame(['chromium.colour'], array_values(array_unique(array_column(CodeEditorChecks::evaluate($capture, 0)['failures'], 'check'))));
     }
 
+    public static function invalidRectangles(): iterable
+    {
+        foreach (['normal' => 'chromium.colour', 'zoom-0.9' => 'chromium.colour-0.9', 'zoom-1.1' => 'chromium.colour-1.1'] as $case => $step) {
+            foreach (['text', 'bands'] as $layer) {
+                foreach ([
+                    'missing both' => [],
+                    'missing top' => ['bottom' => -70],
+                    'missing bottom' => ['top' => -90],
+                    'null top' => ['top' => null, 'bottom' => -70],
+                    'nonfinite top' => ['top' => NAN, 'bottom' => -70],
+                    'nonfinite bottom' => ['top' => -90, 'bottom' => NAN],
+                    'inverted' => ['top' => -70, 'bottom' => -90],
+                    'zero height' => ['top' => -70, 'bottom' => -70],
+                ] as $fault => $rectangle) {
+                    yield $case.' '.$layer.' '.$fault => [$case, $step, $layer, $rectangle];
+                }
+            }
+        }
+    }
+
+    #[DataProvider('invalidRectangles')]
+    public function test_an_extra_layer_without_a_valid_rectangle_cannot_be_skipped(string $case, string $step, string $layer, array $rectangle): void
+    {
+        $capture = $this->capture();
+        // Otherwise offscreen: only validating the geometry can refuse it.
+        $capture['browsers']['chromium']['colour'][$case]['stops'][0][$layer][] = ['line' => null, ...$rectangle];
+        $this->assertSame([$step], array_values(array_unique(array_column(CodeEditorChecks::evaluate($capture, 0)['failures'], 'check'))));
+    }
+
     public function test_partly_clipped_text_and_highlight_rows_are_allowed(): void
     {
         $capture = $this->capture();
