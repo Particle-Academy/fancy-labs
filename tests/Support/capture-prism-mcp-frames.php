@@ -8,8 +8,8 @@ use Prism\Mcp\Trust\ResultGuard;
 require dirname(__DIR__, 2).'/vendor/autoload.php';
 
 $version = ltrim((string) InstalledVersions::getPrettyVersion('particle-academy/prism-mcp'), 'v');
-if ($version !== '0.3.1') {
-    throw new RuntimeException('Capture requires the reviewed prism-mcp 0.3.1 distribution.');
+if ($version !== '0.4.0') {
+    throw new RuntimeException('Capture requires the reviewed prism-mcp 0.4.0 distribution.');
 }
 $source = (new ReflectionClass(ResultGuard::class))->getFileName();
 $fixture = ['version' => $version, 'guard_sha256_lf' => hash('sha256', str_replace("\r\n", "\n", file_get_contents($source))), 'cases' => []];

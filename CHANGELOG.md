@@ -168,6 +168,13 @@
 
 ### Security
 
+- Require the coordinated Prism 0.157.0, MCP 0.4.0, browser 0.5.0 and harness
+  0.26.13 releases. Reverify the MCP provenance-frame adapter against 0.4.0.
+  Tool failures follow the SDK's fixed model text and application reporting;
+  authored refusals retain their existing results. Failed or filtered streams
+  cannot become successful chat turns or tool verdicts, and usage settles
+  before failure is surfaced. No budget or approved test definition changes.
+
 - Require Prism MCP 0.3.1 for GHSA-273j-q2pc-9r36. Update the observer adapter for its escaped ResultGuard body, preserve literal JSON data and the original model history, and refuse unverified wire-frame versions. Custom-header cache isolation and sanitized header failures are covered by regression tests.
 
 - Require the fixed Prism and harness security floors in the agent-flo consumer, its receipt checks and the lab manifest. Locked package bytes do not change.

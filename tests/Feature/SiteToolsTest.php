@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Tests\Feature;
 
+use App\Jobs\ReportZeroLearningJob;
 use App\Lab\Lanes\LabRuns;
 use App\Lab\Sites\ReferencePages;
 use App\Lab\Sites\SiteSessions;
@@ -12,7 +13,10 @@ use App\Lab\Tests\LabTests;
 use FancyCms\Agent;
 use FancyCms\Document\PageJson;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Exceptions;
 use Illuminate\Support\Facades\Queue;
+use Prism\Prism\ValueObjects\ToolError;
 use Tests\TestCase;
 
 final class SiteToolsTest extends TestCase
@@ -175,5 +179,18 @@ final class SiteToolsTest extends TestCase
         $extraActor = json_decode($tools->call('cms_apply', ['ops' => [['t' => 'set_meta', 'patch' => ['title' => 'Agent title']]], 'basedOn' => $read['revision'], 'actor' => 'human']), true, 128, JSON_THROW_ON_ERROR);
         $this->assertTrue($extraActor['isError']);
         $this->assertSame($read, $sessions->get($id));
+    }
+
+    public function test_corrupt_stored_state_is_reported_without_turning_into_an_authored_refusal(): void
+    {
+        [$tools, $sessions, $id] = $this->tools();
+        Exceptions::fake();
+        DB::table('site_pages')->where('lane_id', $id)->update(['session_json' => 'null']);
+        $result = $tools->forLane()[4]->handle();
+        $this->assertInstanceOf(ToolError::class, $result);
+        $this->assertStringContainsString('may already have done part of its work', $result->message);
+        Exceptions::assertReportedCount(1);
+        Queue::assertNotPushed(ReportZeroLearningJob::class);
+        $this->assertSame('null', DB::table('site_pages')->where('lane_id', $id)->value('session_json'));
     }
 }

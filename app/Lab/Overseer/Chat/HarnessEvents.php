@@ -4,9 +4,12 @@ declare(strict_types=1);
 
 namespace App\Lab\Overseer\Chat;
 
+use App\Lab\Feedback\GhIssueTracker;
+use App\Lab\Feedback\LabBuildError;
 use App\Lab\ToolCallArguments;
 use Closure;
 use Prism\Prism\Enums\FinishReason;
+use Prism\Prism\Streaming\Events\CitationEvent;
 use Prism\Prism\Streaming\Events\ErrorEvent;
 use Prism\Prism\Streaming\Events\ProviderToolEvent;
 use Prism\Prism\Streaming\Events\StreamEndEvent;
@@ -39,7 +42,8 @@ use Prism\Prism\ValueObjects\ToolCall;
  * | ProviderToolEvent            | tool.called, then tool.result once it settles           |
  * | ToolApprovalRequestEvent     | approval.requested (the turn parks when the stream ends)|
  * | ErrorEvent                   | an assistant message naming the error                   |
- * | StreamEndEvent               | usage, plus a notice when the turn was cut off          |
+ * | StreamEndEvent               | usage, plus failure/cut-off notices                     |
+ * | CitationEvent                | metadata only; text remains in its current block        |
  *
  * ## One block per thinking step, not one per turn
  *
@@ -64,6 +68,8 @@ final class HarnessEvents
     public const APPROVAL_PREFIX = 'ovs_';
 
     private int $blocks = 0;
+
+    private ?LabBuildError $streamFailure = null;
 
     /** @var array<string, array{runId: string, held: string, at: int}> thinking by Prism reasoning id */
     private array $thinking = [];
@@ -94,6 +100,12 @@ final class HarnessEvents
         return $this->approvals !== [];
     }
 
+    /** Surfaced after draining so the SDK settles usage before the turn fails. */
+    public function failure(): ?LabBuildError
+    {
+        return $this->streamFailure;
+    }
+
     /**
      * @return list<array<string, mixed>>
      */
@@ -108,8 +120,9 @@ final class HarnessEvents
             $event instanceof ToolResultEvent => [...$this->flush(), $this->toolResult($event)],
             $event instanceof ProviderToolEvent => [...$this->flush(), ...$this->providerTool($event)],
             $event instanceof ToolApprovalRequestEvent => [...$this->flush(), $this->approvalEvent($event)],
-            $event instanceof ErrorEvent => [...$this->flush(), $this->notice('error', "The Overseer hit an error: {$event->message}")],
+            $event instanceof ErrorEvent => [...$this->flush(), ...$this->error($event->errorType, $event->message)],
             $event instanceof StreamEndEvent => [...$this->flush(), ...$this->end($event)],
+            $event instanceof CitationEvent => [],
             default => [],
         };
     }
@@ -391,6 +404,9 @@ final class HarnessEvents
                 'outputTokens' => $event->usage->completionTokens,
             ]];
         }
+        if (in_array($event->finishReason, [FinishReason::Error, FinishReason::Unknown, FinishReason::ContentFilter], true)) {
+            return [...$out, ...$this->error('finish_reason', $event->finishReason->value)];
+        }
         // A turn that stopped at its step ceiling while still calling tools, or
         // at its token limit, reads like a short answer unless the chat says so.
         // An approval pause also ends on ToolCalls, and is not a cut-off.
@@ -402,6 +418,18 @@ final class HarnessEvents
         }
 
         return $out;
+    }
+
+    /** Keep the first terminal failure and show one notice, even when an error also has an end event. */
+    private function error(string $type, string $message): array
+    {
+        if ($this->streamFailure !== null) {
+            return [];
+        }
+        $this->streamFailure = LabBuildError::fromStream($type, $message);
+        $repositoryNotice = trim((string) config('flabs.issue_repo', '')) === '' ? ' '.GhIssueTracker::NOT_CONFIGURED : '';
+
+        return [$this->notice('error', 'The Overseer hit an error: '.$message.$repositoryNotice)];
     }
 
     /** @return array<string, mixed> */

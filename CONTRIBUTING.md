@@ -56,7 +56,7 @@ and accessible errors, no stored empty submission and one stored valid one.
 
 ## Publication and security
 
-The flow observer adapts the verified Prism MCP 0.3.1 ResultGuard frame.
+The flow observer adapts the verified Prism MCP 0.4.0 ResultGuard frame.
 Before changing that dependency, review the installed guard's source and update
 the adapter and its version refusal together. Regenerate the committed frame
 fixtures with `php tests/Support/capture-prism-mcp-frames.php` from the reviewed

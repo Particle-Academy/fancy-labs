@@ -69,8 +69,10 @@ final class OverseerBackend implements AgentBackend
             }
         } catch (Throwable $e) {
             yield from $events->flush();
-            $notice = trim((string) config('flabs.issue_repo', '')) === '' ? ' '.GhIssueTracker::NOT_CONFIGURED : '';
-            yield $events->notice('error', 'The Overseer turn crashed: '.$e->getMessage().$notice);
+            if ($events->failure() !== $e) {
+                $notice = trim((string) config('flabs.issue_repo', '')) === '' ? ' '.GhIssueTracker::NOT_CONFIGURED : '';
+                yield $events->notice('error', 'The Overseer turn crashed: '.$e->getMessage().$notice);
+            }
             $this->report($input, $e);
             yield ['type' => 'turn.settled', 'data' => ['action' => 'fail', 'reason' => 'overseer.crashed']];
         }
@@ -121,6 +123,10 @@ final class OverseerBackend implements AgentBackend
             yield from $events->map($event);
         }
         yield from $events->flush();
+
+        if ($events->failure() !== null) {
+            throw $events->failure();
+        }
 
         if ($events->awaitingApproval()) {
             yield ['type' => 'turn.transition', 'data' => ['action' => 'park']];

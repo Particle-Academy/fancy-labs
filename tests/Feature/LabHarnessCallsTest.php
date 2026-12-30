@@ -212,6 +212,25 @@ final class LabHarnessCallsTest extends TestCase
         Http::assertSentCount(1);
     }
 
+    public function test_a_tool_call_in_a_broken_off_stream_cannot_execute(): void
+    {
+        $tools = $this->tools();
+        $row = (new LabTests)->findBySlug('batch-scoring');
+        config(['prism.providers.anthropic.api_key' => 'offline-fixture', 'prism.providers.anthropic.url' => 'https://api.anthropic.test/v1']);
+        $complete = $this->sse(1, 'import_workflow', ['workflow_id' => 'never-imported', 'schema' => $row['reference_graph']]);
+        $cut = strpos($complete, 'event: message_delta');
+        $this->assertNotFalse($cut);
+        Http::fake(['api.anthropic.test/*' => Http::response(substr($complete, 0, $cut), 200, ['Content-Type' => 'text/event-stream'])]);
+        $log = RunLog::start('broken-tool-stream');
+        $build = (new WatchedBuild)->run(LabTest::fromRow($row), $tools, $log);
+        $this->assertNotNull($build['exception']);
+        $this->assertNull($build['exported']);
+        $this->assertDatabaseCount((string) config('fancy-flow.persistence.table_prefix', 'fancy_flow_').'workflows', 0);
+        $this->assertNotContains('tool_result', array_column($log->entries(), 'type'));
+        $this->assertSame(0, DB::table('site_budget_calls')->whereNull('actual_micros')->count());
+        Http::assertSentCount(1);
+    }
+
     public function test_new_worker_rehydrates_lab_spend_and_site_caps_stay_separate(): void
     {
         $account = new SiteSpendBudget('lab-root', 'prior', 'claude-sonnet-5', 'flow_review');

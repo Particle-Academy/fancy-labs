@@ -181,9 +181,10 @@ final class WatchedBuild
                         break;
 
                     case StreamEventType::StreamEnd:
-                        $streamFinish = $event->usage === null && $event->finishReason !== FinishReason::Length ? FinishReason::Unknown : $event->finishReason;
+                        $streamFinish = $event->usage === null && ! in_array($event->finishReason, [FinishReason::Length, FinishReason::Error, FinishReason::ContentFilter], true)
+                            ? FinishReason::Unknown : $event->finishReason;
                         $stopReason = $event->additionalContent['stop_reason'] ?? null;
-                        if (in_array($streamFinish, [FinishReason::Error, FinishReason::Unknown], true)) {
+                        if (in_array($streamFinish, [FinishReason::Error, FinishReason::Unknown, FinishReason::ContentFilter], true)) {
                             // Drain the SDK generator so it settles and emits
                             // RunFailed before surfacing this provider failure.
                             $streamFailure ??= LabBuildError::fromStream('finish_reason', $streamFinish->value);

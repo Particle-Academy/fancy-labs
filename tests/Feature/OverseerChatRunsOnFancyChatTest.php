@@ -11,8 +11,12 @@ use App\Lab\Overseer\TurnSteps;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Testing\TestResponse;
+use PHPUnit\Framework\Attributes\DataProvider;
+use Prism\Prism\Enums\Citations\CitationSourceType;
 use Prism\Prism\Enums\FinishReason;
 use Prism\Prism\Facades\Prism;
+use Prism\Prism\Streaming\Events\CitationEvent;
+use Prism\Prism\Streaming\Events\ErrorEvent;
 use Prism\Prism\Streaming\Events\StreamEndEvent;
 use Prism\Prism\Streaming\Events\TextCompleteEvent;
 use Prism\Prism\Streaming\Events\TextDeltaEvent;
@@ -22,6 +26,7 @@ use Prism\Prism\Streaming\Events\ToolApprovalRequestEvent;
 use Prism\Prism\Streaming\Events\ToolCallEvent;
 use Prism\Prism\Streaming\Events\ToolResultEvent;
 use Prism\Prism\Testing\TextResponseFake;
+use Prism\Prism\ValueObjects\Citation;
 use Prism\Prism\ValueObjects\Media\Image;
 use Prism\Prism\ValueObjects\Messages\UserMessage;
 use Prism\Prism\ValueObjects\ToolCall;
@@ -127,6 +132,50 @@ final class OverseerChatRunsOnFancyChatTest extends TestCase
         $this->assertStringContainsString('reached its step limit', end($texts), 'A cut-off turn reads as a short answer unless the chat says so.');
     }
 
+    public static function failedProviderStreams(): iterable
+    {
+        yield 'error end' => [[new StreamEndEvent('e2', time(), FinishReason::Error, new Usage(100, 10))]];
+        yield 'unknown end' => [[new StreamEndEvent('e2', time(), FinishReason::Unknown, new Usage(100, 10))]];
+        yield 'content filter' => [[new StreamEndEvent('e2', time(), FinishReason::ContentFilter)]];
+        yield 'error without end' => [[new ErrorEvent('e2', time(), 'incomplete_stream', 'Made-up provider failure', false)]];
+        yield 'error followed by end' => [[
+            new ErrorEvent('e2', time(), 'incomplete_stream', 'Made-up provider failure', false),
+            new StreamEndEvent('e2', time(), FinishReason::Error, new Usage(100, 10)),
+        ]];
+    }
+
+    public function test_citation_metadata_does_not_interrupt_or_finish_a_live_text_block(): void
+    {
+        $this->script(fn (): iterable => [
+            new TextDeltaEvent('e1', time(), 'An answer ', 'm1'),
+            new CitationEvent('cite', time(), new Citation(CitationSourceType::Url, 'https://example.com/source'), 'm1'),
+            new TextDeltaEvent('e2', time(), 'with a source.', 'm1'),
+            new StreamEndEvent('end', time(), FinishReason::Stop, new Usage(100, 10)),
+        ]);
+        $thread = $this->thread();
+        $this->send($thread, 'hello')->assertCreated();
+        $this->assertSame(['hello', 'An answer with a source.'], $this->texts($thread));
+        $this->assertSame('completed', end($this->state($thread)['turns'])['outcome']);
+    }
+
+    #[DataProvider('failedProviderStreams')]
+    public function test_an_error_finish_cannot_settle_a_partial_answer_as_completed(array $terminal): void
+    {
+        $drained = false;
+        $this->script(function () use ($terminal, &$drained): iterable {
+            yield new TextDeltaEvent('e1', time(), 'A partial answer.', 'm1');
+            yield from $terminal;
+            $drained = true;
+        });
+        $thread = $this->thread();
+        $this->send($thread, 'hello')->assertCreated();
+        $turn = end($this->state($thread)['turns']);
+        $this->assertSame(['settled', 'failed'], [$turn['state'], $turn['outcome']]);
+        $this->assertTrue($drained, 'The harness must settle after its last event, before the turn fails.');
+        $this->assertStringContainsString('error', implode(' ', $this->texts($thread)));
+        $this->assertCount(3, $this->texts($thread), 'The partial text and one error notice are kept, without a duplicate failure message.');
+    }
+
     public function test_the_overseer_sees_the_image_and_the_builders_get_its_description(): void
     {
         $this->app->bind(OverseerHarness::class, PrismOverseerHarness::class);
@@ -202,6 +251,23 @@ final class OverseerChatRunsOnFancyChatTest extends TestCase
         $this->assertDatabaseCount('zero_learning_reports', 1);
         $stored = json_decode(DB::table('zero_learning_reports')->sole()->last_context, true, flags: JSON_THROW_ON_ERROR);
         $this->assertSame('A made-up provider failure', $stored['error']['message']);
+    }
+
+    public function test_a_failed_stream_is_reported_once_and_names_the_absent_issue_repository(): void
+    {
+        config(['flabs.report_lab_errors' => true, 'flabs.issue_repo' => '']);
+        $this->script(fn (): iterable => [
+            new TextDeltaEvent('text', time(), 'A partial answer.', 'm1'),
+            new ErrorEvent('error', time(), 'incomplete_stream', 'A made-up stream failure', false),
+            new StreamEndEvent('end', time(), FinishReason::Error, new Usage(100, 10)),
+        ]);
+        $thread = $this->thread();
+        $this->send($thread, 'hello')->assertCreated();
+        $texts = $this->texts($thread);
+        $this->assertCount(3, $texts);
+        $this->assertStringContainsString('No issue repository is configured', end($texts));
+        $this->assertDatabaseCount('zero_learning_reports', 1);
+        $this->assertSame('failed', end($this->state($thread)['turns'])['outcome']);
     }
 
     public function test_a_tool_approval_parks_the_turn_and_only_the_human_decision_resumes_it(): void

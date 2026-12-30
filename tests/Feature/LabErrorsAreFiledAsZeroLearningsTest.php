@@ -330,6 +330,21 @@ final class LabErrorsAreFiledAsZeroLearningsTest extends TestCase
         Queue::assertPushed(ReportZeroLearningJob::class);
     }
 
+    public function test_a_filtered_provider_stream_without_usage_has_no_tool_verdict(): void
+    {
+        config(['flabs.report_lab_errors' => true, 'lab.file_learnings' => false]);
+        Queue::fake();
+        Prism::swap(new StreamingPrism([new StreamEndEvent('end', 0, FinishReason::ContentFilter)]));
+        $lane = $this->runOneLane('batch-scoring', 'claude-haiku-5-5');
+        $this->assertSame('failed', $lane['status']);
+        $this->assertNull($lane['report']);
+        $this->assertNull($lane['structural']);
+        $this->assertNull($lane['semantic']);
+        $this->assertStringContainsString('content-filter', $lane['error']);
+        Queue::assertPushed(ReportZeroLearningJob::class, 1);
+        Queue::assertPushed(ReportZeroLearningJob::class, static fn (ReportZeroLearningJob $job): bool => $job->error->exceptionClass === LabBuildError::class);
+    }
+
     public function test_a_flow_lane_whose_build_crashes_is_reported_and_files_no_finding_about_the_tools(): void
     {
         config(['flabs.report_lab_errors' => true, 'lab.file_learnings' => true, 'lab.learnings_path' => sys_get_temp_dir().'/flabs-0l-'.bin2hex(random_bytes(3))]);

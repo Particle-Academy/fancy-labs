@@ -16,7 +16,7 @@ final class FlowToolPayloadTest extends TestCase
 {
     public function test_the_internal_frame_adapter_is_reverified_when_the_sdk_changes(): void
     {
-        self::assertSame('0.3.1', ltrim((string) InstalledVersions::getPrettyVersion('particle-academy/prism-mcp'), 'v'),
+        self::assertSame('0.4.0', ltrim((string) InstalledVersions::getPrettyVersion('particle-academy/prism-mcp'), 'v'),
             'Re-verify FlowToolPayload against the installed ResultGuard before upgrading prism-mcp: its frame format is internal.');
     }
 
@@ -34,7 +34,7 @@ final class FlowToolPayloadTest extends TestCase
 
     public static function unverifiedVersions(): array
     {
-        return [['0.3.0'], ['0.3.2'], ['dev-main']];
+        return [['0.3.0'], ['0.3.1'], ['0.3.2'], ['0.4.1'], ['dev-main']];
     }
 
     public function test_the_installed_guard_body_is_unescaped_once_without_rewriting_literal_entities(): void
@@ -51,7 +51,7 @@ final class FlowToolPayloadTest extends TestCase
         self::assertFileExists($path);
         $fixture = json_decode(file_get_contents($path), true, flags: JSON_THROW_ON_ERROR);
         $source = (new \ReflectionClass(ResultGuard::class))->getFileName();
-        self::assertSame('0.3.1', $fixture['version']);
+        self::assertSame('0.4.0', $fixture['version']);
         self::assertSame($fixture['guard_sha256_lf'], hash('sha256', str_replace("\r\n", "\n", file_get_contents($source))));
         self::assertCount(3, $fixture['cases']);
         foreach ($fixture['cases'] as $case) {
