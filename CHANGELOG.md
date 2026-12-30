@@ -2,6 +2,14 @@
 
 ## [Unreleased]
 
+### Fixed
+
+- Wait for declared page islands to have unchanged boxes in two readings before
+  measuring layout. Readiness overlaps the existing network wait; both bounded
+  waits report elapsed time and a reached limit. A missing or empty island still
+  fails when the limit is reached. The wait limits and sampling interval are
+  configurable; no consumer action is needed.
+
 ### Security
 
 - Render generated reference descriptions, findings and lane thoughts with the

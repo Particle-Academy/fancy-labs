@@ -111,7 +111,7 @@ try {
   ];
   const job = { origin, hostDir: join(output, 'host'), playwright, pages: [{route:'/burst',facts:[]}], widths: [1280], acceptance,
     axe:join(root,'resources/kit-site/axe/axe.min.js'),screenshots:join(output,'screenshots'),
-    diagnostics: { max_entries: 3, max_text_chars: 80, summary_entries: 2, hydration_timeout_ms: 500, validation_timeout_ms: 3500 }, hiddenIslands: {} };
+    diagnostics: { max_entries: 3, max_text_chars: 80, summary_entries: 2, hydration_timeout_ms: 500, validation_timeout_ms: 3500, island_timeout_ms: 500 }, hiddenIslands: {} };
   writeFileSync(join(output, 'job.json'), JSON.stringify(job, null, 2));
   child = spawn(process.execPath, [join(root, 'lanes/node/kit-site/inspect.mjs'), join(output, 'job.json'), join(output, 'inspection.json')], { cwd: root, env: process.env, windowsHide: true, stdio: ['ignore', 'pipe', 'pipe'] });
   let log = ''; child.stdout.on('data', data => { log += data; }); child.stderr.on('data', data => { log += data; });

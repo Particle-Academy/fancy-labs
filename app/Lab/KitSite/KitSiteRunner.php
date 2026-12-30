@@ -141,7 +141,9 @@ class KitSiteRunner
             'acceptance' => $inspection['acceptance'] ?? [],
             'failures' => $failures,
             'contrast_crosscheck' => $inspection === null ? [] : KitSiteVerdict::contrastDisagreements($inspection, $docs),
-            'pages' => array_map(static fn (array $p): array => ['route' => $p['route'], 'width' => $p['width'], 'ms' => $p['ms'] ?? null, 'screenshot' => $p['screenshot'] ?? null], $inspection['pages'] ?? []),
+            'pages' => array_map(static fn (array $p): array => ['route' => $p['route'], 'width' => $p['width'], 'ms' => $p['ms'] ?? null, 'screenshot' => $p['screenshot'] ?? null,
+                'readiness' => $p['checks']['render']['readiness'] ?? null], $inspection['pages'] ?? []),
+            'readiness' => $inspection['readiness'] ?? [],
             'timing' => $timing + ['inspector_ms' => $inspection['timing']['total_ms'] ?? null],
             'cost_usd' => 0,
         ];
@@ -173,7 +175,7 @@ class KitSiteRunner
             'axe' => resource_path('kit-site/axe/axe.min.js'),
             'widths' => (array) config('lab.kit_site.widths'),
             'screenshots' => $runDir.'/screenshots',
-            'pages' => array_map(static fn (array $p): array => ['route' => $p['route'], 'facts' => $facts[$p['route']] ?? []], $site['pages']),
+            'pages' => array_map(static fn (array $p): array => ['route' => $p['route'], 'facts' => $facts[$p['route']] ?? [], 'islands' => KitReferenceSites::islands($p['doc'])], $site['pages']),
             'acceptance' => $acceptance,
             // Islands invisible on purpose, each with the rule it must prove.
             'hiddenIslands' => HiddenIslands::all(),

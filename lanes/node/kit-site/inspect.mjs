@@ -21,6 +21,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { hiddenIsland, installProbe, tabWalk } from './focus.mjs';
 import { loadedPackages } from './loaded.mjs';
 import { createDiagnostics, diagnosticOptions } from './diagnostics.mjs';
+import { pageReadiness } from './readiness.mjs';
 
 const [, , jobPath, resultPath] = process.argv;
 const job = JSON.parse(readFileSync(jobPath, 'utf8'));
@@ -29,8 +30,9 @@ const origin = new URL(job.origin).origin;
 const started = Date.now();
 const diagnosticsOptions = diagnosticOptions(job.diagnostics);
 
-const result = { origin, pages: [], acceptance: [], coverage: null, errors: [], timing: {} };
+const result = { origin, pages: [], acceptance: [], coverage: null, errors: [], timing: {}, readiness: [] };
 const coverageEntries = [];
+const pageWaits = new WeakMap();
 
 const browser = await chromium.launch({
   headless: true,
@@ -147,8 +149,19 @@ async function open(width, { coverage = true } = {}) {
 
 async function goto(page, route) {
   const response = await page.goto(origin + route, { waitUntil: 'load', timeout: 30000 });
-  await page.waitForLoadState('networkidle', { timeout: 15000 }).catch(() => {});
+  const readiness = await pageReadiness(page, {
+    expected: expectedIslands(route), hidden: Object.keys(job.hiddenIslands ?? {}), options: diagnosticsOptions,
+  });
+  pageWaits.set(page, readiness);
+  result.readiness.push({ route, width: page.viewportSize()?.width ?? null, ...readiness });
   return response;
+}
+
+function expectedIslands(route) {
+  return [...new Set([
+    ...(job.pages.find(page => page.route === route)?.islands ?? []),
+    ...job.acceptance.filter(item => item.page === route).flatMap(item => item.type === 'island' ? [item.island] : item.type === 'catalogue' ? item.types : []),
+  ])];
 }
 
 // ------------------------------------------------------------------ per page
@@ -165,7 +178,6 @@ async function inspectPage({ route, facts }, width) {
   const s = await open(width);
   try {
     const response = await goto(s.page, route);
-    await s.page.waitForTimeout(250);
 
     // 1b. Render, hydrated: facts still there, no mismatch, a box per island,
     // no horizontal scroll at 375 px.
@@ -183,7 +195,9 @@ async function inspectPage({ route, facts }, width) {
       overflow: width <= 375 && dom.scrollWidth > width,
       islands: dom.islands,
       emptyIslands: [],
+      missingIslands: expectedIslands(route).filter(type => !dom.islands.some(island => island.type === type)),
       hiddenIslands: [],
+      readiness: pageWaits.get(s.page),
       hydrationErrors: s.log.console.filter((m) => /hydrat|did not match|#418|#423|#425/i.test(m)),
       pwned: dom.pwned,
     };

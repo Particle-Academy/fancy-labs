@@ -9,6 +9,14 @@ flow-authoring MCP tools) and the **Documents lab** (a workbook, deck or
 document, from the holy-sheet, dark-slide and last-word writers). The
 **Websites lab**, at `/sites`, runs published Charlotte over fancy-cms pages.
 
+Website inspection observes declared islands until their boxes are unchanged
+in two readings, alongside its network-idle wait. Both waits record elapsed
+time and whether the limit was reached; measurements still run at the limit,
+and absent or empty islands fail. Configure `FLABS_KIT_SITE_ISLAND_TIMEOUT_MS`
+and `FLABS_KIT_SITE_NETWORK_IDLE_TIMEOUT_MS` (both default 15000), and
+`FLABS_KIT_SITE_ISLAND_SAMPLE_MS` (default 50). Intentionally hidden islands
+still have to prove their declared rule.
+
 Deterministic consumer references also exercise selected package candidates
 without model calls. The trading core reference imports the packed public Node
 API and checks exact decimals, order approval, cumulative reports, timestamps

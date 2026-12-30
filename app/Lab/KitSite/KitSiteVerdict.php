@@ -48,6 +48,9 @@ final class KitSiteVerdict
             foreach ($c['render']['emptyIslands'] ?? [] as $island) {
                 $add('render.island', $route, $width, "{$island} has no box");
             }
+            foreach ($c['render']['missingIslands'] ?? [] as $island) {
+                $add('render.island', $route, $width, "{$island} is not on the page");
+            }
             // Declared invisible on purpose (HiddenIslands), and failed to prove its rule.
             foreach ($c['render']['hiddenIslands'] ?? [] as $hidden) {
                 if (($hidden['ok'] ?? false) !== true) {
