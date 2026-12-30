@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Lab\Overseer\Chat;
 
+use Prism\Prism\Enums\FinishReason;
 use Prism\Prism\Streaming\Events\StreamEvent;
 use Prism\Prism\ValueObjects\Media\Image;
 
@@ -29,8 +30,11 @@ interface OverseerHarness
      * Answer the harness's pending tool approvals together (Prism denies any
      * call it has no answer for), then continue the run.
      *
+     * The resumed reply's ending is required just as it is on a stream. A
+     * consumer must treat missing ending metadata as Unknown, never success.
+     *
      * @param  array<string, bool>  $decisions  harness approval id => approved
-     * @return array{text: string, pending: list<array{approvalId: string, toolCallId: string, name: string, arguments: array<string, mixed>, argumentsMalformed?: bool}>}
+     * @return array{text: string, finishReason: FinishReason, pending: list<array{approvalId: string, toolCallId: string, name: string, arguments: array<string, mixed>, argumentsMalformed?: bool}>}
      */
     public function decide(array $decisions): array;
 

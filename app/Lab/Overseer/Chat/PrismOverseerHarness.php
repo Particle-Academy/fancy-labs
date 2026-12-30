@@ -59,7 +59,7 @@ final class PrismOverseerHarness implements OverseerHarness
             ];
         }
 
-        return ['text' => $response->text(), 'pending' => $pending];
+        return ['text' => $response->text(), 'pending' => $pending, 'finishReason' => $response->response->finishReason];
     }
 
     public function newConversation(): void

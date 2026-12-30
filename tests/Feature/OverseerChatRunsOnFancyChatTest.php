@@ -311,7 +311,7 @@ final class OverseerChatRunsOnFancyChatTest extends TestCase
         $this->script(fn (): iterable => [
             new ToolApprovalRequestEvent('e1', time(), new ToolCall('call-9', 'delete_test', ['id' => 4]), 'm1', 'hx-1'),
             new StreamEndEvent('e2', time(), FinishReason::ToolCalls),
-        ], ['text' => 'Deleted test #4.', 'pending' => []]);
+        ], ['text' => 'Deleted test #4.', 'pending' => [], 'finishReason' => FinishReason::Stop]);
 
         $thread = $this->thread();
         $this->send($thread, 'remove test 4')->assertCreated();
@@ -334,6 +334,7 @@ final class OverseerChatRunsOnFancyChatTest extends TestCase
         $this->assertSame('human', $state['approvals'][0]['decidedBy']['kind']);
         $this->assertSame('Deleted test #4.', collect($state['messages'])->last()['parts'][0]['text']);
         $this->assertSame('settled', end($state['turns'])['state']);
+        $this->assertSame('completed', end($state['turns'])['outcome']);
     }
 
     public function test_a_rejected_approval_tells_the_harness_no(): void
@@ -341,13 +342,92 @@ final class OverseerChatRunsOnFancyChatTest extends TestCase
         $this->script(fn (): iterable => [
             new ToolApprovalRequestEvent('e1', time(), new ToolCall('call-9', 'delete_test', ['id' => 4]), 'm1', 'hx-2'),
             new StreamEndEvent('e2', time(), FinishReason::ToolCalls),
-        ], ['text' => 'Left it alone.', 'pending' => []]);
+        ], ['text' => 'Left it alone.', 'pending' => [], 'finishReason' => FinishReason::Stop]);
 
         $thread = $this->thread();
         $this->send($thread, 'remove test 4')->assertCreated();
         $this->postJson('/lab/chat/approvals/'.HarnessEvents::APPROVAL_PREFIX.'hx-2/decision', ['optionId' => 'deny'])->assertOk();
 
         $this->assertSame([['hx-2' => false]], $this->decided);
+    }
+
+    public static function resumedBadEnds(): array
+    {
+        $reasons = [FinishReason::Refusal, FinishReason::ContentFilter, FinishReason::Length, FinishReason::Pause,
+            FinishReason::Error, FinishReason::Other, FinishReason::Unknown];
+
+        return array_combine(array_map(static fn (FinishReason $reason): string => $reason->value, $reasons),
+            array_map(static fn (FinishReason $reason): array => [$reason], $reasons));
+    }
+
+    #[DataProvider('resumedBadEnds')]
+    public function test_an_incomplete_approval_resume_cannot_complete_the_chat_turn(FinishReason $reason): void
+    {
+        $this->script(fn (): iterable => [
+            new ToolApprovalRequestEvent('approval', time(), new ToolCall('call-resume', 'fixture_action', []), 'm1', 'resume-1'),
+            new StreamEndEvent('parked', time(), FinishReason::ToolCalls),
+        ], ['text' => 'A partial resumed reply.', 'pending' => [], 'finishReason' => $reason]);
+        $thread = $this->thread();
+        $this->send($thread, 'Run the fixture action.')->assertCreated();
+        $this->assertSame('awaiting-human', end($this->state($thread)['turns'])['state']);
+
+        $this->postJson('/lab/chat/approvals/'.HarnessEvents::APPROVAL_PREFIX.'resume-1/decision', ['optionId' => 'allow'])->assertOk();
+
+        $state = $this->state($thread);
+        $this->assertSame([['resume-1' => true]], $this->decided);
+        $this->assertSame(['settled', 'failed'], [end($state['turns'])['state'], end($state['turns'])['outcome']]);
+        $texts = $this->texts($thread);
+        $this->assertCount(3, $texts, 'Keep the partial reply and one clear notice, without a second crash message.');
+        $this->assertStringContainsString('A partial resumed reply.', implode(' ', $texts));
+        $this->assertStringContainsString($reason->value, end($texts));
+        $this->assertStringContainsString('error', end($texts));
+    }
+
+    public function test_an_approval_resume_without_an_ending_is_unknown_and_fails(): void
+    {
+        $this->script(fn (): iterable => [
+            new ToolApprovalRequestEvent('approval', time(), new ToolCall('call-resume', 'fixture_action', []), 'm1', 'resume-missing'),
+            new StreamEndEvent('parked', time(), FinishReason::ToolCalls),
+        ], ['text' => 'The reply has no ending metadata.', 'pending' => []]);
+        $thread = $this->thread();
+        $this->send($thread, 'Run the fixture action.')->assertCreated();
+        $this->postJson('/lab/chat/approvals/'.HarnessEvents::APPROVAL_PREFIX.'resume-missing/decision', ['optionId' => 'allow'])->assertOk();
+
+        $this->assertSame('failed', end($this->state($thread)['turns'])['outcome']);
+        $this->assertStringContainsString('unknown', implode(' ', $this->texts($thread)));
+    }
+
+    public function test_a_resumed_tool_step_can_park_on_a_new_approval(): void
+    {
+        $this->script(fn (): iterable => [
+            new ToolApprovalRequestEvent('approval', time(), new ToolCall('call-first', 'fixture_action', []), 'm1', 'resume-first'),
+            new StreamEndEvent('parked', time(), FinishReason::ToolCalls),
+        ], ['text' => 'The next action needs approval.', 'finishReason' => FinishReason::ToolCalls,
+            'pending' => [['approvalId' => 'resume-next', 'toolCallId' => 'call-next', 'name' => 'fixture_action', 'arguments' => ['value' => 2]]]]);
+        $thread = $this->thread();
+        $this->send($thread, 'Run the fixture action.')->assertCreated();
+        $this->postJson('/lab/chat/approvals/'.HarnessEvents::APPROVAL_PREFIX.'resume-first/decision', ['optionId' => 'allow'])->assertOk();
+
+        $state = $this->state($thread);
+        $this->assertSame('awaiting-human', end($state['turns'])['state']);
+        $this->assertSame(['approved', 'pending'], array_column($state['approvals'], 'state'));
+        $this->assertSame(['resume-first' => true], $this->decided[0]);
+        $this->assertStringNotContainsString('error', implode(' ', $this->texts($thread)));
+        $this->assertStringNotContainsString('step limit', implode(' ', $this->texts($thread)));
+    }
+
+    public function test_a_resumed_tool_step_without_a_pending_approval_reports_its_step_limit(): void
+    {
+        $this->script(fn (): iterable => [
+            new ToolApprovalRequestEvent('approval', time(), new ToolCall('call-resume', 'fixture_action', []), 'm1', 'resume-limit'),
+            new StreamEndEvent('parked', time(), FinishReason::ToolCalls),
+        ], ['text' => 'A tool step ended.', 'pending' => [], 'finishReason' => FinishReason::ToolCalls]);
+        $thread = $this->thread();
+        $this->send($thread, 'Run the fixture action.')->assertCreated();
+        $this->postJson('/lab/chat/approvals/'.HarnessEvents::APPROVAL_PREFIX.'resume-limit/decision', ['optionId' => 'allow'])->assertOk();
+
+        $this->assertSame('completed', end($this->state($thread)['turns'])['outcome']);
+        $this->assertStringContainsString('step limit', implode(' ', $this->texts($thread)));
     }
 
     public function test_a_new_conversation_retires_the_thread_and_the_old_one_is_read_only(): void
@@ -399,9 +479,9 @@ final class OverseerChatRunsOnFancyChatTest extends TestCase
 
     /**
      * @param  \Closure(): iterable<mixed>  $stream
-     * @param  array{text: string, pending: list<array<string, mixed>>}  $decision
+     * @param  array{text: string, pending: list<array<string, mixed>>, finishReason?: FinishReason}  $decision
      */
-    private function script(\Closure $stream, array $decision = ['text' => '', 'pending' => []]): void
+    private function script(\Closure $stream, array $decision = ['text' => '', 'pending' => [], 'finishReason' => FinishReason::Stop]): void
     {
         $test = $this;
         $this->app->bind(OverseerHarness::class, fn () => new class($test, $stream, $decision) implements OverseerHarness

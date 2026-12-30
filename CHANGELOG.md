@@ -119,9 +119,12 @@
 ### Fixed
 
 - Apply one final-provider-finish rule to flow builds, document builds and
-  Overseer chat. Refused, incomplete and unrecognised endings cannot earn a
-  build verdict or complete a chat turn. Server-tool pauses can continue to a
-  normal finish; a final pause fails after the runtime is fully drained.
+  Overseer chat, including replies resumed after a tool approval. Refused,
+  incomplete and unrecognised endings cannot earn a build verdict or complete
+  a chat turn. Server-tool pauses can continue to a
+  normal finish; a final pause fails after the runtime is fully drained. No
+  Overseer tool currently requests approval; that path remains dormant until
+  one does. No configuration change is required.
 - Synchronise stdio test fixtures with their ready signal before starting the
   reply clock, keeping the transport's two-second deadline unchanged. Expand
   the negative controls for unmeasured and inverted editor-layer rectangles.

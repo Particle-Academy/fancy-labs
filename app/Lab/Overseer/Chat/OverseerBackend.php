@@ -13,6 +13,8 @@ use FancyChat\Backend\CancelOutcome;
 use FancyChat\Backend\TurnInput;
 use FancyChat\FancyChat;
 use Illuminate\Support\Facades\DB;
+use Prism\Prism\Enums\FinishReason;
+use Prism\Prism\Streaming\Events\StreamEndEvent;
 use Prism\Prism\ValueObjects\Media\Image;
 use Throwable;
 
@@ -166,7 +168,14 @@ final class OverseerBackend implements AgentBackend
         foreach ($result['pending'] as $p) {
             yield $events->approval($p['approvalId'], $p['toolCallId'], $p['name'], $p['arguments'], (bool) ($p['argumentsMalformed'] ?? false));
         }
-        if ($result['pending'] !== []) {
+        // send() has already drained. Reuse the streamed ending, failure and
+        // cut-off notices instead of treating every resumed reply as success.
+        yield from $events->map(new StreamEndEvent('approval-resume', time(), $result['finishReason'] ?? FinishReason::Unknown));
+        yield from $events->finish();
+        if ($events->failure() !== null) {
+            throw $events->failure();
+        }
+        if ($events->awaitingApproval()) {
             yield ['type' => 'turn.transition', 'data' => ['action' => 'park']];
         }
     }

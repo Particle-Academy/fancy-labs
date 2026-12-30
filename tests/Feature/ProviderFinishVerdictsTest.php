@@ -130,6 +130,63 @@ final class ProviderFinishVerdictsTest extends TestCase
         }
     }
 
+    public function test_a_filtered_document_end_cannot_be_overwritten_by_a_later_stop(): void
+    {
+        $drained = false;
+        $this->stream([
+            new StreamEndEvent('filtered', 0, FinishReason::ContentFilter, new Usage(10, 2)),
+            new StreamEndEvent('later', 0, FinishReason::Stop, new Usage(10, 2)),
+        ], $drained);
+        $artifacts = new Artifacts(storage_path('framework/testing/finish-'.bin2hex(random_bytes(4))));
+        try {
+            $report = (new DocLabRunner($artifacts))->run($this->document(), now());
+            $this->assertInstanceOf(LabBuildError::class, $report->labError);
+            $this->assertStringContainsString('content-filter', $report->labError->getMessage());
+            $this->assertSame(Outcome::Unknown, $report->semantic->outcome);
+            $this->assertNull($report->artifactPath);
+            $this->assertTrue($drained);
+        } finally {
+            @rmdir($artifacts->directory());
+        }
+    }
+
+    #[DataProvider('goodEnds')]
+    public function test_a_normal_flow_end_without_usage_is_unknown(FinishReason $reason): void
+    {
+        $drained = false;
+        $this->stream([
+            new StepFinishEvent('step', 0, new Usage(10, 2), finishReason: $reason),
+            new StreamEndEvent('end', 0, $reason),
+        ], $drained);
+        $result = (new WatchedBuild)->run($this->flow(), $this->tools(), RunLog::start('flow-missing-usage'));
+        $this->assertInstanceOf(LabBuildError::class, $result['exception']);
+        $this->assertStringContainsString('unknown', $result['exception']->getMessage());
+        $this->assertNull($result['exported']);
+        $this->assertFalse($result['refused']);
+        $this->assertTrue($drained);
+    }
+
+    #[DataProvider('goodEnds')]
+    public function test_a_normal_document_end_without_usage_is_unknown(FinishReason $reason): void
+    {
+        $drained = false;
+        $this->stream([
+            new StepFinishEvent('step', 0, new Usage(10, 2), finishReason: $reason),
+            new StreamEndEvent('end', 0, $reason),
+        ], $drained);
+        $artifacts = new Artifacts(storage_path('framework/testing/finish-'.bin2hex(random_bytes(4))));
+        try {
+            $report = (new DocLabRunner($artifacts))->run($this->document(), now());
+            $this->assertInstanceOf(LabBuildError::class, $report->labError);
+            $this->assertStringContainsString('unknown', $report->labError->getMessage());
+            $this->assertSame(Outcome::Unknown, $report->semantic->outcome);
+            $this->assertNull($report->artifactPath);
+            $this->assertTrue($drained);
+        } finally {
+            @rmdir($artifacts->directory());
+        }
+    }
+
     public function test_an_intermediate_pause_can_continue_to_a_normal_finish(): void
     {
         $drained = false;
