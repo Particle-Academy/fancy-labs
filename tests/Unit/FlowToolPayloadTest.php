@@ -99,6 +99,38 @@ final class FlowToolPayloadTest extends TestCase
                 'unknown-body-entity', 'raw-body-markup', 'raw-body-ampersand', 'noncanonical-body-control'], $cases));
     }
 
+    public static function invalidFrameIds(): array
+    {
+        return ['uppercase' => [str_repeat('A', 16)], 'non-hex' => [str_repeat('g', 16)],
+            'short' => [str_repeat('a', 15)], 'long' => [str_repeat('a', 17)], 'empty' => ['']];
+    }
+
+    private function frameWithId(string $id): string
+    {
+        $frame = (new ResultGuard(262144))->guard('flow', 'export_workflow', '{"nodes":[]}');
+        self::assertSame(1, preg_match('/ id="([0-9a-f]{16})">/', $frame, $matches));
+        self::assertSame(2, substr_count($frame, 'id="'.$matches[1].'"'));
+
+        // Change both delimiters together, so the equality check cannot hide a missing format guard.
+        return str_replace('id="'.$matches[1].'"', 'id="'.$id.'"', $frame);
+    }
+
+    #[DataProvider('invalidFrameIds')]
+    public function test_matching_frame_ids_still_require_exactly_sixteen_lowercase_hex_characters(string $id): void
+    {
+        $frame = $this->frameWithId($id);
+        $this->expectException(LabBuildError::class);
+        $this->expectExceptionMessage('unrecognized provenance frame');
+        FlowToolPayload::decode($frame, 'export_workflow', true);
+    }
+
+    public function test_valid_lowercase_hex_ids_include_zeroes_and_letters(): void
+    {
+        foreach (['0123456789abcdef', str_repeat('0', 16), str_repeat('a', 16)] as $id) {
+            self::assertSame(['nodes' => []], FlowToolPayload::decode($this->frameWithId($id), 'export_workflow', true));
+        }
+    }
+
     #[DataProvider('malformedFrames')]
     public function test_a_known_flow_result_fails_closed_when_its_frame_or_json_is_wrong(string $case): void
     {
