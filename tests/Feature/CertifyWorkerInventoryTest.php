@@ -94,7 +94,57 @@ PS);
         $this->assertFileExists($this->root.'/sentinel');
     }
 
-    private function reaper(string $shim): Process
+    public function test_a_query_error_after_a_real_survivor_keeps_the_refusal_report(): void
+    {
+        File::put($this->root.'/sleeper.php', '<?php sleep(30);');
+        $this->child = new Process([PHP_BINARY, $this->root.'/sleeper.php'], $this->root, timeout: 35);
+        $this->child->start();
+        $id = $this->child->getPid();
+        $this->assertNotNull($id);
+        $this->assertTrue($this->child->isRunning());
+        $process = $this->reaper(<<<'PS'
+function Stop-Process { param([int]$Id, [switch]$Force, [string]$ErrorAction) }
+$script:inventories = 0
+function Get-CimInstance {
+ param([string]$ClassName, [uint32]$OperationTimeoutSec)
+ $script:inventories++
+ if ($script:inventories -gt 1) { throw 'The follow-up inventory timed out.' }
+ CimCmdlets\Get-CimInstance -ClassName $ClassName -OperationTimeoutSec $OperationTimeoutSec
+}
+PS);
+        $this->assertSame(1, $process->getExitCode(), $process->getErrorOutput());
+        $report = json_decode(trim($process->getOutput()), true, flags: JSON_THROW_ON_ERROR);
+        $this->assertFalse($report['safe_to_delete']);
+        $this->assertContains($id, $report['remaining']);
+        $this->assertContains($id, array_column($report['seen'], 'pid'));
+        $this->assertStringContainsString('The follow-up inventory timed out.', $process->getErrorOutput());
+        $this->assertTrue($this->child->isRunning());
+        $this->assertFileExists($this->root.'/sentinel');
+    }
+
+    public function test_a_second_empty_inventory_returned_after_the_deadline_never_authorizes_deletion(): void
+    {
+        $process = $this->reaper(<<<'PS'
+$script:inventories = 0
+function Get-CimInstance {
+ param([string]$ClassName, [uint32]$OperationTimeoutSec)
+ $script:inventories++
+ if ($script:inventories -eq 2) {
+  # A deliberately non-cooperative provider ignores its requested timeout.
+  # The first empty snapshot was timely; this second result arrives too late.
+  Start-Sleep -Milliseconds 11000
+ }
+}
+PS, timeout: 20);
+        $this->assertSame(1, $process->getExitCode(), $process->getErrorOutput());
+        $report = json_decode(trim($process->getOutput()), true, flags: JSON_THROW_ON_ERROR);
+        $this->assertFalse($report['safe_to_delete']);
+        $this->assertSame([], $report['seen']);
+        $this->assertSame([], $report['remaining']);
+        $this->assertFileExists($this->root.'/sentinel');
+    }
+
+    private function reaper(string $shim, float $timeout = 13): Process
     {
         File::put($this->root.'/inventory.ps1', <<<'PS'
 param([string]$Reaper, [string]$Root, [int]$PestParent)
@@ -103,9 +153,10 @@ PS
         $process = new Process(['powershell.exe', '-NoProfile', '-NonInteractive', '-WindowStyle', 'Hidden',
             '-ExecutionPolicy', 'Bypass', '-File', $this->root.'/inventory.ps1',
             '-Reaper', base_path('tests/Support/reap-certify-workers.ps1'),
-            '-Root', $this->root, '-PestParent', (string) getmypid()], base_path(), timeout: 13);
+            '-Root', $this->root, '-PestParent', (string) getmypid()], base_path(), timeout: $timeout);
         // The production caller retains its own unchanged ten-second outer
-        // timeout. This direct script test also reads the deadline refusal JSON.
+        // timeout. This direct script monitor also reads the refusal JSON even
+        // when a deliberately non-cooperative provider returns after that limit.
         $process->run();
         File::put($this->root.'/reaper.stdout', $process->getOutput());
         File::put($this->root.'/reaper.stderr', $process->getErrorOutput());

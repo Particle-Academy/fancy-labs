@@ -19,7 +19,14 @@ do {
  $remaining=[Math]::Floor(($until-[DateTime]::UtcNow).TotalSeconds)
  if($remaining -lt 1){break}
  [uint32]$querySeconds=[Math]::Min(4,$remaining)
- $all=@(Get-CimInstance Win32_Process -OperationTimeoutSec $querySeconds)
+ try{$all=@(Get-CimInstance Win32_Process -OperationTimeoutSec $querySeconds)}
+ catch{
+  if($seen.Count -eq 0){throw}
+  # A failed follow-up cannot erase the last known survivors or authorize
+  # deletion. Keep the query error and use the normal refusal report below.
+  [Console]::Error.WriteLine($_.Exception.Message)
+  break
+ }
  if([DateTime]::UtcNow -ge $until){break}
  $byId=@{}
  foreach($entry in $all){$byId[[int]$entry.ProcessId]=$entry}

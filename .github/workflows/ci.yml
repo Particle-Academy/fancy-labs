@@ -258,6 +258,8 @@ jobs:
           php artisan key:generate
       - name: Font contracts and actual inert response export
         run: php vendor/bin/pest --display-skipped --filter 'SiteReviewedImagesTest|SiteAssetsTest|SiteFont|SiteFrozenFontsTest|FontAdmissionTest|FontProbeTest' tests/Feature
+      - name: Native certificate worker cleanup and inventory refusal
+        run: php vendor/bin/pest tests/Feature/CertifyWorkerCleanupTest.php tests/Feature/CertifyWorkerInventoryTest.php --compact --display-skipped --fail-on-warning --fail-on-risky
       - name: Native kit server collection, sharing refusals and worker diagnostics
         run: |
           python -I -S -B -c "import ctypes,sys; assert sys.platform == 'win32'; ctypes.WinDLL('kernel32', use_last_error=True)"

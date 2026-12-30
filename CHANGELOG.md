@@ -4,6 +4,9 @@
 
 ### Fixed
 
+- Certificate test cleanup retains its refusal report and last known survivors
+  when a follow-up Windows inventory fails. Results arriving after the deadline
+  still refuse deletion; both existing ten-second limits stay unchanged.
 - Certificate test cleanup permits a slower Windows process inventory within
   its existing deadline. Incomplete inventories and surviving descendants still
   refuse fixture deletion; process ownership checks are unchanged.
