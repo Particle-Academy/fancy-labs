@@ -16,6 +16,8 @@ final class CodeEditorColourChecks
     public static function apply(StepBook $book, array $capture, array $spec): void
     {
         $cases = is_array($capture['colour'] ?? null) ? $capture['colour'] : [];
+        $extra = array_diff(array_keys($cases), ['normal', 'zoom-0.9', 'zoom-1.1']);
+        $book->is('chromium.colour', 'colour case inventory', $extra, [], 'only the three authored zoom cases were measured');
         $text = implode("\n", array_map(self::line(...), range(1, $spec['lines'])));
         foreach (['normal' => 1.0, 'zoom-0.9' => 0.9, 'zoom-1.1' => 1.1] as $id => $zoom) {
             $step = 'chromium.colour'.($id === 'normal' ? '' : '-'.$zoom);
@@ -57,6 +59,8 @@ final class CodeEditorColourChecks
                 // Text glyphs in a partly clipped row can be outside the frame; require every complete native row.
                 $first = max(1, (int) ceil((($stop['visible_top'] - $top) / $zoom - $values['padding_top']) / $row) + 1);
                 $last = min($spec['lines'], (int) floor((($stop['visible_bottom'] - $top) / $zoom - $values['padding_top']) / $row));
+                $visibleFirst = max(1, (int) floor((($stop['visible_top'] - $top) / $zoom - $values['padding_top']) / $row) + 1);
+                $visibleLast = min($spec['lines'], (int) ceil((($stop['visible_bottom'] - $top) / $zoom - $values['padding_top']) / $row));
                 $limit = (int) config('lab.code_editor.max_gutter_rows', 256);
                 $drawn = $stop['text'] ?? null;
                 $bands = $stop['bands'] ?? null;
@@ -70,14 +74,23 @@ final class CodeEditorColourChecks
                     $book->problem($step, $id.' did not reach the authored target row');
                 }
                 $byLine = [];
-                foreach ($drawn as $item) {
-                    if (is_array($item) && is_string($item['line'] ?? null) && ctype_digit($item['line'])) {
-                        $byLine[$item['line']][] = $item;
+                foreach (self::visible($book, $step, $id, $drawn, $stop) as $item) {
+                    $label = $item['line'] ?? null;
+                    if (! is_string($label) || preg_match('/^[1-9][0-9]*$/D', $label) !== 1 || (int) $label < $visibleFirst || (int) $label > $visibleLast) {
+                        $book->problem($step, $id.' has unexpected visible coloured text');
+
+                        continue;
                     }
+                    $byLine[$label][] = $item;
                 }
                 for ($line = $first; $line <= $last; $line++) {
+                    if (! isset($byLine[$line])) {
+                        $book->problem($step, $id.' line '.$line.' has no actual syntax-coloured text range');
+                    }
+                }
+                // Partly clipped glyphs are optional, but any glyph actually drawn must belong to its native row.
+                foreach ($byLine as $line => $matches) {
                     $book->look($step);
-                    $matches = $byLine[$line] ?? [];
                     $item = $matches[0] ?? [];
                     $colors = $item['colors'] ?? null;
                     if (count($matches) !== 1 || ($item['text'] ?? null) !== self::line($line)
@@ -93,9 +106,9 @@ final class CodeEditorColourChecks
                         $book->problem($step, $id.' coloured text line '.$line.' is misaligned with its native textarea row');
                     }
                 }
-                // Offscreen bands keep their first estimate until scrolling; that same frame corrects them as they enter view.
-                $visibleBands = array_values(array_filter($bands, static fn ($band): bool => is_array($band) && (int) ($band['line'] ?? 0) >= $first && (int) ($band['line'] ?? 0) <= $last));
-                $wantedBands = array_values(array_filter($spec['highlight_lines'], static fn (int $line): bool => $line >= $first && $line <= $last));
+                // Judge geometry before labels: only truly offscreen estimates are unjudged; partly clipped rows are checked.
+                $visibleBands = self::visible($book, $step, $id, $bands, $stop);
+                $wantedBands = array_values(array_filter($spec['highlight_lines'], static fn (int $line): bool => $line >= $visibleFirst && $line <= $visibleLast));
                 $book->is($step, $id.' highlight inventory', array_column($visibleBands, 'line'), array_map(strval(...), $wantedBands), 'every visible authored highlight band was measured');
                 foreach ($visibleBands as $band) {
                     $line = (int) ($band['line'] ?? 0);
@@ -114,6 +127,23 @@ final class CodeEditorColourChecks
                 }
             }
         }
+    }
+
+    private static function visible(StepBook $book, string $step, string $id, array $items, array $stop): array
+    {
+        $visible = [];
+        foreach ($items as $item) {
+            if (! is_array($item) || ! self::finite($item['top'] ?? null) || ! self::finite($item['bottom'] ?? null) || $item['bottom'] <= $item['top']) {
+                $book->problem($step, $id.' has an unmeasured coloured-layer rectangle');
+
+                continue;
+            }
+            if ($item['bottom'] > $stop['visible_top'] && $item['top'] < $stop['visible_bottom']) {
+                $visible[] = $item;
+            }
+        }
+
+        return $visible;
     }
 
     private static function finite(mixed $value): bool

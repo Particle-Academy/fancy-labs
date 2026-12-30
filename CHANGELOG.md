@@ -108,6 +108,11 @@
 
 ### Fixed
 
+- Judge editor colour-layer visibility from drawn rectangles before row labels,
+  so unexpected visible text, highlight bands and extra zoom cases cannot pass.
+  Partly clipped rows remain valid and truly offscreen estimates stay unjudged.
+  The approved editor definition and its history are unchanged.
+
 - Give each site reference fixture a private fake disk, preventing another test from clearing its font and image evidence.
 
 - Test the shell directory deadline with a controlled clock after startup, so CPU scheduling cannot exhaust the fixture allowance first. Runtime deadlines are unchanged.

@@ -153,6 +153,9 @@ extent, not computed line-height or another editor layer. The stronger revision
 preserves the gutter revision's approval and runs. DOM traversal is bounded by
 `lab.code_editor.max_colour_nodes` (`FLABS_CODE_EDITOR_MAX_COLOUR_NODES`).
 Offscreen initial band estimates do not decide the verdict.
+Visibility comes from drawn rectangles, before row labels are considered.
+Unexpected visible text or bands and extra zoom cases fail. Partly clipped rows
+are checked when drawn, while every complete visible row must contain text.
 
 Firefox is explicitly not tested. Open/edit/undo timings for a 1 MiB plain-text
 file are recorded as observations, without performance thresholds. Chromium also records renderer process memory before and after 100 Enters in an indented 1 MiB file, when the platform exposes it; WebKit reports this metric as unsupported. The reference
