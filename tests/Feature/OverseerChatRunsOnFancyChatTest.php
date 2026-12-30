@@ -141,6 +141,7 @@ final class OverseerChatRunsOnFancyChatTest extends TestCase
         $thread = $this->thread();
         $this->send($thread, 'hello')->assertCreated();
         $texts = $this->texts($thread);
+        $this->assertSame('A partial answer.', $texts[1], 'The received text stays visible before its failure notice.');
         $this->assertStringContainsString('token limit', end($texts));
         $this->assertStringContainsString('carry on', end($texts));
         $this->assertCount(3, $texts);
