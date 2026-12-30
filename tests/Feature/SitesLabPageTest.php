@@ -81,10 +81,12 @@ final class SitesLabPageTest extends TestCase
                 // and the Node workflow MCP stdio consumer, awaiting its own approval.
                 // and the saved screen template consumer, awaiting its own approval.
                 // and the isolated trading core consumer, awaiting its own approval.
-                ->where('tests', fn ($tests): bool => collect($tests)->where('lab', 'sites')->count() === 106
+                // and the scripted Teachers-aid Laravel consumer, awaiting its own approval.
+                ->where('tests', fn ($tests): bool => collect($tests)->where('lab', 'sites')->count() === 107
                     && collect($tests)->where('slug', 'code-editor-browser-v1')->where('kind', 'code-editor')->where('status', 'awaiting_approval')->count() === 1
                     && collect($tests)->where('slug', 'chart-image-mail-v1')->where('kind', 'chart-mail')->where('status', 'awaiting_approval')->count() === 1
                     && collect($tests)->where('slug', 'fms-laravel-http-v1')->where('kind', 'laravel-host')->where('status', 'awaiting_approval')->count() === 1
+                    && collect($tests)->where('slug', 'teachers-aid-host-v1')->where('kind', 'laravel-host')->where('status', 'awaiting_approval')->count() === 1
                     && collect($tests)->where('slug', 'trading-core-reference-v1')->where('kind', 'trading-core')->where('status', 'awaiting_approval')->count() === 1
                     && collect($tests)->where('slug', 'screens-template-v1')->where('kind', 'screens-template')->where('status', 'awaiting_approval')->count() === 1
                     && collect($tests)->where('slug', 'tui-consumer-v1')->where('kind', 'tui-consumer')->where('status', 'awaiting_approval')->count() === 1
