@@ -2,10 +2,6 @@
 
 ## [Unreleased]
 
-### Security
-
-- Require Prism MCP 0.3.1 for GHSA-273j-q2pc-9r36. Update the observer adapter for its escaped ResultGuard body, preserve literal JSON data and the original model history, and refuse unverified wire-frame versions. Custom-header cache isolation and sanitized header failures are covered by regression tests.
-
 ### Added
 
 - Extend the free editor reference with independently measured line-number coverage and alignment in long plaintext files at fractional panel height and CSS zoom. Preserve the earlier approved revision and explicitly report the native WebKit limit.
@@ -160,6 +156,8 @@
 - Name the affected table in preservation errors and compare cache/session rows only while admission is down.
 
 ### Security
+
+- Require Prism MCP 0.3.1 for GHSA-273j-q2pc-9r36. Update the observer adapter for its escaped ResultGuard body, preserve literal JSON data and the original model history, and refuse unverified wire-frame versions. Custom-header cache isolation and sanitized header failures are covered by regression tests.
 
 - Require the fixed Prism and harness security floors in the agent-flo consumer, its receipt checks and the lab manifest. Locked package bytes do not change.
 
