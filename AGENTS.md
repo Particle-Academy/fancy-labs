@@ -122,6 +122,18 @@ This is not sign-in, CSRF, billing, atomic `tryIncrement` or concurrency coverag
 Use `--restore` for exact predecessor restoration; shared dependencies are not
 reinstalled. No model calls are made.
 
+For Teachers-aid, install `teachers-aid <commit>` with `lab:install-candidate`,
+then run the approved `teachers-aid-host-v1` test with
+`--review-policy=checks --no-learnings`. A real Laravel/SQLite consumer uses a
+scripted driver over loopback HTTP. Proposals wait for a separate explicit
+review before application. Unfinished replies must not execute attached tools
+or save a completed answer; earlier proposals remain pending. Old saved replies
+without finish metadata stay ordinary. Credit requires the selected package's
+own method and tool execution from verified bytes, original bounded receipts
+and successful behavior; imports alone earn nothing. `--restore` returns the
+exact predecessor. This reference covers neither providers nor production
+authentication and makes no model calls.
+
 The `chart-image-mail-v1` reference queues real mail in a private Laravel/SQLite
 consumer. After its definition is approved, use `--review-policy=checks
 --no-learnings`; it makes no model, browser or external mail calls. Select

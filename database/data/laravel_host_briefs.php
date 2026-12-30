@@ -1,6 +1,7 @@
 <?php
 
 declare(strict_types=1);
+use App\Lab\LaravelHost\TeachersAidBrief;
 
 /*
 | The `laravel-host` benchmarks (App\Lab\LaravelHost): one PHP package each in a
@@ -123,5 +124,7 @@ $briefs[] = [
     'structural' => 'Independent checks of raw HTTP, SQL table snapshots and full artisan output. The selected commit must match lock, installed metadata and loaded code bytes. Every missing observation or child error fails.',
     'semantic' => 'Scripted HTTP and artisan clients; no paid semantic reviewer.',
 ];
+
+$briefs[] = ['repo' => 'teachers-aid', ...TeachersAidBrief::get()];
 
 return $briefs;

@@ -123,7 +123,7 @@ test('every benchmark kind declares its requirements, and exactly these', functi
     'git-adapter' => ['git-adapter', ['fancy-git-bitbucket-js', 'fancy-git-bitbucket-php', 'fancy-git-github-js', 'fancy-git-github-php', 'fancy-git-gitlab-js', 'fancy-git-gitlab-php']],
     'laravel-jobs' => ['laravel-jobs', ['job-board', 'laravel-jobs']],
     'language-twins' => ['language-twins', ['fancy-formula', 'fancy-git-bitbucket-py', 'fancy-git-github-py', 'fancy-git-gitlab-py', 'fancy-git-py', 'fancy-mlm-js', 'fancy-mlm-py', 'fancy-seo-js', 'fancy-x-files-js', 'fancy-x-files-py']],
-    'laravel-host' => ['laravel-host', ['fancy-audit-log', 'fancy-live', 'fancy-mlm-php', 'fancy-seo', 'fancy-x-files', 'laravel-courses', 'laravel-feature-management-system']],
+    'laravel-host' => ['laravel-host', ['fancy-audit-log', 'fancy-live', 'fancy-mlm-php', 'fancy-seo', 'fancy-x-files', 'laravel-courses', 'laravel-feature-management-system', 'teachers-aid']],
     'connector-forward' => ['connector-forward', ['fancy-connector-core']],
     'inertia-server' => ['inertia-server', ['fancy-inertia-server', 'fancy-inertia-server-js']],
     'code-editor' => ['code-editor', ['fancy-code']],

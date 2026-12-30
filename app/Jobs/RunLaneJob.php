@@ -71,6 +71,8 @@ use App\Lab\LaravelHost\FmsHttpChecks;
 use App\Lab\LaravelHost\FmsHttpRunner;
 use App\Lab\LaravelHost\FmsHttpUsage;
 use App\Lab\LaravelHost\LaravelHostRunner;
+use App\Lab\LaravelHost\TeachersAidChecks;
+use App\Lab\LaravelHost\TeachersAidUsage;
 use App\Lab\LaravelJobs\LaravelJobsRunner;
 use App\Lab\LearningFiler;
 use App\Lab\Map\MapRunner;
@@ -898,6 +900,10 @@ final class RunLaneJob implements ShouldQueue
     private function used(array $stack, array $summary): array
     {
         try {
+            if (($stack['instrument'] ?? null) === LaravelHostRunner::KIND && (($summary['package'] ?? null) === TeachersAidChecks::REPO
+                || ($stack['reference'] ?? null) === TeachersAidChecks::REFERENCE)) {
+                return TeachersAidUsage::collect($summary);
+            }
             if (($stack['instrument'] ?? null) === LaravelHostRunner::KIND && (($summary['package'] ?? null) === FmsHttpChecks::REPO
                 || ($stack['reference'] ?? null) === FmsHttpRunner::REFERENCE)) {
                 return FmsHttpUsage::collect($summary);

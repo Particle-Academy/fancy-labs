@@ -245,6 +245,8 @@ final class CliSurfaces
                         'laravel-host-migrate.log', 'laravel-host-server.log', 'laravel-host-aux.log', 'laravel-host-aux-requests.log']],
                 'fms-http' => ['label' => 'FMS HTTP observations, exact selected bytes, bounded parent-return witnesses and finite driver logs',
                     'globs' => ['fms-*.json', 'fms-execution.jsonl', 'fms-*.log']],
+                'teachers-aid' => ['label' => 'Teachers-aid original job and exit evidence; HTTP, SQL and method-return observations are in the Laravel host capture',
+                    'globs' => ['teachers-job.json', 'teachers-exit.json']],
                 'job' => ['label' => 'Job handed to the driver', 'globs' => ['inspect-job.json', 'copilot-job.json', 'sidecar-job.json', 'passkeys-job.json', 'cowork-job.json', 'agent-chat-job.json', 'fun-lab-job.json', 'sign-job.json', 'template-job.json', 'pixel-job.json', 'graph-job.json', 'map-job.json', 'template-builder-job.json',
                     'http-guard-laravel-job.json', 'http-guard-fastapi-job.json', 'git-adapter-server-job.json', 'git-adapter-js-job.json', 'git-adapter-php-job.json',
                     'laravel-jobs-php-job.json', 'laravel-jobs-js-job.json', 'laravel-host-php-job.json', 'laravel-host-live-job.json', 'connector-forward-js-job.json', 'connector-forward-php-job.json',

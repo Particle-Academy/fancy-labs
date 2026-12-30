@@ -20,6 +20,7 @@ use App\Lab\HashChain\HashChainRunner;
 use App\Lab\Heuristics\CollectorRunner;
 use App\Lab\Heuristics\HeuristicsRunner;
 use App\Lab\LaravelHost\FmsHttpRunner;
+use App\Lab\LaravelHost\TeachersAidChecks;
 use App\Lab\Pwa\PwaRunner;
 use App\Lab\ScreensTemplate\ScreensTemplateRunner;
 use App\Lab\Tests\TestSpec;
@@ -206,6 +207,7 @@ final class LaneCatalog
             // in a real host, driven over HTTP and in-process (App\Lab\LaravelHost).
             'audit-log-v1' => 'Audit-log candidate in a real Laravel HTTP host: authentication, tenant isolation, default-deny reads, full artisan verification, erasure and pruning (zero paid)',
             FmsHttpRunner::REFERENCE => 'FMS: real Laravel feature middleware and serial app-persisted quota for two subjects over HTTP (zero paid)',
+            TeachersAidChecks::REFERENCE => 'Teachers-aid: reviewed plans and unfinished scripted turns over HTTP (zero paid)',
             'fancy-seo-v1' => 'fancy-seo: particle-academy/fancy-seo in a real Laravel host with the host half a consumer writes: the rendered head and JSON-LD, sitemap, robots, llms, well-known files, per-page Markdown and the validate command (zero paid, certifies packages)',
             'laravel-courses-v1' => 'laravel-courses: particle-academy/laravel-courses in a real Laravel host with the host half a consumer writes: authoring, enrolment, learner identity, progress, scoring, attendance, certificates and the answer key (zero paid, certifies packages)',
             'fancy-mlm-v1' => 'fancy-mlm: particle-academy/fancy-mlm in a real Laravel host with the host half a consumer writes: commission math over every tree, referral attribution across a real sign-up, sponsor permanence, audited corrections and privacy (zero paid, certifies packages)',
@@ -221,7 +223,7 @@ final class LaneCatalog
      * these is zero-paid, and an agent may approve it (owner, 2026-11-15,
      * q_0c6611d8). A test equal to the catalogue's "(zero paid" labels.
      */
-    public const ZERO_PAID_REFERENCES = [CodeEditorRunner::REFERENCE, ChartMailRunner::REFERENCE, FmsHttpRunner::REFERENCE, AudioRunner::REFERENCE, TuiRunner::REFERENCE, CatalogHttpRunner::REFERENCES[CatalogHttpRunner::PHP_KIND], CatalogHttpRunner::REFERENCES[CatalogHttpRunner::NODE_KIND], FeaturesRunner::REFERENCE, ChatRunner::REFERENCE, CatalogRunner::REFERENCE, TradingCoreRunner::REFERENCE, FlowMcpRunner::REFERENCE, PwaRunner::REFERENCE, ScreensTemplateRunner::REFERENCE, DevtoolsRunner::REFERENCE, HashChainRunner::REFERENCE, CollectorRunner::REFERENCE, HeuristicsRunner::REFERENCE, AgentFloBriefs::REFERENCE, 'terminal-host-v1', 'terminal-pty-v1', FlowUxReference::NAME, 'kit-v1', 'copilot-v1', 'sidecar-v1', 'passkeys-v1', 'cowork-v1', 'agent-chat-v1', 'cli-v1', 'fun-lab-v1', 'sign-v1', 'template-v1', 'pixel-v1', 'graph-v1', 'map-v1', 'screens-v1', 'template-builder-v1', 'http-guard-v1', 'git-adapter-v1', 'laravel-jobs-v1', 'audit-log-v1', 'fancy-seo-v1', 'laravel-courses-v1', 'fancy-mlm-v1', 'fancy-live-v1', 'fancy-x-files-v1', 'connector-forward-v1', 'inertia-server-v1', 'inertia-server-js-v1', 'language-twins-v1'];
+    public const ZERO_PAID_REFERENCES = [TeachersAidChecks::REFERENCE, CodeEditorRunner::REFERENCE, ChartMailRunner::REFERENCE, FmsHttpRunner::REFERENCE, AudioRunner::REFERENCE, TuiRunner::REFERENCE, CatalogHttpRunner::REFERENCES[CatalogHttpRunner::PHP_KIND], CatalogHttpRunner::REFERENCES[CatalogHttpRunner::NODE_KIND], FeaturesRunner::REFERENCE, ChatRunner::REFERENCE, CatalogRunner::REFERENCE, TradingCoreRunner::REFERENCE, FlowMcpRunner::REFERENCE, PwaRunner::REFERENCE, ScreensTemplateRunner::REFERENCE, DevtoolsRunner::REFERENCE, HashChainRunner::REFERENCE, CollectorRunner::REFERENCE, HeuristicsRunner::REFERENCE, AgentFloBriefs::REFERENCE, 'terminal-host-v1', 'terminal-pty-v1', FlowUxReference::NAME, 'kit-v1', 'copilot-v1', 'sidecar-v1', 'passkeys-v1', 'cowork-v1', 'agent-chat-v1', 'cli-v1', 'fun-lab-v1', 'sign-v1', 'template-v1', 'pixel-v1', 'graph-v1', 'map-v1', 'screens-v1', 'template-builder-v1', 'http-guard-v1', 'git-adapter-v1', 'laravel-jobs-v1', 'audit-log-v1', 'fancy-seo-v1', 'laravel-courses-v1', 'fancy-mlm-v1', 'fancy-live-v1', 'fancy-x-files-v1', 'connector-forward-v1', 'inertia-server-v1', 'inertia-server-js-v1', 'language-twins-v1'];
 
     public function __construct(
         private readonly RuntimeExecutors $executors = new RuntimeExecutors,
@@ -254,6 +256,12 @@ final class LaneCatalog
         $errors = [];
         $runtime = (string) ($lane['runtime'] ?? '');
         $builder = (string) ($lane['builder'] ?? self::BUILDER_MODEL);
+
+        if ((($test['slug'] ?? null) === TeachersAidChecks::SLUG || ($lane['reference'] ?? null) === TeachersAidChecks::REFERENCE)
+            && ! ($lab === TestSpec::LAB_SITES && ($test['kind'] ?? null) === 'laravel-host' && ($test['slug'] ?? null) === TeachersAidChecks::SLUG
+                && $runtime === 'php' && $builder === self::BUILDER_REFERENCE && ($lane['model'] ?? null) === null && ($lane['reference'] ?? null) === TeachersAidChecks::REFERENCE)) {
+            $errors[] = 'Teachers-aid accepts only its named zero-paid Laravel HTTP reference and no model.';
+        }
 
         if ((($test['slug'] ?? null) === FmsHttpRunner::SLUG || ($lane['reference'] ?? null) === FmsHttpRunner::REFERENCE)
             && ! ($lab === TestSpec::LAB_SITES && ($test['kind'] ?? null) === 'laravel-host' && ($test['slug'] ?? null) === FmsHttpRunner::SLUG

@@ -34,6 +34,8 @@ final class LaravelHostPackages
 {
     /** @var array<string, array{ecosystem:string, name:string, reference:string, slug:string, lane:string, provider:string, checks:class-string}> */
     private const PACKAGES = [
+        'teachers-aid' => ['ecosystem' => 'packagist', 'name' => TeachersAidChecks::NAME, 'reference' => TeachersAidChecks::REFERENCE, 'slug' => TeachersAidChecks::SLUG,
+            'lane' => 'teachers-aid', 'provider' => 'App\Providers\LabTeachersAidProvider', 'checks' => TeachersAidChecks::class],
         'laravel-feature-management-system' => ['ecosystem' => 'packagist', 'name' => FmsHttpChecks::NAME, 'reference' => FmsHttpRunner::REFERENCE, 'slug' => FmsHttpRunner::SLUG,
             'lane' => 'laravel-fms', 'provider' => 'App\Providers\LabFmsProvider', 'checks' => FmsHttpChecks::class],
         'fancy-audit-log' => ['ecosystem' => 'packagist', 'name' => 'particle-academy/fancy-audit-log', 'reference' => 'audit-log-v1', 'slug' => 'audit-log-host-v1',

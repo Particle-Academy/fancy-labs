@@ -187,7 +187,7 @@ final class LaravelHostBenchmarkTest extends TestCase
 
     public function test_the_briefs_are_the_registered_packages(): void
     {
-        $this->assertSame(['fancy-audit-log', 'fancy-live', 'fancy-mlm-php', 'fancy-seo', 'fancy-x-files', 'laravel-courses'], collect(LaravelHostBriefs::all())->pluck('repo')->sort()->values()->all());
+        $this->assertSame(['fancy-audit-log', 'fancy-live', 'fancy-mlm-php', 'fancy-seo', 'fancy-x-files', 'laravel-courses', 'teachers-aid'], collect(LaravelHostBriefs::all())->pluck('repo')->sort()->values()->all());
     }
 
     public function test_a_laravel_host_lane_is_not_credited_with_the_prism_browser(): void

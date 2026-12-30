@@ -14,6 +14,12 @@
 
 ### Added
 
+- Add a free Teachers-aid Laravel reference for reviewed plans, unfinished
+  scripted turns, proposal refusal and legacy replies. Candidate coverage
+  requires verified selected bytes and measured method and tool execution.
+  Install a candidate and run the approved reference with the checks policy;
+  existing tests, approvals and run history are unchanged.
+
 - Extend the free editor reference with native-row checks for syntax-coloured JavaScript and highlight bands at CSS zoom 1, 0.9 and 1.1. Preserve the approved gutter revision and its runs through an audited amendment.
 
 - Extend the free editor reference with independently measured line-number coverage and alignment in long plaintext files at fractional panel height and CSS zoom. Preserve the earlier approved revision and explicitly report the native WebKit limit.

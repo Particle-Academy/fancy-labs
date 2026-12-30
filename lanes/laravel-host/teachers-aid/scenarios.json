@@ -1,0 +1,6 @@
+{
+  "steps": {"normal-turn": [], "reviewed-apply": [], "unfinished-endings": [], "proposal-refusal": [], "legacy-reply": [], "own-execution": []},
+  "visible": {"path": "/__lab/teachers-aid", "contains": "scripted-teacher-host"},
+  "env": {"LAB_TEACHERS_JOB": "{storage}/../teachers-job.json"},
+  "live": {"endings": {"refusal":"refusal", "content-filter":"content-filter", "length":"length", "pause":"pause", "error":"error", "other":"other", "unknown":"unknown", "empty":"", "future":"future-ending"}}
+}

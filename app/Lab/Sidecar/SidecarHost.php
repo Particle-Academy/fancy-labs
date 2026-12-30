@@ -12,6 +12,7 @@ use App\Lab\KitSite\StarterArchive;
 use App\Lab\LaravelHost\AuditLogCandidate;
 use App\Lab\LaravelHost\CoursesCandidates;
 use App\Lab\LaravelHost\LaravelHostPackages;
+use App\Lab\LaravelHost\TeachersAidCandidate;
 use App\Lab\Template\ExpressionCandidate;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\ServiceProvider;
@@ -152,6 +153,9 @@ class SidecarHost
         $records = [$this->repo => ['name' => (string) $c['name'], 'kind' => 'composer', 'commit' => strtolower((string) $c['commit']), 'path' => (string) $c['path']]];
         if ($this->repo === 'fancy-audit-log') {
             $records[$this->repo]['tree_sha256'] = AuditLogCandidate::selected()['tree_sha256'];
+        }
+        if ($this->repo === 'teachers-aid') {
+            $records[$this->repo]['tree_sha256'] = TeachersAidCandidate::selected()['tree_sha256'];
         }
         if ($this->repo === 'laravel-courses') {
             foreach (CoursesCandidates::selected() as $repo => $selected) {

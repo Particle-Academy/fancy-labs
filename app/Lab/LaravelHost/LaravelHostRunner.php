@@ -57,6 +57,7 @@ class LaravelHostRunner
         'laravel-host-live-job.json', 'laravel-host-live.json', 'laravel-host-live.log',
         'laravel-host-migrate.log', 'laravel-host-server.log', 'laravel-host-aux.log', 'laravel-host-aux-requests.log',
         'classes.log', 'host.sqlite',
+        'teachers-job.json', 'teachers-exit.json',
     ];
 
     public function __construct(private readonly ?SidecarHost $host = null) {}
@@ -90,8 +91,12 @@ class LaravelHostRunner
             $writer = $repo === 'laravel-courses' ? CoursesFinePrintCandidate::selected() : null;
             $coursesCandidates = $repo === 'laravel-courses' ? CoursesCandidates::selected() : [];
             $auditCandidate = $repo === 'fancy-audit-log' ? AuditLogCandidate::selected() : null;
+            $teacherCandidate = $repo === TeachersAidChecks::REPO ? TeachersAidCandidate::selected() : null;
             $log?->append('laravel-host.host', ['message' => "Preparing the {$repo} host"]);
             $host = ($this->host ?? SidecarHost::forLaravelHost($repo))->ensure(fn (string $m) => $log?->append('laravel-host.host', ['message' => $m]));
+            if ($teacherCandidate !== null) {
+                TeachersAidCandidate::verifyHost($host['dir'], $teacherCandidate);
+            }
         } catch (KitHostBuildFailed $e) {
             return new KitSiteReport($test, Verdict::fail("The {$repo} host did not build.", [$e->getMessage()]), $detail + ['build_log' => $e->log], $stack, self::KIND);
         } catch (RuntimeException $e) {
@@ -117,7 +122,9 @@ class LaravelHostRunner
         // ---- what it used, at the commit that ran
         $php = LoadedClasses::packages($hostDir, $runDir.'/classes.log');
         try {
-            $used = UsedPackages::projectUsage($hostDir, $php['loaded'])['used'];
+            $used = $repo === TeachersAidChecks::REPO
+                ? TeachersAidUsage::collect(['run_dir' => $runDir, 'lane_id' => $laneId, 'project_dir' => $hostDir])
+                : UsedPackages::projectUsage($hostDir, $php['loaded'])['used'];
         } catch (RuntimeException $e) {
             $used = [];
             $failures[] = ['check' => 'lockfile', 'step' => null, 'unknown' => false, 'detail' => 'fails closed: '.$e->getMessage()];
@@ -163,6 +170,7 @@ class LaravelHostRunner
 
         $detail += [
             'run_dir' => $runDir,
+            'lane_id' => $laneId,
             // Read by RunLaneJob::used(): the host's PHP packages that LOADED
             // (`loaded`, against `project_dir`). No npm is loaded by these lanes.
             'loaded' => $php['loaded'],
@@ -203,6 +211,9 @@ class LaravelHostRunner
         $lane = LaravelHostPackages::laneDir($repo);
         $timeout = (int) config('lab.laravel_host.timeout');
         $php = (string) config('lab.kit_site.php');
+        if ($repo === TeachersAidChecks::REPO && file_exists($runDir)) {
+            throw new RuntimeException('Teachers-aid refuses to replace an existing lane directory or its evidence.');
+        }
         File::deleteDirectory($runDir);
         foreach (['storage/app/private', 'storage/app/public', 'storage/logs', 'storage/framework/cache/data', 'storage/framework/sessions', 'storage/framework/views'] as $sub) {
             File::ensureDirectoryExists($runDir.'/'.$sub);
@@ -210,10 +221,16 @@ class LaravelHostRunner
         foreach (['classes.log', 'host.sqlite'] as $empty) {
             File::put($runDir.'/'.$empty, '');
         }
+        if ($repo === TeachersAidChecks::REPO) {
+            TeachersAidUsage::prepare($hostDir, $runDir);
+        }
         $result = ['sabotage' => $sabotage, 'repo' => $repo, 'base' => null, 'aux' => null, 'fixture_visible' => null, 'fixture_body' => null,
             'host_boots' => null, 'live' => [], 'inproc' => [], 'errors' => []];
         if ($repo === 'fancy-x-files') {
             $result['matcher_budget_ms'] = (int) config('lab.laravel_host.matcher_budget_ms');
+        }
+        if ($repo === TeachersAidChecks::REPO) {
+            $result['driver_exits'] = ['live' => null, 'inproc' => null];
         }
         $recorder = ['LAB_CLASS_LOG' => $runDir.'/classes.log', 'LAB_CLASS_PREFIXES' => implode(',', LoadedClasses::prefixes($hostDir))];
         $prepend = ['-d', 'auto_prepend_file='.resource_path('kit-site/record-classes.php')];
@@ -296,6 +313,9 @@ class LaravelHostRunner
                 $client = new Process([$php, $lane.'/live.php', $runDir.'/laravel-host-live-job.json'], base_path(), KitProcessEnv::make($runDir.'/unused.sqlite'), null, $timeout);
                 $say('driving the host over HTTP');
                 $client->run();
+                if ($repo === TeachersAidChecks::REPO) {
+                    $result['driver_exits']['live'] = $client->getExitCode();
+                }
                 File::put($runDir.'/laravel-host-live.log', 'exit '.var_export($client->getExitCode(), true)."\n".$client->getOutput().$client->getErrorOutput());
                 if (! $client->isSuccessful()) {
                     $result['errors'][] = 'the client leg failed (exit '.var_export($client->getExitCode(), true).'): '.substr($client->getErrorOutput() ?: $client->getOutput(), -1000);
@@ -328,6 +348,9 @@ class LaravelHostRunner
                     + self::env($doc, ['aux' => (string) $result['aux'], 'storage' => $runDir.'/storage', 'base' => 'http://localhost']) + $recorder), null, $timeout);
             $say('running the in-process scenarios');
             $drive->run();
+            if ($repo === TeachersAidChecks::REPO) {
+                $result['driver_exits']['inproc'] = $drive->getExitCode();
+            }
             File::put($runDir.'/laravel-host-php.log', 'exit '.var_export($drive->getExitCode(), true)."\n".$drive->getOutput().$drive->getErrorOutput());
             if (! $drive->isSuccessful()) {
                 $result['errors'][] = 'the in-process leg failed (exit '.var_export($drive->getExitCode(), true).'): '.substr($drive->getErrorOutput() ?: $drive->getOutput(), -1000);
@@ -339,7 +362,17 @@ class LaravelHostRunner
                 $result['errors'][] = 'the in-process driver wrote nothing (exit '.var_export($drive->getExitCode(), true).'): '.substr($drive->getErrorOutput() ?: $drive->getOutput(), -1000);
             }
 
+            if ($repo === TeachersAidChecks::REPO) {
+                try {
+                    $result = TeachersAidUsage::observe($runDir, $result);
+                } catch (RuntimeException $error) {
+                    $result['errors'][] = $error->getMessage();
+                }
+            }
             File::put($runDir.'/laravel-host-result.json', json_encode($result, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_INVALID_UTF8_SUBSTITUTE));
+            if ($repo === TeachersAidChecks::REPO) {
+                TeachersAidUsage::seal($runDir, $result['driver_exits']);
+            }
 
             return $result;
         } finally {
