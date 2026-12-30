@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Badge, Button, ContentRenderer, Textarea } from '@particle-academy/react-fancy';
+import { Badge, Button, CHAT_CONTENT_POLICY, ContentRenderer, Textarea } from '@particle-academy/react-fancy';
 import { postJson, refusalOf } from './http';
 
 /**
@@ -12,8 +12,8 @@ import { postJson, refusalOf } from './http';
  * monospace inside a scrolling box. A finding written to be re-read months later
  * was harder to read on the page than in the file it came from.
  *
- * `ContentRenderer` takes the markdown and renders it as markdown. It sanitises
- * by default, which matters here rather than incidentally: the body is written
+ * `ContentRenderer` renders markdown with the shared chat prose policy: images
+ * become visible links, and styling cannot escape the prose. The body is written
  * by a model, and a finding is exactly the place where a tool's output becomes
  * a page.
  *
@@ -242,6 +242,7 @@ export function Findings({ learnings: initial, focus = null }: { learnings: Lear
                                         <ContentRenderer
                                             value={learning.content}
                                             format="markdown"
+                                            sanitize={CHAT_CONTENT_POLICY}
                                             className="prose prose-sm max-w-none prose-zinc dark:prose-invert prose-headings:mb-1.5 prose-headings:mt-4 prose-headings:text-xs prose-headings:font-semibold prose-headings:uppercase prose-headings:tracking-wide prose-headings:text-zinc-500 prose-p:my-1.5 prose-li:my-0.5 prose-code:text-[11px]"
                                         />
                                     </div>

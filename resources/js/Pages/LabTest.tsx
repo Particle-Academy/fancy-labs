@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Head, Link, router } from '@inertiajs/react';
-import { Badge, Button, Callout, Card, CodeView, ContentRenderer, Input, Modal, Textarea } from '@particle-academy/react-fancy';
+import { Badge, Button, Callout, Card, CHAT_CONTENT_POLICY, CodeView, ContentRenderer, Input, Modal, Textarea } from '@particle-academy/react-fancy';
 import { follow } from '@/lab/follow';
 import { deleteJson, postJson, refusalOf, reloadProps } from '@/lab/http';
 import { LabChrome, StickyStat } from '@/lab/LabChrome';
@@ -353,7 +353,7 @@ function ReferencesCard({ references }: { references: Reference[] }) {
                             ) : (
                                 <div className="max-h-64 overflow-auto">
                                     {/* The description is the Overseer's markdown. */}
-                                    <ContentRenderer value={r.description ?? 'Not described yet.'} format="markdown" />
+                                    <ContentRenderer value={r.description ?? 'Not described yet.'} format="markdown" sanitize={CHAT_CONTENT_POLICY} />
                                 </div>
                             )}
                         </div>

@@ -1,5 +1,5 @@
 import { Head, Link } from '@inertiajs/react';
-import { Accordion, Badge, Card, ContentRenderer, Table } from '@particle-academy/react-fancy';
+import { Accordion, Badge, Card, CHAT_CONTENT_POLICY, ContentRenderer, Table } from '@particle-academy/react-fancy';
 import { LabChrome, StickyStat } from '@/lab/LabChrome';
 import { PageIntro } from '@/components/PageIntro';
 
@@ -139,7 +139,7 @@ export default function SitesFindings({
                             <Accordion.Trigger className="px-4 py-3 font-semibold">The local findings, in full</Accordion.Trigger>
                             <Accordion.Content>
                                 <div className="px-4 pb-4">
-                                    <ContentRenderer value={markdown} format="markdown" className="text-sm" />
+                                    <ContentRenderer value={markdown} format="markdown" sanitize={CHAT_CONTENT_POLICY} className="text-sm" />
                                 </div>
                             </Accordion.Content>
                         </Accordion.Item>

@@ -2,6 +2,16 @@
 
 ## [Unreleased]
 
+### Security
+
+- Render generated reference descriptions, findings and lane thoughts with the
+  shared chat prose policy. Embedded images become links with their alt text
+  and visible address; untrusted styles and classes are removed. No user action
+  is needed. Reference thumbnails remain available.
+- Use released react-fancy 6.39.0, fancy-chat-ui 0.7.0 and its required chat core
+  0.3.1. React and react-dom remain explicit application dependencies; older PHP
+  snapshots without quick replies remain readable.
+
 ### Added
 
 - Extend the free editor reference with native-row checks for syntax-coloured JavaScript and highlight bands at CSS zoom 1, 0.9 and 1.1. Preserve the approved gutter revision and its runs through an audited amendment.

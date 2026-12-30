@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from '@inertiajs/react';
-import { Accordion, Badge, Button, Callout, Card, CodeView, ContentRenderer, Textarea, useAccordion } from '@particle-academy/react-fancy';
+import { Accordion, Badge, Button, Callout, Card, CHAT_CONTENT_POLICY, CodeView, ContentRenderer, Textarea, useAccordion } from '@particle-academy/react-fancy';
 import { FlowCanvas } from '@particle-academy/fancy-flow';
 import { DocumentEvidence } from './DocumentEvidence';
 import { SiteEvidence } from './SiteEvidence';
@@ -442,7 +442,7 @@ function ActivityDetail({ activity: a }: { activity: Activity }) {
     return (
         <div className="ml-16 mt-1">
             {a.kind === 'thought' ? (
-                <ContentRenderer value={String(a.detail.text ?? '')} format="markdown" className="text-xs" />
+                <ContentRenderer value={String(a.detail.text ?? '')} format="markdown" sanitize={CHAT_CONTENT_POLICY} className="text-xs" />
             ) : (
                 <CodeView
                     value={pretty(a.kind === 'tool_call' ? a.detail.arguments : a.detail.result)}

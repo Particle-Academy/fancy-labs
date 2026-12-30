@@ -200,6 +200,7 @@ jobs:
           node tests/browser/site-live.mjs --development
           node tests/browser/site-font-summary.mjs
           npm run test:test-list-browser -- --development
+          node tests/browser/untrusted-content.mjs
 
       # package.json carries a test script (node --test over tests/js). A suite
       # that CI never runs is a suite nobody is held to.
