@@ -102,6 +102,10 @@
   two-tab reloads and offline app shells against measured candidate bytes,
   with no model calls and Vite 8.3.8 in the consumer fixture.
 
+### Changed
+
+- Update Prism to 0.156.5 and raise its minimum. The lab's direct harness stream path remains unchanged; Prism Server stays disabled by default. Custom-header redirect isolation and the observer's lowercase frame-id format now have permanent regression coverage. No application configuration change is required.
+
 ### Fixed
 
 - Give each site reference fixture a private fake disk, preventing another test from clearing its font and image evidence.
