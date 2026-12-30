@@ -4,6 +4,10 @@
 
 ### Fixed
 
+- Certificate test cleanup permits a slower Windows process inventory within
+  its existing deadline. Incomplete inventories and surviving descendants still
+  refuse fixture deletion; process ownership checks are unchanged.
+
 - Explain when Teachers-aid loaded but its checks failed, separately from missing
   execution or unverifiable coverage. Failed checks still earn no candidate
   credit. No user action is needed.

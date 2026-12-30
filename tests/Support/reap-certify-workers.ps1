@@ -14,7 +14,13 @@ $seen=@{}
 $empty=0
 $until=[DateTime]::UtcNow.AddSeconds(10)
 do {
- $all=@(Get-CimInstance Win32_Process -OperationTimeoutSec 1)
+ # A whole-machine inventory can take over a second under load. Give it a
+ # bounded share of the existing deadline, never a new ten-second window.
+ $remaining=[Math]::Floor(($until-[DateTime]::UtcNow).TotalSeconds)
+ if($remaining -lt 1){break}
+ [uint32]$querySeconds=[Math]::Min(4,$remaining)
+ $all=@(Get-CimInstance Win32_Process -OperationTimeoutSec $querySeconds)
+ if([DateTime]::UtcNow -ge $until){break}
  $byId=@{}
  foreach($entry in $all){$byId[[int]$entry.ProcessId]=$entry}
  # Never classify the controller, its wrappers, Pest or any ancestor as work.
