@@ -24,6 +24,27 @@ and position arithmetic. Its commit credit requires original completed receipts,
 verified installed bytes and functions measured executing after startup. It has
 no venue, strategy or UI order-book coverage, and covers one inverse close.
 
+The `react-native-expo-v1` reference installs a selected packed
+`react-native-fancy` candidate into a fresh Expo consumer. It type-checks the
+public API, builds Android and iOS JavaScript bundles and runs 18 native
+component cases in light and dark themes. Packed files, both installed npm
+ledgers, the loaded CommonJS entry and the ESM source in both platform bundles
+must agree. Credit also requires both successful `android` and `ios` jobs in
+the latest Device tests attempt for that exact commit. A missing, queued,
+cancelled or skipped job is not proven; unreachable GitHub is unknown. Neither
+can earn credit. The receipt retains the workflow URL, attempt and job results.
+This does not test a real phone, TalkBack or VoiceOver.
+
+The native reference uses Expo, React Native, SVG, Lucide, jest-expo and React
+Native Testing Library only inside its consumer. They are not dependencies of
+the lab application. It disables Expo telemetry and needs no cloud account,
+local emulator, Android SDK or Mac. Set `FLABS_NATIVE_UI_ROOT` for retained
+candidate artifacts; run receipts use the usual kit-site artifact directory.
+the `FLABS_NATIVE_UI_COMMAND_TIMEOUT`, `CASE_TIMEOUT_MS`, `MAP_BYTES`,
+`RECEIPT_BYTES`, `DEVICE_TIMEOUT`, `DEVICE_RESPONSE_BYTES`, `DEVICE_MAX_RUNS` and
+`DEVICE_MAX_JOBS` settings (each with the `FLABS_NATIVE_UI_` prefix) bound its
+commands and evidence. Expo and Jest use one worker each.
+
 The lab IS the site. `routes/web.php` puts it on `/` rather than behind a
 starter-kit welcome page, and it runs as the Genie-managed site `flabs.gen`.
 

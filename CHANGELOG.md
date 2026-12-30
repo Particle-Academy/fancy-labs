@@ -28,6 +28,13 @@
   Install a candidate and run the approved reference with the checks policy;
   existing tests, approvals and run history are unchanged.
 
+- Add a free packed React Native consumer reference with public API type checks,
+  Android and iOS Expo JavaScript bundles, and 18 component cases across light
+  and dark themes. Exact candidate bytes and successful Android/iOS device
+  workflow jobs are required for credit. Unavailable GitHub evidence is unknown;
+  missing or unexecuted jobs are not proven. Real phones, TalkBack and VoiceOver
+  are not covered. The new definition awaits its own approval.
+
 - Extend the free editor reference with native-row checks for syntax-coloured JavaScript and highlight bands at CSS zoom 1, 0.9 and 1.1. Preserve the approved gutter revision and its runs through an audited amendment.
 
 - Extend the free editor reference with independently measured line-number coverage and alignment in long plaintext files at fractional panel height and CSS zoom. Preserve the earlier approved revision and explicitly report the native WebKit limit.

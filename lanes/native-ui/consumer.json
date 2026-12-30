@@ -1,0 +1,26 @@
+{
+  "name": "flabs-native-consumer",
+  "version": "0.0.0",
+  "private": true,
+  "main": "index.ts",
+  "dependencies": {
+    "expo": "~58.1.5",
+    "react": "19.3.0",
+    "react-native": "0.88.2",
+    "react-native-svg": "15.16.0",
+    "lucide-react-native": "^1.96.0"
+  },
+  "devDependencies": {
+    "jest-expo": "~58.0.18",
+    "@testing-library/react-native": "^14.2.0"
+  },
+  "overrides": {
+    "react-native-svg": { "css-select": "^7.0.0", "css-what": "^8.1.0", "domutils": "^4.1.2" },
+    "@expo/fingerprint": { "minimatch": "^11.0.31" },
+    "@jest/reporters@^30.0.0": { "glob": "^14.0.9" },
+    "jest-config@^30.0.0": { "glob": "^14.0.9" },
+    "jest-runtime@^30.0.0": { "glob": "^14.0.9" },
+    "test-exclude@^7.0.0": { "glob": "^14.0.9", "minimatch": "^11.0.31" },
+    "parse5": "^8.1.1"
+  }
+}

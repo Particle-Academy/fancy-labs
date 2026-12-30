@@ -59,6 +59,7 @@ final readonly class KitSiteReport
                 'screens-template' => 'Both template runtimes and one real kit browser; deterministic checks decide and no model is called.',
                 'code-editor' => 'Real keyboard and caret observations in Chromium and WebKit; timings are recorded without a performance verdict. No model is called.',
                 'devtools-panel' => 'One real browser and the packed diagnostics consumer in both host themes; no model is called.',
+                'react-native' => 'A packed Expo consumer, native component tests and exact-commit Android/iOS device jobs; no model is called. Real phones, TalkBack and VoiceOver are not tested.',
                 'heuristics-collector' => 'One real browser, the installed PHP collector and private SQLite: raw request and stored-row controls decide. No model is called.',
                 'heuristics-python' => 'A real browser and Python ASGI app through a small test bridge: the stored-state and transport checks are the whole judgement. No model is called.',
                 'graph' => 'A scripted browser session over a package\'s public API: no semantic verdict applies. The structural checks are the whole judgement.',

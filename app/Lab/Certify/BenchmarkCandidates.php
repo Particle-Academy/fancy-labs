@@ -50,6 +50,7 @@ use App\Lab\LaravelJobs\LaravelJobsPackages;
 use App\Lab\LaravelJobs\LaravelJobsRunner;
 use App\Lab\Map\MapCandidate;
 use App\Lab\Map\MapPackages;
+use App\Lab\NativeUi\NativePackages;
 use App\Lab\Passkeys\PasskeysBriefs;
 use App\Lab\Passkeys\PasskeysFixture;
 use App\Lab\Passkeys\PasskeysPackages;
@@ -303,6 +304,7 @@ final class BenchmarkCandidates
                     return false;
                 }
             }],
+            'react-native' => [NativePackages::REPO => static fn (): bool => self::retained(NativePackages::REPO, NativePackages::find(NativePackages::REPO), 'fixture-tarball')],
             'devtools-panel' => [DevtoolsPackages::REPO => static fn (): bool => self::retained(DevtoolsPackages::REPO, DevtoolsPackages::find(DevtoolsPackages::REPO), 'fixture-tarball')],
             'heuristics-collector' => [CollectorPackages::REPO => static fn (): bool => self::retained(CollectorPackages::REPO, CollectorPackages::find(CollectorPackages::REPO), 'fixture-tarball')],
             'heuristics-python' => [HeuristicsPackages::REPO => static fn (): bool => self::retained(HeuristicsPackages::REPO, HeuristicsPackages::find(HeuristicsPackages::REPO), 'isolated-python')],

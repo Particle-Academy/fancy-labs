@@ -21,6 +21,7 @@ use App\Lab\Heuristics\CollectorRunner;
 use App\Lab\Heuristics\HeuristicsRunner;
 use App\Lab\LaravelHost\FmsHttpRunner;
 use App\Lab\LaravelHost\TeachersAidChecks;
+use App\Lab\NativeUi\NativeRunner;
 use App\Lab\Pwa\PwaRunner;
 use App\Lab\ScreensTemplate\ScreensTemplateRunner;
 use App\Lab\Tests\TestSpec;
@@ -118,6 +119,7 @@ final class LaneCatalog
             PwaRunner::REFERENCE => 'PWA: production worker first control, accepted updates, multiple tabs and offline app shell (zero paid)',
             ScreensTemplateRunner::REFERENCE => 'Saved screen: selected PHP and Node template runtimes in the real kit (zero paid)',
             CodeEditorRunner::REFERENCE => 'Editor: real Chromium/WebKit keyboard undo, visible caret and megabyte correctness (zero paid)',
+            NativeRunner::REFERENCE => 'Native UI: packed Expo consumer and exact Android/iOS device workflow (zero paid)',
             DevtoolsRunner::REFERENCE => 'Devtools panel: packed consumer diagnostics, Human+ bridge and token colours in light and dark hosts (zero paid)',
             CollectorRunner::REFERENCE => 'Heuristics collector: browser consent, navigation, address policy and stored analytics (zero paid)',
             ChartMailRunner::REFERENCE => 'Chart images: real queued Laravel mail, inline PNGs and numeric fallbacks (zero paid)',
@@ -223,7 +225,7 @@ final class LaneCatalog
      * these is zero-paid, and an agent may approve it (owner, 2026-11-15,
      * q_0c6611d8). A test equal to the catalogue's "(zero paid" labels.
      */
-    public const ZERO_PAID_REFERENCES = [TeachersAidChecks::REFERENCE, CodeEditorRunner::REFERENCE, ChartMailRunner::REFERENCE, FmsHttpRunner::REFERENCE, AudioRunner::REFERENCE, TuiRunner::REFERENCE, CatalogHttpRunner::REFERENCES[CatalogHttpRunner::PHP_KIND], CatalogHttpRunner::REFERENCES[CatalogHttpRunner::NODE_KIND], FeaturesRunner::REFERENCE, ChatRunner::REFERENCE, CatalogRunner::REFERENCE, TradingCoreRunner::REFERENCE, FlowMcpRunner::REFERENCE, PwaRunner::REFERENCE, ScreensTemplateRunner::REFERENCE, DevtoolsRunner::REFERENCE, HashChainRunner::REFERENCE, CollectorRunner::REFERENCE, HeuristicsRunner::REFERENCE, AgentFloBriefs::REFERENCE, 'terminal-host-v1', 'terminal-pty-v1', FlowUxReference::NAME, 'kit-v1', 'copilot-v1', 'sidecar-v1', 'passkeys-v1', 'cowork-v1', 'agent-chat-v1', 'cli-v1', 'fun-lab-v1', 'sign-v1', 'template-v1', 'pixel-v1', 'graph-v1', 'map-v1', 'screens-v1', 'template-builder-v1', 'http-guard-v1', 'git-adapter-v1', 'laravel-jobs-v1', 'audit-log-v1', 'fancy-seo-v1', 'laravel-courses-v1', 'fancy-mlm-v1', 'fancy-live-v1', 'fancy-x-files-v1', 'connector-forward-v1', 'inertia-server-v1', 'inertia-server-js-v1', 'language-twins-v1'];
+    public const ZERO_PAID_REFERENCES = [NativeRunner::REFERENCE, TeachersAidChecks::REFERENCE, CodeEditorRunner::REFERENCE, ChartMailRunner::REFERENCE, FmsHttpRunner::REFERENCE, AudioRunner::REFERENCE, TuiRunner::REFERENCE, CatalogHttpRunner::REFERENCES[CatalogHttpRunner::PHP_KIND], CatalogHttpRunner::REFERENCES[CatalogHttpRunner::NODE_KIND], FeaturesRunner::REFERENCE, ChatRunner::REFERENCE, CatalogRunner::REFERENCE, TradingCoreRunner::REFERENCE, FlowMcpRunner::REFERENCE, PwaRunner::REFERENCE, ScreensTemplateRunner::REFERENCE, DevtoolsRunner::REFERENCE, HashChainRunner::REFERENCE, CollectorRunner::REFERENCE, HeuristicsRunner::REFERENCE, AgentFloBriefs::REFERENCE, 'terminal-host-v1', 'terminal-pty-v1', FlowUxReference::NAME, 'kit-v1', 'copilot-v1', 'sidecar-v1', 'passkeys-v1', 'cowork-v1', 'agent-chat-v1', 'cli-v1', 'fun-lab-v1', 'sign-v1', 'template-v1', 'pixel-v1', 'graph-v1', 'map-v1', 'screens-v1', 'template-builder-v1', 'http-guard-v1', 'git-adapter-v1', 'laravel-jobs-v1', 'audit-log-v1', 'fancy-seo-v1', 'laravel-courses-v1', 'fancy-mlm-v1', 'fancy-live-v1', 'fancy-x-files-v1', 'connector-forward-v1', 'inertia-server-v1', 'inertia-server-js-v1', 'language-twins-v1'];
 
     public function __construct(
         private readonly RuntimeExecutors $executors = new RuntimeExecutors,
@@ -318,6 +320,11 @@ final class LaneCatalog
                 && (($test['status'] ?? null) === 'draft' || ($test['slug'] ?? null) === CodeEditorRunner::REFERENCE)
                 && $runtime === 'php' && $builder === self::BUILDER_REFERENCE && ($lane['model'] ?? null) === null && ($lane['reference'] ?? null) === CodeEditorRunner::REFERENCE)) {
             $errors[] = 'The editor test accepts only its named zero-paid PHP reference wrapper and no model.';
+        }
+        if ((($test['kind'] ?? null) === NativeRunner::KIND || ($lane['reference'] ?? null) === NativeRunner::REFERENCE)
+            && ! ($lab === TestSpec::LAB_SITES && ($test['kind'] ?? null) === NativeRunner::KIND && $runtime === 'php' && $builder === self::BUILDER_REFERENCE
+                && ($lane['model'] ?? null) === null && ($lane['reference'] ?? null) === NativeRunner::REFERENCE)) {
+            $errors[] = 'Only the named zero-paid native consumer reference is supported.';
         }
         if ((($test['kind'] ?? null) === DevtoolsRunner::KIND || ($lane['reference'] ?? null) === DevtoolsRunner::REFERENCE)
             && ! ($lab === TestSpec::LAB_SITES && ($test['kind'] ?? null) === DevtoolsRunner::KIND && $runtime === 'php' && $builder === self::BUILDER_REFERENCE && ($lane['model'] ?? null) === null && ($lane['reference'] ?? null) === DevtoolsRunner::REFERENCE)) {

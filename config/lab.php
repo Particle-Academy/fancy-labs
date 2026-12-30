@@ -592,6 +592,17 @@ return [
         'caret_tolerance_px' => (float) env('FLABS_CODE_EDITOR_CARET_TOLERANCE_PX', 4),
     ],
 
+    'native_ui' => [
+        'root' => env('FLABS_NATIVE_UI_ROOT', storage_path('app/native-ui')),
+        'command_timeout' => (int) env('FLABS_NATIVE_UI_COMMAND_TIMEOUT', 1800),
+        'case_timeout_ms' => (int) env('FLABS_NATIVE_UI_CASE_TIMEOUT_MS', 30000),
+        'map_bytes' => (int) env('FLABS_NATIVE_UI_MAP_BYTES', 134217728),
+        'receipt_bytes' => (int) env('FLABS_NATIVE_UI_RECEIPT_BYTES', 4194304),
+        'device_timeout' => (int) env('FLABS_NATIVE_UI_DEVICE_TIMEOUT', 15),
+        'device_response_bytes' => (int) env('FLABS_NATIVE_UI_DEVICE_RESPONSE_BYTES', 1048576),
+        'device_max_runs' => (int) env('FLABS_NATIVE_UI_DEVICE_MAX_RUNS', 20),
+        'device_max_jobs' => (int) env('FLABS_NATIVE_UI_DEVICE_MAX_JOBS', 20),
+    ],
     'devtools' => [
         'root' => env('FLABS_DEVTOOLS_ROOT', storage_path('app/devtools')),
         'timeout' => (int) env('FLABS_DEVTOOLS_TIMEOUT', 300),

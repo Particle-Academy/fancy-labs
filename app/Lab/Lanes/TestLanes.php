@@ -17,6 +17,7 @@ use App\Lab\FlowMcp\FlowMcpRunner;
 use App\Lab\HashChain\HashChainRunner;
 use App\Lab\Heuristics\CollectorRunner;
 use App\Lab\Heuristics\HeuristicsRunner;
+use App\Lab\NativeUi\NativeRunner;
 use App\Lab\Pwa\PwaRunner;
 use App\Lab\ScreensTemplate\ScreensTemplateRunner;
 use App\Lab\Tests\LabTests;
@@ -209,6 +210,7 @@ final class TestLanes
                 ScreensTemplateRunner::KIND => ['runtime' => 'php', 'builder' => 'reference', 'model' => null, 'reference' => ScreensTemplateRunner::REFERENCE],
                 CodeEditorRunner::KIND => ['runtime' => 'php', 'builder' => 'reference', 'model' => null, 'reference' => CodeEditorRunner::REFERENCE],
                 DevtoolsRunner::KIND => ['runtime' => 'php', 'builder' => 'reference', 'model' => null, 'reference' => DevtoolsRunner::REFERENCE],
+                NativeRunner::KIND => ['runtime' => 'php', 'builder' => 'reference', 'model' => null, 'reference' => NativeRunner::REFERENCE],
                 CollectorRunner::KIND => ['runtime' => 'php', 'builder' => 'reference', 'model' => null, 'reference' => CollectorRunner::REFERENCE],
                 HeuristicsRunner::KIND => ['runtime' => 'php', 'builder' => 'reference', 'model' => null, 'reference' => HeuristicsRunner::REFERENCE],
                 'terminal-host', 'terminal-pty' => ['runtime' => 'php', 'builder' => 'reference', 'model' => null, 'reference' => $test['kind'].'-v1'],

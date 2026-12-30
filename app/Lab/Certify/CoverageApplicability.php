@@ -120,6 +120,7 @@ final class CoverageApplicability
                 'template' => ['template-v1', 'template-builder-v1'],
                 'trading-core' => ['trading-core-reference-v1'],
                 'code-editor' => ['code-editor-browser-v1'],
+                'react-native' => ['react-native-expo-v1'],
                 'chart-mail' => ['chart-image-mail-v1'],
                 default => [$kind.'-v1'],
             };
@@ -173,6 +174,9 @@ final class CoverageApplicability
         }
         if ($kind === 'code-editor') {
             return ($test['slug'] ?? null) === 'code-editor-browser-v1' && $lane['runtime'] === 'php' && $lane['builder'] === 'reference' && ($lane['model'] ?? null) === null && ($lane['reference'] ?? null) === 'code-editor-browser-v1' ? ['fancy-code'] : [];
+        }
+        if ($kind === 'react-native') {
+            return ($test['slug'] ?? null) === 'react-native-expo-v1' && $lane['runtime'] === 'php' && $lane['builder'] === 'reference' && ($lane['model'] ?? null) === null && ($lane['reference'] ?? null) === 'react-native-expo-v1' ? ['react-native-fancy'] : [];
         }
         if ($kind === 'devtools-panel') {
             return ($test['slug'] ?? null) === 'devtools-panel-v1' && $lane['runtime'] === 'php' && $lane['builder'] === 'reference' && ($lane['model'] ?? null) === null && ($lane['reference'] ?? null) === 'devtools-panel-v1' ? ['fancy-devtools'] : [];

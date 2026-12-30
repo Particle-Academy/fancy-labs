@@ -128,6 +128,7 @@ test('every benchmark kind declares its requirements, and exactly these', functi
     'inertia-server' => ['inertia-server', ['fancy-inertia-server', 'fancy-inertia-server-js']],
     'code-editor' => ['code-editor', ['fancy-code']],
     'devtools-panel' => ['devtools-panel', ['fancy-devtools']],
+    'react-native' => ['react-native', ['react-native-fancy']],
     'advisor' => ['advisor', []],
 ]);
 

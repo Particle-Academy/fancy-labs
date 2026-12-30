@@ -38,6 +38,7 @@ use App\Lab\LanguageTwins\TwinPackages;
 use App\Lab\LaravelHost\LaravelHostPackages;
 use App\Lab\LaravelJobs\LaravelJobsPackages;
 use App\Lab\Map\MapPackages;
+use App\Lab\NativeUi\NativePackages;
 use App\Lab\NpmCandidateEntries;
 use App\Lab\Passkeys\PasskeysPackages;
 use App\Lab\Pixel\PixelPackages;
@@ -90,7 +91,7 @@ final class SidecarCandidates
         CatalogHttpPackages::class => 'catalog_http',
         TuiPackages::class => 'tui',
         AudioPackages::class => 'audio',
-        PwaPackages::class => 'pwa', DevtoolsPackages::class => 'devtools',
+        PwaPackages::class => 'pwa', DevtoolsPackages::class => 'devtools', NativePackages::class => 'native_ui',
         CollectorPackages::class => 'heuristics_collector',
         HashChainPackages::class => 'hash_chain',
         HeuristicsPackages::class => 'heuristics_python',
@@ -113,7 +114,7 @@ final class SidecarCandidates
     {
         $commit = strtolower($commit);
         $package = $this->package($repo);
-        $this->privateBuild = CatalogHttpPackages::find($repo) !== null || AudioPackages::find($repo) !== null || TuiPackages::find($repo) !== null || TradingCorePackages::find($repo) !== null || FlowMcpPackages::find($repo) !== null || PwaPackages::find($repo) !== null || DevtoolsPackages::find($repo) !== null || CollectorPackages::find($repo) !== null || LaneNpmPackages::find($repo) !== null || GraphPackages::find($repo) !== null || MapPackages::find($repo) !== null || ScreensPackages::find($repo) !== null
+        $this->privateBuild = CatalogHttpPackages::find($repo) !== null || AudioPackages::find($repo) !== null || TuiPackages::find($repo) !== null || TradingCorePackages::find($repo) !== null || FlowMcpPackages::find($repo) !== null || PwaPackages::find($repo) !== null || DevtoolsPackages::find($repo) !== null || NativePackages::find($repo) !== null || CollectorPackages::find($repo) !== null || LaneNpmPackages::find($repo) !== null || GraphPackages::find($repo) !== null || MapPackages::find($repo) !== null || ScreensPackages::find($repo) !== null
             || $repo === InertiaServerPackages::NODE_REPO || TwinPackages::find($repo) !== null || TerminalPackages::find($repo) !== null || $repo === 'fancy-expr'
             || SharedNpmPackages::find($repo) !== null || isset(SocketCandidates::PACKAGES[$repo]);
         $root = $this->root($repo).'/install-'.bin2hex(random_bytes(12));
@@ -184,7 +185,7 @@ final class SidecarCandidates
             return $shared;
         }
 
-        return TradingCorePackages::find($repo) ?? FlowMcpPackages::find($repo) ?? CatalogPackages::find($repo) ?? FeaturesPackages::find($repo) ?? ChatPackages::find($repo) ?? CatalogHttpPackages::find($repo) ?? AudioPackages::find($repo) ?? TuiPackages::find($repo) ?? PwaPackages::find($repo) ?? DevtoolsPackages::find($repo) ?? CollectorPackages::find($repo) ?? HashChainPackages::find($repo) ?? HeuristicsPackages::find($repo) ?? TerminalPackages::find($repo) ?? AgentFloPackages::find($repo) ?? ScreensPackages::find($repo) ?? SidecarPackages::find($repo) ?? PasskeysPackages::find($repo) ?? CoworkPackages::find($repo) ?? CliPackages::find($repo)
+        return TradingCorePackages::find($repo) ?? FlowMcpPackages::find($repo) ?? CatalogPackages::find($repo) ?? FeaturesPackages::find($repo) ?? ChatPackages::find($repo) ?? CatalogHttpPackages::find($repo) ?? AudioPackages::find($repo) ?? TuiPackages::find($repo) ?? PwaPackages::find($repo) ?? DevtoolsPackages::find($repo) ?? NativePackages::find($repo) ?? CollectorPackages::find($repo) ?? HashChainPackages::find($repo) ?? HeuristicsPackages::find($repo) ?? TerminalPackages::find($repo) ?? AgentFloPackages::find($repo) ?? ScreensPackages::find($repo) ?? SidecarPackages::find($repo) ?? PasskeysPackages::find($repo) ?? CoworkPackages::find($repo) ?? CliPackages::find($repo)
             ?? AgentChatPackages::find($repo) ?? FunLabPackages::find($repo) ?? SignPackages::find($repo) ?? TemplatePackages::find($repo)
             ?? PixelPackages::find($repo) ?? GraphPackages::find($repo) ?? MapPackages::find($repo) ?? InertiaServerPackages::find($repo) ?? HttpGuardPackages::find($repo) ?? GitAdapterPackages::find($repo) ?? DocumentPythonPackages::find($repo) ?? LaravelJobsPackages::find($repo) ?? LaravelHostPackages::find($repo) ?? ConnectorForwardPackages::find($repo)
             ?? TwinPackages::find($repo) ?? LaneNpmPackages::find($repo) ?? RustPackages::find($repo) ?? throw new RuntimeException("{$repo} is not a fixture package.");
@@ -220,10 +221,14 @@ final class SidecarCandidates
             // built the way its own publish workflow builds it: `npm install`.
             // `npm ci` refuses outright without a lockfile. The same rule as
             // the kit site's candidates (KitSiteCandidates).
-            is_file($src.'/package-lock.json') || is_file($src.'/npm-shrinkwrap.json')
-                ? $this->run([$npm, 'ci', ...$scripts, '--no-audit', '--no-fund'], 'npm ci', $src)
-                : $this->run([$npm, 'install', ...$scripts, '--no-audit', '--no-fund'], 'npm install (the repo commits no lockfile)', $src);
-            $this->run([$npm, ...$scripts, 'run', 'build'], 'npm run build', $src);
+            // This native package commits its distributable. Preserve those exact
+            // candidate bytes instead of rebuilding them with a new toolchain.
+            if ($repo !== NativePackages::REPO) {
+                is_file($src.'/package-lock.json') || is_file($src.'/npm-shrinkwrap.json')
+                    ? $this->run([$npm, 'ci', ...$scripts, '--no-audit', '--no-fund'], 'npm ci', $src)
+                    : $this->run([$npm, 'install', ...$scripts, '--no-audit', '--no-fund'], 'npm install (the repo commits no lockfile)', $src);
+                $this->run([$npm, ...$scripts, 'run', 'build'], 'npm run build', $src);
+            }
             $packed = ScriptFreeNpmPack::run($npm, $root, fn (array $command): string => $this->run($command, 'npm pack', $src));
         } finally {
             self::wipe($src);

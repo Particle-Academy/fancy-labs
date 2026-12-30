@@ -82,7 +82,9 @@ final class SitesLabPageTest extends TestCase
                 // and the saved screen template consumer, awaiting its own approval.
                 // and the isolated trading core consumer, awaiting its own approval.
                 // and the scripted Teachers-aid Laravel consumer, awaiting its own approval.
-                ->where('tests', fn ($tests): bool => collect($tests)->where('lab', 'sites')->count() === 107
+                // and the packed native Expo consumer, awaiting its own approval.
+                ->where('tests', fn ($tests): bool => collect($tests)->where('lab', 'sites')->count() === 108
+                    && collect($tests)->where('slug', 'react-native-expo-v1')->where('kind', 'react-native')->where('status', 'awaiting_approval')->count() === 1
                     && collect($tests)->where('slug', 'code-editor-browser-v1')->where('kind', 'code-editor')->where('status', 'awaiting_approval')->count() === 1
                     && collect($tests)->where('slug', 'chart-image-mail-v1')->where('kind', 'chart-mail')->where('status', 'awaiting_approval')->count() === 1
                     && collect($tests)->where('slug', 'fms-laravel-http-v1')->where('kind', 'laravel-host')->where('status', 'awaiting_approval')->count() === 1

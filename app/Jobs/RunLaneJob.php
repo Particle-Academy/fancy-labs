@@ -76,6 +76,8 @@ use App\Lab\LaravelHost\TeachersAidUsage;
 use App\Lab\LaravelJobs\LaravelJobsRunner;
 use App\Lab\LearningFiler;
 use App\Lab\Map\MapRunner;
+use App\Lab\NativeUi\NativeRunner;
+use App\Lab\NativeUi\NativeUsage;
 use App\Lab\Passkeys\PasskeysRunner;
 use App\Lab\Pixel\PixelRunner;
 use App\Lab\Pwa\PwaRunner;
@@ -145,7 +147,7 @@ final class RunLaneJob implements ShouldQueue
      * Persist that result: looking it up again in shared node_modules would
      * describe a different installation, possibly installed after the run.
      */
-    public const SELF_CREDITING_NPM = [CodeEditorRunner::KIND, AudioRunner::KIND, TuiRunner::KIND, CatalogHttpRunner::PHP_KIND, CatalogHttpRunner::NODE_KIND, FeaturesRunner::KIND, ChatRunner::KIND, CatalogRunner::KIND, TradingCoreRunner::KIND, FlowMcpRunner::KIND, PwaRunner::KIND, ScreensTemplateRunner::KIND, DevtoolsRunner::KIND, CollectorRunner::KIND, HeuristicsRunner::KIND, SidecarRunner::KIND, HttpGuardRunner::KIND, PasskeysRunner::KIND, CoworkRunner::KIND, AgentChatRunner::KIND, FunLabRunner::KIND, SignRunner::KIND, PixelRunner::KIND, GraphRunner::KIND, MapRunner::KIND, ScreensRunner::KIND, TemplateRunner::KIND, GitAdapterRunner::KIND, LaravelJobsRunner::KIND, ConnectorForwardRunner::KIND, InertiaServerRunner::KIND, TwinRunner::KIND];
+    public const SELF_CREDITING_NPM = [NativeRunner::KIND, CodeEditorRunner::KIND, AudioRunner::KIND, TuiRunner::KIND, CatalogHttpRunner::PHP_KIND, CatalogHttpRunner::NODE_KIND, FeaturesRunner::KIND, ChatRunner::KIND, CatalogRunner::KIND, TradingCoreRunner::KIND, FlowMcpRunner::KIND, PwaRunner::KIND, ScreensTemplateRunner::KIND, DevtoolsRunner::KIND, CollectorRunner::KIND, HeuristicsRunner::KIND, SidecarRunner::KIND, HttpGuardRunner::KIND, PasskeysRunner::KIND, CoworkRunner::KIND, AgentChatRunner::KIND, FunLabRunner::KIND, SignRunner::KIND, PixelRunner::KIND, GraphRunner::KIND, MapRunner::KIND, ScreensRunner::KIND, TemplateRunner::KIND, GitAdapterRunner::KIND, LaravelJobsRunner::KIND, ConnectorForwardRunner::KIND, InertiaServerRunner::KIND, TwinRunner::KIND];
 
     public function __construct(
         public readonly int $laneId,
@@ -427,6 +429,12 @@ final class RunLaneJob implements ShouldQueue
             return;
         }
 
+        if ($test->kind === NativeRunner::KIND) {
+            $report = app(NativeRunner::class)->run($this->laneId, $test, $log);
+            $this->markFinished($report->isClean(), $report->toArray(), $report->stack, control: true);
+
+            return;
+        }
         if ($test->kind === DevtoolsRunner::KIND) {
             $report = app(DevtoolsRunner::class)->run($this->laneId, $test, $log);
             $this->markFinished($report->isClean(), $report->toArray(), $report->stack, control: true);
@@ -943,6 +951,9 @@ final class RunLaneJob implements ShouldQueue
             }
             if (($stack['instrument'] ?? null) === CodeEditorRunner::KIND) {
                 return CodeEditorUsage::collect($summary);
+            }
+            if (($stack['instrument'] ?? null) === NativeRunner::KIND) {
+                return NativeUsage::collect($summary);
             }
             if (($stack['instrument'] ?? null) === DevtoolsRunner::KIND) {
                 return DevtoolsUsage::collect($summary);
