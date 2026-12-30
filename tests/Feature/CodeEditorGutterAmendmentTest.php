@@ -17,6 +17,48 @@ final class CodeEditorGutterAmendmentTest extends TestCase
 {
     use RefreshDatabase;
 
+    public function test_the_migration_refuses_different_approved_words_without_changing_history(): void
+    {
+        $this->assertRefusedPredecessor(true, true);
+    }
+
+    public function test_the_migration_refuses_an_unapproved_predecessor_without_changing_history(): void
+    {
+        $this->assertRefusedPredecessor(false, false);
+    }
+
+    private function assertRefusedPredecessor(bool $differentWords, bool $approved): void
+    {
+        $tests = new LabTests;
+        $tests->delete($tests->findBySlug(CodeEditorRunner::REFERENCE)['id']);
+        $old = CodeEditorBrief::legacy();
+        if ($differentWords) {
+            $old['brief'] .= "\nAn additional authored fixture requirement.";
+        }
+        $draft = $tests->draft(new TestSpec(lab: TestSpec::LAB_SITES, title: $old['title'], brief: $old['brief'], structural: $old['structural'], semantic: $old['semantic'], kind: CodeEditorRunner::KIND), 'test');
+        DB::table('lab_tests')->where('id', $draft['id'])->update(['slug' => CodeEditorRunner::REFERENCE]);
+        (new TestLanes)->replace($draft['id'], [['runtime' => 'php', 'builder' => 'reference', 'model' => null, 'reference' => CodeEditorRunner::REFERENCE]]);
+        $tests->requestApproval($draft['id']);
+        if ($approved) {
+            $tests->approveAsAgent($draft['id'], 'test', 'Approve the fixture words before testing the boundary.');
+        }
+        $before = [];
+        foreach (['lab_tests', 'lab_test_lanes', 'lab_test_approvals', 'lab_test_amendments', 'lab_runs', 'lab_lanes'] as $table) {
+            $before[$table] = DB::table($table)->orderBy('id')->get()->toArray();
+        }
+        $failure = null;
+        try {
+            (require database_path('migrations/2026_12_29_005000_amend_editor_gutter_reference.php'))->up();
+        } catch (\RuntimeException $error) {
+            $failure = $error;
+        }
+        $this->assertNotNull($failure);
+        $this->assertSame('The editor has different authored expectations; review before amending.', $failure->getMessage());
+        foreach ($before as $table => $rows) {
+            $this->assertEquals($rows, DB::table($table)->orderBy('id')->get()->toArray(), $table);
+        }
+    }
+
     public function test_fresh_databases_keep_every_old_requirement_and_add_the_gutter_cases(): void
     {
         $test = (new LabTests)->findBySlug(CodeEditorRunner::REFERENCE);
