@@ -92,4 +92,20 @@ final class TeachersAidExecutionTest extends TestCase
 
         return [$host, ['files' => $files], $live];
     }
+
+    public function test_every_reported_tool_call_needs_its_own_method_return_witness(): void
+    {
+        [$host, $selected, $live] = $this->fixture();
+        try {
+            $this->assertSame(4, TeachersAidExecution::verify($live, $host, $selected, str_repeat('a', 64), 512)['records']);
+            $body = json_decode($live['normal']['body'], true);
+            $body['tool_calls'][] = $body['tool_calls'][0];
+            $live['normal']['body'] = json_encode($body);
+            $this->expectException(RuntimeException::class);
+            $this->expectExceptionMessage('tool return inventory is incomplete');
+            TeachersAidExecution::verify($live, $host, $selected, str_repeat('a', 64), 512);
+        } finally {
+            File::deleteDirectory($host);
+        }
+    }
 }

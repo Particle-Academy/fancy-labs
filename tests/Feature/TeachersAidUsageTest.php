@@ -8,6 +8,7 @@ use App\Lab\LaravelHost\TeachersAidUsage;
 use Illuminate\Support\Facades\File;
 use PHPUnit\Framework\Attributes\DataProvider;
 use RuntimeException;
+use Tests\Support\TeachersAidReceiptFixture;
 use Tests\TestCase;
 
 final class TeachersAidUsageTest extends TestCase
@@ -96,5 +97,57 @@ final class TeachersAidUsageTest extends TestCase
         $this->expectException(RuntimeException::class);
         $this->expectExceptionMessage('inventory');
         TeachersAidUsage::verifySource($this->root, []);
+    }
+
+    public function test_a_fully_verified_passing_run_earns_only_its_selected_commit(): void
+    {
+        $fixture = TeachersAidReceiptFixture::make($this->root);
+        $this->assertSame([['repo' => 'teachers-aid', 'name' => 'particle-academy/teachers-aid', 'ecosystem' => 'packagist',
+            'version' => '0.3.0', 'reference' => str_repeat('a', 40)]], TeachersAidUsage::collect($fixture['summary']));
+    }
+
+    public function test_valid_execution_with_failed_checks_earns_no_credit(): void
+    {
+        $fixture = TeachersAidReceiptFixture::make($this->root);
+        $this->assertCount(1, TeachersAidUsage::collect($fixture['summary']));
+        // Only the independent SQL check changes; method returns and all provenance remain valid.
+        $fixture['result']['sqlite']['cases']['bad-refusal'] = 1;
+        TeachersAidReceiptFixture::save($fixture['summary']['run_dir'], $fixture['result']);
+        $this->assertSame([], TeachersAidUsage::collect($fixture['summary']));
+    }
+
+    public function test_collect_reverifies_the_host_even_when_the_executed_bytes_still_match(): void
+    {
+        $fixture = TeachersAidReceiptFixture::make($this->root);
+        $this->assertCount(1, TeachersAidUsage::collect($fixture['summary']));
+        $marker = json_decode(File::get($fixture['summary']['project_dir'].'/lab-candidates.json'), true);
+        $marker['teachers-aid']['commit'] = str_repeat('b', 40);
+        TeachersAidReceiptFixture::put($fixture['summary']['project_dir'].'/lab-candidates.json', $marker);
+        $this->expectException(RuntimeException::class);
+        $this->expectExceptionMessage('host marker');
+        TeachersAidUsage::collect($fixture['summary']);
+    }
+
+    public function test_a_plausible_execution_summary_must_equal_the_original_method_returns(): void
+    {
+        $fixture = TeachersAidReceiptFixture::make($this->root);
+        $this->assertCount(1, TeachersAidUsage::collect($fixture['summary']));
+        $fixture['result']['execution']['per_kind']['respond']++;
+        $fixture['result']['execution']['records']++;
+        TeachersAidReceiptFixture::save($fixture['summary']['run_dir'], $fixture['result']);
+        $this->expectException(RuntimeException::class);
+        $this->expectExceptionMessage('execution summary differs');
+        TeachersAidUsage::collect($fixture['summary']);
+    }
+
+    public function test_equal_nonzero_driver_exits_are_refused_before_checks_or_credit(): void
+    {
+        $fixture = TeachersAidReceiptFixture::make($this->root);
+        $this->assertCount(1, TeachersAidUsage::collect($fixture['summary']));
+        $fixture['result']['driver_exits']['live'] = 1;
+        TeachersAidReceiptFixture::save($fixture['summary']['run_dir'], $fixture['result']);
+        $this->expectException(RuntimeException::class);
+        $this->expectExceptionMessage('changed, partial or foreign');
+        TeachersAidUsage::collect($fixture['summary']);
     }
 }

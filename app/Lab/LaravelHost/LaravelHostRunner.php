@@ -121,16 +121,24 @@ class LaravelHostRunner
 
         // ---- what it used, at the commit that ran
         $php = LoadedClasses::packages($hostDir, $runDir.'/classes.log');
+        $coverageVerified = true;
         try {
             $used = $repo === TeachersAidChecks::REPO
                 ? TeachersAidUsage::collect(['run_dir' => $runDir, 'lane_id' => $laneId, 'project_dir' => $hostDir])
                 : UsedPackages::projectUsage($hostDir, $php['loaded'])['used'];
         } catch (RuntimeException $e) {
+            $coverageVerified = false;
             $used = [];
             $failures[] = ['check' => 'lockfile', 'step' => null, 'unknown' => false, 'detail' => 'fails closed: '.$e->getMessage()];
         }
         if (! in_array($repo, array_column($used, 'repo'), true)) {
-            $failures[] = ['check' => 'coverage', 'step' => null, 'unknown' => false, 'detail' => "the run did not load {$repo}, so it measured nothing about it"];
+            // Verified Teachers-aid receipts include method returns; empty credit then means failed checks.
+            $reason = match (true) {
+                ! $coverageVerified => "the run could not verify {$repo} coverage; no coverage credit was recorded",
+                $repo === TeachersAidChecks::REPO => "the run loaded {$repo}, but its checks failed; no coverage credit was recorded",
+                default => "the run did not load {$repo}, so it measured nothing about it",
+            };
+            $failures[] = ['check' => 'coverage', 'step' => null, 'unknown' => false, 'detail' => $reason];
         }
         if ($writer !== null) {
             try {

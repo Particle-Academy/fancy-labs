@@ -6,6 +6,7 @@ namespace Tests\Feature;
 
 use App\Lab\LaravelHost\TeachersAidChecks;
 use PHPUnit\Framework\Attributes\DataProvider;
+use Tests\Support\TeachersAidReceiptFixture;
 use Tests\TestCase;
 
 /** Hand-written contract observations, never native candidate evidence. */
@@ -13,7 +14,7 @@ final class TeachersAidChecksTest extends TestCase
 {
     public function test_the_complete_consumer_contract_passes_every_check(): void
     {
-        $result = TeachersAidChecks::evaluate(self::packed(self::good()));
+        $result = TeachersAidChecks::evaluate(TeachersAidReceiptFixture::packed(TeachersAidReceiptFixture::good()));
         $this->assertSame([], $result['failures']);
         $this->assertSame(TeachersAidChecks::STEPS, array_column($result['steps'], 'call'));
         $this->assertNotContains(false, array_column($result['steps'], 'pass'));
@@ -61,88 +62,56 @@ final class TeachersAidChecksTest extends TestCase
     #[DataProvider('defects')]
     public function test_each_broken_promise_fails_its_check(string $check, array $path, mixed $value): void
     {
-        $run = self::good();
+        $run = TeachersAidReceiptFixture::good();
         $at = &$run;
         foreach ($path as $key) {
             $at = &$at[$key];
         }
         $at = $value;
-        $this->assertContains($check, array_column(TeachersAidChecks::evaluate(self::packed($run))['failures'], 'check'));
+        $this->assertContains($check, array_column(TeachersAidChecks::evaluate(TeachersAidReceiptFixture::packed($run))['failures'], 'check'));
     }
 
     public function test_missing_capture_or_nonzero_drivers_cannot_pass(): void
     {
         $this->assertNotEmpty(TeachersAidChecks::evaluate([])['failures']);
-        $run = self::good();
+        $run = TeachersAidReceiptFixture::good();
         $run['driver_exits']['live'] = 7;
-        $this->assertContains('capture', array_column(TeachersAidChecks::evaluate(self::packed($run))['failures'], 'check'));
-        $run = self::good();
+        $this->assertContains('capture', array_column(TeachersAidChecks::evaluate(TeachersAidReceiptFixture::packed($run))['failures'], 'check'));
+        $run = TeachersAidReceiptFixture::good();
         $run['errors'] = ['A driver failed after plausible output.'];
-        $this->assertContains('capture', array_column(TeachersAidChecks::evaluate(self::packed($run))['failures'], 'check'));
+        $this->assertContains('capture', array_column(TeachersAidChecks::evaluate(TeachersAidReceiptFixture::packed($run))['failures'], 'check'));
     }
 
-    private static function plan(string $title, string $ref): array
+    public static function unfinishedSqlCases(): array
     {
-        return ['operations' => [['action' => 'create', 'entity' => 'course', 'attributes' => ['title' => $title], 'ref' => $ref]],
-            'summary' => ['create course' => 1], 'count' => 1];
+        return array_combine(array_keys(TeachersAidChecks::BAD_ENDINGS), array_map(static fn (string $id): array => [$id], array_keys(TeachersAidChecks::BAD_ENDINGS)));
     }
 
-    private static function observation(string $scenario, array $plan, array $rows): array
+    public static function drivers(): array
     {
-        return ['status' => 200, 'body' => ['scenario' => $scenario, 'turn_id' => 1,
-            'turn' => ['reply' => 'Ready for review.', 'completed' => true, 'finish_reason' => 'stop', 'steps' => 2, 'hit_step_limit' => false, 'plan' => $plan],
-            'driver_calls' => 2, 'tool_calls' => [['name' => 'propose_course', 'arguments' => $plan['operations'][0]['attributes'] + ['ref' => $plan['operations'][0]['ref']], 'result' => 'Proposed: create course']],
-            'before_calls' => [['plan' => ['operations' => [], 'summary' => [], 'count' => 0], 'rows' => $rows, 'business_writes' => 0], ['plan' => $plan, 'rows' => $rows, 'business_writes' => 0]],
-            'after_tools' => [['plan' => $plan, 'rows' => $rows, 'business_writes' => 0]],
-            'business_before' => $rows, 'business_after' => $rows, 'business_writes' => 0, 'case_before' => 0, 'case_after' => 1]];
+        return ['live' => ['live'], 'in-process' => ['inproc']];
     }
 
-    private static function good(): array
+    #[DataProvider('drivers')]
+    public function test_a_nonzero_driver_fails_an_otherwise_complete_capture(string $driver): void
     {
-        $rows = [['id' => 1, 'title' => 'Normal reviewed course', 'is_published' => false]];
-        $normal = self::observation('normal', self::plan('Normal reviewed course', 'normal-course'), []);
-        $pending = self::plan('Pending course', 'pending-course');
-        $unfinished = [];
-        $cases = ['normal' => 1, 'refused' => 1, 'legacy' => 1];
-        foreach (['refusal' => 'refusal', 'content-filter' => 'content-filter', 'length' => 'length', 'pause' => 'pause', 'error' => 'error', 'other' => 'other', 'unknown' => 'unknown', 'empty' => '', 'future' => 'future-ending'] as $id => $reason) {
-            $capture = self::observation('bad-'.$id, $pending, $rows);
-            $capture['body']['turn']['reply'] = 'This turn is unfinished: the provider did not complete its response.';
-            $capture['body']['turn']['completed'] = false;
-            $capture['body']['turn']['finish_reason'] = $reason;
-            $capture['body']['turn_id'] = null;
-            $capture['body']['case_after'] = 0;
-            $unfinished[$id] = $capture;
-            $cases['bad-'.$id] = 0;
-        }
-        $refused = self::observation('refused', $pending, $rows);
-        $refused['body']['driver_calls'] = 3;
-        $refused['body']['turn']['steps'] = 3;
-        $refused['body']['tool_calls'][] = ['name' => 'propose_create', 'arguments' => ['entity' => 'outside', 'attributes' => ['title' => 'Must be refused']], 'result' => 'Refused: unknown entity outside'];
-        $refused['body']['before_calls'][] = $refused['body']['before_calls'][1];
-        $refused['body']['after_tools'][] = $refused['body']['after_tools'][0];
-        $saved = ['reply' => 'An answer saved before finish metadata.', 'plan' => ['operations' => [], 'summary' => [], 'count' => 0], 'steps' => 1, 'hit_step_limit' => false];
-
-        return ['fixture_visible' => true, 'host_boots' => ['status' => 200, 'health_page' => true], 'driver_exits' => ['live' => 0, 'inproc' => 0],
-            'inproc' => ['versions' => ['teachers-aid' => ['installed' => true, 'changelog' => '0.3.0']]],
-            'live' => ['normal' => $normal, 'no_review' => ['status' => 403, 'body' => ['rows' => [], 'business_writes' => 0]],
-                'apply' => ['status' => 201, 'body' => ['refs' => ['normal-course' => 1], 'rows' => $rows, 'business_writes' => 1, 'state' => 'applied']],
-                'unfinished' => $unfinished, 'refused' => $refused,
-                'legacy' => ['status' => 200, 'body' => ['saved' => $saved, 'wire' => $saved, 'completed' => true, 'display' => 'ordinary', 'business_writes' => 0]]],
-            'sqlite' => ['courses' => $rows, 'cases' => $cases, 'normal_state' => 'applied'],
-            'execution' => ['kinds' => ['apply', 'legacy', 'respond', 'tool'], 'per_kind' => ['apply' => 1, 'legacy' => 1, 'respond' => 11, 'tool' => 12], 'records' => 25]];
+        $run = TeachersAidReceiptFixture::good();
+        $this->assertSame([], TeachersAidChecks::evaluate(TeachersAidReceiptFixture::packed($run))['failures']);
+        $run['driver_exits'][$driver] = 1;
+        $failures = TeachersAidChecks::evaluate(TeachersAidReceiptFixture::packed($run))['failures'];
+        $this->assertCount(1, $failures);
+        $this->assertSame('capture', $failures[0]['check']);
     }
 
-    private static function packed(array $value): array
+    #[DataProvider('unfinishedSqlCases')]
+    public function test_each_unfinished_case_must_have_no_saved_sql_reply(string $id): void
     {
-        foreach ($value as $key => $child) {
-            if (is_array($child)) {
-                $value[$key] = self::packed($child);
-            }
-        }
-        if (array_key_exists('status', $value) && is_array($value['body'] ?? null)) {
-            $value['body'] = json_encode($value['body'], JSON_THROW_ON_ERROR);
-        }
-
-        return $value;
+        $run = TeachersAidReceiptFixture::good();
+        $this->assertSame([], TeachersAidChecks::evaluate(TeachersAidReceiptFixture::packed($run))['failures']);
+        $run['sqlite']['cases']['bad-'.$id] = 1;
+        $failures = TeachersAidChecks::evaluate(TeachersAidReceiptFixture::packed($run))['failures'];
+        $this->assertCount(1, $failures);
+        $this->assertSame('unfinished-endings', $failures[0]['check']);
+        $this->assertStringContainsString($id.' SQL', $failures[0]['detail']);
     }
 }

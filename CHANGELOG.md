@@ -4,6 +4,10 @@
 
 ### Fixed
 
+- Explain when Teachers-aid loaded but its checks failed, separately from missing
+  execution or unverifiable coverage. Failed checks still earn no candidate
+  credit. No user action is needed.
+
 - Wait for declared page islands to have unchanged boxes in two readings before
   measuring layout. Readiness overlaps the existing network wait; both bounded
   waits report elapsed time and a reached limit. A missing or empty island still
@@ -11,6 +15,9 @@
   configurable; no consumer action is needed.
 
 ### Security
+
+- Require Prism 0.157.1, which removes call arguments from Prism's own stack
+  trace frames. No user action is needed.
 
 - Render generated reference descriptions, findings and lane thoughts with the
   shared chat prose policy. Embedded images become links with their alt text
