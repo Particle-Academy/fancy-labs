@@ -195,6 +195,7 @@ fn train(o: &Opt) {
         let q = sum.into_inner().unwrap();
         println!("real lines: {} of {} paired with their text, from {} pages in 6 versions each", q.1, q.0, names.len());
         real = q.2;
+        if o.n("minutes", 5.0f32) < 0.05 { let ch: Vec<char> = CHARS.chars().collect(); for s in real.iter().step_by(37) { println!("  {}", s.label.iter().map(|&i| ch[i as usize - 1]).collect::<String>()); } }
     }
     let mix = Mix { typed: o.n("typed", 0.0), real: if real.is_empty() { 0.0 } else { o.n("share", 0.15) }, lines: real };
     let t0 = Instant::now();

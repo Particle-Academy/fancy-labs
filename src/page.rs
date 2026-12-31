@@ -223,14 +223,63 @@ fn median(mut v: Vec<f32>) -> f32 {
     v[v.len() / 2]
 }
 
-/// Rows as (top, bottom, [(x0, x1)]) in reading order.
-pub fn find_rows(comps: &[Comp], w: usize, h: usize) -> Vec<(usize, usize, Vec<(usize, usize)>)> {
-    // Typical height, weighted by area so that specks do not count.
+/// Typical height, weighted by area so that specks do not count.
+fn typical(comps: &[Comp], w: usize, h: usize) -> Option<f32> {
     let mut hs: Vec<(usize, usize)> = comps.iter().filter(|c| c.y1 - c.y0 < h / 4 + 8 && c.x1 - c.x0 < w).map(|c| (c.y1 - c.y0, c.area)).collect();
     hs.sort();
     let total: usize = hs.iter().map(|v| v.1).sum();
     let mut acc = 0;
-    let Some(typ) = hs.iter().find(|v| { acc += v.1; acc * 2 >= total }).map(|v| v.0 as f32) else { return vec![] };
+    hs.iter().find(|v| { acc += v.1; acc * 2 >= total }).map(|v| v.0 as f32)
+}
+
+/// Takes out underlines and ruled lines: thin, much wider than a letter. Returns whether there were any.
+fn unrule(ink: &mut Img, bin: &mut [bool], typ: f32) -> bool {
+    let (w, h) = (ink.w, ink.h);
+    let long = (2.2 * typ).max(24.0) as usize;
+    let thick = (0.24 * typ).max(3.0) as usize;
+    let mut hit = vec![false; w * h];
+    for y in 0..h {
+        let mut x = 0;
+        while x < w {
+            if !bin[y * w + x] { x += 1; continue; }
+            let a = x;
+            while x < w && bin[y * w + x] { x += 1; }
+            if x - a >= long { hit[y * w + a..y * w + x].fill(true); }
+        }
+    }
+    let mut any = false;
+    for x in 0..w {
+        let mut y = 0;
+        while y < h {
+            if !hit[y * w + x] { y += 1; continue; }
+            let a = y;
+            while y < h && hit[y * w + x] { y += 1; }
+            if y - a > thick { continue; }
+            any = true;
+            // Letters that cross the line keep their stroke.
+            let (up, down) = (a >= 2 && bin[(a - 2) * w + x], y + 1 < h && bin[(y + 1) * w + x]);
+            if up && down { continue; }
+            // Take the soft edge too, on the sides where nothing touches.
+            let (b, e) = (if up { a } else { a.saturating_sub(1) }, if down { y } else { (y + 1).min(h) });
+            for q in b..e { bin[q * w + x] = false; ink.px[q * w + x] = 0.0; }
+        }
+    }
+    any
+}
+
+/// Punch holes and round seals: their blobs, and the bits inside them.
+fn without_seals(comps: Vec<Comp>, typ: f32) -> Vec<Comp> {
+    let big: Vec<Comp> = comps.iter().copied().filter(|c| {
+        let (cw, ch) = ((c.x1 - c.x0) as f32, c.h());
+        let round = cw / ch > 0.6 && cw / ch < 1.7;
+        round && ch < 9.0 * typ && ((ch > 1.5 * typ && c.area as f32 > 0.6 * cw * ch) || ch > 3.4 * typ)
+    }).collect();
+    comps.into_iter().filter(|c| !big.iter().any(|b| c.x0 >= b.x0 && c.x1 <= b.x1 && c.y0 >= b.y0 && c.y1 <= b.y1)).collect()
+}
+
+/// Rows as (top, bottom, [(x0, x1)]) in reading order.
+pub fn find_rows(comps: &[Comp], w: usize, h: usize) -> Vec<(usize, usize, Vec<(usize, usize)>)> {
+    let Some(typ) = typical(comps, w, h) else { return vec![] };
     let mut big: Vec<Comp> = comps.iter().copied().filter(|c| c.h() >= (0.4 * typ).max(4.0) && c.h() <= 5.0 * typ && c.area >= 6).collect();
     big.sort_by_key(|c| c.x0);
     // Link every letter to all close ones on its right in the same line (a comma alone would not carry the line on).
@@ -382,11 +431,46 @@ pub fn straighten(img: &Img) -> (Img, Vec<bool>) {
     (ink, bin)
 }
 
+/// Where the margin ends, if something (a stamp up the side, notes) stands in it, clear of the text.
+fn margin(comps: &[Comp], w: usize, h: usize, typ: f32) -> Option<usize> {
+    let mid: Vec<&Comp> = comps.iter().filter(|c| c.h() >= 0.4 * typ && c.h() <= 5.0 * typ && c.y0 > h / 12 && c.y1 < h - h / 12).collect();
+    let lim = w * 3 / 10;
+    let mut cover = vec![0u32; w + 1];
+    for c in &mid { for x in c.x0..c.x1 { cover[x] += 1; } }
+    let (mut best, mut x) = (None, 0);
+    while x < lim {
+        if cover[x] > 1 { x += 1; continue; }
+        let a = x;
+        while x < w && cover[x] <= 1 { x += 1; }
+        let left = mid.iter().filter(|c| c.x1 <= x).count();
+        if (x - a) as f32 >= 0.5 * typ && left >= 8 && left * 4 < mid.len() { best = Some((a + x) / 2); }
+    }
+    best
+}
+
 pub fn read_layout(img: &Img) -> Vec<Row> {
-    let (ink, bin) = straighten(img);
-    let comps = components(&bin, img.w, img.h);
-    find_rows(&comps, img.w, img.h).into_iter().map(|(top, bottom, segs)| Row {
-        top, bottom,
-        segs: segs.into_iter().map(|(x0, x1)| { let (crop, cw) = crop(&ink, top, bottom, x0, x1); Seg { x0, x1, crop, cw } }).collect(),
-    }).collect()
+    let (mut ink, mut bin) = straighten(img);
+    let mut comps = components(&bin, img.w, img.h);
+    if let Some(typ) = typical(&comps, img.w, img.h) {
+        if unrule(&mut ink, &mut bin, typ) { comps = components(&bin, img.w, img.h); }
+        comps = without_seals(comps, typ);
+    }
+    let cut = typical(&comps, img.w, img.h).and_then(|t| margin(&comps, img.w, img.h, t));
+    let (side, main): (Vec<Comp>, Vec<Comp>) = comps.into_iter().partition(|c| cut.is_some_and(|x| (c.x0 + c.x1) / 2 < x));
+    let rows = |comps: &[Comp]| -> Vec<Row> {
+        find_rows(comps, img.w, img.h).into_iter().map(|(top, bottom, segs)| Row {
+            top, bottom,
+            segs: segs.into_iter().map(|(x0, x1)| { let (crop, cw) = crop(&ink, top, bottom, x0, x1); Seg { x0, x1, crop, cw } }).collect(),
+        }).collect()
+    };
+    let mut out = rows(&main);
+    // What stands in the margin joins the line beside it, or makes a line of its own.
+    for m in rows(&side) {
+        let y = (m.top as f32, m.bottom as f32);
+        match out.iter_mut().find(|r| overlap((r.top as f32, r.bottom as f32), y) > 0.6) {
+            Some(r) => { r.segs.splice(0..0, m.segs); }
+            None => { let i = out.iter().position(|r| r.top + r.bottom > m.top + m.bottom).unwrap_or(out.len()); out.insert(i, m); }
+        }
+    }
+    out
 }

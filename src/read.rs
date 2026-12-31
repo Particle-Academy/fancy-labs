@@ -25,6 +25,8 @@ impl Reader {
             for s in &row.segs {
                 let (t, conf) = self.line(&s.crop, s.cw, &mut wk);
                 let t = t.trim().to_string();
+                #[cfg(not(target_arch = "wasm32"))]
+                if std::env::var_os("OCR_SHOW").is_some() { eprintln!("{conf:.3} {}x{} {t}", s.x0, row.top); }
                 // Dirt that was taken for a line reads as almost nothing, with little certainty.
                 if t.is_empty() || (t.chars().count() < 3 && conf < 0.5) { continue; }
                 parts.push(t);

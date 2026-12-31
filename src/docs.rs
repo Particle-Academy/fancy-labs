@@ -290,10 +290,14 @@ pub fn typed(fonts: &[&Font], words: &Words, max_chars: usize, r: &mut Rng, out:
     for (i, s) in rows.iter().enumerate() {
         let y = em * (1.4 + lead * i as f32) + wide * 0.015;
         let mut x = left + if r.chance(0.2) { r.range(0.0, wide * 0.1) } else { 0.0 };
-        if r.chance(0.1) {
-            let (len, thick) = (f.width(s) * em, (em * r.range(0.03, 0.08)).max(1.0));
-            for q in 0..len as usize { for t in 0..thick as usize {
-                let (a, b) = rot.apply(x + q as f32, y + em * 0.17 + t as f32);
+        // Underlined: the whole line, or one stretch of it, close enough to touch the letters.
+        if r.chance(0.22) {
+            let pitch = |n: usize| f.width(&s.chars().take(n).collect::<String>()) * em + track * em * n as f32;
+            let n = s.chars().count();
+            let (a, b) = if r.chance(0.3) { (0, n) } else { let first = s.chars().take_while(|c| *c != ' ').count(); if r.chance(0.6) { (0, first) } else { let a = r.below(n); (a, r.int(a + 1, n)) } };
+            let (from, to, thick, low) = (x + pitch(a), x + pitch(b), (em * r.range(0.03, 0.09)).max(1.0), em * r.range(0.04, 0.2));
+            for q in from as usize..to as usize { for t in 0..thick as usize {
+                let (a, b) = rot.apply(q as f32, y + low + t as f32);
                 if a >= 0.0 && b >= 0.0 && (a as usize) < w && (b as usize) < h { ink.px[b as usize * w + a as usize] = 1.0; }
             } }
         }
@@ -337,11 +341,40 @@ pub fn typed(fonts: &[&Font], words: &Words, max_chars: usize, r: &mut Rng, out:
     n
 }
 
-/// Lines of real pages with their checked text. A line is used only when what `read` makes of it is close to one line of the text,
+/// The stretch of `text` nearest to `t`, if it is near enough and starts and ends between words.
+fn stretch(text: &[char], t: &[char]) -> Option<String> {
+    if t.len() < 5 { return None; }
+    // Edit distance with a free start and end in `text`; each cell remembers where it began.
+    let mut row: Vec<(usize, usize)> = (0..=text.len()).map(|j| (0, j)).collect();
+    for (i, c) in t.iter().enumerate() {
+        let mut diag = row[0];
+        row[0] = (i + 1, 0);
+        for j in 1..=text.len() {
+            let v = [(diag.0 + (*c != text[j - 1]) as usize, diag.1), (row[j].0 + 1, row[j].1), (row[j - 1].0 + 1, row[j - 1].1)].into_iter().min().unwrap();
+            diag = row[j];
+            row[j] = v;
+        }
+    }
+    let (end, &(cost, start)) = row.iter().enumerate().min_by_key(|q| q.1.0)?;
+    if cost as f32 > 0.42 * t.len() as f32 { return None; }
+    let edge = |i: usize| i == 0 || i >= text.len() || " ¤".contains(text[i]) || " ¤".contains(text[i - 1]);
+    let near = |i: usize| [0i64, 1, -1, 2, -2].iter().map(|d| (i as i64 + d).max(0) as usize).find(|i| *i <= text.len() && edge(*i));
+    let (a, b) = (near(start)?, near(end)?);
+    let s: String = text[a..b.max(a)].iter().collect();
+    let s = s.trim_matches([' ', '¤']).to_string();
+    (s.chars().count() >= 4 && !s.contains('¤')).then_some(s)
+}
+
+/// Lines of real pages with their checked text. A line is used only when what `read` makes of it is close to a stretch of the text,
 /// so a wrong pairing cannot slip in; text in ⟦ ⟧ (stamps, struck-out words) is left out.
 pub fn real_lines(img: &Img, truth: &str, read: impl Fn(&[f32], usize) -> String, r: &mut Rng, copies: usize, out: &mut Vec<Sample>) -> (usize, usize) {
     let plain = |s: &str| { let mut s = s.to_string(); for (a, b) in [('’', "'"), ('‘', "'"), ('“', "\""), ('”', "\"")] { s = s.replace(a, b); } s.split_whitespace().collect::<Vec<_>>().join(" ") };
-    let lines: Vec<String> = truth.lines().filter(|l| !l.contains(['⟦', '⟧', '–', '—'])).map(plain).filter(|l| l.chars().count() > 3).collect();
+    // One long string; the mark ¤ matches nothing and stands where text is left out.
+    let mut text: Vec<char> = vec![];
+    let mut out_of = false;
+    for c in plain(truth).chars() {
+        match c { '⟦' => out_of = true, '⟧' => { out_of = false; text.push('¤'); } '–' | '—' => text.push('¤'), c if !out_of => text.push(c), _ => {} }
+    }
     let (mut seen, mut kept) = (0, 0);
     for c in 0..copies {
         let mut im = img.clone();
@@ -355,8 +388,9 @@ pub fn real_lines(img: &Img, truth: &str, read: impl Fn(&[f32], usize) -> String
             if s.cw > 2600 { continue; }
             seen += 1;
             let t = read(&s.crop, s.cw);
-            let best = lines.iter().map(|l| (crate::score::errors(l, &t).0 as f32 / l.chars().count() as f32, l)).min_by(|a, b| a.0.total_cmp(&b.0));
-            if let Some((e, l)) = best { if e < 0.45 && s.cw as f32 / l.chars().count() as f32 > 3.0 { kept += 1; out.push(Sample { crop: s.crop, cw: s.cw, label: encode(l) }); } }
+            if let Some(l) = stretch(&text, &t.chars().collect::<Vec<_>>()) {
+                if s.cw as f32 / l.chars().count() as f32 > 3.0 { kept += 1; out.push(Sample { crop: s.crop, cw: s.cw, label: encode(&l) }); }
+            }
         }
     }
     (seen, kept)
