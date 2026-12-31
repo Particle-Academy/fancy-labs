@@ -30,12 +30,14 @@ $Out = (Resolve-Path $Out).Path
 $pages = Import-Csv real/candidates.csv
 foreach ($doc in ($pages | Group-Object { $_.page -replace "-p[0-9]+$", "" })) {
   $f = (Get-ChildItem "$Raw/scan/$($doc.Name).*")[0]
-  if ($f.Extension -ne ".pdf") {
+  $h = New-Object byte[] 4; $s = [IO.File]::OpenRead($f.FullName); [void]$s.Read($h, 0, 4); $s.Close()
+  if ([Text.Encoding]::ASCII.GetString($h) -ne "%PDF") {
     $s = [IO.File]::OpenRead($f.FullName)
     Write-Output "$($doc.Group[0].page) $([Pgm]::Save($s, "$Out/$($doc.Group[0].page)-300.pgm"))"
     $s.Close(); continue
   }
-  $file = Wait-Result ([Windows.Storage.StorageFile]::GetFileFromPathAsync($f.FullName)) ([Windows.Storage.StorageFile])
+  $copy = Join-Path (Resolve-Path $Raw).Path "$($doc.Name).pdf"; Copy-Item -LiteralPath $f.FullName $copy
+  $file = Wait-Result ([Windows.Storage.StorageFile]::GetFileFromPathAsync($copy)) ([Windows.Storage.StorageFile])
   $pdf = Wait-Result ([Windows.Data.Pdf.PdfDocument]::LoadFromFileAsync($file)) ([Windows.Data.Pdf.PdfDocument])
   foreach ($p in $doc.Group) {
     $n = [int]($p.page -replace "^.*-p", "")
