@@ -502,7 +502,7 @@ return [
         'max_file_bytes' => (int) env('FLABS_PDF_READER_MAX_FILE_BYTES', 8388608),
         'php' => env('FLABS_PDF_READER_PHP', PHP_BINARY),
         'composer' => env('FLABS_PDF_READER_COMPOSER', 'composer'),
-        'php_version' => env('FLABS_PDF_READER_PHP_VERSION', '^0.10'),
+        'php_version' => env('FLABS_PDF_READER_PHP_VERSION', '>=0.11 <1.0'),
     ],
 
     // Finite Python chat consumer: process and HTTP timeouts are seconds.

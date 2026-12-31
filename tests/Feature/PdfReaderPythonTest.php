@@ -55,6 +55,41 @@ final class PdfReaderPythonTest extends TestCase
         $this->assertSame(PdfChecks::STEPS, array_column($judged['steps'], 'call'));
     }
 
+    public function test_the_php_producer_default_includes_the_explicit_source_api(): void
+    {
+        $this->assertSame('>=0.11 <1.0', config('lab.pdf_reader_python.php_version'));
+    }
+
+    public static function obsoletePhpProducers(): array
+    {
+        return [['v0.10.0'], ['0.10.9'], [null], ['dev-main']];
+    }
+
+    #[DataProvider('obsoletePhpProducers')]
+    public function test_an_oracle_without_a_verified_source_api_version_refuses(?string $version): void
+    {
+        [$capture, $oracle] = self::good();
+        if ($version === null) {
+            unset($oracle['php_package']);
+        } else {
+            $oracle['php_package']['version'] = $version;
+        }
+        $this->assertContains('host', array_column(PdfChecks::evaluate($capture, $oracle, 0)['failures'], 'check'));
+    }
+
+    public static function sourceAwarePhpProducers(): array
+    {
+        return [['v0.11.0'], ['0.11.0'], ['v0.12.0']];
+    }
+
+    #[DataProvider('sourceAwarePhpProducers')]
+    public function test_a_source_aware_php_producer_keeps_the_same_verdict(string $version): void
+    {
+        [$capture, $oracle] = self::good();
+        $oracle['php_package']['version'] = $version;
+        $this->assertSame([], PdfChecks::evaluate($capture, $oracle, 0)['failures']);
+    }
+
     public static function defects(): array
     {
         $cases = [
@@ -325,6 +360,6 @@ final class PdfReaderPythonTest extends TestCase
 
         return [['schema' => 'flabs.pdf-reader-python.v1', 'completed' => true, 'errors' => [], 'calls' => $calls, 'input_sha256' => $hashes,
             'opens' => array_replace(array_fill_keys(array_keys($calls), []), ['path' => ['plain.pdf', 'plain.pdf', 'plain.pdf']]), 'network' => []],
-            ['schema' => 'flabs.pdf-reader-oracle.v1', 'cases' => $cases, 'hidden_original' => 'Visible text private fixture note']];
+            ['schema' => 'flabs.pdf-reader-oracle.v1', 'php_package' => ['version' => 'v0.11.0'], 'cases' => $cases, 'hidden_original' => 'Visible text private fixture note']];
     }
 }

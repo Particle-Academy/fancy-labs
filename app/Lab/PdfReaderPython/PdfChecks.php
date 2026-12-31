@@ -24,6 +24,11 @@ final class PdfChecks
         }
         $book->is('host', 'exit', $exit, 0, 'a crashed process cannot pass');
         $book->is('host', 'oracle schema', $oracle['schema'] ?? null, 'flabs.pdf-reader-oracle.v1', 'use the original independent PHP read');
+        $producerVersion = $oracle['php_package']['version'] ?? null;
+        $sourceAware = is_string($producerVersion)
+            && preg_match('/^v?[0-9]+\.[0-9]+\.[0-9]+(?:[-+][0-9A-Za-z.-]+)?$/D', $producerVersion) === 1
+            && version_compare(ltrim($producerVersion, 'v'), '0.11.0', '>=');
+        $book->is('host', 'PHP reader version', $sourceAware, true, 'the independent oracle requires fine-print 0.11.0 or later, which implements source="bytes"');
         $calls = (array) ($capture['calls'] ?? []);
         $book->is('host', 'case inventory', array_keys($calls), ['plain', 'hidden', 'encrypted', 'damaged', 'literal', 'path', 'missing', 'schemes'], 'every required case must run');
         foreach (['plain', 'hidden', 'encrypted', 'damaged'] as $case) {
