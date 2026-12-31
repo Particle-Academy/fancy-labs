@@ -30,6 +30,7 @@ cmake -S lept -B lept/b $opt -DBUILD_SHARED_LIBS=OFF > cmake1.log; cmake --build
 cmake -S tess -B tess/b $opt -DBUILD_SHARED_LIBS=OFF -DBUILD_TRAINING_TOOLS=OFF -DDISABLE_CURL=ON -DDISABLE_ARCHIVE=ON > cmake2.log; cmake --build tess/b -j4 --target install > make2.log
 T=$PWD/inst/bin/tesseract; $T --version
 strip -o t.stripped "$T"; echo "engine, native: $(stat -c %s t.stripped) bytes; data fast $(stat -c %s fast/eng.traineddata), best $(stat -c %s best/eng.traineddata)"
+[ "${BUILD_ONLY:-}" = 1 ] && exit 0
 export OMP_THREAD_LIMIT=1
 run() { # name, data, psm, folder of pages
   local more=("${@:5}")

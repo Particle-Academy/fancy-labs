@@ -2,7 +2,7 @@ name: real scans, fetch
 on:
   push:
     branches: [ocr-trial]
-    paths: [real/fetch.mjs, real/candidates.csv]
+    paths: [real/fetch-again.txt]
 permissions:
   contents: read
 jobs:

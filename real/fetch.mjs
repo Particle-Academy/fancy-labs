@@ -33,7 +33,7 @@ for (const [title, id] of Object.entries(files)) {
   const sha1 = crypto.createHash('sha1').update(d).digest('hex');
   if (sha1 !== i.sha1) throw new Error('wrong checksum: ' + id);
   if (i.extmetadata.LicenseShortName.value !== 'Public domain') throw new Error('not public domain: ' + id);
-  fs.writeFileSync(`${out}/scan/${id}.${i.url.split('.').pop().toLowerCase().split('?')[0]}`, d);
+  fs.writeFileSync(`${out}/scan/${id}.${new URL(i.url).pathname.split('.').pop().toLowerCase()}`, d);
   log.push(`${id},${j.query.pages[0].pageid},${sha1},${d.length}`);
 }
 fs.writeFileSync(`${out}/files.csv`, 'document,commons_page_id,sha1,bytes\n' + log.join('\n') + '\n');

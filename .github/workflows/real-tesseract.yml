@@ -1,0 +1,17 @@
+name: real scans, build Tesseract
+on:
+  push:
+    branches: [ocr-trial]
+    paths: [.github/workflows/real-tesseract.yml]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: BUILD_ONLY=1 bash tesseract.sh
+      - run: mkdir -p t && cp build/inst/bin/tesseract t/ && cp -r build/fast build/best t/ && tar czf tess.tgz t
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with: { name: tess, path: tess.tgz, retention-days: 90 }
