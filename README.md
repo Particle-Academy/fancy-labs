@@ -7,3 +7,8 @@ invented and drawn by the code here, so the figures say nothing certain about re
 - `src/page.rs` lighting, skew, lines · `src/nn.rs` the network and its trainer · `src/docs.rs` the pages
 - `test-set.sha256` freezes the test pages; `src/text.rs` and `text/` hold what they say
 - `tesseract.sh` builds Tesseract from its release sources, on the runner only
+
+## Which model is ours in the table
+
+`models/round2-small.q8`, chosen on validation pages (other words, other seeds) before it was run on the
+test pages. The other models are kept to show what size and training time change.

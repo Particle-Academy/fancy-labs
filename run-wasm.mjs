@@ -9,6 +9,7 @@ const m = fs.readFileSync(model);
 if (!x.model(give(m), m.length)) throw new Error('the model did not load');
 fs.mkdirSync(out, { recursive: true });
 let times = '';
+process.on('exit', () => console.log(`${path.basename(out)}: ${(x.memory.buffer.byteLength / 1048576).toFixed(0)} MB of memory at most`));
 for (const f of fs.readdirSync(dir).filter((f) => f.endsWith('.pgm')).sort()) {
   const d = fs.readFileSync(path.join(dir, f));
   const [w, h] = d.subarray(3, 20).toString('latin1').split(/[^0-9]/).map(Number);

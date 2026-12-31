@@ -70,7 +70,10 @@ fn testset(o: &Opt) {
     fs::create_dir_all(&out).unwrap();
     let seen = repo_families(&o.s("fonts", "fonts"));
     let unseen = listed_families(&o.s("unseen", "fonts/unseen.txt"));
-    let c = test_corpus();
+    // `--corpus val` writes practice pages for tuning instead, with other words and other seeds.
+    let val = o.s("corpus", "test") == "val";
+    let c = if val { val_corpus() } else { test_corpus() };
+    let shift = if val { 0x5EED_0000 } else { 0 };
     let per: usize = o.n("pages", 12);
     for (group, fams) in [("known", &seen), ("unseen", &unseen)] {
         if fams.is_empty() { continue; }
@@ -78,8 +81,8 @@ fn testset(o: &Opt) {
             for i in 0..per {
                 let f = &fams[(i + i / KINDS.len()) % fams.len()];
                 let kind = i % KINDS.len();
-                let mut r = Rng::new(0x7E57_0000 + i as u64 * 4 + (group == "known") as u64 * 2 + (cond == "poor") as u64);
-                let s = scan_document(kind, &c, f, cond == "poor", 9100 + i as u64, &mut r);
+                let mut r = Rng::new(shift + 0x7E57_0000 + i as u64 * 4 + (group == "known") as u64 * 2 + (cond == "poor") as u64);
+                let s = scan_document(kind, &c, f, cond == "poor", shift + 9100 + i as u64, &mut r);
                 let name = format!("{out}/{group}-{cond}-{i:02}-{}-{}-{}", f.name, KINDS[kind], s.dpi);
                 write_pgm(&format!("{name}.pgm"), &s.img);
                 fs::write(format!("{name}.txt"), s.truth + "\n").unwrap();

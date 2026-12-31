@@ -8,9 +8,11 @@ pub struct Reader { pub net: Net, chars: Vec<char> }
 impl Reader {
     pub fn new(net: Net) -> Reader { Reader { net, chars: CHARS.chars().collect() } }
     pub fn line(&self, crop: &[f32], cw: usize, wk: &mut Work) -> (String, f32) {
-        let w = cw.div_ceil(4) * 4 + 8;
+        // Paper on both sides, as in training; with 4 columns the last full stop of a line was often lost.
+        let pad = 24;
+        let w = cw.div_ceil(4) * 4 + 2 * pad;
         let mut x = T::new(1, LINE_H, w);
-        for y in 0..LINE_H { x.d[y * w + 4..y * w + 4 + cw].copy_from_slice(&crop[y * cw..(y + 1) * cw]); }
+        for y in 0..LINE_H { x.d[y * w + pad..y * w + pad + cw].copy_from_slice(&crop[y * cw..(y + 1) * cw]); }
         let l = self.net.forward(x, wk, None);
         let (ids, conf) = greedy(&l, 0, l.w);
         (ids.iter().map(|&i| self.chars[i as usize - 1]).collect(), conf)

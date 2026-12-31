@@ -1,0 +1,28 @@
+# How the models were trained: this job was part of the workflow in rounds 1 and 2 (see the history).
+  train:
+    needs: test
+    if: contains(github.event.head_commit.message, 'train:')
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: small-2, args: "--minutes 300 --width 192 --blocks 8 --front 16 --seed 2" }
+          - { name: medium-2, args: "--minutes 300 --width 256 --blocks 10 --front 16 --seed 2" }
+    runs-on: windows-2025
+    timeout-minutes: 330
+    defaults: { run: { shell: bash } }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: cargo build --release
+      - run: bash dict.sh dict.log
+      - run: ./target/release/ocr peek --more fonts/more.txt --lines 300 | tail -62
+      - run: ./target/release/ocr train --threads 4 --every 20 --dict dict.log --lr 0.003 --strip 2560 --reuse 2 ${{ matrix.args }}
+      - run: ./target/release/ocr pack --in out/model.ckpt
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: model-${{ matrix.name }}
+          path: |
+            out/model.*
+            out/peek/practice.pgm
+
