@@ -1,0 +1,4 @@
+Calibri|C:/Windows/Fonts/calibri.ttf|C:/Windows/Fonts/calibrib.ttf|C:/Windows/Fonts/calibrii.ttf
+Georgia|C:/Windows/Fonts/georgia.ttf|C:/Windows/Fonts/georgiab.ttf|C:/Windows/Fonts/georgiai.ttf
+Cambria|C:/Windows/Fonts/cambria.ttc#0|C:/Windows/Fonts/cambriab.ttf|C:/Windows/Fonts/cambriai.ttf
+Verdana|C:/Windows/Fonts/verdana.ttf|C:/Windows/Fonts/verdanab.ttf|C:/Windows/Fonts/verdanai.ttf

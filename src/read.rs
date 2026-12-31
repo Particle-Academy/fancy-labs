@@ -1,0 +1,70 @@
+//! Page in, text out; and the same thing for WebAssembly.
+use crate::nn::{greedy, Net, Work, T};
+use crate::page::{read_layout, LINE_H};
+use crate::raster::Img;
+use crate::text::CHARS;
+
+pub struct Reader { pub net: Net, chars: Vec<char> }
+impl Reader {
+    pub fn new(net: Net) -> Reader { Reader { net, chars: CHARS.chars().collect() } }
+    pub fn line(&self, crop: &[f32], cw: usize, wk: &mut Work) -> (String, f32) {
+        let w = cw.div_ceil(4) * 4 + 8;
+        let mut x = T::new(1, LINE_H, w);
+        for y in 0..LINE_H { x.d[y * w + 4..y * w + 4 + cw].copy_from_slice(&crop[y * cw..(y + 1) * cw]); }
+        let l = self.net.forward(x, wk, None);
+        let (ids, conf) = greedy(&l, 0, l.w);
+        (ids.iter().map(|&i| self.chars[i as usize - 1]).collect(), conf)
+    }
+    pub fn page(&self, img: &Img) -> String {
+        let mut wk = Work::default();
+        let mut out = String::new();
+        for row in read_layout(img) {
+            let mut parts = vec![];
+            for s in &row.segs {
+                let (t, conf) = self.line(&s.crop, s.cw, &mut wk);
+                let t = t.trim().to_string();
+                // Dirt that was taken for a line reads as almost nothing, with little certainty.
+                if t.is_empty() || (t.chars().count() < 3 && conf < 0.5) { continue; }
+                parts.push(t);
+            }
+            if !parts.is_empty() { out += &parts.join(" "); out.push('\n'); }
+        }
+        out
+    }
+}
+
+#[cfg(target_arch = "wasm32")]
+mod wasm {
+    use super::*;
+    use crate::nn::load_q8;
+    static mut READER: Option<Reader> = None;
+    static mut TEXT: String = String::new();
+    #[no_mangle]
+    pub extern "C" fn reserve(n: usize) -> *mut u8 {
+        let mut v = Vec::<u8>::with_capacity(n);
+        let p = v.as_mut_ptr();
+        std::mem::forget(v);
+        p
+    }
+    /// # Safety: `p` came from `reserve(n)` and was filled by the caller.
+    #[no_mangle]
+    pub unsafe extern "C" fn model(p: *mut u8, n: usize) -> bool {
+        let d = Vec::from_raw_parts(p, n, n);
+        let r = load_q8(&d).map(Reader::new);
+        let ok = r.is_some();
+        *(&raw mut READER) = r;
+        ok
+    }
+    /// # Safety: `p` came from `reserve(w * h)`; one grey byte per pixel. Returns the length of the text.
+    #[no_mangle]
+    pub unsafe extern "C" fn read(p: *mut u8, w: usize, h: usize) -> usize {
+        let d = Vec::from_raw_parts(p, w * h, w * h);
+        let img = Img::from_u8(w, h, &d);
+        drop(d);
+        let t = &mut *(&raw mut TEXT);
+        *t = match &*(&raw const READER) { Some(r) => r.page(&img), None => String::new() };
+        t.len()
+    }
+    #[no_mangle]
+    pub unsafe extern "C" fn text() -> *const u8 { (*(&raw const TEXT)).as_ptr() }
+}

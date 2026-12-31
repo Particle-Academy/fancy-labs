@@ -1,0 +1,2 @@
+Trebuchet|/System/Library/Fonts/Supplemental/Trebuchet MS.ttf|/System/Library/Fonts/Supplemental/Trebuchet MS Bold.ttf|/System/Library/Fonts/Supplemental/Trebuchet MS Italic.ttf
+Palatino|/System/Library/Fonts/Palatino.ttc#0|/System/Library/Fonts/Palatino.ttc#2|/System/Library/Fonts/Palatino.ttc#1

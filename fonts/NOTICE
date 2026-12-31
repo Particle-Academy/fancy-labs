@@ -1,0 +1,8 @@
+Fonts in this folder, unmodified, each under the SIL Open Font License 1.1:
+
+Liberation Sans 2.1.5, https://github.com/liberationfonts/liberation-fonts (LICENSE-Liberation.txt)
+Tinos 1.340, https://github.com/googlefonts/Tinos (OFL-Tinos.txt)
+Cousine 1.241, https://github.com/googlefonts/Cousine (OFL-Cousine.txt)
+
+The .txt lists name fonts that are already installed on the runner images. Those are only read
+there to draw pages; none of them is copied into this branch or into an artifact.

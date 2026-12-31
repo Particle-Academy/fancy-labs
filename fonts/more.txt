@@ -1,0 +1,55 @@
+/System/Library/Fonts/Supplemental/Arial.ttf
+/System/Library/Fonts/Supplemental/Arial Bold.ttf
+/System/Library/Fonts/Supplemental/Arial Italic.ttf
+/System/Library/Fonts/Supplemental/Arial Bold Italic.ttf
+/System/Library/Fonts/Supplemental/Arial Narrow.ttf
+/System/Library/Fonts/Supplemental/Arial Narrow Bold.ttf
+/System/Library/Fonts/Supplemental/Arial Narrow Italic.ttf
+/System/Library/Fonts/Supplemental/Times New Roman.ttf
+/System/Library/Fonts/Supplemental/Times New Roman Bold.ttf
+/System/Library/Fonts/Supplemental/Times New Roman Italic.ttf
+/System/Library/Fonts/Supplemental/Times New Roman Bold Italic.ttf
+/System/Library/Fonts/Supplemental/Courier New.ttf
+/System/Library/Fonts/Supplemental/Courier New Bold.ttf
+/System/Library/Fonts/Supplemental/Courier New Italic.ttf
+/System/Library/Fonts/Supplemental/Microsoft Sans Serif.ttf
+/System/Library/Fonts/Supplemental/Andale Mono.ttf
+/System/Library/Fonts/Supplemental/Comic Sans MS.ttf
+/System/Library/Fonts/Supplemental/BigCaslon.ttf
+/System/Library/Fonts/Supplemental/STIXTwoText.ttf
+/System/Library/Fonts/Supplemental/STIXTwoText-Italic.ttf
+/System/Library/Fonts/Supplemental/Baskerville.ttc
+/System/Library/Fonts/Supplemental/Didot.ttc
+/System/Library/Fonts/Supplemental/Hoefler Text.ttc
+/System/Library/Fonts/Supplemental/GillSans.ttc
+/System/Library/Fonts/Supplemental/Futura.ttc
+/System/Library/Fonts/Supplemental/Charter.ttc
+/System/Library/Fonts/Supplemental/Iowan Old Style.ttc
+/System/Library/Fonts/Supplemental/Athelas.ttc
+/System/Library/Fonts/Supplemental/Marion.ttc
+/System/Library/Fonts/Supplemental/Seravek.ttc
+/System/Library/Fonts/Supplemental/PTSans.ttc
+/System/Library/Fonts/Supplemental/PTSerif.ttc
+/System/Library/Fonts/Supplemental/PTMono.ttc
+/System/Library/Fonts/Supplemental/Rockwell.ttc
+/System/Library/Fonts/Supplemental/SuperClarendon.ttc
+/System/Library/Fonts/Supplemental/Cochin.ttc
+/System/Library/Fonts/Supplemental/AmericanTypewriter.ttc
+/System/Library/Fonts/Supplemental/Bodoni 72.ttc
+/System/Library/Fonts/Supplemental/Bodoni 72 OS.ttc
+/System/Library/Fonts/Helvetica.ttc
+/System/Library/Fonts/HelveticaNeue.ttc
+/System/Library/Fonts/Times.ttc
+/System/Library/Fonts/Courier.ttc
+/System/Library/Fonts/Menlo.ttc
+/System/Library/Fonts/LucidaGrande.ttc
+/System/Library/Fonts/Avenir.ttc
+/System/Library/Fonts/Avenir Next.ttc
+/System/Library/Fonts/Avenir Next Condensed.ttc
+/System/Library/Fonts/Optima.ttc
+/System/Library/Fonts/Monaco.ttf
+/System/Library/Fonts/NewYork.ttf
+/System/Library/Fonts/NewYorkItalic.ttf
+/System/Library/Fonts/SFNS.ttf
+/System/Library/Fonts/SFNSItalic.ttf
+/System/Library/Fonts/SFNSMono.ttf
