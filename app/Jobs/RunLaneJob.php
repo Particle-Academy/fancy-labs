@@ -88,6 +88,7 @@ use App\Lab\ScreensTemplate\ScreensTemplateRunner;
 use App\Lab\Sidecar\SidecarRunner;
 use App\Lab\Sign\SignRunner;
 use App\Lab\Sites\SiteLabRunner;
+use App\Lab\Spend\StreamTiming;
 use App\Lab\Template\ExpressionCandidate;
 use App\Lab\Template\TemplateBuilderRunner;
 use App\Lab\Template\TemplateRunner;
@@ -137,9 +138,8 @@ final class RunLaneJob implements ShouldQueue
     /** A lane is a model conversation; a silent retry would bill twice. */
     public int $tries = 1;
 
-    // The flabs queue worker runs with --timeout=600, which wins over anything
-    // longer here: a lane given more would be killed mid-build without failed().
-    public int $timeout = 600;
+    // Keep the worker bound beyond the configured transport and settlement margin.
+    public int $timeout;
 
     /**
      * Instruments whose runner records measured npm packages in `used_packages`,
@@ -151,7 +151,9 @@ final class RunLaneJob implements ShouldQueue
 
     public function __construct(
         public readonly int $laneId,
-    ) {}
+    ) {
+        $this->timeout = StreamTiming::jobTimeoutSeconds();
+    }
 
     public function handle(): void
     {

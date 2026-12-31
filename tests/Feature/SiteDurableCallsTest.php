@@ -63,7 +63,7 @@ final class SiteDurableCallsTest extends TestCase
     {
         $account = new SiteSpendBudget('durable-root', 'page', 'claude-sonnet-5-5');
         $account->reserveCall('crashed', 0.8, static function (): void {});
-        $this->travel(16)->minutes();
+        $this->travel(SiteSpendBudget::reservationTtlSeconds())->seconds();
         try {
             $account->reserveCall('refused', 0.1, static function (): void {
                 throw new RuntimeException('synthetic failure');

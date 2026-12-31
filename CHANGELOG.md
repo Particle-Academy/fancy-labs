@@ -4,6 +4,13 @@
 
 ### Fixed
 
+- Long model streams now default to an 800-second deadline. Reservation expiry,
+  job limits, queue visibility and harness leases follow the configured limit
+  and its settlement margin. Interrupted document and harness streams book at
+  least their reserved maximum as an explicit estimate, keeping partial usage
+  for inspection; successful calls keep actual usage. Refresh configuration and
+  restart drained workers when deploying this change.
+
 - Certificate test cleanup retains its refusal report and last known survivors
   when a follow-up Windows inventory fails. Results arriving after the deadline
   still refuse deletion; both existing ten-second limits stay unchanged.

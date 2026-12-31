@@ -8,6 +8,7 @@ use App\Lab\Docs\SpendLedger;
 use App\Lab\Spend\LabBudgetRefused;
 use App\Lab\Spend\LabBudgets;
 use App\Lab\Spend\SpendAttribution;
+use App\Lab\Spend\StreamTiming;
 use Closure;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
@@ -24,7 +25,10 @@ final class SiteSpendBudget implements SiteBudgetAccount
     // Prism's stream_deadline bounds the transfer, including blocking-read
     // overrun (conservatively 2 * deadline + 1). Windows has no pcntl_alarm:
     // keep expiry beyond that transport bound plus a tested settlement margin.
-    public const RESERVATION_TTL_SECONDS = 900;
+    public static function reservationTtlSeconds(): int
+    {
+        return StreamTiming::reservationTtlSeconds();
+    }
 
     private ?string $admitted = null;
 
@@ -284,11 +288,11 @@ final class SiteSpendBudget implements SiteBudgetAccount
     {
         return $this->locked(function (): int {
             $rows = DB::table('site_budget_calls')->where('session', $this->session)->whereNull('actual_micros')
-                ->where('created_at', '<=', now()->subSeconds(self::RESERVATION_TTL_SECONDS))->limit(1000)->get();
+                ->where('created_at', '<=', now()->subSeconds(self::reservationTtlSeconds()))->limit(1000)->get();
             foreach ($rows as $row) {
                 $this->ledger->recordCost($this->session, $row->purpose, $row->model, $row->reserved_micros / 1_000_000, [
                     'call_id' => $row->call_key ?? $row->id, 'usage_known' => false, 'settlement' => 'expired_reserved_maximum',
-                    'expiry_seconds' => self::RESERVATION_TTL_SECONDS,
+                    'expiry_seconds' => self::reservationTtlSeconds(),
                 ], $row->subject, $row->reserved_micros / 1_000_000);
                 DB::table('site_budget_calls')->where('id', $row->id)->update(['actual_micros' => $row->reserved_micros, 'settled_at' => now()]);
             }

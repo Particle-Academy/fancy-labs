@@ -58,24 +58,24 @@ final class SiteBudgetObserverTest extends TestCase
         $timeout = config('prism.request_timeout');
         $this->assertIsInt($timeout);
         $this->assertGreaterThan(0, $timeout);
-        $this->assertGreaterThan($timeout + 60, SiteSpendBudget::RESERVATION_TTL_SECONDS,
+        $this->assertGreaterThan($timeout + 60, SiteSpendBudget::reservationTtlSeconds(),
             'Expiry needs at least 60 seconds beyond Prism request_timeout; queue alarms are unavailable on this host.');
     }
 
     public function test_configured_stream_deadline_leaves_settlement_margin_before_reservation_expiry(): void
     {
         $deadline = config('prism.stream_deadline');
-        $this->assertSame(400, $deadline, 'Long lab generations need a finite deadline beyond the SDK default of 300 seconds.');
+        $this->assertSame(800, $deadline, 'Long lab generations need a finite deadline beyond the SDK default of 300 seconds.');
         // Core 0.156 may finish a blocking header/read wait after the deadline:
         // its documented conservative bound is twice the deadline plus one second.
         $latestReturn = 2 * $deadline + 1;
-        $this->assertGreaterThan($latestReturn + 60, SiteSpendBudget::RESERVATION_TTL_SECONDS,
+        $this->assertGreaterThan($latestReturn + 60, SiteSpendBudget::reservationTtlSeconds(),
             'A still-running stream must not be charged as an abandoned reservation.');
     }
 
     public function test_stream_deadline_failure_can_settle_once_before_its_reservation_expires(): void
     {
-        $this->assertSame(400, config('prism.stream_deadline'));
+        $this->assertSame(800, config('prism.stream_deadline'));
         $account = new SiteSpendBudget('deadline-root', 'page', 'claude-sonnet-5-5');
         $account->reserveCall('deadline-step', 0.20, static fn () => null);
         $this->travel(2 * config('prism.stream_deadline') + 1)->seconds();
@@ -97,11 +97,11 @@ final class SiteBudgetObserverTest extends TestCase
         });
         try {
             $deadline = StreamDeadline::fromOptions([]);
-            $this->assertSame(400.0, $deadline->seconds);
+            $this->assertSame(800.0, $deadline->seconds);
             $stream = new DeadlineStream(Utils::streamFor('long response'), $deadline);
-            $elapsed = 301.0;
-            $this->assertSame('l', $stream->read(1), 'A live long generation is not cut at the SDK default.');
-            $elapsed = 401.0;
+            $elapsed = 501.0;
+            $this->assertSame('l', $stream->read(1), 'A live long generation is not cut at the old 400-second limit.');
+            $elapsed = 801.0;
             try {
                 $stream->read(1);
                 $this->fail('The configured deadline must stop the stream.');
@@ -228,10 +228,10 @@ final class SiteBudgetObserverTest extends TestCase
     {
         $crashed = new SiteSpendBudget('observer-root', 'old', 'claude-haiku-5-5', 'site_review');
         $crashed->admit(0.20);
-        $this->travel(14)->minutes();
+        $this->travel(SiteSpendBudget::reservationTtlSeconds() - 1)->seconds();
         $fresh = new SiteSpendBudget('observer-root', 'new', 'claude-sonnet-5-5');
         $this->assertSame(0, $fresh->expireReservations());
-        $this->travel(2)->minutes();
+        $this->travel(1)->seconds();
         $this->assertSame(1, $fresh->expireReservations());
         $this->assertSame(0, $fresh->expireReservations());
         $this->assertSame(200000, DB::table('site_budget_calls')->value('actual_micros'));
@@ -247,7 +247,7 @@ final class SiteBudgetObserverTest extends TestCase
     {
         $crashed = new SiteSpendBudget('observer-root', 'page', 'claude-sonnet-5-5');
         $crashed->admit(0.80);
-        $this->travel(16)->minutes();
+        $this->travel(SiteSpendBudget::reservationTtlSeconds())->seconds();
         try {
             (new SiteSpendBudget('observer-root', 'page', 'claude-sonnet-5-5'))->admit(0.30);
             $this->fail('Expired maximum was refunded.');
@@ -265,7 +265,7 @@ final class SiteBudgetObserverTest extends TestCase
     {
         (new SiteSpendBudget('idle-a', 'a', 'claude-sonnet-5-5'))->admit(0.1);
         (new SiteSpendBudget('idle-b', 'b', 'claude-sonnet-5-5'))->admit(0.1);
-        $this->travel(16)->minutes();
+        $this->travel(SiteSpendBudget::reservationTtlSeconds())->seconds();
         $this->artisan('sites:budget-expire', ['--limit' => '1'])->assertExitCode(0);
         $this->assertSame(1, DB::table('site_budget_calls')->whereNull('actual_micros')->count());
         $this->artisan('sites:budget-expire')->assertExitCode(0);

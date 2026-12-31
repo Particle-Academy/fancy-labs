@@ -1001,12 +1001,21 @@ to use direct Anthropic only. The upgrade does not enable OpenRouter or change
 the host's provider guard, pricing policy or historical ledger amounts. The
 three offline terminal/truncation billing gates must still pass unchanged.
 
-Reservations older than 900 seconds are charged at their reserved maximum,
-with explicit unknown-usage provenance, original model/purpose/subject and no
-zero refund. Prism's configured `request_timeout` (300 seconds by default) bounds
-each provider request. Windows lacks `pcntl_alarm`, so the worker's 600-second
-job timeout is not enforced here. A test keeps expiry beyond the request timeout
-plus a 60-second margin. Account access
+Prism's stream deadline defaults to 800 seconds (`PRISM_STREAM_DEADLINE`).
+Reservation expiry follows the conservative transport bound, `2 * deadline + 1`,
+plus 99 seconds for settlement; a longer non-stream request timeout is covered
+too. The default is 1700 seconds. Jobs use that same derived bound; queue
+visibility and the harness lease stay at least one second longer. Longer
+operator queue/lease settings are retained. Stale-run attention cannot precede
+that window. Paid admission requires finite stream and request limits; SDK
+zero-disable syntax stays available, but cannot admit an unbounded paid call.
+Interrupted streams consume at least their reserved maximum, explicitly marked
+as an estimate with the observed partial usage retained. Completed calls retain
+actual usage. Crashed reservations also retain their original model/purpose/subject
+and never get a zero refund. Windows lacks `pcntl_alarm`, so transport deadlines
+and reservation safety remain necessary even with the derived job timeout.
+When changing the limit, drain/stop old workers and restart them with refreshed
+configuration; existing queued payloads retain their serialized timeout. Account access
 reconciles its root; `php artisan sites:budget-expire --limit=100` handles idle
 roots in bounded batches. Laravel's scheduler declares it every minute; the
 host must run its normal scheduler. This source change does not start a daemon.

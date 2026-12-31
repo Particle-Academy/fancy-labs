@@ -21,7 +21,7 @@ final class SiteExpiryFailureTest extends TestCase
         (new SiteSpendBudget('a-poison', 'page', 'claude-sonnet-5-5'))->admit(0.1);
         (new SiteSpendBudget('b-healthy', 'page', 'claude-sonnet-5-5'))->admit(0.2);
         DB::table('site_budget_calls')->where('session', 'a-poison')->update(['purpose' => 'invalid-purpose']);
-        $this->travel(16)->minutes();
+        $this->travel(SiteSpendBudget::reservationTtlSeconds())->seconds();
         $this->artisan('sites:budget-expire')
             ->expectsOutput('{"sessions":2,"expired":1,"failed":1}')
             ->assertExitCode(1);

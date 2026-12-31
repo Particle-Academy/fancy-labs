@@ -22,7 +22,7 @@ final class ExpireSiteReservations extends Command
             return 2;
         }
         $sessions = DB::table('site_budget_calls')->whereNull('actual_micros')
-            ->where('created_at', '<=', now()->subSeconds(SiteSpendBudget::RESERVATION_TTL_SECONDS))
+            ->where('created_at', '<=', now()->subSeconds(SiteSpendBudget::reservationTtlSeconds()))
             ->select('session')->distinct()->orderBy('session')->limit((int) $limit)->pluck('session');
         $expired = 0;
         $failed = 0;

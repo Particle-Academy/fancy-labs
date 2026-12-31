@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Lab\Spend\StreamTiming;
 use App\Lab\Tests\TestDraft;
 use App\Lab\WatchedBuild;
 use HolySheet\Agent;
@@ -247,9 +248,9 @@ return [
         | -- so it is read rather than repeated.
         */
         'model' => env('HARNESS_MODEL') ?: config('lab.model'),
-        // Longer than RunLaneJob may run (600 s): the lock is not renewed during a
-        // turn, so a shorter one expires under a slow build and loses the paid run.
-        'lock_ttl' => (int) env('HARNESS_RUN_LOCK_TTL', 900),
+        // This lease is not renewed during a turn. Keep it beyond the configured
+        // worker bound, retaining any longer operator setting.
+        'lock_ttl' => max((int) env('HARNESS_RUN_LOCK_TTL', 0), StreamTiming::retryAfterSeconds()),
         'lock_wait' => (int) env('HARNESS_RUN_LOCK_WAIT', 0),
         'authorize_tools' => env('HARNESS_AUTHORIZE_TOOLS', false),
 

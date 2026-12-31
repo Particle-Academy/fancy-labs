@@ -115,22 +115,27 @@ final class SiteBudgetObserver implements CallCostObserver
         // no usage arrived. Its "known" flag cannot make that a free call.
         $zeroUsage = ($call->usage !== null && $call->usage->promptTokens < 1)
             || ($call->outcome === 'completed' && $call->chargedUsd === 0.0);
-        $known = $call->usageKnown && ! $zeroUsage;
-        $charged = $zeroUsage ? max($pending['tuple'][4], $call->chargedUsd) : $call->chargedUsd;
+        $interrupted = $pending['tuple'][3] === 'stream' && $call->outcome !== 'completed';
+        $known = $call->usageKnown && ! $zeroUsage && ! $interrupted;
+        $charged = $zeroUsage || $interrupted ? max($pending['tuple'][4], $call->chargedUsd) : $call->chargedUsd;
         if (! $known && $charged < $pending['tuple'][4]) {
             throw new SiteBudgetRefused('budget_account_mismatch');
         }
         $detail = [...($call->usage?->toArray() ?? []), 'call_id' => $call->callId, 'kind' => $pending['tuple'][3],
             'usage_known' => $known, 'outcome' => $call->outcome,
-            'settlement' => $zeroUsage ? 'zero_usage_reserved_maximum' : ($known ? 'priced_usage' : 'reserved_maximum')];
-        if ($zeroUsage) {
+            'settlement' => $zeroUsage ? 'zero_usage_reserved_maximum' : ($interrupted ? 'interrupted_stream_reserved_maximum' : ($known ? 'priced_usage' : 'reserved_maximum'))];
+        if (! $known) {
+            $detail['cost_estimated'] = true;
+        }
+        if ($zeroUsage || $interrupted) {
             $detail['sdk_usage_known'] = $call->usageKnown;
             $detail['sdk_charged_usd'] = $call->chargedUsd;
         }
         try {
             // Settlement remains possible after an RSI stop. The SDK's priced
-            // USD is authoritative with valid input usage; unknown or zero
-            // usage consumes its proven maximum, without lowering a larger bill.
+            // USD is authoritative for complete input/output usage. Interrupted,
+            // unknown or zero usage consumes the proven maximum without lowering
+            // a larger bill already observed.
             $pending['account']->settleCall($call->callId, $charged, $detail);
         } catch (SiteBudgetRefused $error) {
             if ($error->code() === 'cost_exceeded_reservation') {
@@ -139,7 +144,7 @@ final class SiteBudgetObserver implements CallCostObserver
             throw $error;
         }
         $this->calls[$call->callId]['settled'] = true;
-        if ($zeroUsage && $charged > $call->chargedUsd) {
+        if (($zeroUsage || $interrupted) && $charged > $call->chargedUsd) {
             // SDK settlement has already occurred. Keep its shared ledger in
             // step with the conservative host charge before a continuation.
             $run->ledger->recordCost($charged - $call->chargedUsd);

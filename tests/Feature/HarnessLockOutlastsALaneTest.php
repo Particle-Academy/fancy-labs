@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace Tests\Feature;
 
 use App\Jobs\RunLaneJob;
-use ReflectionClass;
 use Tests\TestCase;
 
 /**
@@ -18,7 +17,7 @@ final class HarnessLockOutlastsALaneTest extends TestCase
 {
     public function test_the_default_lock_is_longer_than_a_lane_may_run(): void
     {
-        $lane = (new ReflectionClass(RunLaneJob::class))->getDefaultProperties()['timeout'];
+        $lane = (new RunLaneJob(1))->timeout;
 
         $this->assertGreaterThan($lane, config('prism-harness.agent.lock_ttl'));
     }

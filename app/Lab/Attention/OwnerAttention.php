@@ -9,6 +9,7 @@ use App\Lab\Certify\KnownRed;
 use App\Lab\Gc\StorageAttention;
 use App\Lab\Judging\CalibrationOutcomes;
 use App\Lab\Spend\SpendAttention;
+use App\Lab\Spend\StreamTiming;
 use App\Lab\Tests\LabTests;
 use Closure;
 use Illuminate\Support\Carbon;
@@ -139,7 +140,7 @@ final class OwnerAttention
         $items = [];
         $hours = (float) config('lab.attention.stale_run_hours', 3);
         $stale = DB::table('lab_runs')->join('lab_tests', 'lab_tests.id', '=', 'lab_runs.test_id')->where('lab_runs.state', 'running')
-            ->where('lab_runs.started_at', '<', now()->subMinutes((int) round($hours * 60)))->orderBy('lab_runs.id')
+            ->where('lab_runs.started_at', '<', now()->subSeconds(StreamTiming::staleAfterSeconds($hours)))->orderBy('lab_runs.id')
             ->get(['lab_runs.id', 'lab_runs.started_at', 'lab_tests.title']);
         foreach ($stale as $r) {
             $for = (int) floor(Carbon::parse($r->started_at)->diffInMinutes(now(), true) / 60);

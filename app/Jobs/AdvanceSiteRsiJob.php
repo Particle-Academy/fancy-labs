@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Jobs;
 
 use App\Lab\Sites\SiteRsi;
+use App\Lab\Spend\StreamTiming;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Queue\Queueable;
 use Throwable;
@@ -16,9 +17,12 @@ final class AdvanceSiteRsiJob implements ShouldQueue
 
     public int $tries = 1;
 
-    public int $timeout = 600;
+    public int $timeout;
 
-    public function __construct(public readonly string $sessionId) {}
+    public function __construct(public readonly string $sessionId)
+    {
+        $this->timeout = StreamTiming::jobTimeoutSeconds();
+    }
 
     public function handle(): void
     {

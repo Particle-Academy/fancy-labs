@@ -10,6 +10,7 @@ use App\Lab\Lanes\RuntimeExecutors;
 use App\Lab\Outcome;
 use App\Lab\ProviderFinish;
 use App\Lab\RunLog;
+use App\Lab\Spend\StreamTiming;
 use App\Lab\Tests\LabTest;
 use App\Lab\ToolCallArguments;
 use App\Lab\Verdict;
@@ -128,17 +129,25 @@ final class DocLabRunner
     /** Refuse a paid call BEFORE it runs when it would take a session or a lab budget past its cap. */
     private function assertRoom(LabTest $test, string $purpose, string $model, float $estimateUsd): void
     {
+        StreamTiming::reservationTtlSeconds();
         $this->ledger->assertRoomFor($this->spendSession($test), $estimateUsd, ['purpose' => $purpose, 'model' => $model, 'subject' => $this->spendSubject($test)]);
     }
 
     /** @param array<string, mixed> $usage */
-    private function book(LabTest $test, string $purpose, string $model, array $usage, float $reservedUsd): void
+    private function book(LabTest $test, string $purpose, string $model, array $usage, float $reservedUsd, bool $estimated = false): void
     {
-        if ($usage === [] || $model === '') {
+        if (($usage === [] && ! $estimated) || $model === '') {
             return;
         }
         try {
-            $this->ledger->record($this->spendSession($test), $purpose, $model, $usage, $this->spendSubject($test), $reservedUsd);
+            if ($estimated) {
+                $observed = $usage === [] ? null : TokenCost::of($model, $usage);
+                $this->ledger->recordCost($this->spendSession($test), $purpose, $model, max($reservedUsd, $observed ?? 0),
+                    [...$usage, 'cost_estimated' => true, 'usage_known' => false, 'settlement' => 'interrupted_stream_reserved_maximum', 'observed_usage_cost_usd' => $observed],
+                    $this->spendSubject($test), $reservedUsd);
+            } else {
+                $this->ledger->record($this->spendSession($test), $purpose, $model, $usage, $this->spendSubject($test), $reservedUsd);
+            }
         } catch (Throwable $e) {
             // The call has happened; a booking that fails is a lab defect to
             // report, never a reason to throw the document away.
@@ -424,14 +433,17 @@ final class DocLabRunner
 
         // The build is a stream whose cost is only known afterwards: it is held
         // to the model's per-document ceiling before it starts, and booked at
-        // its real usage when it ends, however it ends.
+        // actual complete usage on success. Interrupted usage is incomplete,
+        // so failure consumes at least that admitted maximum, marked estimated.
         $estimate = SpendLedger::ceilingFor($this->buildModel) ?? (float) config('spend.document_build_estimate_usd', 1.50);
         $this->assertRoom($test, 'doc_build', $this->buildModel, $estimate);
 
+        $completed = false;
         try {
             $this->stream($session, $prompt, $text, $transcript);
+            $completed = true;
         } finally {
-            $this->book($test, 'doc_build', $this->buildModel, $this->buildUsage, $estimate);
+            $this->book($test, 'doc_build', $this->buildModel, $this->buildUsage, $estimate, estimated: ! $completed);
         }
 
         if (trim($text) !== '') {
