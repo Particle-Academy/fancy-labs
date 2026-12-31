@@ -1,0 +1,24 @@
+name: real scans, draw
+on:
+  push:
+    branches: [ocr-trial]
+    paths: [real/render.ps1, real/raw-run.txt]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  render:
+    runs-on: windows-2025
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: The fetched scans of an earlier run, so that nothing is fetched twice
+        env: { GH_TOKEN: '${{ github.token }}' }
+        shell: bash
+        run: gh run download "$(cat real/raw-run.txt)" -n raw -D out/raw
+      - shell: powershell
+        run: ./real/render.ps1
+      - shell: bash
+        run: ls out/pages | wc -l; tar -C out -czf pages.tgz pages; ls -l pages.tgz
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with: { name: pages, path: pages.tgz, retention-days: 90, compression-level: 0 }
