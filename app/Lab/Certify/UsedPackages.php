@@ -130,7 +130,7 @@ final class UsedPackages
         // A one-page site lane captures through the prism-browser sidecar. A kit
         // site lane does not: it inspects in its own browser, and what it used
         // is measured from the project (UsedPackages::fromProject).
-        if ($lab === 'sites' && ! in_array($stack['instrument'] ?? null, ['react-native', 'audio-consumer', 'tui-consumer', 'catalog-node', 'catalog-laravel', 'features-python', 'chat-python', 'catalog-python', 'trading-core', 'flow-mcp-node', 'kit-site', 'kit-copilot', 'sidecar-auth', 'passkeys', 'cowork', 'agent-chat', 'pwa-lifecycle', 'devtools-panel', 'code-editor', 'chart-mail', 'hash-chain', 'agent-flo', 'terminal-host', 'terminal-pty', 'cli', 'fun-lab', 'sign', 'template', 'pixel', 'graph', 'map', 'screens', 'http-guard', 'git-adapter', 'laravel-jobs', 'laravel-host', 'connector-forward', 'advisor', 'inertia-server', 'language-twins'], true)) {
+        if ($lab === 'sites' && ! in_array($stack['instrument'] ?? null, ['react-native', 'audio-consumer', 'tui-consumer', 'catalog-node', 'catalog-laravel', 'features-python', 'pdf-reader-python', 'chat-python', 'catalog-python', 'trading-core', 'flow-mcp-node', 'kit-site', 'kit-copilot', 'sidecar-auth', 'passkeys', 'cowork', 'agent-chat', 'pwa-lifecycle', 'devtools-panel', 'code-editor', 'chart-mail', 'hash-chain', 'agent-flo', 'terminal-host', 'terminal-pty', 'cli', 'fun-lab', 'sign', 'template', 'pixel', 'graph', 'map', 'screens', 'http-guard', 'git-adapter', 'laravel-jobs', 'laravel-host', 'connector-forward', 'advisor', 'inertia-server', 'language-twins'], true)) {
             $composer[] = 'particle-academy/prism-browser';
             if ($model && $named('builder') !== null) {
                 $composer[] = (string) $named('builder');

@@ -41,6 +41,7 @@ use App\Lab\Map\MapPackages;
 use App\Lab\NativeUi\NativePackages;
 use App\Lab\NpmCandidateEntries;
 use App\Lab\Passkeys\PasskeysPackages;
+use App\Lab\PdfReaderPython\PdfPackages;
 use App\Lab\Pixel\PixelPackages;
 use App\Lab\Pwa\PwaPackages;
 use App\Lab\Screens\ScreensPackages;
@@ -87,6 +88,7 @@ final class SidecarCandidates
         FlowMcpPackages::class => 'flow_mcp',
         CatalogPackages::class => 'catalog_python',
         FeaturesPackages::class => 'features_python',
+        PdfPackages::class => 'pdf_reader_python',
         ChatPackages::class => 'chat_python',
         CatalogHttpPackages::class => 'catalog_http',
         TuiPackages::class => 'tui',
@@ -185,7 +187,7 @@ final class SidecarCandidates
             return $shared;
         }
 
-        return TradingCorePackages::find($repo) ?? FlowMcpPackages::find($repo) ?? CatalogPackages::find($repo) ?? FeaturesPackages::find($repo) ?? ChatPackages::find($repo) ?? CatalogHttpPackages::find($repo) ?? AudioPackages::find($repo) ?? TuiPackages::find($repo) ?? PwaPackages::find($repo) ?? DevtoolsPackages::find($repo) ?? NativePackages::find($repo) ?? CollectorPackages::find($repo) ?? HashChainPackages::find($repo) ?? HeuristicsPackages::find($repo) ?? TerminalPackages::find($repo) ?? AgentFloPackages::find($repo) ?? ScreensPackages::find($repo) ?? SidecarPackages::find($repo) ?? PasskeysPackages::find($repo) ?? CoworkPackages::find($repo) ?? CliPackages::find($repo)
+        return TradingCorePackages::find($repo) ?? FlowMcpPackages::find($repo) ?? CatalogPackages::find($repo) ?? FeaturesPackages::find($repo) ?? PdfPackages::find($repo) ?? ChatPackages::find($repo) ?? CatalogHttpPackages::find($repo) ?? AudioPackages::find($repo) ?? TuiPackages::find($repo) ?? PwaPackages::find($repo) ?? DevtoolsPackages::find($repo) ?? NativePackages::find($repo) ?? CollectorPackages::find($repo) ?? HashChainPackages::find($repo) ?? HeuristicsPackages::find($repo) ?? TerminalPackages::find($repo) ?? AgentFloPackages::find($repo) ?? ScreensPackages::find($repo) ?? SidecarPackages::find($repo) ?? PasskeysPackages::find($repo) ?? CoworkPackages::find($repo) ?? CliPackages::find($repo)
             ?? AgentChatPackages::find($repo) ?? FunLabPackages::find($repo) ?? SignPackages::find($repo) ?? TemplatePackages::find($repo)
             ?? PixelPackages::find($repo) ?? GraphPackages::find($repo) ?? MapPackages::find($repo) ?? InertiaServerPackages::find($repo) ?? HttpGuardPackages::find($repo) ?? GitAdapterPackages::find($repo) ?? DocumentPythonPackages::find($repo) ?? LaravelJobsPackages::find($repo) ?? LaravelHostPackages::find($repo) ?? ConnectorForwardPackages::find($repo)
             ?? TwinPackages::find($repo) ?? LaneNpmPackages::find($repo) ?? RustPackages::find($repo) ?? throw new RuntimeException("{$repo} is not a fixture package.");

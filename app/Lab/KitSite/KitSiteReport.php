@@ -51,6 +51,7 @@ final readonly class KitSiteReport
                 'flow-mcp-node' => 'A separate Node MCP server and an external stdio client: deterministic protocol and workflow checks; no model is called.',
                 'catalog-python' => 'The installed Python catalog and a loopback HTTP Stripe stand-in; deterministic checks decide, with no model calls.',
                 'features-python' => 'The installed Python features and a loopback HTTP consumer app; deterministic checks decide, with no model calls.',
+                'pdf-reader-python' => 'The installed Python PDF reader processes runtime PHP-authored uploads; independent text, geometry, refusal and source checks decide, with no model calls.',
                 'chat-python' => 'The installed Python chat and a loopback HTTP consumer app; deterministic checks decide, with no model calls.',
                 'catalog-node', 'catalog-laravel' => 'The installed Node or Laravel catalog and a loopback HTTP Stripe stand-in; deterministic checks decide, with no model calls.',
                 'tui-consumer' => 'The installed Fancy TUI in a real owned pseudo-terminal with its external MCP bridge; deterministic checks, no model calls.',

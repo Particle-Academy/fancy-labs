@@ -18,6 +18,7 @@ use App\Lab\HashChain\HashChainRunner;
 use App\Lab\Heuristics\CollectorRunner;
 use App\Lab\Heuristics\HeuristicsRunner;
 use App\Lab\NativeUi\NativeRunner;
+use App\Lab\PdfReaderPython\PdfRunner;
 use App\Lab\Pwa\PwaRunner;
 use App\Lab\ScreensTemplate\ScreensTemplateRunner;
 use App\Lab\Tests\LabTests;
@@ -201,6 +202,7 @@ final class TestLanes
                 FlowMcpRunner::KIND => ['runtime' => 'php', 'builder' => 'reference', 'model' => null, 'reference' => FlowMcpRunner::REFERENCE],
                 CatalogRunner::KIND => ['runtime' => 'php', 'builder' => 'reference', 'model' => null, 'reference' => CatalogRunner::REFERENCE],
                 FeaturesRunner::KIND => ['runtime' => 'php', 'builder' => 'reference', 'model' => null, 'reference' => FeaturesRunner::REFERENCE],
+                PdfRunner::KIND => ['runtime' => 'php', 'builder' => 'reference', 'model' => null, 'reference' => PdfRunner::REFERENCE],
                 ChatRunner::KIND => ['runtime' => 'php', 'builder' => 'reference', 'model' => null, 'reference' => ChatRunner::REFERENCE],
                 CatalogHttpRunner::PHP_KIND => ['runtime' => 'php', 'builder' => 'reference', 'model' => null, 'reference' => CatalogHttpRunner::REFERENCES[CatalogHttpRunner::PHP_KIND]],
                 CatalogHttpRunner::NODE_KIND => ['runtime' => 'php', 'builder' => 'reference', 'model' => null, 'reference' => CatalogHttpRunner::REFERENCES[CatalogHttpRunner::NODE_KIND]],

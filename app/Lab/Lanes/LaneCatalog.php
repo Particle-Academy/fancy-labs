@@ -22,6 +22,7 @@ use App\Lab\Heuristics\HeuristicsRunner;
 use App\Lab\LaravelHost\FmsHttpRunner;
 use App\Lab\LaravelHost\TeachersAidChecks;
 use App\Lab\NativeUi\NativeRunner;
+use App\Lab\PdfReaderPython\PdfRunner;
 use App\Lab\Pwa\PwaRunner;
 use App\Lab\ScreensTemplate\ScreensTemplateRunner;
 use App\Lab\Tests\TestSpec;
@@ -111,6 +112,7 @@ final class LaneCatalog
             FlowMcpRunner::REFERENCE => 'Node MCP: external stdio authoring, execution and exact candidate bytes (zero paid)',
             CatalogRunner::REFERENCE => 'Python catalog: money, immutable prices and checkout over HTTP (zero paid)',
             FeaturesRunner::REFERENCE => 'Python features: metered-resource gating over HTTP (zero paid)',
+            PdfRunner::REFERENCE => 'Python PDF uploads: guarded reading, geometry and explicit sources (zero paid)',
             ChatRunner::REFERENCE => 'Python chat: a streamed turn, approvals, a stop and reload from storage over HTTP (zero paid)',
             CatalogHttpRunner::REFERENCES[CatalogHttpRunner::PHP_KIND] => 'Laravel catalog: exact money, unchanged resync and checkout over HTTP (zero paid)',
             CatalogHttpRunner::REFERENCES[CatalogHttpRunner::NODE_KIND] => 'Node catalog: exact money, unchanged resync and checkout over HTTP (zero paid)',
@@ -225,7 +227,7 @@ final class LaneCatalog
      * these is zero-paid, and an agent may approve it (owner, 2026-11-15,
      * q_0c6611d8). A test equal to the catalogue's "(zero paid" labels.
      */
-    public const ZERO_PAID_REFERENCES = [NativeRunner::REFERENCE, TeachersAidChecks::REFERENCE, CodeEditorRunner::REFERENCE, ChartMailRunner::REFERENCE, FmsHttpRunner::REFERENCE, AudioRunner::REFERENCE, TuiRunner::REFERENCE, CatalogHttpRunner::REFERENCES[CatalogHttpRunner::PHP_KIND], CatalogHttpRunner::REFERENCES[CatalogHttpRunner::NODE_KIND], FeaturesRunner::REFERENCE, ChatRunner::REFERENCE, CatalogRunner::REFERENCE, TradingCoreRunner::REFERENCE, FlowMcpRunner::REFERENCE, PwaRunner::REFERENCE, ScreensTemplateRunner::REFERENCE, DevtoolsRunner::REFERENCE, HashChainRunner::REFERENCE, CollectorRunner::REFERENCE, HeuristicsRunner::REFERENCE, AgentFloBriefs::REFERENCE, 'terminal-host-v1', 'terminal-pty-v1', FlowUxReference::NAME, 'kit-v1', 'copilot-v1', 'sidecar-v1', 'passkeys-v1', 'cowork-v1', 'agent-chat-v1', 'cli-v1', 'fun-lab-v1', 'sign-v1', 'template-v1', 'pixel-v1', 'graph-v1', 'map-v1', 'screens-v1', 'template-builder-v1', 'http-guard-v1', 'git-adapter-v1', 'laravel-jobs-v1', 'audit-log-v1', 'fancy-seo-v1', 'laravel-courses-v1', 'fancy-mlm-v1', 'fancy-live-v1', 'fancy-x-files-v1', 'connector-forward-v1', 'inertia-server-v1', 'inertia-server-js-v1', 'language-twins-v1'];
+    public const ZERO_PAID_REFERENCES = [NativeRunner::REFERENCE, TeachersAidChecks::REFERENCE, CodeEditorRunner::REFERENCE, ChartMailRunner::REFERENCE, FmsHttpRunner::REFERENCE, AudioRunner::REFERENCE, TuiRunner::REFERENCE, CatalogHttpRunner::REFERENCES[CatalogHttpRunner::PHP_KIND], CatalogHttpRunner::REFERENCES[CatalogHttpRunner::NODE_KIND], FeaturesRunner::REFERENCE, PdfRunner::REFERENCE, ChatRunner::REFERENCE, CatalogRunner::REFERENCE, TradingCoreRunner::REFERENCE, FlowMcpRunner::REFERENCE, PwaRunner::REFERENCE, ScreensTemplateRunner::REFERENCE, DevtoolsRunner::REFERENCE, HashChainRunner::REFERENCE, CollectorRunner::REFERENCE, HeuristicsRunner::REFERENCE, AgentFloBriefs::REFERENCE, 'terminal-host-v1', 'terminal-pty-v1', FlowUxReference::NAME, 'kit-v1', 'copilot-v1', 'sidecar-v1', 'passkeys-v1', 'cowork-v1', 'agent-chat-v1', 'cli-v1', 'fun-lab-v1', 'sign-v1', 'template-v1', 'pixel-v1', 'graph-v1', 'map-v1', 'screens-v1', 'template-builder-v1', 'http-guard-v1', 'git-adapter-v1', 'laravel-jobs-v1', 'audit-log-v1', 'fancy-seo-v1', 'laravel-courses-v1', 'fancy-mlm-v1', 'fancy-live-v1', 'fancy-x-files-v1', 'connector-forward-v1', 'inertia-server-v1', 'inertia-server-js-v1', 'language-twins-v1'];
 
     public function __construct(
         private readonly RuntimeExecutors $executors = new RuntimeExecutors,
@@ -286,6 +288,10 @@ final class LaneCatalog
         if ((($test['kind'] ?? null) === FeaturesRunner::KIND || ($lane['reference'] ?? null) === FeaturesRunner::REFERENCE)
             && ! ($lab === TestSpec::LAB_SITES && ($test['kind'] ?? null) === FeaturesRunner::KIND && $runtime === 'php' && $builder === self::BUILDER_REFERENCE && ($lane['model'] ?? null) === null && ($lane['reference'] ?? null) === FeaturesRunner::REFERENCE)) {
             $errors[] = 'The Python features test accepts only its named zero-paid reference wrapper and no model.';
+        }
+        if ((($test['kind'] ?? null) === PdfRunner::KIND || ($lane['reference'] ?? null) === PdfRunner::REFERENCE)
+            && ! ($lab === TestSpec::LAB_SITES && ($test['kind'] ?? null) === PdfRunner::KIND && $runtime === 'php' && $builder === self::BUILDER_REFERENCE && ($lane['model'] ?? null) === null && ($lane['reference'] ?? null) === PdfRunner::REFERENCE)) {
+            $errors[] = 'The Python PDF test accepts only its named zero-paid reference wrapper and no model.';
         }
         if ((($test['kind'] ?? null) === ChatRunner::KIND || ($lane['reference'] ?? null) === ChatRunner::REFERENCE)
             && ! ($lab === TestSpec::LAB_SITES && ($test['kind'] ?? null) === ChatRunner::KIND && $runtime === 'php' && $builder === self::BUILDER_REFERENCE && ($lane['model'] ?? null) === null && ($lane['reference'] ?? null) === ChatRunner::REFERENCE)) {

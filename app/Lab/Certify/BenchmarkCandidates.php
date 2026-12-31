@@ -55,6 +55,7 @@ use App\Lab\Passkeys\PasskeysBriefs;
 use App\Lab\Passkeys\PasskeysFixture;
 use App\Lab\Passkeys\PasskeysPackages;
 use App\Lab\Passkeys\PasskeysRunner;
+use App\Lab\PdfReaderPython\PdfPackages;
 use App\Lab\Pixel\PixelFixture;
 use App\Lab\Pixel\PixelHost;
 use App\Lab\Pixel\PixelPackages;
@@ -282,6 +283,7 @@ final class BenchmarkCandidates
             'flow-mcp-node' => [FlowMcpPackages::REPO => static fn (): bool => self::retained(FlowMcpPackages::REPO, FlowMcpPackages::find(FlowMcpPackages::REPO), 'fixture-tarball')],
             'catalog-python' => [CatalogPackages::REPO => static fn (): bool => self::retained(CatalogPackages::REPO, CatalogPackages::find(CatalogPackages::REPO), 'isolated-python')],
             'features-python' => [FeaturesPackages::REPO => static fn (): bool => self::retained(FeaturesPackages::REPO, FeaturesPackages::find(FeaturesPackages::REPO), 'isolated-python')],
+            'pdf-reader-python' => [PdfPackages::REPO => static fn (): bool => self::retained(PdfPackages::REPO, PdfPackages::find(PdfPackages::REPO), 'isolated-python')],
             'chat-python' => [ChatPackages::REPO => static fn (): bool => self::retained(ChatPackages::REPO, ChatPackages::find(ChatPackages::REPO), 'isolated-python')],
             'catalog-laravel' => [CatalogHttpPackages::PHP_REPO => static fn (): bool => CatalogPhpHost::selected() !== []],
             'catalog-node' => [CatalogHttpPackages::REPO => static fn (): bool => self::retained(CatalogHttpPackages::REPO, CatalogHttpPackages::find(CatalogHttpPackages::REPO), 'fixture-tarball')],

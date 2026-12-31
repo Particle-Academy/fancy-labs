@@ -180,3 +180,18 @@ versions flag an API-floor review without refusing an otherwise compatible
 candidate. MIME refusal mail rejects every image type, including unused parts.
 Cutover scripts can use `App\Lab\Preservation\TableComparison`: cache and sessions
 are compared only while the application is down; row mismatches name the table.
+
+## Python PDF upload reference
+
+Install `fine-print-py <commit>` with `lab:install-candidate`, then run the
+approved `pdf-reader-python-v1` definition with `--review-policy=checks
+--no-learnings`. It is a finite Python upload processor, not a web framework
+or a PDF viewer. Runtime PHP-generated PDFs exercise text, word boxes, hidden
+text notices, encrypted/damaged refusals and explicit bytes/path modes through
+the documented Python APIs. The PHP expected values never reach the Python
+consumer. Only successful checks and measured own-code execution from the
+verified selected artifact earn credit; imports or released bytes do not.
+The run page retains the generated inputs and original receipts. No model,
+browser or external document is used. Restore through the existing exact
+candidate-restore route. Operational bounds and the released PHP producer
+version are configured under `lab.pdf_reader_python` (`FLABS_PDF_READER_*`).

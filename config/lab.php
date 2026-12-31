@@ -495,6 +495,16 @@ return [
         'max_requests' => (int) env('FLABS_FEATURES_REQUESTS', 100),
     ],
 
+    // Finite Python PDF upload processor; PHP supplies independent fixtures/readbacks.
+    'pdf_reader_python' => [
+        'root' => env('FLABS_PDF_READER_PYTHON_ROOT', storage_path('app/pdf-reader-python')),
+        'timeout' => (int) env('FLABS_PDF_READER_PYTHON_TIMEOUT', 180),
+        'max_file_bytes' => (int) env('FLABS_PDF_READER_MAX_FILE_BYTES', 8388608),
+        'php' => env('FLABS_PDF_READER_PHP', PHP_BINARY),
+        'composer' => env('FLABS_PDF_READER_COMPOSER', 'composer'),
+        'php_version' => env('FLABS_PDF_READER_PHP_VERSION', '^0.10'),
+    ],
+
     // Finite Python chat consumer: process and HTTP timeouts are seconds.
     'chat_python' => [
         'root' => env('FLABS_CHAT_PYTHON_ROOT', storage_path('app/chat-python')),

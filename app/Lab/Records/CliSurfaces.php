@@ -129,6 +129,8 @@ final class CliSurfaces
                     'globs' => ['catalog-python-*.json', 'catalog-python-*.log']],
                 'features-python' => ['label' => 'Python features HTTP requests, consumer observations and exact execution provenance',
                     'globs' => ['features-python-*.json', 'features-python-*.log']],
+                'pdf-reader-python' => ['label' => 'Generated PDF uploads, independent PHP reads, Python observations and exact candidate execution',
+                    'globs' => ['pdf-reader-*.json', 'pdf-reader-*.log', 'inputs/*.pdf']],
                 'chat-python' => ['label' => 'Python chat HTTP requests, consumer observations and exact execution provenance',
                     'globs' => ['chat-python-*.json', 'chat-python-*.log', 'chat-python.sqlite']],
                 'catalog-node' => ['label' => 'Node catalog HTTP requests, consumer observations and exact execution provenance',

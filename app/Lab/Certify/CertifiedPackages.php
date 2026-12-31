@@ -72,6 +72,7 @@ final class CertifiedPackages
         'fancy-flow-mcp-js' => ['ecosystem' => 'npm', 'name' => '@particle-academy/fancy-flow-mcp-js', 'lab' => TestSpec::LAB_SITES, 'kind' => 'flow-mcp-node', 'runtime' => 'php', 'role' => 'writer'],
         'fancy-catalog-py' => ['ecosystem' => 'pypi', 'name' => 'fancy-catalog', 'lab' => TestSpec::LAB_SITES, 'kind' => 'catalog-python', 'runtime' => 'php', 'role' => 'writer'],
         'fancy-features-py' => ['ecosystem' => 'pypi', 'name' => 'fancy-features', 'lab' => TestSpec::LAB_SITES, 'kind' => 'features-python', 'runtime' => 'php', 'role' => 'writer'],
+        'fine-print-py' => ['ecosystem' => 'pypi', 'name' => 'fancy-fine-print', 'lab' => TestSpec::LAB_SITES, 'kind' => 'pdf-reader-python', 'runtime' => 'php', 'role' => 'writer'],
         'fancy-chat-py' => ['ecosystem' => 'pypi', 'name' => 'fancy-chat-core', 'lab' => TestSpec::LAB_SITES, 'kind' => 'chat-python', 'runtime' => 'php', 'role' => 'writer'],
         'laravel-catalog' => ['ecosystem' => 'packagist', 'name' => 'particle-academy/laravel-catalog', 'lab' => TestSpec::LAB_SITES, 'kind' => 'catalog-laravel', 'runtime' => 'php', 'role' => 'writer'],
         'fancy-catalog-js' => ['ecosystem' => 'npm', 'name' => '@particle-academy/fancy-catalog', 'lab' => TestSpec::LAB_SITES, 'kind' => 'catalog-node', 'runtime' => 'php', 'role' => 'writer'],

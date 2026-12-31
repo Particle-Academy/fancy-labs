@@ -34,7 +34,7 @@ import type { Activity, LabName, LaneReport, RunLane, TestSpec } from './types';
  * five seconds.
  */
 
-const isKitLane = (report: LaneReport | null): boolean => report?.kind === 'kit-site' || report?.kind === 'kit-copilot' || report?.kind === 'sidecar-auth' || report?.kind === 'passkeys' || report?.kind === 'cowork' || report?.kind === 'agent-chat' || report?.kind === 'cli' || report?.kind === 'fun-lab' || report?.kind === 'sign' || report?.kind === 'template' || report?.kind === 'pixel' || report?.kind === 'graph' || report?.kind === 'map' || report?.kind === 'screens' || report?.kind === 'http-guard' || report?.kind === 'git-adapter' || report?.kind === 'laravel-jobs' || report?.kind === 'laravel-host' || report?.kind === 'connector-forward' || report?.kind === 'inertia-server' || report?.kind === 'language-twins' || report?.kind === 'advisor';
+const isKitLane = (report: LaneReport | null): boolean => report?.kind === 'pdf-reader-python' || report?.kind === 'kit-site' || report?.kind === 'kit-copilot' || report?.kind === 'sidecar-auth' || report?.kind === 'passkeys' || report?.kind === 'cowork' || report?.kind === 'agent-chat' || report?.kind === 'cli' || report?.kind === 'fun-lab' || report?.kind === 'sign' || report?.kind === 'template' || report?.kind === 'pixel' || report?.kind === 'graph' || report?.kind === 'map' || report?.kind === 'screens' || report?.kind === 'http-guard' || report?.kind === 'git-adapter' || report?.kind === 'laravel-jobs' || report?.kind === 'laravel-host' || report?.kind === 'connector-forward' || report?.kind === 'inertia-server' || report?.kind === 'language-twins' || report?.kind === 'advisor';
 
 type ActivityAnswer = Answer<{ lane: RunLane; activities: Activity[] }>;
 

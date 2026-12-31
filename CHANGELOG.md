@@ -2,6 +2,13 @@
 
 ## [Unreleased]
 
+### Added
+
+- A free Python PDF upload-reader reference verifies guarded text, word boxes,
+  refusals and explicit source modes against runtime PHP fixtures. Selected
+  fine-print-py candidates earn coverage only after successful checks and
+  measured execution from their exact bytes. Receipts appear on the run page.
+
 ### Fixed
 
 - Long model streams now default to an 800-second deadline. Reservation expiry,

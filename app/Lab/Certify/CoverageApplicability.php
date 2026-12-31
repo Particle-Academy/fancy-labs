@@ -151,6 +151,9 @@ final class CoverageApplicability
         if ($kind === 'features-python') {
             return ($test['slug'] ?? null) === 'features-python-v1' && $lane['runtime'] === 'php' && $lane['builder'] === 'reference' && ($lane['model'] ?? null) === null && ($lane['reference'] ?? null) === 'features-python-v1' ? ['fancy-features-py'] : [];
         }
+        if ($kind === 'pdf-reader-python') {
+            return ($test['slug'] ?? null) === 'pdf-reader-python-v1' && $lane['runtime'] === 'php' && $lane['builder'] === 'reference' && ($lane['model'] ?? null) === null && ($lane['reference'] ?? null) === 'pdf-reader-python-v1' ? ['fine-print-py'] : [];
+        }
         if ($kind === 'chat-python') {
             return ($test['slug'] ?? null) === 'chat-python-v1' && $lane['runtime'] === 'php' && $lane['builder'] === 'reference' && ($lane['model'] ?? null) === null && ($lane['reference'] ?? null) === 'chat-python-v1' ? ['fancy-chat-py'] : [];
         }

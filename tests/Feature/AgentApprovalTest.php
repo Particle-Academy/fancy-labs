@@ -127,7 +127,7 @@ final class AgentApprovalTest extends TestCase
                 TradingCoreRunner::REFERENCE => (new LabTests)->findBySlug(TradingCoreRunner::REFERENCE),
                 'fms-http-v1' => (new LabTests)->findBySlug('fms-laravel-http-v1'),
                 'teachers-aid-v1' => (new LabTests)->findBySlug('teachers-aid-host-v1'),
-                'react-native-expo-v1', 'code-editor-browser-v1', 'chart-image-mail-v1', 'screens-template-v1', 'flow-mcp-node-v1', 'catalog-python-v1', 'features-python-v1', 'chat-python-v1', 'catalog-node-v1', 'catalog-laravel-v1', 'audio-consumer-v1', 'tui-consumer-v1', 'pwa-lifecycle-v1', 'devtools-panel-v1', 'heuristics-collector-v1', 'terminal-host-v1', 'terminal-pty-v1', 'heuristics-python-v1' => (new LabTests)->findBySlug($reference),
+                'react-native-expo-v1', 'code-editor-browser-v1', 'chart-image-mail-v1', 'screens-template-v1', 'flow-mcp-node-v1', 'catalog-python-v1', 'features-python-v1', 'pdf-reader-python-v1', 'chat-python-v1', 'catalog-node-v1', 'catalog-laravel-v1', 'audio-consumer-v1', 'tui-consumer-v1', 'pwa-lifecycle-v1', 'devtools-panel-v1', 'heuristics-collector-v1', 'terminal-host-v1', 'terminal-pty-v1', 'heuristics-python-v1' => (new LabTests)->findBySlug($reference),
                 default => $this->awaiting([['runtime' => 'php', 'builder' => 'reference', 'model' => null, 'reference' => $reference]], $reference),
             };
             $this->assertSame('approved', (new LabTests)->approveAsAgent($test['id'], 'agent', 'n')['status'], $reference);
