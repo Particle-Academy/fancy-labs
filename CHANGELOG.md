@@ -30,6 +30,8 @@
 
 ### Security
 
+- Security fix for tools marked with concurrent().
+
 - Require Prism 0.157.1, which removes call arguments from Prism's own stack
   trace frames. No user action is needed.
 
