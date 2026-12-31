@@ -1,0 +1,18 @@
+best-psm3 best 3 test
+best-psm4 best 4 test
+best-psm6 best 6 test
+best-psm4-t1 best 4 test -c thresholding_method=1
+best-psm4-t2 best 4 test -c thresholding_method=2
+best-psm4-cleaned best 4 tidied
+best-psm4-smoothed best 4 tidied-smooth
+best-psm3-smoothed best 3 tidied-smooth
+best-psm6-smoothed best 6 tidied-smooth
+fast-psm3 fast 3 test
+fast-psm4 fast 4 test
+fast-psm6 fast 6 test
+fast-psm4-t1 fast 4 test -c thresholding_method=1
+fast-psm4-t2 fast 4 test -c thresholding_method=2
+fast-psm4-cleaned fast 4 tidied
+fast-psm4-smoothed fast 4 tidied-smooth
+fast-psm3-smoothed fast 3 tidied-smooth
+fast-psm6-smoothed fast 6 tidied-smooth
