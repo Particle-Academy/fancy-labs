@@ -4,9 +4,6 @@ on:
     branches: [ocr-trial]
 permissions:
   contents: read
-concurrency:
-  group: ocr-trial
-  cancel-in-progress: true
 jobs:
   test:
     strategy:
@@ -37,7 +34,7 @@ jobs:
   tesseract:
     needs: pages
     runs-on: ubuntu-24.04
-    timeout-minutes: 90
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
@@ -54,10 +51,10 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { name: a, args: "--minutes 30 --width 192 --blocks 8 --front 32" }
-          - { name: b, args: "--minutes 30 --width 256 --blocks 10 --front 24" }
-          - { name: c, args: "--minutes 30 --width 192 --blocks 8 --front 16 --lr 0.003" }
-          - { name: d, args: "--minutes 30 --width 256 --blocks 10 --front 24 --lr 0.003 --strip 2560" }
+          - { name: small, args: "--minutes 240 --width 192 --blocks 8 --front 16" }
+          - { name: medium, args: "--minutes 240 --width 256 --blocks 10 --front 16" }
+          - { name: wide, args: "--minutes 240 --width 256 --blocks 10 --front 24" }
+          - { name: large, args: "--minutes 240 --width 320 --blocks 12 --front 32" }
     runs-on: windows-2025
     timeout-minutes: 330
     defaults: { run: { shell: bash } }
@@ -66,7 +63,7 @@ jobs:
       - run: cargo build --release
       - run: bash dict.sh dict.log
       - run: ./target/release/ocr peek --more fonts/more.txt --lines 300 | tail -62
-      - run: ./target/release/ocr train --threads 4 --every 5 --dict dict.log ${{ matrix.args }}
+      - run: ./target/release/ocr train --threads 4 --every 20 --dict dict.log --lr 0.003 --strip 2560 --reuse 2 ${{ matrix.args }}
       - run: ./target/release/ocr pack --in out/model.ckpt
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
