@@ -37,6 +37,8 @@
 
 ### Security
 
+- Use the released CBOR 3.5.2 and document-reader safeguards: PHP dark-slide 0.26.1, holy-sheet 2.20.0 and last-word 0.26.0; Node dark-slide 0.22.1, holy-sheet 2.20.0 and last-word 0.21.0. **Consumer action:** install the committed Composer and npm locks; deployments using local selections should return these packages to the registry releases.
+
 - Security fix for tools marked with concurrent().
 
 - Require Prism 0.157.1, which removes call arguments from Prism's own stack

@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "5f4e5b513205d1f8d407ffb976f27432",
+    "content-hash": "7423bf67b13e17be0f0ce118bd9a05a3",
     "packages": [
         {
             "name": "bacon/bacon-qr-code",
@@ -3190,16 +3190,16 @@
         },
         {
             "name": "particle-academy/dark-slide",
-            "version": "v0.22.0",
+            "version": "v0.26.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Particle-Academy/dark-slide.git",
-                "reference": "1903fdd2b2da3378d8a88816c17f99dd80914b3b"
+                "reference": "e45319ca319a9d8df4c2f60ee59aae374ecd0cff"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Particle-Academy/dark-slide/zipball/1903fdd2b2da3378d8a88816c17f99dd80914b3b",
-                "reference": "1903fdd2b2da3378d8a88816c17f99dd80914b3b",
+                "url": "https://api.github.com/repos/Particle-Academy/dark-slide/zipball/e45319ca319a9d8df4c2f60ee59aae374ecd0cff",
+                "reference": "e45319ca319a9d8df4c2f60ee59aae374ecd0cff",
                 "shasum": ""
             },
             "require": {
@@ -3208,14 +3208,16 @@
                 "ext-zip": "*",
                 "php": "^8.4"
             },
+            "conflict": {
+                "illuminate/support": "<13.0",
+                "laravel/framework": "<13.0"
+            },
             "require-dev": {
-                "orchestra/testbench": "^8.0|^9.0|^10.0|^11.0",
-                "particle-academy/fancy-conformance": "0.34",
-                "pestphp/pest": "^3.0|^4.0",
-                "phpunit/phpunit": "^10.0|^11.0|^12.0"
+                "particle-academy/fancy-conformance": "^0.72.0",
+                "pestphp/pest": "^5.0"
             },
             "suggest": {
-                "illuminate/support": "Only needed when using the optional Laravel service provider, facade, or artisan command. Compatible with 10.x through 13.x. The core DarkSlide\\Agent + writer require zero framework."
+                "illuminate/support": "Only needed when using the optional Laravel service provider, facade, or artisan command. Needs ^13.0 (Laravel 13+). The core DarkSlide\\Agent + writer require zero framework."
             },
             "bin": [
                 "bin/dark-slide"
@@ -3246,7 +3248,7 @@
                     "homepage": "https://github.com/Particle-Academy"
                 }
             ],
-            "description": "Standalone presentation read/write tool for agentic deck creation. Framework-agnostic PHP core that writes .pptx (Office Open XML) with inline markdown formatting + headings, real tables, gradient backgrounds, syntax-highlighted code, and embedded media — and reads them back with high fidelity. Optional Laravel 10-13 integration. Designed to round-trip with the @particle-academy/fancy-slides JS package's Deck schema.",
+            "description": "Standalone presentation read/write tool for agentic deck creation. Framework-agnostic PHP core that writes .pptx (Office Open XML) with inline markdown formatting + headings, real tables, gradient backgrounds, syntax-highlighted code, and embedded media — and reads them back with high fidelity. Optional Laravel 13 integration. Designed to round-trip with the @particle-academy/fancy-slides JS package's Deck schema.",
             "homepage": "https://github.com/Particle-Academy/dark-slide",
             "keywords": [
                 "PowerPoint",
@@ -3263,7 +3265,8 @@
                 "issues": "https://github.com/Particle-Academy/dark-slide/issues",
                 "source": "https://github.com/Particle-Academy/dark-slide"
             },
-            "time": "2026-10-27T07:12:19+00:00"
+            "time": "2026-12-31T16:31:57+00:00",
+            "published-time": "2026-12-31T17:37:34+00:00"
         },
         {
             "name": "particle-academy/fancy-chat-php",
@@ -3731,29 +3734,33 @@
         },
         {
             "name": "particle-academy/holy-sheet",
-            "version": "v2.10.0",
+            "version": "v2.20.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Particle-Academy/holy-sheet.git",
-                "reference": "86bf6c5abac058aff4af153617c6aad01a2527d0"
+                "reference": "95f5e014bbe081b3f757460bdd6a0c73216cf773"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Particle-Academy/holy-sheet/zipball/86bf6c5abac058aff4af153617c6aad01a2527d0",
-                "reference": "86bf6c5abac058aff4af153617c6aad01a2527d0",
+                "url": "https://api.github.com/repos/Particle-Academy/holy-sheet/zipball/95f5e014bbe081b3f757460bdd6a0c73216cf773",
+                "reference": "95f5e014bbe081b3f757460bdd6a0c73216cf773",
                 "shasum": ""
             },
             "require": {
                 "ext-zip": "*",
                 "php": "^8.4"
             },
+            "conflict": {
+                "illuminate/support": "<13.0",
+                "laravel/framework": "<13.0"
+            },
             "require-dev": {
-                "orchestra/testbench": "^8.0|^9.0|^10.0|^11.0",
-                "pestphp/pest": "^3.0|^4.0",
-                "phpunit/phpunit": "^10.0|^11.0|^12.0"
+                "laravel/framework": "^13.0",
+                "particle-academy/fancy-conformance": "^0.75.0",
+                "pestphp/pest": "^5.0"
             },
             "suggest": {
-                "illuminate/support": "Only needed when using the optional Laravel service provider, facade, or artisan command. Compatible with 10.x through 13.x. The core HolySheet\\Agent + writer require zero framework."
+                "illuminate/support": "Only needed when using the optional Laravel service provider, facade, or artisan command. Needs ^13.0 (Laravel 13+). The core HolySheet\\Agent + writer require zero framework."
             },
             "bin": [
                 "bin/holy-sheet"
@@ -3784,7 +3791,7 @@
                     "homepage": "https://github.com/Particle-Academy"
                 }
             ],
-            "description": "Standalone spreadsheet writing tool for agentic document creation. Framework-agnostic core with optional Laravel 10-13 integration.",
+            "description": "Standalone spreadsheet writing tool for agentic document creation. Framework-agnostic core with optional Laravel 13 integration.",
             "homepage": "https://github.com/Particle-Academy/holy-sheet",
             "keywords": [
                 "OpenDocument",
@@ -3802,20 +3809,21 @@
                 "issues": "https://github.com/Particle-Academy/holy-sheet/issues",
                 "source": "https://github.com/Particle-Academy/holy-sheet"
             },
-            "time": "2026-10-27T07:12:21+00:00"
+            "time": "2026-12-31T19:36:06+00:00",
+            "published-time": "2026-12-31T20:25:28+00:00"
         },
         {
             "name": "particle-academy/last-word",
-            "version": "v0.21.0",
+            "version": "v0.26.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Particle-Academy/last-word.git",
-                "reference": "86e1ba8f06a280abfd86fc92a941129622ce8134"
+                "reference": "99171d0d2ef00f615229e0c39890b23eb0edefca"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Particle-Academy/last-word/zipball/86e1ba8f06a280abfd86fc92a941129622ce8134",
-                "reference": "86e1ba8f06a280abfd86fc92a941129622ce8134",
+                "url": "https://api.github.com/repos/Particle-Academy/last-word/zipball/99171d0d2ef00f615229e0c39890b23eb0edefca",
+                "reference": "99171d0d2ef00f615229e0c39890b23eb0edefca",
                 "shasum": ""
             },
             "require": {
@@ -3825,7 +3833,7 @@
                 "php": "^8.4"
             },
             "require-dev": {
-                "particle-academy/fancy-conformance": "0.45.0",
+                "particle-academy/fancy-conformance": "^0.76.0",
                 "pestphp/pest": "^3.0|^4.0"
             },
             "bin": [
@@ -3864,8 +3872,8 @@
                 "issues": "https://github.com/Particle-Academy/last-word/issues",
                 "source": "https://github.com/Particle-Academy/last-word"
             },
-            "time": "2026-11-14T19:29:28+00:00",
-            "published-time": "2026-11-14T22:21:55+00:00"
+            "time": "2026-12-31T18:49:07+00:00",
+            "published-time": "2026-12-31T19:35:29+00:00"
         },
         {
             "name": "particle-academy/prism",
@@ -5184,16 +5192,16 @@
         },
         {
             "name": "spomky-labs/cbor-php",
-            "version": "3.4.3",
+            "version": "3.5.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Spomky-Labs/cbor-php.git",
-                "reference": "67dce814e04571ce74daae02c30ac4fcda65585b"
+                "reference": "803cc0592deae69340e0f1834fc60a5b1252ddc0"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Spomky-Labs/cbor-php/zipball/67dce814e04571ce74daae02c30ac4fcda65585b",
-                "reference": "67dce814e04571ce74daae02c30ac4fcda65585b",
+                "url": "https://api.github.com/repos/Spomky-Labs/cbor-php/zipball/803cc0592deae69340e0f1834fc60a5b1252ddc0",
+                "reference": "803cc0592deae69340e0f1834fc60a5b1252ddc0",
                 "shasum": ""
             },
             "require": {
@@ -5204,7 +5212,6 @@
             },
             "require-dev": {
                 "ext-json": "*",
-                "roave/security-advisories": "dev-latest",
                 "symfony/error-handler": "^6.4|^7.1|^8.0",
                 "symfony/var-dumper": "^6.4|^7.1|^8.0"
             },
@@ -5240,7 +5247,7 @@
             ],
             "support": {
                 "issues": "https://github.com/Spomky-Labs/cbor-php/issues",
-                "source": "https://github.com/Spomky-Labs/cbor-php/tree/3.4.3"
+                "source": "https://github.com/Spomky-Labs/cbor-php/tree/3.5.2"
             },
             "funding": [
                 {
@@ -5252,8 +5259,8 @@
                     "type": "patreon"
                 }
             ],
-            "time": "2026-12-05T22:23:28+00:00",
-            "published-time": "2026-12-05T22:25:39+00:00"
+            "time": "2026-12-31T16:23:27+00:00",
+            "published-time": "2026-12-31T16:27:47+00:00"
         },
         {
             "name": "spomky-labs/pki-framework",
