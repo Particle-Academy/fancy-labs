@@ -1,5 +1,5 @@
 //! Lays documents out, draws them, and says what they contain.
-use crate::degrade::{scan, Damage};
+use crate::degrade::{blur, scan, Damage, Rough};
 use crate::font::{face_count, Font};
 use crate::page::{read_layout, LINE_H};
 use crate::raster::{draw_text, Img, Rot};
@@ -190,6 +190,7 @@ pub fn scan_document(kind: usize, c: &Corpus, f: &Family, poor: bool, content: u
 }
 
 /// A line image with its label, ready for the network.
+#[derive(Clone)]
 pub struct Sample { pub crop: Vec<f32>, pub cw: usize, pub label: Vec<u16> }
 pub fn encode(s: &str) -> Vec<u16> {
     s.chars().filter_map(|c| CHARS.chars().position(|q| q == c).map(|i| i as u16 + 1)).collect()
@@ -248,4 +249,115 @@ pub fn practice(fonts: &[&Font], words: &Words, max_chars: usize, r: &mut Rng, o
     }
     debug_assert!(LINE_H == 32);
     n
+}
+
+/// Practice lines as an old typewriter sets them: letters of uneven strength that spread and fill in, often all capitals.
+pub fn typed(fonts: &[&Font], words: &Words, max_chars: usize, r: &mut Rng, out: &mut Vec<Sample>) -> usize {
+    // Typewriters have slab letters of one width; Courier is the nearest face there is.
+    let is = |f: &Font, names: &[&str]| names.iter().any(|n| f.name.starts_with(n));
+    let slab: Vec<&Font> = fonts.iter().copied().filter(|f| is(f, &["cour.", "courbd."])).collect();
+    let fixed: Vec<&Font> = fonts.iter().copied().filter(|f| (f.width("iiii") - f.width("MMMM")).abs() < 0.01).collect();
+    let q = r.f();
+    let f = if q < 0.65 && !slab.is_empty() { *r.pick(&slab) } else if q < 0.8 && !fixed.is_empty() { *r.pick(&fixed) } else { *r.pick(fonts) };
+    let k = r.range(150.0, 310.0) / 72.0;
+    let size = r.range(9.5, 13.0);
+    let (lead, track) = (r.range(1.0, 2.1), if r.chance(0.6) { r.range(-0.03, 0.12) } else { 0.0 });
+    let capitals = r.chance(0.45);
+    let em = size * k;
+    let n = r.int(3, 6);
+    let mut rows: Vec<String> = vec![];
+    for _ in 0..n {
+        let mut s = String::new();
+        for w in words.line(r, max_chars).split(' ') {
+            if !s.is_empty() { s.push(' '); }
+            if r.chance(0.04) { s += r.pick(&["U.S.", "p.m.", "a.m.", "H.A.K.", "N. Y.,", "Mr.", "U. S.", "No.", "--", "- -", "Dr.", "D.C.", "S/S", "I", "A"]); s.push(' '); }
+            s += w;
+        }
+        for (a, b) in [('’', "'"), ('‘', "'"), ('“', "\""), ('”', "\""), ('–', "-"), ('—', "--"), ('…', "...")] { s = s.replace(a, b); }
+        if capitals { s = s.to_uppercase(); }
+        s.retain(|c| (c.is_ascii() || "½¢£§°".contains(c)) && f.has(c));
+        let s = s.split_whitespace().collect::<Vec<_>>().join(" ");
+        if s.chars().count() > 1 { rows.push(s); }
+    }
+    let wide = rows.iter().map(|s| (f.width(s) + track * s.chars().count() as f32) * em).fold(0.0, f32::max);
+    let left = 14.0 * k;
+    let (w, h) = ((wide + 2.0 * left) as usize, (em * (1.8 + lead * rows.len() as f32) + wide * 0.03) as usize);
+    if w > 4000 || rows.is_empty() { return 0; }
+    let mut ink = Img::new(w, h, 0.0);
+    let rot = Rot::new(if r.chance(0.6) { r.range(-0.8, 0.8) } else { 0.0 }, w as f32 / 2.0, h as f32 / 2.0);
+    let jitter = r.f() * 0.045;
+    let mut lines = vec![];
+    for (i, s) in rows.iter().enumerate() {
+        let y = em * (1.4 + lead * i as f32) + wide * 0.015;
+        let mut x = left + if r.chance(0.2) { r.range(0.0, wide * 0.1) } else { 0.0 };
+        if r.chance(0.1) {
+            let (len, thick) = (f.width(s) * em, (em * r.range(0.03, 0.08)).max(1.0));
+            for q in 0..len as usize { for t in 0..thick as usize {
+                let (a, b) = rot.apply(x + q as f32, y + em * 0.17 + t as f32);
+                if a >= 0.0 && b >= 0.0 && (a as usize) < w && (b as usize) < h { ink.px[b as usize * w + a as usize] = 1.0; }
+            } }
+        }
+        lines.push(y);
+        for c in s.chars() {
+            let dy = r.range(-1.0, 1.0) * jitter * em;
+            let dx = r.range(-0.5, 0.5) * jitter * em;
+            draw_text(&mut ink, f, c.encode_utf8(&mut [0; 4]), x + dx, y + dy, em, 0.0, &rot);
+            x += (f.advance(f.gid(c)) + track) * em;
+        }
+    }
+    // The ribbon spreads the ink; how hard each letter was struck decides how far it fills in.
+    blur(&mut ink, em * r.range(0.01, 0.085));
+    let hard = r.f();
+    let (base, uneven, cut) = (1.0 + 4.0 * hard * hard, r.range(0.0, 0.45), r.range(0.0, 0.35));
+    let cell = (0.6 + track) * em;
+    let cols = (w as f32 / cell) as usize + 2;
+    let gain: Vec<f32> = (0..cols * (lines.len() + 1)).map(|_| base * (1.0 + uneven * r.gauss()).clamp(0.45, 1.8)).collect();
+    for y in 0..h {
+        let row = lines.iter().take_while(|l| **l + 0.35 * em < y as f32).count();
+        for x in 0..w {
+            let p = &mut ink.px[y * w + x];
+            if *p > 0.0 {
+                let c = ((x as f32 - left).max(0.0) / cell) as usize;
+                *p = ((*p * gain[row * cols + c.min(cols - 1)] - cut) / (1.0 - cut)).clamp(0.0, 1.0);
+            }
+        }
+    }
+    let mut dmg = Damage::any(r);
+    if r.chance(0.5) { dmg.rough = Some(Rough { spread: r.range(-0.2, 0.7), pepper: if r.chance(0.3) { r.range(0.0, 0.004) } else { 0.0 }, bilevel: true }); }
+    let img = scan(ink, &dmg, k * 72.0, r);
+    let found = read_layout(&img);
+    if found.len() != rows.len() { return n; }
+    for (row, t) in found.into_iter().zip(rows) {
+        if row.segs.len() != 1 { continue; }
+        for s in row.segs {
+            let per = s.cw as f32 / t.chars().count() as f32;
+            if per > 3.0 && per < 60.0 && s.cw < 2600 { out.push(Sample { crop: s.crop, cw: s.cw, label: encode(&t) }); }
+        }
+    }
+    n
+}
+
+/// Lines of real pages with their checked text. A line is used only when what `read` makes of it is close to one line of the text,
+/// so a wrong pairing cannot slip in; text in ⟦ ⟧ (stamps, struck-out words) is left out.
+pub fn real_lines(img: &Img, truth: &str, read: impl Fn(&[f32], usize) -> String, r: &mut Rng, copies: usize, out: &mut Vec<Sample>) -> (usize, usize) {
+    let plain = |s: &str| { let mut s = s.to_string(); for (a, b) in [('’', "'"), ('‘', "'"), ('“', "\""), ('”', "\"")] { s = s.replace(a, b); } s.split_whitespace().collect::<Vec<_>>().join(" ") };
+    let lines: Vec<String> = truth.lines().filter(|l| !l.contains(['⟦', '⟧', '–', '—'])).map(plain).filter(|l| l.chars().count() > 3).collect();
+    let (mut seen, mut kept) = (0, 0);
+    for c in 0..copies {
+        let mut im = img.clone();
+        if c > 0 {
+            // The same page scanned a little worse: softer, noisier, sometimes in pure black and white.
+            blur(&mut im, r.range(0.3, 1.3));
+            let (noise, gain, cut, two) = (r.range(0.0, 0.06), r.range(0.7, 1.1), r.range(0.35, 0.65), r.chance(0.3));
+            im.px.iter_mut().for_each(|p| { *p = (1.0 - (1.0 - *p) * gain + noise * r.gauss()).clamp(0.0, 1.0); if two { *p = (*p > cut) as u8 as f32; } });
+        }
+        for s in read_layout(&im).into_iter().flat_map(|q| q.segs) {
+            if s.cw > 2600 { continue; }
+            seen += 1;
+            let t = read(&s.crop, s.cw);
+            let best = lines.iter().map(|l| (crate::score::errors(l, &t).0 as f32 / l.chars().count() as f32, l)).min_by(|a, b| a.0.total_cmp(&b.0));
+            if let Some((e, l)) = best { if e < 0.45 && s.cw as f32 / l.chars().count() as f32 > 3.0 { kept += 1; out.push(Sample { crop: s.crop, cw: s.cw, label: encode(l) }); } }
+        }
+    }
+    (seen, kept)
 }

@@ -1,0 +1,39 @@
+name: real scans, train
+on:
+  push:
+    branches: [ocr-trial]
+    paths: [real/train-again.txt]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  train:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: small-typed, from: small-2, args: "--typed 0.5" }
+          - { name: small-real, from: small-2, args: "--typed 0.45 --real real-pages --share 0.12" }
+          - { name: medium-typed, from: medium-2, args: "--typed 0.5" }
+          - { name: medium-real, from: medium-2, args: "--typed 0.45 --real real-pages --share 0.12" }
+    runs-on: windows-2025
+    timeout-minutes: 300
+    defaults: { run: { shell: bash } }
+    env: { GH_TOKEN: '${{ github.token }}' }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: cargo build --release
+      - run: bash dict.sh dict.log
+      - run: gh run download 52966323459 -n model-${{ matrix.from }} -D from && find from -name '*.ckpt'
+      - name: The practice pages of the tuning part, checked against their checksums; no frozen page is unpacked
+        run: |
+          mkdir real-pages; gh run download "$(cat real/pages-run.txt)" -n pages -D dl
+          for p in $(awk -F, '$2 == "practice" { print $1 }' real/practice.csv); do
+            tar xzf dl/pages.tgz "pages/$p-300.pgm"; cp "real/checked/$p.txt" "real-pages/$p-300.txt"
+            (cd pages && grep -F "$p-300" ../real/pages.sha256 | sha256sum -c --quiet)
+          done
+          mv pages/*.pgm real-pages/; ls real-pages/*.pgm | wc -l
+      - run: ./target/release/ocr train --threads 4 --every 20 --dict dict.log --lr 0.0012 --strip 2560 --reuse 2 --minutes 240 --seed 3 --resume "$(find from -name '*.ckpt')" ${{ matrix.args }}
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with: { name: 'model-${{ matrix.name }}', path: out/model.* }

@@ -175,6 +175,28 @@ fn train(o: &Opt) {
     let mut ws: Vec<Worker> = (0..threads).map(|i| Worker {
         r: Rng::new(o.n("seed", 1u64) * 1000 + i as u64 + adam.t * 77), pool: vec![], wk: Work::default(), g: vec![0.0; net.w.len()], stats: vec![0.0; net.stats.len()], loss: 0.0, n: 0, drawn: 0, kept: 0, frames: 0,
     }).collect();
+    // Lines of real pages: `--real dir` holds page.pgm and page.txt.
+    let mut real: Vec<Sample> = vec![];
+    if let Ok(d) = fs::read_dir(o.s("real", "")) {
+        let mut names: Vec<String> = d.filter_map(|e| e.unwrap().file_name().into_string().ok()).filter_map(|n| n.strip_suffix(".pgm").map(String::from)).collect();
+        names.sort();
+        let rd = Reader::new(net.fused());
+        let sum = Mutex::new((0, 0, vec![]));
+        let next = Mutex::new(0);
+        std::thread::scope(|s| for _ in 0..threads { s.spawn(|| loop {
+            let i = { let mut n = next.lock().unwrap(); *n += 1; *n - 1 };
+            let Some(n) = names.get(i) else { break };
+            let (img, t) = (read_pgm(&format!("{}/{n}.pgm", o.s("real", ""))), fs::read_to_string(format!("{}/{n}.txt", o.s("real", ""))).unwrap());
+            let mut v = vec![];
+            let (a, b) = real_lines(&img, &t, |c, w| rd.line(c, w, &mut Work::default()).0, &mut Rng::new(i as u64), 6, &mut v);
+            let mut q = sum.lock().unwrap();
+            q.0 += a; q.1 += b; q.2.extend(v);
+        }); });
+        let q = sum.into_inner().unwrap();
+        println!("real lines: {} of {} paired with their text, from {} pages in 6 versions each", q.1, q.0, names.len());
+        real = q.2;
+    }
+    let mix = Mix { typed: o.n("typed", 0.0), real: if real.is_empty() { 0.0 } else { o.n("share", 0.15) }, lines: real };
     let t0 = Instant::now();
     let every: f64 = o.n("every", 15.0);
     let (mut step, mut lines, mut acc, mut accn, mut next) = (0u64, 0usize, 0.0, 0usize, every.min(3.0));
@@ -198,8 +220,8 @@ fn train(o: &Opt) {
         // Short lines first: the alignment is learned within the first few hundred steps.
         let max = if first && step < 1500 { 12 + step as usize / 25 } else { 75 };
         std::thread::scope(|s| for w in ws.iter_mut() {
-            let (net, fonts, words) = (&net, &fonts, &words);
-            s.spawn(move || work(w, net, fonts, words, max, strip, reuse));
+            let (net, fonts, words, mix) = (&net, &fonts, &words, &mix);
+            s.spawn(move || work(w, net, fonts, words, mix, max, strip, reuse));
         });
         let n: usize = ws.iter().map(|w| w.n).sum();
         let (a, b) = ws.split_at_mut(1);
@@ -222,12 +244,17 @@ fn train(o: &Opt) {
     }
 }
 
-fn work(w: &mut Worker, net: &Net, fonts: &[&Font], words: &Words, max: usize, strip: usize, reuse: usize) {
+/// Shares of the practice lines: typewriter lines, and lines of real pages.
+struct Mix { typed: f32, real: f32, lines: Vec<Sample> }
+
+fn work(w: &mut Worker, net: &Net, fonts: &[&Font], words: &Words, mix: &Mix, max: usize, strip: usize, reuse: usize) {
     const POOL: usize = 512;
     let mut need = if w.pool.len() < POOL { if w.pool.is_empty() { 96 } else { 32 } } else { w.n.div_ceil(reuse) } as isize;
     while need > 0 {
         let mut fresh = vec![];
-        w.drawn += practice(fonts, words, max, &mut w.r, &mut fresh);
+        let old = w.r.chance(mix.typed);
+        w.drawn += if old { typed(fonts, words, max, &mut w.r, &mut fresh) } else { practice(fonts, words, max, &mut w.r, &mut fresh) };
+        for q in fresh.iter_mut() { if mix.real > 0.0 && w.r.chance(mix.real) { *q = w.r.pick(&mix.lines).clone(); } }
         w.kept += fresh.len();
         need -= fresh.len() as isize;
         for s in fresh { if w.pool.len() < POOL { w.pool.push(s); } else { let i = w.r.below(POOL); w.pool[i] = s; } }
@@ -336,7 +363,7 @@ fn peek(o: &Opt) {
     let mut r = Rng::new(5);
     let (mut v, mut drawn) = (vec![], 0);
     let t = Instant::now();
-    while v.len() < o.n("lines", 60) { drawn += practice(&fonts, &words, 60, &mut r, &mut v); }
+    while v.len() < o.n("lines", 60) { drawn += if o.n("typed", 0.0f32) > 0.0 { typed(&fonts, &words, 60, &mut r, &mut v) } else { practice(&fonts, &words, 60, &mut r, &mut v) }; }
     println!("practice: {} of {drawn} lines kept, {:.1} ms each", v.len(), t.elapsed().as_secs_f64() * 1000.0 / v.len() as f64);
     let ch: Vec<char> = CHARS.chars().collect();
     let mut im = Img::new(1600, 60 * 34, 0.5);
