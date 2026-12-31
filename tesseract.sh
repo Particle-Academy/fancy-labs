@@ -32,14 +32,20 @@ T=$PWD/inst/bin/tesseract; $T --version
 strip -o t.stripped "$T"; echo "engine, native: $(stat -c %s t.stripped) bytes; data fast $(stat -c %s fast/eng.traineddata), best $(stat -c %s best/eng.traineddata)"
 export OMP_THREAD_LIMIT=1
 run() { # name, data, psm, folder of pages
+  local more=("${@:5}")
   local o=$res/$1; mkdir -p "$o"; : > "$o/times.log"
   for f in "$4"/*.pgm; do
     local n; n=$(basename "$f" .pgm); local s; s=$(date +%s%N)
-    $T "$f" "$o/$n" --tessdata-dir "$2" -l eng --oem 1 --psm "$3" --dpi "${n##*-}" 2>>"$res/tess.err"
+    $T "$f" "$o/$n" --tessdata-dir "$2" -l eng --oem 1 --psm "$3" --dpi "${n##*-}" "${more[@]}" 2>>"$res/tess.err"
     echo "$n $(( ($(date +%s%N) - s) / 1000000 ))" >> "$o/times.log"
   done
 }
-for k in fast best; do for p in 3 4 6; do run "tess-$k-psm$p" $PWD/$k $p "$pages" & done; wait; done
-run tess-fast-tidied $PWD/fast 4 "$res/tidied" & run tess-best-tidied $PWD/best 4 "$res/tidied" & wait
+# Default settings in three page modes, its own two adaptive thresholds, and our cleaned pages.
+for k in fast best; do
+  for p in 3 4 6; do run "tess-$k-psm$p" $PWD/$k $p "$pages" & done; wait
+  for p in 4 6; do for t in 1 2; do run "tess-$k-psm$p-threshold$t" $PWD/$k $p "$pages" -c thresholding_method=$t & done; done; wait
+  for p in 3 4 6; do run "tess-$k-psm$p-cleaned" $PWD/$k $p "$res/tidied" & done; wait
+  for p in 3 4 6; do run "tess-$k-psm$p-smoothed" $PWD/$k $p "$res/tidied-smooth" & done; wait
+done
 # Timing again with nothing else running.
 run time-fast $PWD/fast 4 "$pages"; run time-best $PWD/best 4 "$pages"

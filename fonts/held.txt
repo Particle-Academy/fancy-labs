@@ -1,2 +1,2 @@
-Trebuchet|/System/Library/Fonts/Supplemental/Trebuchet MS.ttf|/System/Library/Fonts/Supplemental/Trebuchet MS Bold.ttf|/System/Library/Fonts/Supplemental/Trebuchet MS Italic.ttf
-Palatino|/System/Library/Fonts/Palatino.ttc#0|/System/Library/Fonts/Palatino.ttc#2|/System/Library/Fonts/Palatino.ttc#1
+Trebuchet|C:/Windows/Fonts/trebuc.ttf|C:/Windows/Fonts/trebucbd.ttf|C:/Windows/Fonts/trebucit.ttf
+Palatino|C:/Windows/Fonts/pala.ttf|C:/Windows/Fonts/palab.ttf|C:/Windows/Fonts/palai.ttf

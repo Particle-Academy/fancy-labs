@@ -351,7 +351,15 @@ fn tidy(o: &Opt) {
     for e in fs::read_dir(&dir).unwrap() {
         let n = e.unwrap().file_name().into_string().unwrap();
         if !n.ends_with(".pgm") { continue; }
-        let mut ink = ocr_trial::page::straighten(&read_pgm(&format!("{dir}/{n}"))).0;
+        let (mut ink, bin) = ocr_trial::page::straighten(&read_pgm(&format!("{dir}/{n}")));
+        // A second version for Tesseract's benefit: noise smoothed and contrast stretched to the full range.
+        let mut soft = ink.clone();
+        ocr_trial::degrade::blur(&mut soft, 0.8);
+        let dark = bin.iter().filter(|b| **b).count().max(1);
+        let level = soft.px.iter().zip(&bin).filter(|q| *q.1).map(|q| q.0).sum::<f32>() / dark as f32;
+        soft.px.iter_mut().for_each(|v| *v = 1.0 - ((*v / level - 0.35) / 0.65).clamp(0.0, 1.0));
+        fs::create_dir_all(format!("{out}-smooth")).unwrap();
+        write_pgm(&format!("{out}-smooth/{n}"), &soft);
         ink.px.iter_mut().for_each(|v| *v = 1.0 - *v);
         write_pgm(&format!("{out}/{n}"), &ink);
     }
