@@ -59,7 +59,8 @@ final class SiteTruncatedStreamTest extends TestCase
         $usage = json_decode(DB::table('spend_ledger')->value('usage'), true);
         $this->assertFalse($usage['usage_known']);
         $this->assertSame('failed', $usage['outcome']);
-        $this->assertSame('reserved_maximum', $usage['settlement']);
+        $this->assertSame('interrupted_stream_reserved_maximum', $usage['settlement']);
+        $this->assertTrue($usage['cost_estimated']);
         $this->assertSame(0.0, $run->ledger->reservedCostUsd());
         $this->assertEqualsWithDelta($call->actual_micros / 1_000_000, SiteReservationCharges::forSession('truncated-root')['provider_error_usd'], 0.000001);
     }

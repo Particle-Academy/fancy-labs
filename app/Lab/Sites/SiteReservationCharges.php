@@ -18,7 +18,7 @@ final class SiteReservationCharges
         foreach ($rows as $row) {
             $usage = json_decode((string) $row->usage, true);
             if (! is_array($usage) || ($usage['usage_known'] ?? null) !== false
-                || ! in_array($usage['settlement'] ?? null, ['reserved_maximum', 'zero_usage_reserved_maximum', 'expired_reserved_maximum'], true)) {
+                || ! in_array($usage['settlement'] ?? null, ['reserved_maximum', 'zero_usage_reserved_maximum', 'expired_reserved_maximum', 'interrupted_stream_reserved_maximum'], true)) {
                 continue;
             }
             $key = match ($usage['outcome'] ?? null) {

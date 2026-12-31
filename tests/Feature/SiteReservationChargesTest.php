@@ -43,6 +43,17 @@ final class SiteReservationChargesTest extends TestCase
         $this->assertSame(['provider_error_usd' => 0.23, 'unknown_usage_usd' => 0.05, 'reading_stopped_usd' => 0.0], SiteReservationCharges::forSession('charge-root'));
     }
 
+    public function test_interrupted_stream_estimates_remain_visible_under_their_original_outcome(): void
+    {
+        foreach (['failed' => 0.2, 'abandoned' => 0.04] as $outcome => $cost) {
+            $this->bill('interrupted-root', 'page', $outcome, $cost, [
+                'usage_known' => false, 'cost_estimated' => true, 'kind' => 'stream',
+                'outcome' => $outcome, 'settlement' => 'interrupted_stream_reserved_maximum',
+            ]);
+        }
+        $this->assertSame(['provider_error_usd' => 0.2, 'unknown_usage_usd' => 0.0, 'reading_stopped_usd' => 0.04], SiteReservationCharges::forSession('interrupted-root'));
+    }
+
     public function test_failed_lane_without_a_report_still_exposes_its_reservation_charge(): void
     {
         Queue::fake();

@@ -1,7 +1,5 @@
 <?php
 
-use App\Lab\Spend\StreamTiming;
-
 return [
     'prism_server' => [
         // The middleware that will be applied to the Prism Server routes.
@@ -20,12 +18,13 @@ return [
     | the harness. A lab that reports its own limits as findings about the thing
     | it measures is worse than no lab.
     */
-    'request_timeout' => (int) env('PRISM_REQUEST_TIMEOUT', StreamTiming::DEFAULT_REQUEST_SECONDS),
+    // Literal defaults keep provider configuration declarative for the authority audit.
+    'request_timeout' => (int) env('PRISM_REQUEST_TIMEOUT', 300),
     // Long document/Charlotte steps may stream past 300s. Core's conservative
     // transport bound is 2 * deadline + 1. StreamTiming adds 99 seconds for
     // settlement and derives reservation/worker/queue bounds from this value.
     // SDK validation and zero-disable syntax stay; paid admission requires a finite bound.
-    'stream_deadline' => env('PRISM_STREAM_DEADLINE', StreamTiming::DEFAULT_STREAM_SECONDS),
+    'stream_deadline' => env('PRISM_STREAM_DEADLINE', 800),
     'telemetry' => [
         // Master switch. When false, telemetry is a complete no-op: no contexts
         // are minted and no events are dispatched.

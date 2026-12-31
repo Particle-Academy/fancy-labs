@@ -93,7 +93,8 @@ final class SiteHarnessGatewayTest extends TestCase
             $usage = json_decode($bill->usage, true);
             $this->assertGreaterThan(0, $bill->cost_usd);
             $this->assertFalse($usage['usage_known']);
-            $this->assertSame('reserved_maximum', $usage['settlement']);
+            $this->assertSame('interrupted_stream_reserved_maximum', $usage['settlement']);
+            $this->assertTrue($usage['cost_estimated']);
         }
     }
 

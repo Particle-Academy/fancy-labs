@@ -131,7 +131,9 @@ final class SiteG111Test extends TestCase
         $usage = json_decode(DB::table('spend_ledger')->value('usage'), true);
         $this->assertSame($outcome, $usage['outcome']);
         $this->assertFalse($usage['usage_known']);
-        $this->assertSame('reserved_maximum', $usage['settlement']);
+        $this->assertSame($outcome === 'abandoned' ? 'interrupted_stream_reserved_maximum' : 'reserved_maximum', $usage['settlement']);
+        $this->assertSame($outcome === 'abandoned' ? 'stream' : 'text', $usage['kind']);
+        $this->assertTrue($usage['cost_estimated']);
         $this->assertSame($call->call_key, $usage['call_id']);
         $this->assertSame(0.0, $run->ledger->reservedCostUsd());
         $bucket = $outcome === 'abandoned' ? 'reading_stopped_usd' : 'provider_error_usd';
