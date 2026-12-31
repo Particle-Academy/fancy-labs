@@ -40,7 +40,7 @@ pub fn faces(paths: &[String]) -> Vec<Font> {
 
 /// A piece of text in points; y is the baseline from the top of the page.
 pub struct Run<'a> { pub x: f32, pub y: f32, pub size: f32, pub font: &'a Font, pub text: String }
-pub struct Doc<'a> { pub w: f32, pub h: f32, pub runs: Vec<Run<'a>> }
+pub struct Doc<'a> { pub w: f32, pub h: f32, pub track: f32, pub runs: Vec<Run<'a>> }
 
 impl<'a> Doc<'a> {
     fn put(&mut self, x: f32, y: f32, size: f32, font: &'a Font, s: &str) { self.runs.push(Run { x, y, size, font, text: s.to_string() }); }
@@ -71,7 +71,7 @@ impl<'a> Doc<'a> {
         let (w, h) = ((self.w * k).round() as usize, (self.h * k).round() as usize);
         let mut img = Img::new(w, h, 0.0);
         let rot = Rot::new(skew, w as f32 / 2.0, h as f32 / 2.0);
-        for r in &self.runs { draw_text(&mut img, r.font, &r.text, r.x * k, r.y * k, r.size * k, &rot); }
+        for r in &self.runs { draw_text(&mut img, r.font, &r.text, r.x * k, r.y * k, r.size * k, self.track, &rot); }
         img
     }
 }
@@ -84,7 +84,7 @@ fn money(c: &str, pence: usize) -> String {
 const MONTHS: [&str; 12] = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 
 pub fn document<'a>(kind: usize, c: &Corpus, f: &'a Family, r: &mut Rng) -> Doc<'a> {
-    let mut d = Doc { w: 595.0, h: 842.0, runs: vec![] };
+    let mut d = Doc { w: 595.0, h: 842.0, track: 0.0, runs: vec![] };
     let (x, wide) = (62.0, 471.0);
     let mut size = r.range(10.0, 12.0);
     if f.regular.width("iiii") > 2.0 { size *= 0.88; } // fixed-width type is set a little smaller
@@ -205,7 +205,8 @@ pub fn practice(fonts: &[&Font], words: &Words, max_chars: usize, r: &mut Rng, o
     let lead = r.range(1.05, 1.7);
     let n = r.int(3, 6);
     let table = r.chance(0.12);
-    let mut doc = Doc { w: 0.0, h: 0.0, runs: vec![] };
+    let mut doc = Doc { w: 0.0, h: 0.0, track: if r.chance(0.3) { r.range(-0.035, 0.06) } else { 0.0 }, runs: vec![] };
+    let joined = r.chance(0.35) && f.has('\u{FB01}') && f.has('\u{FB02}');
     let mut rows: Vec<Vec<String>> = vec![];
     let tidy = |s: String| { let t: String = s.chars().filter(|c| f.has(*c)).collect(); t.split_whitespace().collect::<Vec<_>>().join(" ") };
     let mut right = 0f32;
@@ -216,8 +217,10 @@ pub fn practice(fonts: &[&Font], words: &Words, max_chars: usize, r: &mut Rng, o
         for _ in 0..if table { r.int(2, 4) } else { 1 } {
             let t = tidy(words.line(r, if table { 12 } else { max_chars }));
             if t.is_empty() { continue; }
-            doc.put(x, y, size, f, &t);
-            x += f.width(&t) * size;
+            // Joined letters, as word processors and browsers set them; the answer keeps both letters.
+            let drawn = if joined { t.replace("fi", "\u{FB01}").replace("fl", "\u{FB02}") } else { t.clone() };
+            doc.put(x, y, size, f, &drawn);
+            x += (f.width(&drawn) + doc.track * drawn.chars().count() as f32) * size;
             right = right.max(x);
             x += size * r.range(3.0, 7.0);
             row.push(t);

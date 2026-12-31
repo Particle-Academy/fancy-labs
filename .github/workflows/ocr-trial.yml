@@ -32,7 +32,7 @@ jobs:
         with: { name: pages, path: out/test }
 
   tesseract:
-    needs: pages
+    needs: [pages, train]
     if: contains(github.event.head_commit.message, 'train:')
     runs-on: ubuntu-24.04
     timeout-minutes: 120
@@ -53,10 +53,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { name: small, args: "--minutes 240 --width 192 --blocks 8 --front 16" }
-          - { name: medium, args: "--minutes 240 --width 256 --blocks 10 --front 16" }
-          - { name: wide, args: "--minutes 240 --width 256 --blocks 10 --front 24" }
-          - { name: large, args: "--minutes 240 --width 320 --blocks 12 --front 32" }
+          - { name: small-2, args: "--minutes 300 --width 192 --blocks 8 --front 16 --seed 2" }
+          - { name: medium-2, args: "--minutes 300 --width 256 --blocks 10 --front 16 --seed 2" }
     runs-on: windows-2025
     timeout-minutes: 330
     defaults: { run: { shell: bash } }

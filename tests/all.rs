@@ -38,7 +38,7 @@ fn glyphs_have_their_shape_and_size() {
     let f = sans();
     assert!((f.advance(f.gid('A')) - 0.667).abs() < 0.001 && (f.advance(f.gid('i')) - 0.222).abs() < 0.001);
     assert!(f.has('é') && f.has('€') && !f.has('\u{4E00}'));
-    let bounds = |c| { let mut im = Img::new(200, 200, 0.0); draw_text(&mut im, &f, c, 50.0, 150.0, 100.0, &Rot::new(0.0, 0.0, 0.0)); let ys: Vec<usize> = (0..200).filter(|y| im.px[y * 200..(y + 1) * 200].iter().any(|v| *v > 0.5)).collect(); (ys[0], *ys.last().unwrap()) };
+    let bounds = |c| { let mut im = Img::new(200, 200, 0.0); draw_text(&mut im, &f, c, 50.0, 150.0, 100.0, 0.0, &Rot::new(0.0, 0.0, 0.0)); let ys: Vec<usize> = (0..200).filter(|y| im.px[y * 200..(y + 1) * 200].iter().any(|v| *v > 0.5)).collect(); (ys[0], *ys.last().unwrap()) };
     let (h, x, e) = (bounds("H"), bounds("x"), bounds("é"));
     assert!((h.1 as i32 - 149).abs() <= 1 && (h.0 as i32 - 81).abs() <= 1, "{h:?}");
     assert!((x.0 as i32 - 97).abs() <= 1, "{x:?}");

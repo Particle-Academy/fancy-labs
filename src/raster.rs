@@ -141,8 +141,8 @@ impl Rot {
     }
 }
 
-/// Draws text with its baseline starting at (x, y) in pixels, `size` pixels to the em. Returns the end x.
-pub fn draw_text(img: &mut Img, font: &Font, s: &str, x: f32, y: f32, size: f32, rot: &Rot) -> f32 {
+/// Draws text with its baseline starting at (x, y) in pixels, `size` pixels to the em, `track` ems of extra space between letters. Returns the end x.
+pub fn draw_text(img: &mut Img, font: &Font, s: &str, x: f32, y: f32, size: f32, track: f32, rot: &Rot) -> f32 {
     let k = size / font.upem;
     let mut pen = x;
     for ch in s.chars() {
@@ -166,7 +166,7 @@ pub fn draw_text(img: &mut Img, font: &Font, s: &str, x: f32, y: f32, size: f32,
             }
             r.finish(img, ox as i32, oy as i32);
         }
-        pen += font.advance(g) * size;
+        pen += (font.advance(g) + track) * size;
     }
     pen
 }

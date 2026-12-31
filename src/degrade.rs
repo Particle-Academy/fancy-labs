@@ -2,6 +2,14 @@
 use crate::raster::Img;
 use crate::rng::Rng;
 
+/// Kinds of damage used in training only, never on the test pages of src/docs.rs.
+#[derive(Clone, Debug)]
+pub struct Rough {
+    pub spread: f32,  // above 0 the ink swells, below 0 it thins
+    pub pepper: f32,  // share of pixels turned black or white
+    pub bilevel: bool, // stored as pure black and white
+}
+
 #[derive(Clone, Debug)]
 pub struct Damage {
     pub blur: f32,        // gaussian sigma in pixels
@@ -12,15 +20,16 @@ pub struct Damage {
     pub light: f32,       // strength of uneven lighting
     pub fade: f32,        // strength of patchy fading of the ink
     pub jpeg: Option<u32>, // quality 1..100
+    pub rough: Option<Rough>,
 }
 impl Damage {
     pub fn clean(r: &mut Rng) -> Damage {
-        Damage { blur: r.range(0.35, 0.6), noise: r.range(0.01, 0.025), speckle: 0.0, paper: r.range(0.94, 0.99), ink: r.range(0.85, 0.95), light: 0.02, fade: 0.0, jpeg: None }
+        Damage { blur: r.range(0.35, 0.6), noise: r.range(0.01, 0.025), speckle: 0.0, paper: r.range(0.94, 0.99), ink: r.range(0.85, 0.95), light: 0.02, fade: 0.0, jpeg: None, rough: None }
     }
     pub fn poor(r: &mut Rng) -> Damage {
         Damage {
             blur: r.range(0.6, 1.0), noise: r.range(0.03, 0.07), speckle: r.range(0.2, 1.2), paper: r.range(0.75, 0.95),
-            ink: r.range(0.45, 0.75), light: r.range(0.1, 0.35), fade: r.range(0.1, 0.45), jpeg: Some(r.int(18, 40) as u32),
+            ink: r.range(0.45, 0.75), light: r.range(0.1, 0.35), fade: r.range(0.1, 0.45), jpeg: Some(r.int(18, 40) as u32), rough: None,
         }
     }
     /// Wider than both, for training.
@@ -30,7 +39,10 @@ impl Damage {
         let (blur, noise, speckle, paper) = (u(0.3, 1.3), u(0.005, 0.1), u(0.0, 1.6), 1.0 - u(0.01, 0.35));
         let (ink, light, fade) = (0.95 - u(0.0, 0.6), u(0.0, 0.45), u(0.0, 0.55));
         let jpeg = if r.chance(0.2 + 0.6 * hard) { Some((90.0 - 75.0 * r.f() * hard.max(0.2)) as u32) } else { None };
-        Damage { blur, noise, speckle, paper, ink, light, fade, jpeg }
+        let rough = if r.chance(0.45) {
+            Some(Rough { spread: if r.chance(0.6) { r.range(-0.5, 0.9) } else { 0.0 }, pepper: if r.chance(0.3) { r.range(0.0, 0.006) } else { 0.0 }, bilevel: r.chance(0.4) })
+        } else { None };
+        Damage { blur, noise, speckle, paper, ink, light, fade, jpeg, rough }
     }
 }
 
@@ -81,6 +93,17 @@ const QTAB: [u8; 64] = [
     16, 11, 10, 16, 24, 40, 51, 61, 12, 12, 14, 19, 26, 58, 60, 55, 14, 13, 16, 24, 40, 57, 69, 56, 14, 17, 22, 29, 51, 87, 80, 62,
     18, 22, 37, 56, 68, 109, 103, 77, 24, 35, 55, 64, 81, 104, 113, 92, 49, 64, 78, 87, 103, 121, 120, 101, 72, 92, 95, 98, 112, 100, 103, 99,
 ];
+/// Mixes every pixel with the darkest (k > 0) or lightest (k < 0) of its four neighbours and itself.
+fn spread(ink: &mut Img, k: f32) {
+    let (w, h, s) = (ink.w, ink.h, ink.px.clone());
+    for y in 1..h.max(2) - 1 { for x in 1..w.max(2) - 1 {
+        let p = y * w + x;
+        let n = [s[p], s[p - 1], s[p + 1], s[p - w], s[p + w]];
+        let e = n.iter().fold(n[0], |a, b| if k > 0.0 { a.max(*b) } else { a.min(*b) });
+        ink.px[p] = s[p] + (e - s[p]) * k.abs();
+    } }
+}
+
 /// The lossy step of baseline JPEG (8x8 DCT, luminance table, usual quality scaling).
 pub fn jpeg(img: &mut Img, quality: u32) {
     let q = quality.clamp(1, 100);
@@ -147,12 +170,22 @@ pub fn scan(mut ink: Img, d: &Damage, dpi: f32, r: &mut Rng) -> Img {
         } }
     }
     blur(&mut ink, d.blur);
+    if let Some(q) = &d.rough { if q.spread != 0.0 { spread(&mut ink, q.spread); } }
     let light = field(w, h, (w.max(h) as f32 * 0.6).max(dpi), r);
     for y in 0..h { for x in 0..w {
         let p = &mut ink.px[y * w + x];
         let paper = d.paper * (1.0 - d.light * light(x, y));
         *p = (paper * (1.0 - d.ink * *p) + d.noise * r.gauss()).clamp(0.0, 1.0);
     } }
+    if let Some(q) = &d.rough {
+        if q.pepper > 0.0 { for p in ink.px.iter_mut() { let t = r.f(); if t < q.pepper { *p = if t < 0.6 * q.pepper { 0.15 } else { 1.0 }; } } }
+        if q.bilevel {
+            // Cut between the ink and the paper in the middle of the page, as a scanner would.
+            let mid = d.paper * (1.0 - 0.5 * d.light) * (1.0 - d.ink * (1.0 - 0.4 * d.fade) * r.range(0.35, 0.6));
+            ink.px.iter_mut().for_each(|p| *p = (*p > mid) as u8 as f32);
+            return ink;
+        }
+    }
     if let Some(q) = d.jpeg { jpeg(&mut ink, q); }
     ink
 }
