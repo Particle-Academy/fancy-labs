@@ -40,6 +40,14 @@ run() { # name, data, psm, folder of pages
     echo "$n $(( ($(date +%s%N) - s) / 1000000 ))" >> "$o/times.log"
   done
 }
+if [ "${SHORT:-}" = 1 ]; then
+  # Only the settings that were worth it on the main test.
+  for k in fast best; do
+    run "tess-$k-psm4" $PWD/$k 4 "$pages" & run "tess-$k-psm4-threshold2" $PWD/$k 4 "$pages" -c thresholding_method=2 &
+    run "tess-$k-psm4-cleaned" $PWD/$k 4 "$res/tidied" & run "tess-$k-psm4-smoothed" $PWD/$k 4 "$res/tidied-smooth" & wait
+  done
+  exit 0
+fi
 # Default settings in three page modes, its own two adaptive thresholds, and our cleaned pages.
 for k in fast best; do
   for p in 3 4 6; do run "tess-$k-psm$p" $PWD/$k $p "$pages" & done; wait

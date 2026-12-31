@@ -33,6 +33,7 @@ jobs:
 
   tesseract:
     needs: pages
+    if: contains(github.event.head_commit.message, 'train:')
     runs-on: ubuntu-24.04
     timeout-minutes: 120
     steps:
@@ -47,6 +48,7 @@ jobs:
 
   train:
     needs: test
+    if: contains(github.event.head_commit.message, 'train:')
     strategy:
       fail-fast: false
       matrix:

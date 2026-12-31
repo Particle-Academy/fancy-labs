@@ -1,0 +1,31 @@
+name: ocr-trial browser pages
+on:
+  push:
+    branches: [ocr-trial]
+    paths: ['browser-pages.mjs', 'models/**', '.github/workflows/ocr-browser-pages.yml']
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: node browser-pages.mjs "$(command -v google-chrome)" out/test
+      - run: (cd out/test && cat $(ls *.pgm *.txt | LC_ALL=C sort) | sha256sum); google-chrome --version
+      - run: |
+          rustup target add wasm32-unknown-unknown
+          cargo build --release
+          cargo build --release --lib --target wasm32-unknown-unknown
+          ./target/release/ocr tidy
+      - run: SHORT=1 bash tesseract.sh
+      - run: |
+          E=""
+          for m in models/*.q8; do n=$(basename $m .q8); node run-wasm.mjs target/wasm32-unknown-unknown/release/ocr_trial.wasm $m out/test out/wasm-$n; E=$E,out/wasm-$n; done
+          T=$(ls -d out/tess-*/ | sed 's|/$||' | paste -sd,)
+          ./target/release/ocr score --engines ${E#,},$T > out/score.md
+          { echo; echo "| Milliseconds per page | |"; echo "|---|---|"; for d in ${E//,/ } ${T//,/ }; do awk -v d=$d '{s+=$2} END {printf "| %s | %.0f |\n", d, s/NR}' $d/times.log; done; } >> out/score.md
+          cat out/score.md; grep -v '^page' out/score.md >> $GITHUB_STEP_SUMMARY
+          rm -rf out/tidied out/tidied-smooth
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with: { name: browser-results, path: out }
