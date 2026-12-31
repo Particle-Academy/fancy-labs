@@ -1,0 +1,22 @@
+name: ocr-trial
+on:
+  push:
+    branches: [ocr-trial]
+permissions:
+  contents: read
+jobs:
+  probe:
+    strategy:
+      matrix:
+        os: [ubuntu-24.04, windows-2025, macos-15]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    steps:
+      - shell: bash
+        run: |
+          uname -a; rustc -vV; rustup target list --installed
+          case "$RUNNER_OS" in
+            Linux) lscpu | head -30; find /usr/share/fonts -name '*.*tf' ; du -sh /usr/share/doc /usr/share/man; ls /usr/share/dict || true;;
+            Windows) ls -la /c/Windows/Fonts | awk '{print $5, $9, $10}'; wmic cpu get name || powershell -c "(gcim win32_processor).name";;
+            macOS) sysctl -n machdep.cpu.brand_string hw.ncpu; find /System/Library/Fonts /Library/Fonts -name '*.tt*' ;;
+          esac
