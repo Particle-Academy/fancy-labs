@@ -2,6 +2,7 @@ name: ocr-trial
 on:
   push:
     branches: [ocr-trial]
+    paths-ignore: ['real/**', '.github/workflows/real-*.yml']
 permissions:
   contents: read
 jobs:

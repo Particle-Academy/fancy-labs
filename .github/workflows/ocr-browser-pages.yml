@@ -2,6 +2,7 @@ name: ocr-trial browser pages
 on:
   push:
     branches: [ocr-trial]
+    paths-ignore: ['real/**', '.github/workflows/real-*.yml']
     paths: ['browser-pages.mjs', 'models/**', '.github/workflows/ocr-browser-pages.yml']
 permissions:
   contents: read
