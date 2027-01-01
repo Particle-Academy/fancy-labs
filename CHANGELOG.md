@@ -11,6 +11,11 @@
 
 ### Fixed
 
+- The three Git host comparisons (GitHub, GitLab, Bitbucket) install a selected
+  fancy-git core candidate for PHP and Node, and prove it is the code that ran.
+  They always took the newest core release before, so a core fix could not be
+  certified until it was already published.
+
 - The storage sweep and `lab:run-delete` keep a run that a reviewed Python
   coverage correction names as its evidence. The sweep deleted such a run after
   30 days, and its package could not be certified any more. If that happened to

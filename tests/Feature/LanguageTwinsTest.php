@@ -269,6 +269,70 @@ final class LanguageTwinsTest extends TestCase
         self::assertNotSame($dir, $released->dir(), 'a candidate never reuses the project that holds the release');
     }
 
+    /** @return array<string, array<string,mixed>> the candidates of both fancy-git cores */
+    private function cores(): array
+    {
+        return ['fancy-git-php' => ['ecosystem' => 'packagist', 'kind' => 'host-path', 'name' => 'particle-academy/fancy-git',
+            'commit' => self::SHA, 'path' => $this->root.'/core', 'version' => '0.5.2'],
+            'fancy-git-js' => ['ecosystem' => 'npm', 'kind' => 'fixture-tarball', 'name' => '@particle-academy/fancy-git',
+                'commit' => self::NEXT, 'version' => '0.4.2', 'tarball' => $this->root.'/core.tgz', 'integrity' => 'sha512-core']];
+    }
+
+    #[DataProvider('adapters')]
+    public function test_an_adapter_project_takes_the_core_candidate_when_one_is_installed(string $family): void
+    {
+        $dirs = [];
+        foreach (['php', 'node'] as $runtime) {
+            self::assertNull((new TwinHost($family, $runtime))->core());
+            $dirs[$runtime] = (new TwinHost($family, $runtime))->dir();
+        }
+        File::put($this->root.'/state.json', json_encode($this->cores()));
+
+        foreach (['php' => self::SHA, 'node' => self::NEXT] as $runtime => $commit) {
+            $host = new TwinHost($family, $runtime);
+            self::assertSame($commit, $host->core()['commit']);
+            self::assertNull($host->candidate(), 'the core is not the adapter');
+            self::assertNotSame($dirs[$runtime], $host->dir(), 'a core candidate never reuses the project that holds its release');
+        }
+        self::assertNull(TwinPackages::core($family, 'python', $this->cores()));
+        self::assertNull(TwinPackages::core('git', 'php', $this->cores()), 'the core builds on no other package');
+        self::assertNull(TwinPackages::core('mlm', 'php', $this->cores()));
+    }
+
+    public static function adapters(): array
+    {
+        return [['git-github'], ['git-gitlab'], ['git-bitbucket']];
+    }
+
+    public function test_both_projects_install_the_released_adapter_beside_the_core_candidate(): void
+    {
+        File::ensureDirectoryExists($this->root.'/build');
+        $tmp = $this->root.'/build';
+        $call = static fn (TwinHost $host, string $method, callable $step) => Closure::bind(
+            fn () => $this->{$method}($tmp, array_values(array_filter([$this->candidate(), $this->core()])), $step), $host, TwinHost::class)();
+        File::put($this->root.'/state.json', json_encode($this->cores()));
+
+        $ran = [];
+        $call(new TwinHost('git-github', 'php'), 'composer', function (string $name, array $command) use (&$ran): void {
+            $ran[$name] = $command;
+        });
+        self::assertSame(['particle-academy/fancy-git-github', 'particle-academy/fancy-git:dev-main as 0.5.2'], array_slice($ran['require'], -2));
+        self::assertSame('/core', substr(json_decode((string) end($ran['candidate repository']), true)['url'], -5));
+        self::assertSame(['fancy-git-php' => self::SHA], array_map(static fn (array $r): string => $r['commit'],
+            json_decode((string) file_get_contents($tmp.'/lab-candidates.json'), true)));
+
+        $install = static fn (string $integrity): Closure => static function () use ($tmp, $integrity): void {
+            File::ensureDirectoryExists($tmp.'/node_modules');
+            File::put($tmp.'/node_modules/.package-lock.json', json_encode(['packages' => [
+                'node_modules/@particle-academy/fancy-git' => ['integrity' => $integrity]]]));
+        };
+        $call(new TwinHost('git-github', 'node'), 'npm', $install('sha512-core'));
+        self::assertSame(['@particle-academy/fancy-git-github' => 'latest', '@particle-academy/fancy-git' => 'file:'.str_replace('\\', '/', $this->root).'/core.tgz'],
+            json_decode((string) file_get_contents($tmp.'/package.json'), true)['dependencies']);
+
+        $this->refuses('fancy-git-js: node_modules holds integrity sha512-release', static fn () => $call(new TwinHost('git-github', 'node'), 'npm', $install('sha512-release')));
+    }
+
     public function test_a_target_project_is_not_built_without_its_candidate(): void
     {
         $this->refuses('No fancy-seo-js candidate is installed', static fn () => (new TwinHost('seo', 'node'))->ensure());

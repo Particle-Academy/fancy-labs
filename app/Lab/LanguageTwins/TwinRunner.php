@@ -234,11 +234,16 @@ class TwinRunner
                 $dir = (string) $projects[$runtime]['dir'];
                 $loaded = $runtime === 'php' ? $read($runDir.'/twins-php.json')['loaded_files'] : TwinProvenance::nodeFiles($runDir.'/node-coverage');
                 $files = TwinProvenance::verify($dir, $leg['name'], $runtime, $candidate, $loaded);
+                $core = TwinPackages::core($family, $runtime, $state);
+                if ($core !== null) {
+                    TwinProvenance::verify($dir, $core['name'], $runtime, $core, $loaded);
+                }
                 if ($runtime === 'php') {
                     $loadedPhp = LoadedClasses::packages($dir, $runDir.'/classes.log')['loaded'];
                     $mine = UsedPackages::projectUsage($dir, $loadedPhp)['used'];
                 } else {
-                    $entry = $candidate === null ? [] : [$leg['repo'] => ['ecosystem' => 'npm', 'name' => $leg['name'], 'integrity' => $candidate['integrity'], 'commit' => $candidate['commit']]];
+                    $entry = array_map(static fn (array $c): array => ['ecosystem' => 'npm', 'name' => $c['name'], 'integrity' => $c['integrity'], 'commit' => $c['commit']],
+                        array_column(array_filter([$candidate, $core]), null, 'repo'));
                     $mine = UsedPackages::fromLabNpm($dir, $this->nodeCoverage($runDir, $dir)['packages'], $entry);
                 }
             }
@@ -249,6 +254,12 @@ class TwinRunner
             }
             if ($candidate !== null && $own[0]['reference'] !== $candidate['commit']) {
                 throw new RuntimeException("The {$runtime} run measured {$leg['repo']} at ".($own[0]['reference'] ?? 'no commit').", not its candidate {$candidate['commit']}.");
+            }
+            if ($runtime !== 'python' && $core !== null) {
+                $ran = array_column($mine, 'reference', 'repo')[$core['repo']] ?? null;
+                if ($ran !== $core['commit']) {
+                    throw new RuntimeException("The {$runtime} run measured {$core['repo']} at ".($ran ?? 'no commit').", not its candidate {$core['commit']}.");
+                }
             }
             $used = [...$used, ...$mine];
             $runtimes[$runtime] = ['repo' => $leg['repo'], 'version' => $own[0]['version'], 'reference' => $own[0]['reference'], 'candidate' => $candidate !== null, 'files' => $files];

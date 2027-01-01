@@ -75,6 +75,13 @@ final class TwinPackages
     public const GIT_HOSTS = ['git-github' => 'github', 'git-gitlab' => 'gitlab', 'git-bitbucket' => 'bitbucket'];
 
     /**
+     * The family whose package each of these builds on. Its code runs in every
+     * case here too, so its candidate, when one is installed, is installed
+     * beside the adapter; otherwise the adapter resolves the newest release.
+     */
+    private const CORES = ['git-github' => 'git', 'git-gitlab' => 'git', 'git-bitbucket' => 'git'];
+
+    /**
      * The kit's own packages a Python candidate depends on, installed at their
      * newest release beside it: its environment starts from the lanes' one,
      * which holds the lanes' dependencies and not these.
@@ -176,6 +183,20 @@ final class TwinPackages
         return $kind === ($runtime === 'php' ? 'host-path' : 'isolated-python') && ($entry['name'] ?? null) === $leg['name'] && is_string($entry['path'] ?? null)
             ? $base + ['version' => is_string($entry['version'] ?? null) ? $entry['version'] : null, 'path' => $entry['path']]
             : null;
+    }
+
+    /**
+     * The candidate of the package a PHP or Node project's own one builds on,
+     * or null when the family has none or no candidate of it is installed.
+     *
+     * @param  array<string, array<string,mixed>>  $state  CandidateInstaller::state()
+     * @return array{repo:string, name:string, commit:string, version:?string, entry:array<string,mixed>, path?:string, tarball?:string, integrity?:string}|null
+     */
+    public static function core(string $family, string $runtime, array $state): ?array
+    {
+        $core = self::CORES[self::assertFamily($family)] ?? null;
+
+        return $core === null || $runtime === 'python' ? null : self::candidate($core, $runtime, $state);
     }
 
     /**
