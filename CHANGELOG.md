@@ -11,6 +11,14 @@
 
 ### Fixed
 
+- The storage sweep and `lab:run-delete` keep a run that a reviewed Python
+  coverage correction names as its evidence. The sweep deleted such a run after
+  30 days, and its package could not be certified any more. If that happened to
+  you, restore the run, its lane and its import artifact from a backup.
+
+- holy-sheet 2.20.1 (PHP and Node): after an edit, a formula no longer keeps the
+  result from before it. Install the committed Composer and npm locks.
+
 - Long model streams now default to an 800-second deadline. Reservation expiry,
   job limits, queue visibility and harness leases follow the configured limit
   and its settlement margin. Interrupted document and harness streams book at
