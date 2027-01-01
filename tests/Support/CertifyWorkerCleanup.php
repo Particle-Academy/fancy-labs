@@ -22,8 +22,9 @@ final class CertifyWorkerCleanup
             $command = ['powershell.exe', '-NoProfile', '-NonInteractive', '-WindowStyle', 'Hidden',
                 '-ExecutionPolicy', 'Bypass', '-File', __DIR__.'/reap-certify-workers.ps1',
                 '-Root', $root, '-PestParent', (string) getmypid(), '-Wrappers', implode(',', $wrappers)];
-            // Same 10-second bound as the previous Process::stop() cleanup.
-            $process = new Process($command, base_path(), timeout: 10);
+            // The script has its own ten-second deadline. Leave room for a cold
+            // PowerShell start, so its refusal report arrives before this limit.
+            $process = new Process($command, base_path(), timeout: 20);
             $process->run();
             $report = json_decode(trim($process->getOutput()), true);
             if (! $process->isSuccessful() || ! is_array($report) || ($report['safe_to_delete'] ?? false) !== true
