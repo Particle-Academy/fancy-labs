@@ -105,6 +105,28 @@ final class PythonCoverageCorrections
         return array_values(array_filter($this->records, static fn (array $r): bool => $package === null || $r['package']['repo'] === $package));
     }
 
+    /**
+     * The corrections whose evidence is this run. Certifying their package reads
+     * the run, its lane and its import artifact again, however old they are, so a
+     * run named here is never deleted. Read from the public packet as well: it
+     * names the same runs where the deployment policy is not installed.
+     *
+     * @return list<string>
+     */
+    public static function citing(object $run): array
+    {
+        $root = dirname(__DIR__, 3);
+        $packet = json_decode((string) file_get_contents($root.'/docs/coverage/python-setup-2026-11-20.json'), true, flags: JSON_THROW_ON_ERROR);
+        $ids = [];
+        foreach ([...(array) require $root.'/database/data/python_coverage_corrections.php', ...$packet['items']] as $target) {
+            if ((int) ($target['run_id'] ?? 0) === (int) $run->id && ($target['digest'] ?? null) === $run->digest) {
+                $ids[(string) $target['id']] = true;
+            }
+        }
+
+        return array_keys($ids);
+    }
+
     public function bindings(?string $package = null): array
     {
         $ids = array_column($this->records($package), 'id');

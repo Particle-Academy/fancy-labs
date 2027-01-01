@@ -2,8 +2,11 @@
 
 declare(strict_types=1);
 
+use App\Lab\Certify\PythonCoverageCorrections;
+use App\Lab\Gc\LabGc;
 use App\Lab\Lanes\LabRuns;
 use App\Lab\Lanes\RunDeletion;
+use App\Lab\Lanes\RunNotDeletable;
 use App\Lab\Sites\ReferencePages;
 use App\Lab\Sites\SiteConfigs;
 use App\Lab\Sites\SiteSessions;
@@ -223,6 +226,39 @@ it('refuses a run a signed lab certificate cites, naming the certificate, and ke
     foreach ($run['files'] as $path) {
         expect(is_dir($path))->toBeTrue($path);
     }
+});
+
+it('keeps a run that a reviewed coverage correction names, in a delete and in the storage sweep', function (): void {
+    ['run' => $run, 'files' => $files] = deletableRun();
+    config([
+        'local_deployment.data.python_coverage.records' => [
+            ['id' => 'python-setup-fixture', 'run_id' => $run, 'digest' => DB::table('lab_runs')->where('id', $run)->value('digest')],
+        ],
+        'lab.gc.keep_latest_runs' => 0,
+        'lab.gc.run_retention_days' => 30,
+    ]);
+    DB::table('lab_runs')->where('id', $run)->update(['finished_at' => now()->subDays(60), 'created_at' => now()->subDays(60)]);
+
+    $refusals = (new RunDeletion)->plan($run)['refusals'];
+    expect($refusals)->toHaveCount(1)->and($refusals[0])->toContain('python-setup-fixture');
+
+    $plan = app(LabGc::class)->plan(usage: false);
+    expect(array_column($plan['remove'], 'run_id'))->not->toContain($run)
+        ->and(array_column($plan['keep'], 'run_id'))->toContain($run);
+
+    expect(fn () => (new RunDeletion)->delete($run, 'gc'))->toThrow(RunNotDeletable::class)
+        ->and(DB::table('lab_runs')->where('id', $run)->exists())->toBeTrue();
+    foreach ($files as $file) {
+        expect(file_exists($file))->toBeTrue();
+    }
+});
+
+it('names the runs of the public correction packet, and only for the run that was reviewed', function (): void {
+    config(['local_deployment.data.python_coverage.records' => []]);
+    $item = json_decode((string) file_get_contents(base_path('docs/coverage/python-setup-2026-11-20.json')), true)['items'][2];
+
+    expect(PythonCoverageCorrections::citing((object) ['id' => $item['run_id'], 'digest' => $item['digest']]))->toBe([$item['id']])
+        ->and(PythonCoverageCorrections::citing((object) ['id' => $item['run_id'], 'digest' => 'another']))->toBe([]);
 });
 
 it('refuses a run whose scoring point a judging calibration cites', function (): void {

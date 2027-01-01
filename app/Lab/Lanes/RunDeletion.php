@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Lab\Lanes;
 
+use App\Lab\Certify\PythonCoverageCorrections;
 use App\Lab\Sites\SiteRsiScope;
 use Closure;
 use Illuminate\Database\Query\Builder;
@@ -49,6 +50,7 @@ use RuntimeException;
  *
  * A run still running (or with a lane queued or running); a run any lab
  * certificate cites as evidence (`tests[].run_id`, `known_red[].run_id`); a run
+ * a reviewed Python coverage correction names as its evidence; a run
  * that is part of a site RSI session's evidence; a run whose judging point a
  * calibration measured. Each refusal is a sentence the UI shows as it is.
  */
@@ -294,6 +296,9 @@ final class RunDeletion
         }
         foreach ($this->certificatesCiting($runId) as $certificate) {
             $refusals[] = "Run {$runId} is evidence for the lab certificate {$certificate}. A certificate's evidence is kept, so this run cannot be deleted.";
+        }
+        foreach (PythonCoverageCorrections::citing($run) as $correction) {
+            $refusals[] = "Run {$runId} is the evidence for the reviewed coverage correction {$correction}. Its package cannot be certified without it, so it is kept.";
         }
         if (DB::table('site_rsi_runs')->where('run_id', $runId)->exists() || DB::table('site_rsi_sessions')->where('proof_run_id', $runId)->exists()) {
             $refusals[] = "Run {$runId} is part of a site RSI session's evidence, which compares it with other runs. It is kept.";
