@@ -27,8 +27,8 @@ impl Reader {
                 let t = t.trim().to_string();
                 #[cfg(not(target_arch = "wasm32"))]
                 if std::env::var_os("OCR_SHOW").is_some() { eprintln!("{conf:.3} {}x{} {t}", s.x0, row.top); }
-                // Dirt that was taken for a line reads as almost nothing, with little certainty.
-                if t.is_empty() || (t.chars().count() < 3 && conf < 0.5) { continue; }
+                // Dirt, signatures and broken stamps read with little certainty; the limits come from the tuning pages.
+                if t.is_empty() || conf < 0.7 || (t.chars().count() < 5 && conf < 0.85) { continue; }
                 parts.push(t);
             }
             if !parts.is_empty() { out += &parts.join(" "); out.push('\n'); }

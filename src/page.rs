@@ -431,6 +431,29 @@ pub fn straighten(img: &Img) -> (Img, Vec<bool>) {
     (ink, bin)
 }
 
+/// Letters of two lines that touch come out as one tall blob; cut it where the lines beside it part.
+fn part_lines(comps: Vec<Comp>, bin: &[bool], w: usize, typ: f32) -> Vec<Comp> {
+    let plain: Vec<Comp> = comps.iter().copied().filter(|c| c.h() >= 0.6 * typ && c.h() <= 1.35 * typ).collect();
+    let mut out = Vec::with_capacity(comps.len());
+    for c in comps {
+        if c.h() < 1.5 * typ || c.h() > 3.6 * typ { out.push(c); continue; }
+        let beside = |q: &&Comp| (q.x0 as f32) < c.x1 as f32 + 15.0 * typ && q.x1 as f32 > c.x0 as f32 - 15.0 * typ;
+        let near = |a: usize, b: usize| (a as f32 - b as f32).abs() < 0.45 * typ;
+        let up: Vec<f32> = plain.iter().filter(beside).filter(|q| near(q.y0, c.y0) && (q.y1 as f32) < c.y1 as f32 - 0.5 * typ).map(|q| q.y1 as f32).collect();
+        let low: Vec<f32> = plain.iter().filter(beside).filter(|q| near(q.y1, c.y1) && q.y0 as f32 > c.y0 as f32 + 0.5 * typ).map(|q| q.y0 as f32).collect();
+        if up.len() < 3 || low.len() < 3 { out.push(c); continue; }
+        let (a, b) = (median(up), median(low));
+        let ink = |y: usize| bin[y * w + c.x0..y * w + c.x1].iter().filter(|v| **v).count();
+        let (from, to) = ((a.min(b) as usize).saturating_sub(1).max(c.y0 + 1), (a.max(b) as usize + 2).min(c.y1 - 1));
+        let Some(y) = (from..to).min_by_key(|y| ink(*y)) else { out.push(c); continue };
+        for (y0, y1) in [(c.y0, y), (y, c.y1)] {
+            let cols: Vec<usize> = (c.x0..c.x1).filter(|x| (y0..y1).any(|y| bin[y * w + x])).collect();
+            if let (Some(x0), Some(x1)) = (cols.first(), cols.last()) { out.push(Comp { x0: *x0, x1: x1 + 1, y0, y1, area: (y0..y1).map(ink).sum() }); }
+        }
+    }
+    out
+}
+
 /// Where the margin ends, if something (a stamp up the side, notes) stands in it, clear of the text.
 fn margin(comps: &[Comp], w: usize, h: usize, typ: f32) -> Option<usize> {
     let mid: Vec<&Comp> = comps.iter().filter(|c| c.h() >= 0.4 * typ && c.h() <= 5.0 * typ && c.y0 > h / 12 && c.y1 < h - h / 12).collect();
@@ -453,7 +476,7 @@ pub fn read_layout(img: &Img) -> Vec<Row> {
     let mut comps = components(&bin, img.w, img.h);
     if let Some(typ) = typical(&comps, img.w, img.h) {
         if unrule(&mut ink, &mut bin, typ) { comps = components(&bin, img.w, img.h); }
-        comps = without_seals(comps, typ);
+        comps = part_lines(without_seals(comps, typ), &bin, img.w, typ);
     }
     let cut = typical(&comps, img.w, img.h).and_then(|t| margin(&comps, img.w, img.h, t));
     let (side, main): (Vec<Comp>, Vec<Comp>) = comps.into_iter().partition(|c| cut.is_some_and(|x| (c.x0 + c.x1) / 2 < x));
