@@ -86,12 +86,12 @@ class CandidateInstaller
     /**
      * @return array{ecosystem:string, name:string, repo:string, reference:string}
      */
-    public function install(string $repo, string $commit, string $branch = 'main', ?string $alias = null): array
+    public function install(string $repo, string $commit, string $branch = 'main', ?string $alias = null, string $source = 'github'): array
     {
-        return $this->withStateLock(fn () => $this->installLocked($repo, $commit, $branch, $alias));
+        return $this->withStateLock(fn () => $this->installLocked($repo, $commit, $branch, $alias, CandidateOrigin::make($repo, $source)));
     }
 
-    private function installLocked(string $repo, string $commit, string $branch, ?string $alias): array
+    private function installLocked(string $repo, string $commit, string $branch, ?string $alias, CandidateOrigin $origin): array
     {
         $commit = strtolower($commit);
         $target = $this->resolve($repo);
@@ -110,7 +110,7 @@ class CandidateInstaller
             if (DocumentPythonPackages::find($repo) !== null && $restore['previous'] === null) {
                 $restore['shared_python'] = $history->sharedPythonSnapshot();
             }
-            $entry = $sidecar->install($repo, $commit);
+            $entry = $sidecar->install($repo, $commit, $origin);
             if ($repo === AgentChatGraphCandidate::REPO) {
                 if ($alias !== null) {
                     $entry['as'] = $alias;
@@ -137,10 +137,14 @@ class CandidateInstaller
         }
 
         if ($target['ecosystem'] === 'packagist') {
-            return $this->installComposer($repo, $commit, $branch, $alias, $target);
+            return $this->installComposer($repo, $commit, $branch, $alias, $target, $origin);
         }
         if ($target['ecosystem'] === 'pypi') {
-            return $this->installPython($repo, $commit, $branch, $target);
+            return $this->installPython($repo, $commit, $branch, $target, $origin);
+        }
+
+        if ($origin->isLocal()) {
+            throw new RuntimeException("--source=local does not cover {$repo}: its package manager installs it straight into the lab. Nothing was changed.");
         }
 
         $base = $this->base();
@@ -181,7 +185,7 @@ class CandidateInstaller
         return new ComposerCandidateHistory($this->base(), (string) config('lab.lanes.python_venv'), $python);
     }
 
-    private function installPython(string $repo, string $commit, string $branch, array $target): array
+    private function installPython(string $repo, string $commit, string $branch, array $target, CandidateOrigin $origin): array
     {
         $state = $this->state();
         $previous = $state[$repo] ?? null;
@@ -192,17 +196,17 @@ class CandidateInstaller
         $directory = $history->begin($repo, $target['name'], $commit, $previous, $state);
         try {
             $run = fn (array $command, array $env): string => $this->run($command, 'Python candidate verification', 1800, null, $env);
-            $plan = PythonCandidateGit::prepare($directory.'/source-proof', $python, $environment, $repo, $target['name'], $commit, $run);
+            $plan = PythonCandidateGit::prepare($directory.'/source-proof', $python, $environment, $repo, $target['name'], $commit, $run, $origin);
             // Preserve the approved dependency set. Neither a cached wheel nor
             // line-ending conversion may substitute another commit's bytes.
             $this->run([$python, '-I', '-B', '-m', 'pip', 'install', '--disable-pip-version-check', '--force-reinstall', '--no-deps', '--no-cache-dir',
-                $target['name'].' @ git+https://github.com/Particle-Academy/'.$repo.'@'.$commit], 'pip install', 1800, null, PythonCandidateGit::environment($this->base()));
-            $proof = PythonCandidateGit::verify($plan, $python, $environment, $repo, $target['name'], $commit, $run);
+                $target['name'].' @ git+'.$origin->pipUrl().'@'.$commit], 'pip install', 1800, null, PythonCandidateGit::environment($this->base()));
+            $proof = PythonCandidateGit::verify($plan, $python, $environment, $repo, $target['name'], $commit, $run, $origin);
             if ($this->installedReference($target) !== $commit) {
                 throw new RuntimeException('The installed Python commit differs from the selected candidate.');
             }
             $state[$repo] = ['ecosystem' => 'pypi', 'name' => $target['name'], 'commit' => $commit, 'original' => $original,
-                'source' => 'github', 'branch' => $branch, 'as' => null, 'source_proof' => $proof, 'restore' => $history->seal($directory)];
+                'source' => $origin->label(), 'branch' => $branch, 'as' => null, 'source_proof' => $proof, 'restore' => $history->seal($directory)];
             $history->commitInstall($directory, $state);
         } catch (Throwable $error) {
             try {
@@ -218,7 +222,7 @@ class CandidateInstaller
         return $target + ['reference' => $commit];
     }
 
-    private function installComposer(string $repo, string $commit, string $branch, ?string $alias, array $target): array
+    private function installComposer(string $repo, string $commit, string $branch, ?string $alias, array $target, CandidateOrigin $origin): array
     {
         $state = $this->state();
         $previous = $state[$repo] ?? null;
@@ -227,6 +231,7 @@ class CandidateInstaller
         $history = new ComposerCandidateHistory($this->base());
         $directory = $history->begin($repo, $target['name'], $commit, $previous, $state);
         try {
+            $this->composerRepository($origin);
             $this->run(['composer', 'require', '--no-interaction', '--update-with-dependencies',
                 $target['name'].':dev-'.$branch.'#'.$commit.' as '.$standsIn], 'composer require', 1800);
             $installed = $this->installedReference($target);
@@ -234,7 +239,7 @@ class CandidateInstaller
                 throw new RuntimeException("Asked for {$repo} at {$commit}, but the lab now holds ".($installed ?? 'no recorded commit').'.');
             }
             $entry = ['ecosystem' => 'packagist', 'name' => $target['name'], 'commit' => $commit, 'original' => $original,
-                'source' => 'github', 'branch' => $branch, 'as' => $standsIn, 'restore' => $history->seal($directory)];
+                'source' => $origin->label(), 'branch' => $branch, 'as' => $standsIn, 'restore' => $history->seal($directory)];
             $state[$repo] = $entry;
             RuntimeExecutors::forget();
             $history->commitInstall($directory, $state);
@@ -248,6 +253,23 @@ class CandidateInstaller
         }
 
         return $target + ['reference' => $commit];
+    }
+
+    /**
+     * A local candidate needs its checkout listed in the lab's composer.json; a
+     * candidate from GitHub must not find one left by an earlier local install.
+     */
+    private function composerRepository(CandidateOrigin $origin): void
+    {
+        $name = 'repositories.'.$origin->composerRepository();
+        if ($origin->isLocal()) {
+            $this->run(['composer', 'config', $name, 'vcs', $origin->gitUrl()], 'composer config', 300);
+
+            return;
+        }
+        if (str_contains((string) @file_get_contents($this->base().'/composer.json'), '"'.$origin->composerRepository().'"')) {
+            $this->run(['composer', 'config', '--unset', $name], 'composer config', 300);
+        }
     }
 
     /** A package a retained fixture or document runtime loads, never the lab itself. */

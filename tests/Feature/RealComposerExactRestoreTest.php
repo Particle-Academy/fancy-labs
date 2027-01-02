@@ -80,6 +80,44 @@ final class RealComposerExactRestoreTest extends TestCase
         $this->assertSame("{}\n", File::get($this->root.'/state.json'));
     }
 
+    public function test_real_composer_installs_a_commit_only_the_local_checkout_has_and_restores(): void
+    {
+        $repo = $this->root.'/repo';
+        File::put($repo.'/composer.json', json_encode(['name' => 'particle-academy/holy-sheet', 'description' => 'Private restore fixture', 'type' => 'library', 'autoload' => ['psr-4' => ['RestoreFixture\\' => 'src/']]]));
+        File::put($repo.'/src/Identity.php', '<?php namespace RestoreFixture; final class Identity { public const VALUE = "release"; }');
+        $this->executeCommand(['git', 'init', '--quiet', '-b', 'main'], $repo);
+        $this->commit($repo, 'release');
+        $this->executeCommand(['git', 'tag', '1.0.0'], $repo);
+        File::put($this->base.'/composer.json', json_encode(['name' => 'lab/private-restore-control', 'repositories' => [['type' => 'vcs', 'url' => $repo, 'canonical' => false], ['packagist.org' => false]], 'require' => ['particle-academy/holy-sheet' => '^1.0'], 'config' => ['allow-plugins' => false]], JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));
+        $this->executeCommand(['composer', 'install', '--no-interaction', '--no-progress', '--no-plugins', '--no-scripts'], $this->base);
+        $baseline = $this->files();
+
+        $local = $this->root.'/checkouts/holy-sheet';
+        File::ensureDirectoryExists(dirname($local));
+        $this->executeCommand(['git', 'clone', '--quiet', $repo, $local], $this->root);
+        $this->executeCommand(['git', 'checkout', '--quiet', '-b', 'fix/private'], $local);
+        File::put($local.'/src/Identity.php', '<?php namespace RestoreFixture; final class Identity { public const VALUE = "private"; }');
+        $this->commit($local, 'private');
+        $candidate = trim($this->executeCommand(['git', 'rev-parse', 'HEAD'], $local));
+        config(['lab.certify.local_repos' => dirname($local)]);
+        Process::fake(function (PendingProcess $process) {
+            $p = $this->process(array_values((array) $process->command), (string) $process->path);
+            $p->run();
+
+            return Process::result($p->getOutput(), $p->getErrorOutput(), $p->getExitCode());
+        });
+
+        $installer = new CandidateInstaller($this->base);
+        $installer->install('holy-sheet', $candidate, 'fix/private', null, 'local');
+        $this->assertSame($candidate, $installer->installedReference(['ecosystem' => 'packagist', 'name' => 'particle-academy/holy-sheet']));
+        $this->assertStringContainsString('"private"', File::get($this->base.'/vendor/particle-academy/holy-sheet/src/Identity.php'));
+        $this->assertStringContainsString('lab-local-holy-sheet', File::get($this->base.'/composer.json'));
+        $this->assertStringStartsWith('local:', $installer->state()['holy-sheet']['source']);
+
+        $installer->restore('holy-sheet');
+        $this->assertSame($baseline, $this->files(), 'The local checkout must leave nothing behind in the lab manifests.');
+    }
+
     private function commit(string $repo, string $message): void
     {
         $this->executeCommand(['git', 'add', '--', 'composer.json', 'src/Identity.php'], $repo);

@@ -43,7 +43,7 @@ PY;
         ]);
     }
 
-    public static function prepare(string $root, string $python, string $environment, string $repo, string $name, string $commit, callable $run): array
+    public static function prepare(string $root, string $python, string $environment, string $repo, string $name, string $commit, callable $run, ?CandidateOrigin $origin = null): array
     {
         if (file_exists($root) || is_link($root)) {
             throw new RuntimeException('Python source verification needs a fresh private directory; existing evidence was preserved.');
@@ -59,7 +59,7 @@ PY;
         $source = $root.'/source.git';
         try {
             $output = $run([$python, '-I', '-S', '-B', base_path('lanes/python/verify_candidate_source.py'),
-                'prepare', $environment, $repo, $name, $commit, $source, $root.'/expected-launchers'], self::environment($root));
+                'prepare', $environment, $repo, $name, $commit, $source, $root.'/expected-launchers', ($origin ?? CandidateOrigin::make($repo))->pipUrl()], self::environment($root));
             $plan = json_decode($output, true, flags: JSON_THROW_ON_ERROR);
             if (! is_array($plan) || ($plan['schema'] ?? null) !== 'flabs.python-source-plan.v2'
                 || ($plan['repo'] ?? null) !== $repo || ($plan['name'] ?? null) !== $name || ($plan['commit'] ?? null) !== $commit
@@ -86,7 +86,7 @@ PY;
         }
     }
 
-    public static function verify(array $plan, string $python, string $environment, string $repo, string $name, string $commit, callable $run): array
+    public static function verify(array $plan, string $python, string $environment, string $repo, string $name, string $commit, callable $run, ?CandidateOrigin $origin = null): array
     {
         $path = $plan['path'] ?? null;
         if (! is_string($path) || ! is_string($plan['sha256'] ?? null) || ! is_file($path) || SafePaths::isLink($path)
@@ -94,7 +94,7 @@ PY;
             throw new RuntimeException('The frozen Python source plan changed during installation.');
         }
         $output = $run([$python, '-I', '-S', '-B', base_path('lanes/python/verify_candidate_source.py'),
-            'verify', $environment, $repo, $name, $commit, $path, $plan['sha256']], self::environment(dirname($path)));
+            'verify', $environment, $repo, $name, $commit, $path, $plan['sha256'], ($origin ?? CandidateOrigin::make($repo))->pipUrl()], self::environment(dirname($path)));
         $report = json_decode($output, true, flags: JSON_THROW_ON_ERROR);
         if (! is_array($report) || ($report['schema'] ?? null) !== 'flabs.python-source.v2'
             || ($report['repo'] ?? null) !== $repo || ($report['name'] ?? null) !== $name || ($report['commit'] ?? null) !== $commit

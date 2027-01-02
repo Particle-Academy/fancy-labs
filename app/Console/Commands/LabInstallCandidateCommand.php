@@ -24,13 +24,13 @@ final class LabInstallCandidateCommand extends Command
 {
     protected $signature = 'lab:install-candidate
         {package : The package REPO name, e.g. holy-sheet-js}
-        {commit? : The full 40-character commit, pushed to GitHub on any branch}
+        {commit? : The full 40-character commit, on GitHub or, with --source=local, in the checkout beside the lab}
         {--branch=main : The branch the commit is on (Composer needs it)}
         {--as= : For a Composer package, the version the candidate stands in for (default: the installed one)}
         {--restore : Restore the recorded prior candidate or release; refuse unverifiable history}
         {--list : Show which candidates are installed}
         {--into= : site-project: pack the candidate into the kit site host (the full-kit benchmark) instead of the lab\'s lanes}
-        {--source=github : With --into: github, or local (the envelope\'s repos/<repo>, for a commit not pushed yet)}';
+        {--source=github : github, or local (the repos/<repo> checkout beside the lab, for a commit not pushed yet)}';
 
     protected $description = 'Install an unreleased commit of a package into the lab lanes, from git, so it can be benchmarked and certified.';
 
@@ -69,7 +69,7 @@ final class LabInstallCandidateCommand extends Command
             }
 
             $this->line("  Installing {$package} at {$commit} from git...");
-            $done = $installer->install($package, $commit, (string) $this->option('branch'), $this->option('as') ?: null);
+            $done = $installer->install($package, $commit, (string) $this->option('branch'), $this->option('as') ?: null, (string) $this->option('source'));
         } catch (RuntimeException $e) {
             $this->error($e->getMessage());
 
@@ -78,6 +78,9 @@ final class LabInstallCandidateCommand extends Command
 
         $this->line('');
         $this->line("  <fg=green;options=bold>INSTALLED</> {$done['name']} ({$done['ecosystem']}) at {$done['reference']}, read back from the lab.");
+        if ($this->option('source') === 'local') {
+            $this->line('  <fg=yellow>from the local checkout</>: the same SHA is the same tree once it is pushed.');
+        }
         $this->line('  Run its benchmarks with lab:run, certify with lab:certify, then --restore.');
         $this->line('');
 

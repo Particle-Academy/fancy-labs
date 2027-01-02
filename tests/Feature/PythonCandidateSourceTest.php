@@ -38,7 +38,7 @@ final class PythonCandidateSourceTest extends TestCase
             base_path(), KitProcessEnv::make(':memory:'), null, (float) config('lab.testing.python_source_timeout', 120));
         $process->run();
         self::assertSame(0, $process->getExitCode(), $process->getOutput().$process->getErrorOutput());
-        self::assertStringContainsString('Ran 11 tests', $process->getErrorOutput());
+        self::assertStringContainsString('Ran 12 tests', $process->getErrorOutput());
     }
 
     private function plan(): array

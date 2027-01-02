@@ -37,6 +37,16 @@ def identity(repo, commit):
         raise RuntimeError('Invalid Python source identity')
 
 
+def origin_of(repo, origin):
+    """The public repo, or a local checkout of the same name. Nothing else is a source."""
+    public = 'https://github.com/Particle-Academy/' + repo
+    if origin is None or origin == public:
+        return public
+    if not re.fullmatch(r'file:///[^?#]+/' + re.escape(repo), origin):
+        raise RuntimeError('Invalid Python source origin')
+    return origin
+
+
 def site_directory(environment):
     environment = Path(environment).resolve(strict=True)
     sites = [p for p in [environment / 'Lib/site-packages', *environment.glob('lib/python*/site-packages')] if p.is_dir()]
@@ -108,8 +118,9 @@ def write_launchers(expected, points, executable, site):
         sys.path.remove(str(site))
 
 
-def prepare(environment, repo, name, commit, source, expected, executable=None, tooling_site=None):
+def prepare(environment, repo, name, commit, source, expected, executable=None, tooling_site=None, origin=None):
     identity(repo, commit)
+    origin = origin_of(repo, origin)
     environment, site = site_directory(environment)
     source, expected = Path(source), Path(expected)
     if not source.is_absolute() or source.exists() or source.is_symlink() or expected.exists() or expected.is_symlink():
@@ -118,7 +129,7 @@ def prepare(environment, repo, name, commit, source, expected, executable=None, 
         raise RuntimeError('Python source preparation escaped its private parent')
     try:
         checked_git(['clone', '--quiet', '--bare', '--no-hardlinks', '--',
-                     'https://github.com/Particle-Academy/' + repo, str(source)], 'clone')
+                     origin, str(source)], 'clone')
         prefix = ['--git-dir=' + str(source), '--work-tree=' + str(source)]
         actual = checked_git([*prefix, 'rev-parse', '--verify', commit + '^{commit}'], 'identity').decode().strip()
         if actual != commit:
@@ -187,8 +198,9 @@ def bytecode(path, source):
         raise RuntimeError('Python candidate bytecode differs from its source')
 
 
-def verify(environment, repo, name, commit, plan):
+def verify(environment, repo, name, commit, plan, origin=None):
     identity(repo, commit)
+    origin = origin_of(repo, origin)
     environment, site = site_directory(environment)
     if (plan.get('schema') != 'flabs.python-source-plan.v2' or plan.get('repo') != repo or plan.get('name') != name
             or plan.get('commit') != commit or plan.get('environment') != str(environment)
@@ -207,7 +219,7 @@ def verify(environment, repo, name, commit, plan):
     no_links(direct_path, site)
     direct = json.loads(direct_path.read_text(encoding='utf-8'))
     if (direct.get('vcs_info', {}).get('commit_id') != commit or direct.get('vcs_info', {}).get('vcs') != 'git'
-            or direct.get('url', '').removesuffix('.git').rstrip('/') != 'https://github.com/Particle-Academy/' + repo):
+            or direct.get('url', '').removesuffix('.git').rstrip('/') != origin):
         raise RuntimeError('Installed Python metadata does not identify the selected repository and commit')
     points = [p for p in dist.entry_points if p.group in ('console_scripts', 'gui_scripts')]
     installed_points = {p.group + ':' + p.name: {'group': p.group, 'name': p.name, 'value': p.value.strip()} for p in points}
@@ -276,16 +288,16 @@ def verify(environment, repo, name, commit, plan):
 if __name__ == '__main__':
     try:
         if sys.argv[1] == 'prepare':
-            result = prepare(*sys.argv[2:])
+            result = prepare(*sys.argv[2:8], origin=(sys.argv[8:9] or [None])[0])
         elif sys.argv[1] == 'launchers':
             expected, points, executable, site = sys.argv[2:]
             result = write_launchers(Path(expected), json.loads(points), executable, Path(site))
         elif sys.argv[1] == 'verify':
-            environment, repo, name, commit, path, digest = sys.argv[2:]
+            environment, repo, name, commit, path, digest, *rest = sys.argv[2:]
             raw = Path(path).read_bytes()
             if hashlib.sha256(raw).hexdigest() != digest:
                 raise RuntimeError('The frozen Python source plan changed during installation')
-            result = verify(environment, repo, name, commit, json.loads(raw))
+            result = verify(environment, repo, name, commit, json.loads(raw), *rest)
         else:
             raise RuntimeError('Unknown Python source verification operation')
         print(json.dumps(result))

@@ -296,6 +296,8 @@ return [
         'maintenance_lines' => ['0.4', '5'],
         // Where lab:install-candidate records what it replaced, for --restore.
         'candidates' => storage_path('app/lab-candidates.json'),
+        // Where --source=local finds the checkouts. Empty: the folder the lab is in.
+        'local_repos' => env('LAB_LOCAL_REPOS'),
     ],
 
     /*

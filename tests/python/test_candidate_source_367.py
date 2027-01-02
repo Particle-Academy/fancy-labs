@@ -103,6 +103,15 @@ class InstalledSource(unittest.TestCase):
         csv.writer(buffer, lineterminator='\n').writerows((name, '', '') for name in names)
         (self.metadata / 'RECORD').write_text(buffer.getvalue(), encoding='utf-8')
 
+    def test_a_source_is_the_public_repo_or_a_checkout_of_the_same_name(self):
+        self.assertEqual('https://github.com/Particle-Academy/review-package', proof.origin_of('review-package', None))
+        self.assertEqual('file:///C:/repos/review-package', proof.origin_of('review-package', 'file:///C:/repos/review-package'))
+        for origin in ('https://example.com/review-package', 'file:///C:/repos/other', 'file:///C:/repos/review-package?x', 'C:/repos/review-package', ''):
+            with self.assertRaisesRegex(RuntimeError, 'Invalid Python source origin'):
+                proof.origin_of('review-package', origin)
+        with self.assertRaisesRegex(RuntimeError, 'does not identify the selected repository'):
+            proof.verify(str(self.venv), 'review-package', 'review-package', self.commit, self.plan, 'file:///C:/repos/review-package')
+
     def verify(self):
         return proof.verify(str(self.venv), 'review-package', 'review-package', self.commit, self.plan)
 

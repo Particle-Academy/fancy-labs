@@ -9,6 +9,7 @@ use App\Lab\AgentFlo\AgentFloPackages;
 use App\Lab\Audio\AudioPackages;
 use App\Lab\CatalogHttp\CatalogPackages as CatalogHttpPackages;
 use App\Lab\CatalogPython\CatalogPackages;
+use App\Lab\Certify\CandidateOrigin;
 use App\Lab\Certify\CertificateGit;
 use App\Lab\Certify\DocumentPythonPackages;
 use App\Lab\Certify\LaneNpmPackages;
@@ -82,6 +83,8 @@ final class SidecarCandidates
 {
     private bool $privateBuild = false;
 
+    private ?CandidateOrigin $origin = null;
+
     private const ROOTS = [
         SharedNpmPackages::class => 'shared_npm',
         TradingCorePackages::class => 'trading_core',
@@ -112,8 +115,9 @@ final class SidecarCandidates
     public function __construct(private readonly ?string $base = null) {}
 
     /** @return array<string,mixed> the state record */
-    public function install(string $repo, string $commit): array
+    public function install(string $repo, string $commit, ?CandidateOrigin $origin = null): array
     {
+        $this->origin = $origin ?? CandidateOrigin::make($repo);
         $commit = strtolower($commit);
         $package = $this->package($repo);
         $this->privateBuild = CatalogHttpPackages::find($repo) !== null || AudioPackages::find($repo) !== null || TuiPackages::find($repo) !== null || TradingCorePackages::find($repo) !== null || FlowMcpPackages::find($repo) !== null || PwaPackages::find($repo) !== null || DevtoolsPackages::find($repo) !== null || NativePackages::find($repo) !== null || CollectorPackages::find($repo) !== null || LaneNpmPackages::find($repo) !== null || GraphPackages::find($repo) !== null || MapPackages::find($repo) !== null || ScreensPackages::find($repo) !== null
@@ -122,7 +126,7 @@ final class SidecarCandidates
         $root = $this->root($repo).'/install-'.bin2hex(random_bytes(12));
         File::ensureDirectoryExists($root);
 
-        $record = ['ecosystem' => $package['ecosystem'], 'name' => $package['name'], 'commit' => $commit, 'original' => '', 'source' => 'github', 'branch' => 'main'];
+        $record = ['ecosystem' => $package['ecosystem'], 'name' => $package['name'], 'commit' => $commit, 'original' => '', 'source' => $this->origin->label(), 'branch' => 'main'];
 
         $record += match (true) {
             $package['ecosystem'] === 'crates' => $this->keepRustTree($repo, $commit, $package['name'], $root),
@@ -310,9 +314,9 @@ final class SidecarCandidates
                 'pip install (the kit packages it depends on)', $this->base(), PythonCandidateGit::environment($root));
         }
         $run = fn (array $command, array $env): string => $this->run($command, 'Python candidate verification', $this->base(), $env);
-        $plan = PythonCandidateGit::prepare($root.'/source-proof', $python, $root.'/venv', $repo, $name, $commit, $run);
+        $plan = PythonCandidateGit::prepare($root.'/source-proof', $python, $root.'/venv', $repo, $name, $commit, $run, $this->origin);
         $this->run([$python, '-I', '-B', '-m', 'pip', 'install', '--force-reinstall', '--disable-pip-version-check', '--no-deps', '--no-cache-dir',
-            $name.' @ git+https://github.com/Particle-Academy/'.$repo.'@'.$commit], 'pip install', $this->base(), PythonCandidateGit::environment($root));
+            $name.' @ git+'.$this->origin->pipUrl().'@'.$commit], 'pip install', $this->base(), PythonCandidateGit::environment($root));
 
         $probe = json_decode($this->run(PythonCandidateGit::readbackCommand($python, $root.'/venv', $name),
             'read back', $this->base()), true);
@@ -325,7 +329,7 @@ final class SidecarCandidates
             $this->run([$python, '-I', '-B', '-m', 'pip', 'install', '--dry-run', '--no-index', '--disable-pip-version-check', $name],
                 'pip check of the dependencies the candidate declares', $this->base());
         }
-        $proof = PythonCandidateGit::verify($plan, $python, $root.'/venv', $repo, $name, $commit, $run);
+        $proof = PythonCandidateGit::verify($plan, $python, $root.'/venv', $repo, $name, $commit, $run, $this->origin);
 
         return ['kind' => 'isolated-python', 'path' => $root, 'version' => is_string($probe['version'] ?? null) ? $probe['version'] : null, 'source_proof' => $proof];
     }
@@ -365,7 +369,7 @@ final class SidecarCandidates
         self::wipe($dir);
         File::ensureDirectoryExists(dirname($dir));
         $git = new CertificateGit($dir);
-        $git->cloneFrom('https://github.com/Particle-Academy/'.$repo.'.git', fn (array $command, string $cwd, array $env): string => $this->run($command, 'git clone', $cwd, $env));
+        $git->cloneFrom($this->origin->gitUrl(), fn (array $command, string $cwd, array $env): string => $this->run($command, 'git clone', $cwd, $env));
         // Check out the commit's own bytes: core.autocrlf on this machine would rewrite its line endings.
         File::ensureDirectoryExists($dir.'/.git/info');
         File::put($dir.'/.git/info/attributes', "* -text\n");

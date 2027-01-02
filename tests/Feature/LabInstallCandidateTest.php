@@ -151,6 +151,43 @@ final class LabInstallCandidateTest extends TestCase
         $this->assertSame('==0.29.0', json_decode((string) file_get_contents($this->base.'/candidates.json'), true)['fancy-flow-py']['original']);
     }
 
+    /** An unreleased security fix must be testable before anybody can read it on GitHub. */
+    public function test_a_local_pypi_candidate_is_installed_from_the_checkout_beside_the_lab(): void
+    {
+        File::ensureDirectoryExists($this->base.'/checkouts/fancy-flow-py');
+        File::put($this->base.'/checkouts/fancy-flow-py/.git', 'gitdir: elsewhere');
+        config(['lab.certify.local_repos' => $this->base.'/checkouts']);
+        $this->fake(fn (array $cmd) => in_array('-c', $cmd, true) ? json_encode(['commit' => self::SHA]) : null);
+
+        $this->artisan('lab:install-candidate', ['package' => 'fancy-flow-py', 'commit' => self::SHA, '--source' => 'local'])
+            ->expectsOutputToContain('from the local checkout')->assertSuccessful();
+
+        $path = str_replace(DIRECTORY_SEPARATOR, '/', (string) realpath($this->base.'/checkouts/fancy-flow-py'));
+        $url = 'file:///'.ltrim($path, '/');
+        $pip = current(array_filter($this->commands, static fn (array $command): bool => in_array('pip', $command, true)));
+        $this->assertContains('fancy-flow @ git+'.$url.'@'.self::SHA, $pip);
+        $proofs = array_filter($this->commands, static fn (array $command): bool => str_contains(implode(' ', $command), 'verify_candidate_source.py'));
+        $this->assertCount(2, $proofs);
+        foreach ($proofs as $proof) {
+            $this->assertSame($url, end($proof), 'The source proof must read the same checkout.');
+        }
+        $this->assertStringNotContainsString('github.com', json_encode($this->commands, JSON_UNESCAPED_SLASHES));
+        $this->assertSame('local:'.$path, json_decode((string) file_get_contents($this->base.'/candidates.json'), true)['fancy-flow-py']['source']);
+    }
+
+    public function test_a_source_that_is_not_there_changes_nothing(): void
+    {
+        $this->fake(fn () => null);
+        config(['lab.certify.local_repos' => $this->base.'/checkouts']);
+
+        $this->artisan('lab:install-candidate', ['package' => 'fancy-flow-py', 'commit' => self::SHA, '--source' => 'local'])
+            ->expectsOutputToContain('no local checkout of fancy-flow-py')->assertFailed();
+        $this->artisan('lab:install-candidate', ['package' => 'fancy-flow-py', 'commit' => self::SHA, '--source' => 'elsewhere'])
+            ->expectsOutputToContain('--source is github or local')->assertFailed();
+        $this->assertSame([], $this->commands);
+        $this->assertFileDoesNotExist($this->base.'/candidates.json');
+    }
+
     /**
      * A candidate on the same version as the installed release is a no-op to
      * pip unless it is forced: pip prepares the git checkout, sees the version
