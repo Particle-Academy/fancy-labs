@@ -7,8 +7,8 @@
 - `lab:install-candidate <repo> <commit> --source=local` installs a lane
   candidate from the checkout beside the lab, as `--into=site-project` already
   could. An unreleased security fix can be tested before it is public. Its
-  record says `local:<path>` instead of `github`. For a Composer package also
-  pass the `--branch` that holds the commit. Crates are not covered. Set
+  record says `local:<path>` instead of `github`. Any branch of the checkout may
+  hold the commit. Crates are not covered. Set
   `LAB_LOCAL_REPOS` when the checkouts are not in the folder the lab is in.
 
 - A free Python PDF upload-reader reference verifies guarded text, word boxes,

@@ -231,7 +231,7 @@ class CandidateInstaller
         $history = new ComposerCandidateHistory($this->base());
         $directory = $history->begin($repo, $target['name'], $commit, $previous, $state);
         try {
-            $this->composerRepository($origin);
+            $branch = $this->composerRepository($origin, $repo, $commit, $branch);
             $this->run(['composer', 'require', '--no-interaction', '--update-with-dependencies',
                 $target['name'].':dev-'.$branch.'#'.$commit.' as '.$standsIn], 'composer require', 1800);
             $installed = $this->installedReference($target);
@@ -256,20 +256,31 @@ class CandidateInstaller
     }
 
     /**
-     * A local candidate needs its checkout listed in the lab's composer.json; a
-     * candidate from GitHub must not find one left by an earlier local install.
+     * Composer reads a local candidate from a private bare copy of the checkout,
+     * on a branch of its own: it does not list a branch that is checked out in
+     * another worktree. A candidate from GitHub must not find a copy left by an
+     * earlier local install. Returns the branch to require.
      */
-    private function composerRepository(CandidateOrigin $origin): void
+    private function composerRepository(CandidateOrigin $origin, string $repo, string $commit, string $branch): string
     {
         $name = 'repositories.'.$origin->composerRepository();
-        if ($origin->isLocal()) {
-            $this->run(['composer', 'config', $name, 'vcs', $origin->gitUrl()], 'composer config', 300);
+        if (! $origin->isLocal()) {
+            if (str_contains((string) @file_get_contents($this->base().'/composer.json'), '"'.$origin->composerRepository().'"')) {
+                $this->run(['composer', 'config', '--unset', $name], 'composer config', 300);
+            }
 
-            return;
+            return $branch;
         }
-        if (str_contains((string) @file_get_contents($this->base().'/composer.json'), '"'.$origin->composerRepository().'"')) {
-            $this->run(['composer', 'config', '--unset', $name], 'composer config', 300);
-        }
+        $parent = $this->base().'/storage/app/composer-local-candidates';
+        File::ensureDirectoryExists($parent);
+        $git = new CertificateGit($parent.'/'.$repo.'-'.substr($commit, 0, 12).'-'.bin2hex(random_bytes(6)).'.git', bare: true);
+        $run = fn (array $command, string $cwd, array $env): string => $this->run($command, 'local candidate copy', 1800, $cwd, $env);
+        $git->cloneFrom($origin->gitUrl(), $run);
+        // Refuses when no branch of the checkout holds the commit.
+        $run($git->command(['update-ref', 'refs/heads/lab-candidate', $commit]), $git->root(), $git->environment());
+        $this->run(['composer', 'config', $name, 'vcs', str_replace('\\', '/', $git->root())], 'composer config', 300);
+
+        return 'lab-candidate';
     }
 
     /** A package a retained fixture or document runtime loads, never the lab itself. */

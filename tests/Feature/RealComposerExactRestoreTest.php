@@ -99,6 +99,9 @@ final class RealComposerExactRestoreTest extends TestCase
         File::put($local.'/src/Identity.php', '<?php namespace RestoreFixture; final class Identity { public const VALUE = "private"; }');
         $this->commit($local, 'private');
         $candidate = trim($this->executeCommand(['git', 'rev-parse', 'HEAD'], $local));
+        // As this estate works: the fix is checked out in a worktree, the checkout is on main.
+        $this->executeCommand(['git', 'checkout', '--quiet', 'main'], $local);
+        $this->executeCommand(['git', 'worktree', 'add', '--quiet', $this->root.'/worktree', 'fix/private'], $local);
         config(['lab.certify.local_repos' => dirname($local)]);
         Process::fake(function (PendingProcess $process) {
             $p = $this->process(array_values((array) $process->command), (string) $process->path);
@@ -108,11 +111,19 @@ final class RealComposerExactRestoreTest extends TestCase
         });
 
         $installer = new CandidateInstaller($this->base);
-        $installer->install('holy-sheet', $candidate, 'fix/private', null, 'local');
+        $installer->install('holy-sheet', $candidate, source: 'local');
         $this->assertSame($candidate, $installer->installedReference(['ecosystem' => 'packagist', 'name' => 'particle-academy/holy-sheet']));
         $this->assertStringContainsString('"private"', File::get($this->base.'/vendor/particle-academy/holy-sheet/src/Identity.php'));
         $this->assertStringContainsString('lab-local-holy-sheet', File::get($this->base.'/composer.json'));
         $this->assertStringStartsWith('local:', $installer->state()['holy-sheet']['source']);
+
+        try {
+            $installer->install('holy-sheet', str_repeat('a', 40), source: 'local');
+            $this->fail('A commit the checkout does not hold must be refused.');
+        } catch (\RuntimeException $error) {
+            $this->assertStringContainsString('local candidate copy', $error->getMessage());
+        }
+        $this->assertSame($candidate, $installer->installedReference(['ecosystem' => 'packagist', 'name' => 'particle-academy/holy-sheet']));
 
         $installer->restore('holy-sheet');
         $this->assertSame($baseline, $this->files(), 'The local checkout must leave nothing behind in the lab manifests.');
